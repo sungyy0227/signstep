@@ -1,0 +1,22 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local caches and generated output
+*.log
+node_modules/
+.dart_tool/
+.gradle/
+build/
+dist/
+coverage/
