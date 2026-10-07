@@ -1,0 +1,82 @@
+{
+  "entrance": {
+    "file": "assets/photos/entrance.jpg",
+    "title": "입구 (1).jpg",
+    "author": "포이",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%9E%85%EA%B5%AC_(1).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b1/%EC%9E%85%EA%B5%AC_%281%29.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "pharmacy": {
+    "file": "assets/photos/pharmacy.jpg",
+    "title": "COVID19 South Korea pharmacy with sold out sign.jpg",
+    "author": "Rickinasia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_with_sold_out_sign.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/74/COVID19_South_Korea_pharmacy_with_sold_out_sign.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "cafe": {
+    "file": "assets/photos/cafe.jpg",
+    "title": "2012-05-11 shop sign of Starbucks in Insadong.jpg",
+    "author": "Mario Sánchez Prada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2012-05-11_shop_sign_of_Starbucks_in_Insadong.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/2012-05-11_shop_sign_of_Starbucks_in_Insadong.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "shelter": {
+    "file": "assets/photos/shelter.jpg",
+    "title": "Korean shelter sign.JPG",
+    "author": "Abasaa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_shelter_sign.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Korean_shelter_sign.JPG",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "street": {
+    "file": "assets/photos/street.jpg",
+    "title": "Seoul signs.jpg",
+    "author": "Bonnielou2013",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_signs.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Seoul_signs.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "library": {
+    "file": "assets/photos/library.jpg",
+    "title": "Korea-Seoul-Namsan Public Library-01.jpg",
+    "author": "hojusaram",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Namsan_Public_Library-01.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/50/Korea-Seoul-Namsan_Public_Library-01.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "bicycle": {
+    "file": "assets/photos/bicycle.jpg",
+    "title": "보성체육공원 자전거 보관소.jpg",
+    "author": "Hwan",
+    "license": "CC BY-SA 2.0 kr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%B3%B4%EC%84%B1%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90_%EC%9E%90%EC%A0%84%EA%B1%B0_%EB%B3%B4%EA%B4%80%EC%86%8C.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%EB%B3%B4%EC%84%B1%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90_%EC%9E%90%EC%A0%84%EA%B1%B0_%EB%B3%B4%EA%B4%80%EC%86%8C.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  },
+  "restaurants": {
+    "file": "assets/photos/restaurants.jpg",
+    "title": "2012-05-11 shop buildings in Insadong.jpg",
+    "author": "Mario Sánchez Prada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2012-05-11_shop_buildings_in_Insadong.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c6/2012-05-11_shop_buildings_in_Insadong.jpg",
+    "modification": "Display resize only; source photograph is not cropped or retouched."
+  }
+}

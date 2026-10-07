@@ -20,3 +20,5 @@ node_modules/
 build/
 dist/
 coverage/
+artifacts/
+__pycache__/
