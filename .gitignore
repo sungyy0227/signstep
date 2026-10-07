@@ -22,3 +22,4 @@ dist/
 coverage/
 artifacts/
 __pycache__/
+assets/audio/*.tmp

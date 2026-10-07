@@ -1,0 +1,16 @@
+{
+  "name": "korean-sign-swipe-design",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "audio:generate": "node --env-file-if-exists=.env scripts/generate_audio.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@neosapience/typecast-js": "0.4.15"
+  }
+}

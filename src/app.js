@@ -9,6 +9,25 @@
   const photo=key=>photos[key].data;
   const creditLine=key=>`<p class="photo-credit">Photo by ${esc(photos[key].author)} · <a href="${esc(photos[key].source)}" target="_blank" rel="noopener">${esc(photos[key].license)}</a></p>`;
   const btn=(text,action,style='primary',attrs='')=>`<button class="${style}" data-action="${action}" ${attrs}>${text}</button>`;
+  const speechAssets=window.SignSpeech?.cards||{};
+  const speech=window.SignAudio.createController({assets:speechAssets,onChange:syncSpeechUI,createAudio:source=>{
+    const audio=new Audio(source);audio.preload='auto';audio.hidden=true;
+    document.querySelector('#app').append(audio);return audio;
+  }});
+  const speakerIcon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
+  function speechControl(c){return '<div class="speech-control">'+btn(speakerIcon+'<span class="speech-label">Listen</span>','audio','speech-button',`data-audio-id="${c.id}" aria-label="Listen to ${esc(c.korean)}" ${speechAssets[c.id]?'':'disabled'}`)+'<span class="speech-status" data-audio-status="'+c.id+'" role="status"></span></div>';}
+  function syncSpeechUI(){
+    const active=speech.getState();
+    screen.querySelectorAll('[data-audio-id]').forEach(button=>{
+      const id=button.dataset.audioId,status=active.cardId===id?active.status:'IDLE';
+      const text={IDLE:'Listen',LOADING:'Cancel',PLAYING:'Stop audio',ERROR:'Retry audio'}[status];
+      button.querySelector('.speech-label').textContent=text;
+      button.classList.toggle('playing',status==='PLAYING');
+      button.setAttribute('aria-label',status==='PLAYING'||status==='LOADING'?'Stop Korean audio':'Listen to '+card(id).korean);
+      const hint=screen.querySelector('[data-audio-status="'+id+'"]');
+      hint.textContent=!speechAssets[id]?'Audio unavailable':{IDLE:'부끄 · Typecast',LOADING:'Loading audio…',PLAYING:'Playing Korean',ERROR:'Couldn’t play. Tap to retry.'}[status];
+    });
+  }
   let state,readError=false;
   try { state=L.load(localStorage); } catch { state=L.createState();readError=true; }
   let route=readError?'home':state.onboarding?'home':'onboarding', previousRoute=route, meaning=false, undoSnapshot=null;
@@ -18,6 +37,7 @@
   const current=()=>card(state.session?.cardIds[state.session.cursor]);
   const reviewIds=()=>cards.filter(c=>state.records[c.id]?.status==='REVIEW').map(c=>c.id);
   function nav(next) {
+    speech.stop();
     const content=screen.querySelector('.content');
     if(content)scrolls[route]=content.scrollTop;
     if(route==='summary' && next!=='learn')undoSnapshot=null;
@@ -53,12 +73,13 @@
   }
   function mark(status) {
     if(!current()||busy||errorMessage||missingPhotos.has(current().photo))return;
+    speech.stop();
     let result;
     perform(()=>{result=L.classify(state,current().id,status,Date.now());return result.state;},()=>{
       undoSnapshot=result.undo;meaning=false;if(state.session.state==='COMPLETED')nav('summary');
     });
   }
-  function undoLast(){if(!undoSnapshot||busy)return;const snapshot=undoSnapshot;perform(()=>L.undo(snapshot),()=>{undoSnapshot=null;meaning=false;nav('learn');},'Couldn’t undo your last choice.');}
+  function undoLast(){if(!undoSnapshot||busy)return;speech.stop();const snapshot=undoSnapshot;perform(()=>L.undo(snapshot),()=>{undoSnapshot=null;meaning=false;nav('learn');},'Couldn’t undo your last choice.');}
   function home(){
     const count=reviewIds().length;
     const active=state.session?.state==='ACTIVE'?state.session:null;
@@ -79,12 +100,12 @@
   }
   function learning(){const s=state.session,c=current();if(!s){route='home';return home();}if(!c){if(!s.cardIds.length)return `${appbar('Learning','close')}<div class="content"><div class="empty"><h2>No available signs in this session.</h2>${btn('Back to home','home')}</div></div>`;route='summary';return summary();}
     const title=s.mode==='REVIEW'?'Review':s.mode==='BROWSE'?`${cat(c.category).name} · Set ${(s.origin.set||0)+1}`:cat(c.category).name;
-    return `${appbar(title,'close',btn(`${icon('repeat')} Undo`,'undo','icon-btn text',!undoSnapshot||busy?'disabled':''))}<div class="learn-progress"><div class="progress-text"><span>Sign ${s.cursor+1} of ${s.cardIds.length}</span><span>${s.cursor} completed</span></div><div class="progress-track" role="progressbar" aria-label="Session completion" aria-valuenow="${s.cursor}" aria-valuemin="0" aria-valuemax="${s.cardIds.length}"><span style="width:${s.cursor/s.cardIds.length*100}%"></span></div></div><div class="learn-body"><div class="card-eyebrow"><span>${esc(cat(c.category).name)}</span><span>LOOK A LITTLE CLOSER</span></div>${imageView(c,'learn')}<p class="target">Look for <strong lang="ko">${esc(c.korean)}</strong> in the photo.</p>${btn(`${icon('eye')} ${meaning?'Hide meaning':'Show meaning'}`,'meaning','meaning-toggle',missingPhotos.has(c.photo)?'disabled':`aria-expanded="${meaning}"`)}${meaning?`<section class="meaning"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section>`:''}${errorBlock()}</div><footer class="learn-footer"><div class="directions"><span class="left-tone">← Keep practicing</span><span class="right-tone">Got it? Swipe right →</span></div><div class="classify-actions">${btn(`${icon('repeat')} Review again`,'mark-review','secondary review',busy||errorMessage||missingPhotos.has(c.photo)?'disabled':'')}${btn(`${icon('check')} I know this`,'mark-known','primary',busy||errorMessage||missingPhotos.has(c.photo)?'disabled':'')}</div><div class="small" aria-live="polite" style="text-align:center;font-size:10px;margin-top:8px">${busy?'Saving your choice…':'You choose what to revisit.'}</div></footer>`;
+    return `${appbar(title,'close',btn(`${icon('repeat')} Undo`,'undo','icon-btn text',!undoSnapshot||busy?'disabled':''))}<div class="learn-progress"><div class="progress-text"><span>Sign ${s.cursor+1} of ${s.cardIds.length}</span><span>${s.cursor} completed</span></div><div class="progress-track" role="progressbar" aria-label="Session completion" aria-valuenow="${s.cursor}" aria-valuemin="0" aria-valuemax="${s.cardIds.length}"><span style="width:${s.cursor/s.cardIds.length*100}%"></span></div></div><div class="learn-body"><div class="card-eyebrow"><span>${esc(cat(c.category).name)}</span><span>LOOK A LITTLE CLOSER</span></div>${imageView(c,'learn')}<p class="target">Look for <strong lang="ko">${esc(c.korean)}</strong> in the photo.</p><div class="card-tools">${speechControl(c)}${btn(`${icon('eye')} ${meaning?'Hide meaning':'Show meaning'}`,'meaning','meaning-toggle',missingPhotos.has(c.photo)?'disabled':`aria-expanded="${meaning}"`)}</div>${meaning?`<section class="meaning"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section>`:''}${errorBlock()}</div><footer class="learn-footer"><div class="directions"><span class="left-tone">← Keep practicing</span><span class="right-tone">Got it? Swipe right →</span></div><div class="classify-actions">${btn(`${icon('repeat')} Review again`,'mark-review','secondary review',busy||errorMessage||missingPhotos.has(c.photo)?'disabled':'')}${btn(`${icon('check')} I know this`,'mark-known','primary',busy||errorMessage||missingPhotos.has(c.photo)?'disabled':'')}</div><div class="small" aria-live="polite" style="text-align:center;font-size:10px;margin-top:8px">${busy?'Saving your choice…':'You choose what to revisit.'}</div></footer>`;
   }
   function summary(){const s=state.session;if(!s){route='home';return home();}const values=Object.values(s.results),known=values.filter(v=>v==='KNOWN').length,review=values.filter(v=>v==='REVIEW').length;return `${appbar('Your little wins')}<div class="content summary-content"><div class="success-illustration">${icon('check')}</div><p class="eyebrow" style="color:#7f8d73">A LITTLE MORE FAMILIAR</p><h1 class="heading">Session complete</h1><p class="subtitle">You went through ${values.length} signs.<br>One step closer to feeling at home.</p><div class="summary-stats"><div class="summary-stat"><span>Signs viewed</span><strong>${values.length}</strong></div><div class="summary-stat right-tone"><span>${icon('check')} I know this</span><strong>${known}</strong></div><div class="summary-stat left-tone"><span>${icon('repeat')} Review again</span><strong>${review}</strong></div></div>${s.excludedCards.length?`<p class="small">Unavailable signs skipped: ${s.excludedCards.length}</p>`:''}<div class="summary-actions">${review?btn(`${icon('repeat')} Review again`,'session-review'):'<p class="small">No signs marked for review in this session.</p>'}${btn('Back to home','home','secondary')}${undoSnapshot?btn('Undo last swipe','undo','text-btn'):''}</div>${errorBlock()}</div>`;}
   function records(){let items=cards.filter(c=>state.records[c.id]&&(recordFilter==='ALL'||state.records[c.id].status===recordFilter));items.sort((a,b)=>state.records[b.id].lastClassifiedAt-state.records[a.id].lastClassifiedAt||a.id.localeCompare(b.id));return `<header class="appbar"><h1>My signs</h1><span class="pill">${Object.keys(state.records).length} collected</span></header><div class="content"><h2 class="heading" style="margin-top:6px">Words you’ve met.</h2><p class="subtitle">Your own little collection of Korea.</p><div class="chips">${[['ALL','All'],['REVIEW','Review again'],['KNOWN','I know this']].map(([value,name])=>btn(name,'record-filter',`chip ${recordFilter===value?'active':''}`,`data-filter="${value}" aria-pressed="${recordFilter===value}"`)).join('')}</div>${readError?`<div class="error">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}</div>`:`<p class="small">Showing ${items.length} signs</p>${items.length?items.map(c=>`<button class="record-row" data-action="detail" data-id="${c.id}"><img src="${photo(c.photo)}" alt=""/><span class="record-info"><strong lang="ko">${esc(c.korean)}</strong><span class="small">${esc(cat(c.category).name)}</span><span class="record-state ${state.records[c.id].status==='REVIEW'?'left-tone':''}">${state.records[c.id].status==='REVIEW'?'↺ Review again':'✓ I know this'}</span></span>${icon('arrow')}</button>`).join(''):`<div class="empty"><div class="empty-icon">${icon('book')}</div><h2>${Object.keys(state.records).length?'Nothing in this filter.':'Your collection starts here.'}</h2><p>${Object.keys(state.records).length?'No signs in this filter.':'Your learned signs will appear here.'}</p>${btn(Object.keys(state.records).length?'Show all':'Start learning',Object.keys(state.records).length?'show-all':'home')}</div>`}`}</div>${tabs('records')}`;}
   const date=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(value);
-  function detail(){const c=card(detailId),r=state.records[detailId];if(!c||!r){route='records';return records();}const credit=photos[c.photo];return `${appbar(c.korean)}<div class="content">${imageView(c,'detail')}<span class="pill">${esc(cat(c.category).name)}</span><section class="detail-copy"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section><dl class="data-list"><div><dt>Your choice</dt><dd>${r.status==='REVIEW'?'↺ Review again':'✓ I know this'}</dd></div><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd>${date(r.nextReviewAt)}${r.nextReviewAt<=Date.now()?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>Photo source</summary><p>Photo: ${esc(credit.author)}<br>${esc(credit.license)} · Wikimedia Commons<br>${esc(credit.modification)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>${credit.licenseUrl?`<br><a href="${esc(credit.licenseUrl)}" target="_blank" rel="noopener">View license ↗</a>`:''}</details></div>`;}
+  function detail(){const c=card(detailId),r=state.records[detailId];if(!c||!r){route='records';return records();}const credit=photos[c.photo];return `${appbar(c.korean)}<div class="content">${imageView(c,'detail')}<span class="pill">${esc(cat(c.category).name)}</span>${speechControl(c)}<section class="detail-copy"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section><dl class="data-list"><div><dt>Your choice</dt><dd>${r.status==='REVIEW'?'↺ Review again':'✓ I know this'}</dd></div><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd>${date(r.nextReviewAt)}${r.nextReviewAt<=Date.now()?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>Photo source</summary><p>Photo: ${esc(credit.author)}<br>${esc(credit.license)} · Wikimedia Commons<br>${esc(credit.modification)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>${credit.licenseUrl?`<br><a href="${esc(credit.licenseUrl)}" target="_blank" rel="noopener">View license ↗</a>`:''}</details></div>`;}
   function settings(){return `${appbar('Settings')}<div class="content"><h2 class="heading">Make yourself<br>at home.</h2><section class="settings-block"><h2 class="section-title">Learning</h2><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('arrow')}</button></section><section class="settings-block"><h2 class="section-title">Data on this device</h2><p>Your progress is stored on this device. It is not synced to an account.</p>${btn('Reset learning progress','reset','danger',!Object.keys(state.records).length&&!state.session&&!readError||busy?'disabled':'')}${!Object.keys(state.records).length&&!state.session&&!readError?'<p class="small">No learning progress to reset.</p>':''}${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</section><div class="settings-block"><p class="small">A little every day goes a long way.</p></div></div>`;}
   function render(){
     const focusAction=document.activeElement?.dataset?.action;
@@ -94,6 +115,7 @@
     screen.innerHTML=({home,onboarding,browse,learn:learning,summary,records,detail,settings}[route]||home)();
     screen.dataset.screen={onboarding:'SC-01',home:'SC-02',browse:'SC-03',learn:'SC-04',summary:'SC-05',records:'SC-06',detail:'SC-07',settings:'SC-08'}[route];
     screen.dataset.route=route;
+    syncSpeechUI();
     const content=screen.querySelector('.content');if(content)content.scrollTop=scrolls[route]||0;
     screen.querySelectorAll('[data-image]').forEach(img=>img.addEventListener('error',()=>{missingPhotos.add(img.dataset.image);render();},{once:true}));
     if(focusAction&&previousRoute===route)screen.querySelector(`[data-action="${focusAction}"]`)?.focus({preventScroll:true});
@@ -124,7 +146,7 @@
     perform(()=>({...L.createState(),onboarding:readError?true:state.onboarding}),()=>{readError=false;undoSnapshot=null;recordFilter='ALL';for(const key in scrolls)delete scrolls[key];closeOverlay();notice='Learning progress reset.';if(route==='learn'||route==='summary')nav('home');},'Couldn’t reset your progress.');
     closeOverlay();
   }},{text:'Cancel',style:'text-btn',action:closeOverlay}]);}
-  function openPhoto(){if(busy)return;const c=route==='learn'?current():card(detailId);if(!c||missingPhotos.has(c.photo))return;closeOverlay();overlay.innerHTML=`<dialog class="dialog photo-dialog" data-screen="SC-09">${appbar('Photo','close')}<div class="zoom-canvas"><img src="${photo(c.photo)}" alt="${esc(c.korean)}"/></div><div class="zoom-controls">${btn(icon('minus'),'zoom-out','', 'aria-label="Zoom out"') }<span class="zoom-label">100%</span>${btn(icon('plus'),'zoom-in','', 'aria-label="Zoom in"')}${btn('Reset view','zoom-reset','reset-zoom')}</div></dialog>`;const dlg=overlay.querySelector('dialog');dlg.querySelector('[data-action="back"]').setAttribute('aria-label','Close photo');dlg.showModal();dlg.addEventListener('cancel',e=>{e.preventDefault();closeOverlay();});dlg.querySelector('[data-action="back"]').addEventListener('click',closeOverlay);
+  function openPhoto(){if(busy)return;speech.stop();const c=route==='learn'?current():card(detailId);if(!c||missingPhotos.has(c.photo))return;closeOverlay();overlay.innerHTML=`<dialog class="dialog photo-dialog" data-screen="SC-09">${appbar('Photo','close')}<div class="zoom-canvas"><img src="${photo(c.photo)}" alt="${esc(c.korean)}"/></div><div class="zoom-controls">${btn(icon('minus'),'zoom-out','', 'aria-label="Zoom out"') }<span class="zoom-label">100%</span>${btn(icon('plus'),'zoom-in','', 'aria-label="Zoom in"')}${btn('Reset view','zoom-reset','reset-zoom')}</div></dialog>`;const dlg=overlay.querySelector('dialog');dlg.querySelector('[data-action="back"]').setAttribute('aria-label','Close photo');dlg.showModal();dlg.addEventListener('cancel',e=>{e.preventDefault();closeOverlay();});dlg.querySelector('[data-action="back"]').addEventListener('click',closeOverlay);
     const canvas=dlg.querySelector('.zoom-canvas'),img=canvas.querySelector('img'),pointers=new Map();let scale=1,x=0,y=0,pinch=null;
     function draw(){x=Math.max(-canvas.clientWidth*(scale-1)/2,Math.min(canvas.clientWidth*(scale-1)/2,x));y=Math.max(-canvas.clientHeight*(scale-1)/2,Math.min(canvas.clientHeight*(scale-1)/2,y));img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;dlg.querySelector('.zoom-label').textContent=Math.round(scale*100)+'%';}
     dlg.querySelector('[data-action="zoom-in"]').onclick=()=>{scale=Math.min(4,scale+.5);draw();};dlg.querySelector('[data-action="zoom-out"]').onclick=()=>{scale=Math.max(1,scale-.5);draw();};dlg.querySelector('[data-action="zoom-reset"]').onclick=()=>{scale=1;x=y=0;draw();};
@@ -147,16 +169,18 @@
       'browse-category':()=>{browseCategory=b.dataset.category;nav('browse');},
       'browse-filter':()=>{browseCategory=b.dataset.category;resetScroll=true;render();},
       set:()=>{const index=Number(b.dataset.set),ids=cards.filter(c=>c.category===browseCategory).slice(index*10,index*10+10).map(c=>c.id);requestSession({mode:'BROWSE',category:browseCategory,ids,set:index});},
-      meaning:()=>{meaning=!meaning;render();},photo:openPhoto,
+      meaning:()=>{meaning=!meaning;render();},photo:openPhoto,audio:()=>speech.play(b.dataset.audioId),
       'mark-review':()=>mark('REVIEW'),'mark-known':()=>mark('KNOWN'),undo:undoLast,
       'record-filter':()=>{recordFilter=b.dataset.filter;resetScroll=true;render();},
       'show-all':()=>{recordFilter='ALL';render();},detail:()=>{detailId=b.dataset.id;nav('detail');},
       reset:resetDialog,'read-retry':readAgain,
       retry:()=>retryAction?.(),'cancel-error':()=>{errorMessage='';retryAction=null;render();},
       'image-retry':()=>{missingPhotos.delete(b.dataset.photo);render();},
-      skip:()=>perform(()=>L.skip(state,current().id),()=>{undoSnapshot=null;meaning=false;if(state.session.state==='COMPLETED'&&state.session.cardIds.length)nav('summary');},'Couldn’t skip this sign.')
+      skip:()=>{speech.stop();perform(()=>L.skip(state,current().id),()=>{undoSnapshot=null;meaning=false;if(state.session.state==='COMPLETED'&&state.session.cardIds.length)nav('summary');},'Couldn’t skip this sign.');}
     };actions[action]?.();
   });
-  window.addEventListener('popstate',()=>{if(busy)return;closeOverlay();if(route==='summary')undoSnapshot=null;route=location.hash.slice(1)||'home';if(route==='learn'&&!state.session)route='home';render();});
+  window.addEventListener('popstate',()=>{if(busy)return;speech.stop();closeOverlay();if(route==='summary')undoSnapshot=null;route=location.hash.slice(1)||'home';if(route==='learn'&&!state.session)route='home';render();});
+  window.addEventListener('pagehide',()=>speech.stop());
+  window.addEventListener('visibilitychange',()=>{if(document.hidden)speech.stop();});
   history.replaceState(null,'','#'+route);render();if(readError)progressError();
 })();

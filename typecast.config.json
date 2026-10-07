@@ -1,0 +1,13 @@
+{
+  "provider": "Typecast",
+  "voice_name": "부끄",
+  "voice_id": "tc_699d27d2f197c861791ac91b",
+  "model": "ssfm-v30",
+  "language": "kor",
+  "source": "api-page",
+  "generated_by": "codex",
+  "output": {
+    "audio_format": "mp3",
+    "audio_tempo": 0.9
+  }
+}
