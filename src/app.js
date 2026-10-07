@@ -34,6 +34,7 @@
   let browseCategory='transport', recordFilter='ALL', detailId=null, onboardingReplay=false;
   let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false;
   const scrolls={}, missingPhotos=new Set();
+  let detachSwipe=()=>{};
   const current=()=>card(state.session?.cardIds[state.session.cursor]);
   const reviewIds=()=>cards.filter(c=>state.records[c.id]?.status==='REVIEW').map(c=>c.id);
   function nav(next) {
@@ -108,6 +109,7 @@
   function detail(){const c=card(detailId),r=state.records[detailId];if(!c||!r){route='records';return records();}const credit=photos[c.photo];return `${appbar(c.korean)}<div class="content">${imageView(c,'detail')}<span class="pill">${esc(cat(c.category).name)}</span>${speechControl(c)}<section class="detail-copy"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section><dl class="data-list"><div><dt>Your choice</dt><dd>${r.status==='REVIEW'?'↺ Review again':'✓ I know this'}</dd></div><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd>${date(r.nextReviewAt)}${r.nextReviewAt<=Date.now()?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>Photo source</summary><p>Photo: ${esc(credit.author)}<br>${esc(credit.license)} · Wikimedia Commons<br>${esc(credit.modification)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>${credit.licenseUrl?`<br><a href="${esc(credit.licenseUrl)}" target="_blank" rel="noopener">View license ↗</a>`:''}</details></div>`;}
   function settings(){return `${appbar('Settings')}<div class="content"><h2 class="heading">Make yourself<br>at home.</h2><section class="settings-block"><h2 class="section-title">Learning</h2><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('arrow')}</button></section><section class="settings-block"><h2 class="section-title">Data on this device</h2><p>Your progress is stored on this device. It is not synced to an account.</p>${btn('Reset learning progress','reset','danger',!Object.keys(state.records).length&&!state.session&&!readError||busy?'disabled':'')}${!Object.keys(state.records).length&&!state.session&&!readError?'<p class="small">No learning progress to reset.</p>':''}${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</section><div class="settings-block"><p class="small">A little every day goes a long way.</p></div></div>`;}
   function render(){
+    detachSwipe();detachSwipe=()=>{};
     const focusAction=document.activeElement?.dataset?.action;
     const old=screen.querySelector('.content');
     if(old && screen.dataset.route && !resetScroll)scrolls[screen.dataset.route]=old.scrollTop;
@@ -124,13 +126,7 @@
     const detailPhoto=screen.querySelector('#detail-photo');if(detailPhoto){detailPhoto.addEventListener('click',openPhoto);detailPhoto.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPhoto();}});}
   }
   function bindSwipe(node){
-    let gesture=null,suppressClick=false;
-    node.addEventListener('pointerdown',e=>{if(busy||errorMessage||e.target.closest('button'))return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,dy:0};node.setPointerCapture(e.pointerId);});
-    node.addEventListener('pointermove',e=>{if(!gesture)return;gesture.dx=e.clientX-gesture.x;gesture.dy=e.clientY-gesture.y;if(Math.abs(gesture.dx)>10&&Math.abs(gesture.dx)>Math.abs(gesture.dy)){node.style.transform=`translateX(${gesture.dx*.65}px) rotate(${gesture.dx/25}deg)`;const label=node.querySelector('.drag-label');label.textContent=gesture.dx>0?'✓ I know this':'↺ Review again';label.style.color=gesture.dx>0?'#355f45':'#ab5639';label.style.opacity=Math.abs(gesture.dx)>=node.clientWidth*.25?'1':'.45';}});
-    node.addEventListener('pointerup',()=>{if(!gesture)return;const g=gesture;gesture=null;node.style.transform='';node.querySelector('.drag-label').style.opacity='0';suppressClick=Math.abs(g.dx)>8||Math.abs(g.dy)>8;if(Math.abs(g.dx)>=node.clientWidth*.25&&Math.abs(g.dx)>Math.abs(g.dy))mark(g.dx>0?'KNOWN':'REVIEW');setTimeout(()=>suppressClick=false,0);});
-    node.addEventListener('pointercancel',()=>{gesture=null;suppressClick=true;node.style.transform='';node.querySelector('.drag-label').style.opacity='0';setTimeout(()=>suppressClick=false,0);});
-    node.addEventListener('click',e=>{if(!suppressClick&&!e.target.closest('button'))openPhoto();});
-    node.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPhoto();}});
+    detachSwipe=window.SignSwipe.bind(node,{frame:document.querySelector('#app'),onCommit:mark,onTap:openPhoto,canStart:()=>!busy&&!errorMessage});
   }
   function closeOverlay(){overlay.querySelector('dialog')?.close();overlay.innerHTML='';}
   function dialog(title,message,buttons){

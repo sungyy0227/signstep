@@ -9,6 +9,7 @@
 .subtitle{font-size:16px}.meaning p{font-size:16px}.target{font-size:14px}.category-copy strong{font-size:16px}.category-copy span{font-size:12px}.classify-actions button{font-size:14px}.photo-credit{font-size:10px;line-height:1.5;color:var(--muted);margin:10px 2px 0}.photo-credit a{color:inherit}.content,.intro-content,.learn-body{scrollbar-width:none}.content::-webkit-scrollbar,.intro-content::-webkit-scrollbar,.learn-body::-webkit-scrollbar{display:none}
 
 .card-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin:10px 0}.card-tools .meaning-toggle{margin:0;font-size:13px;padding:13px 8px;min-height:48px}.speech-button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;width:100%;padding:12px 8px;border:1px solid #b6c8ba;border-radius:14px;background:#eef2e8;color:var(--green);font-size:14px;font-weight:600}.speech-button.playing{background:var(--green);color:white}.speech-status{display:block;min-height:18px;margin-top:5px;font-size:10px;text-align:center;line-height:1.5;color:var(--muted)}.speech-control{margin:0}.detail-copy+.speech-control{margin-bottom:12px}
+.photo-wrap{transition:transform .18s ease-out;will-change:transform}
 </style></head>
 <body><aside class="studio"><div class="studio-brand"><span class="brand-mark">간</span>Korean Sign Swipe</div><div class="studio-copy"><p class="eyebrow">SMALL SIGNS. BIG DISCOVERIES.</p><h1>A little Korean.<br>A lot more<br><em>Korea.</em></h1><p>Turn the signs around you into words<br>you’ll remember. One swipe at a time.</p><div class="studio-directions"><span>← Keep learning</span><span>Know it →</span></div></div><div class="studio-bottom"><span>INTERACTIVE MOBILE DESIGN</span><span>01 / EVERYDAY KOREAN</span></div></aside>
 <div class="stage"><div class="stage-label"><span class="live-dot"></span> A window into your next trip</div><div id="app" class="phone"><div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true">▂▄▆ ▰</span></div><main id="screen"></main><div id="overlay"></div><div class="home-indicator" aria-hidden="true"></div></div><p class="stage-hint">Read it. Reveal it. Swipe it.</p></div>
@@ -180,6 +181,63 @@ window.SignContent = {
   }
   return {createController};
 });
+</script><script>(function(root,factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory();
+  else root.SignSwipe=factory();
+})(typeof window!=='undefined'?window:this,function(){
+  'use strict';
+  function bind(node,{frame,onCommit,onTap,canStart=()=>true}) {
+    const ownerWindow=node.ownerDocument.defaultView;
+    const label=node.querySelector('.drag-label');
+    let gesture=null,suppressClick=false;
+    function reset(){node.style.transform='';node.style.transition='';label.style.opacity='0';}
+    function ready(g){return g.axis==='horizontal' && Math.abs(g.dx)>=g.width*.25 && Math.abs(g.dx)>Math.abs(g.dy);}
+    function finish(commit=false){
+      if(!gesture)return;
+      const g=gesture;gesture=null;
+      suppressClick=Math.abs(g.dx)>8||Math.abs(g.dy)>8;
+      reset();
+      if(node.hasPointerCapture(g.id))node.releasePointerCapture(g.id);
+      if(commit)onCommit(g.dx>0?'KNOWN':'REVIEW');
+    }
+    function cancel(){if(gesture){suppressClick=true;finish();suppressClick=true;}}
+    function down(e){
+      if(gesture||!canStart()||e.isPrimary===false||e.button!==0||e.target.closest('button'))return;
+      const bounds=frame.getBoundingClientRect();
+      gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,axis:null,width:node.clientWidth,left:Math.max(0,bounds.left),right:Math.min(ownerWindow.innerWidth,bounds.right),top:Math.max(0,bounds.top),bottom:Math.min(ownerWindow.innerHeight,bounds.bottom)};
+      suppressClick=false;node.style.transition='none';node.setPointerCapture(e.pointerId);
+    }
+    function move(e){
+      const g=gesture;if(!g||e.pointerId!==g.id)return;
+      g.dx=e.clientX-g.x;g.dy=e.clientY-g.y;
+      if(!g.axis&&Math.max(Math.abs(g.dx),Math.abs(g.dy))>10)
+        g.axis=Math.abs(g.dx)>Math.abs(g.dy)?'horizontal':'vertical';
+      // Crossing the fixed app frame completes a valid swipe immediately.
+      // The dragged card's changing bounds must not become the screen bounds.
+      if(e.clientX<=g.left||e.clientX>=g.right||e.clientY<=g.top||e.clientY>=g.bottom){finish(ready(g));return;}
+      if(g.axis!=='horizontal')return;
+      const shift=Math.max(-g.width*.45,Math.min(g.width*.45,g.dx*.65));
+      const angle=Math.max(-8,Math.min(8,g.dx/25));
+      node.style.transform=`translateX(${shift}px) rotate(${angle}deg)`;
+      label.textContent=g.dx>0?'✓ I know this':'↺ Review again';
+      label.style.color=g.dx>0?'#355f45':'#ab5639';label.style.opacity=ready(g)?'1':'.45';
+    }
+    function up(e){if(!gesture||e.pointerId!==gesture.id)return;move(e);if(gesture)finish(ready(gesture));}
+    function pointerCancel(e){if(gesture&&e.pointerId===gesture.id)cancel();}
+    function exit(e){if(gesture&&e.pointerId===gesture.id&&e.relatedTarget===null){move(e);if(gesture)finish(ready(gesture));}}
+    function click(e){if(!suppressClick&&!gesture&&!e.target.closest('button'))onTap();}
+    function key(e){if(e.key==='Enter'&&!gesture){e.preventDefault();onTap();}}
+    const handlers={pointerdown:down,pointermove:move,pointerup:up,pointercancel:pointerCancel,lostpointercapture:pointerCancel,click,keydown:key};
+    for(const [name,handler]of Object.entries(handlers))node.addEventListener(name,handler);
+    ownerWindow.addEventListener('pointerout',exit);ownerWindow.addEventListener('blur',cancel);
+    return ()=>{
+      cancel();
+      for(const [name,handler]of Object.entries(handlers))node.removeEventListener(name,handler);
+      ownerWindow.removeEventListener('pointerout',exit);ownerWindow.removeEventListener('blur',cancel);
+    };
+  }
+  return {bind};
+});
 </script><script>(() => {
   'use strict';
   const L=window.SignLearning, {cards,categories}=window.SignContent, photos=window.SignPhotos;
@@ -216,6 +274,7 @@ window.SignContent = {
   let browseCategory='transport', recordFilter='ALL', detailId=null, onboardingReplay=false;
   let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false;
   const scrolls={}, missingPhotos=new Set();
+  let detachSwipe=()=>{};
   const current=()=>card(state.session?.cardIds[state.session.cursor]);
   const reviewIds=()=>cards.filter(c=>state.records[c.id]?.status==='REVIEW').map(c=>c.id);
   function nav(next) {
@@ -290,6 +349,7 @@ window.SignContent = {
   function detail(){const c=card(detailId),r=state.records[detailId];if(!c||!r){route='records';return records();}const credit=photos[c.photo];return `${appbar(c.korean)}<div class="content">${imageView(c,'detail')}<span class="pill">${esc(cat(c.category).name)}</span>${speechControl(c)}<section class="detail-copy"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section><dl class="data-list"><div><dt>Your choice</dt><dd>${r.status==='REVIEW'?'↺ Review again':'✓ I know this'}</dd></div><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd>${date(r.nextReviewAt)}${r.nextReviewAt<=Date.now()?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>Photo source</summary><p>Photo: ${esc(credit.author)}<br>${esc(credit.license)} · Wikimedia Commons<br>${esc(credit.modification)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>${credit.licenseUrl?`<br><a href="${esc(credit.licenseUrl)}" target="_blank" rel="noopener">View license ↗</a>`:''}</details></div>`;}
   function settings(){return `${appbar('Settings')}<div class="content"><h2 class="heading">Make yourself<br>at home.</h2><section class="settings-block"><h2 class="section-title">Learning</h2><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('arrow')}</button></section><section class="settings-block"><h2 class="section-title">Data on this device</h2><p>Your progress is stored on this device. It is not synced to an account.</p>${btn('Reset learning progress','reset','danger',!Object.keys(state.records).length&&!state.session&&!readError||busy?'disabled':'')}${!Object.keys(state.records).length&&!state.session&&!readError?'<p class="small">No learning progress to reset.</p>':''}${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</section><div class="settings-block"><p class="small">A little every day goes a long way.</p></div></div>`;}
   function render(){
+    detachSwipe();detachSwipe=()=>{};
     const focusAction=document.activeElement?.dataset?.action;
     const old=screen.querySelector('.content');
     if(old && screen.dataset.route && !resetScroll)scrolls[screen.dataset.route]=old.scrollTop;
@@ -306,13 +366,7 @@ window.SignContent = {
     const detailPhoto=screen.querySelector('#detail-photo');if(detailPhoto){detailPhoto.addEventListener('click',openPhoto);detailPhoto.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPhoto();}});}
   }
   function bindSwipe(node){
-    let gesture=null,suppressClick=false;
-    node.addEventListener('pointerdown',e=>{if(busy||errorMessage||e.target.closest('button'))return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,dy:0};node.setPointerCapture(e.pointerId);});
-    node.addEventListener('pointermove',e=>{if(!gesture)return;gesture.dx=e.clientX-gesture.x;gesture.dy=e.clientY-gesture.y;if(Math.abs(gesture.dx)>10&&Math.abs(gesture.dx)>Math.abs(gesture.dy)){node.style.transform=`translateX(${gesture.dx*.65}px) rotate(${gesture.dx/25}deg)`;const label=node.querySelector('.drag-label');label.textContent=gesture.dx>0?'✓ I know this':'↺ Review again';label.style.color=gesture.dx>0?'#355f45':'#ab5639';label.style.opacity=Math.abs(gesture.dx)>=node.clientWidth*.25?'1':'.45';}});
-    node.addEventListener('pointerup',()=>{if(!gesture)return;const g=gesture;gesture=null;node.style.transform='';node.querySelector('.drag-label').style.opacity='0';suppressClick=Math.abs(g.dx)>8||Math.abs(g.dy)>8;if(Math.abs(g.dx)>=node.clientWidth*.25&&Math.abs(g.dx)>Math.abs(g.dy))mark(g.dx>0?'KNOWN':'REVIEW');setTimeout(()=>suppressClick=false,0);});
-    node.addEventListener('pointercancel',()=>{gesture=null;suppressClick=true;node.style.transform='';node.querySelector('.drag-label').style.opacity='0';setTimeout(()=>suppressClick=false,0);});
-    node.addEventListener('click',e=>{if(!suppressClick&&!e.target.closest('button'))openPhoto();});
-    node.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPhoto();}});
+    detachSwipe=window.SignSwipe.bind(node,{frame:document.querySelector('#app'),onCommit:mark,onTap:openPhoto,canStart:()=>!busy&&!errorMessage});
   }
   function closeOverlay(){overlay.querySelector('dialog')?.close();overlay.innerHTML='';}
   function dialog(title,message,buttons){
