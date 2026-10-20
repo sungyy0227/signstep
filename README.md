@@ -1,6 +1,8 @@
 # Korean Sign Swipe — 인터랙티브 HTML 프로토타입
 
-한글을 대략 읽는 한국 방문자·방문 예정자를 위한 간판 암기 앱이다. 영어 안내를 사용한다. **Android 앱은 현재 index.html의 모바일 화면과 동작을 기준으로 개발한다.** 최종 설계·개발 기준은 [Android PRD·SRS 1.0](PRD_SRS.md)이며 [디자이너용 기능 명세](FUNCTIONAL_SPEC_FOR_DESIGN.md)는 보조 자료다.
+한글을 대략 읽는 한국 방문자·방문 예정자를 위한 간판 암기 앱이다. 영어 안내를 사용한다. **Android 앱은 현재 index.html의 모바일 화면과 동작을 기준으로 개발한다.** 최종 설계·개발 기준은 [Android PRD·SRS 1.1](PRD_SRS.md)이며 [디자이너용 기능 명세](FUNCTIONAL_SPEC_FOR_DESIGN.md)는 보조 자료다.
+
+Android 구현은 [Kotlin 구현 설계서](docs/superpowers/specs/2026-10-20-android-implementation-design.md)의 경량 헥사고날·생성자 DI·TDD를 필수로 따른다. 영어·일본어 현지화와 118개 테스트 케이스를 명세했다. 현재 HTML은 영어 프로토타입이며 일본어 UI·언어 설정·현지 해설은 Android에서 추가한다.
 
 ## 실행
 
