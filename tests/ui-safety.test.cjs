@@ -5,6 +5,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 const L=require('../src/learning.js');
 const A=require('../src/audio.js');
+const Q=require('../src/quiz.js');
 
 // Only the platform boundary is simulated; this executes the real UI event handler.
 function harness(storage,options={}) {
@@ -13,13 +14,13 @@ function harness(storage,options={}) {
   const scroll={scrollTop:0};
   let imageFailure;
   const screen={innerHTML:'',dataset:{},querySelector(selector){return selector==='.content'?scroll:null;},querySelectorAll(selector){return selector==='[data-image]'&&this.innerHTML.includes('data-image=')?[{dataset:{image:'shelter'},addEventListener(name,callback){imageFailure=callback;}}]:[];},addEventListener(name,handler){handlers[name]=handler;}};
-  const overlay={innerHTML:'',querySelector(){return modal;},querySelectorAll(){return [];}};
+  const overlay={innerHTML:'',querySelector(){return modal;},querySelectorAll(){return [];},addEventListener(name,handler){handlers[name]=handler;}};
   const document={activeElement:null,querySelector(selector){return selector==='#screen'?screen:overlay;}};
   const players=[];let speech;
   const audioBoundary={createController(input){speech=A.createController({...input,createAudio(){const listeners={};const player={paused:true,currentTime:0,play(){this.paused=false;listeners.playing?.();return Promise.resolve();},pause(){this.paused=true;},addEventListener(name,callback){listeners[name]=callback;},removeEventListener(name){delete listeners[name];}};players.push(player);return player;}});return speech;}};
-  const context={window:{SignLearning:L,SignAudio:audioBoundary,SignSpeech:{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:callback=>callback(),Intl,Date,Set,console};
+  const context={window:{SignLearning:L,SignQuiz:Q,SignAudio:audioBoundary,SignSpeech:{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:callback=>callback(),Intl,Date,Set,console};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/app.js'),'utf8'),context);
-  return {click(action,data={}){handlers.click({target:{closest:()=>({dataset:{action,...data},disabled:false})}});},failPhoto(){imageFailure();},screen,scroll,players,getSpeechState:()=>speech.getState()};
+  return {click(action,data={}){handlers.click({target:{closest:()=>({dataset:{action,...data},disabled:false})}});},failPhoto(){imageFailure();},screen,overlay,scroll,players,getSpeechState:()=>speech.getState()};
 }
 
 test('기록 읽기 실패 상태에서 안내 완료 동작이 원본을 덮어쓰지 않음',()=>{
@@ -47,7 +48,65 @@ test('사진 오류 카드를 듣다가 건너뛰면 음성이 중지되고 다�
   app.click('audio',{audioId:'t01'});
   assert.equal(app.players[0].paused,false);
   app.click('skip');
-  assert.ok(app.screen.innerHTML.includes('약국'));
+  assert.ok(app.screen.innerHTML.includes('Sign 1 of 1'));
   assert.equal(app.players[0].paused,true);
   assert.deepEqual(app.getSpeechState(),{cardId:null,status:'IDLE'});
+});
+
+function quizHarness(count=3){
+  const cards=Array.from({length:count},(_,i)=>({id:'q'+i,photo:'shelter',category:'food',korean:'표현'+i,meaning:'SECRET_MEANING_'+i,context:'SECRET_CONTEXT_'+i,location:'Seoul'}));
+  let saved=L.startSession({...L.createState(),onboarding:true},cards,{mode:'NEW',category:'food'},1),fail=false;
+  const storage={getItem:()=>JSON.stringify(saved),setItem(key,value){if(fail)throw new Error('full');saved=JSON.parse(value);}};
+  const content={cards,categories:[{id:'food',name:'Food'}]};
+  const app=harness(storage,{content});app.click('continue');
+  return {app,storage,content,getSaved:()=>saved,setFailure:value=>fail=value};
+}
+
+test('학습은 정답을 숨기고 실제 다음 카드 두 장을 덱으로 제공; 왼쪽 후에만 답 표시',()=>{
+  const h=quizHarness();
+  assert.doesNotMatch(h.app.screen.innerHTML,/SECRET_MEANING|SECRET_CONTEXT|Show meaning/);
+  assert.equal((h.app.screen.innerHTML.match(/class="deck-preview"/g)||[]).length,2);
+  h.app.click('mark-review');
+  assert.equal(h.getSaved().pendingAnswer,'q0');
+  assert.match(h.app.overlay.innerHTML,/SECRET_MEANING_0/);
+  const before=JSON.stringify(h.getSaved());h.app.click('mark-known');
+  assert.equal(JSON.stringify(h.getSaved()),before);
+  h.app.click('answer-continue');
+  assert.equal(h.getSaved().pendingAnswer,null);assert.match(h.app.screen.innerHTML,/Sign 2 of 3/);
+  assert.equal((h.app.screen.innerHTML.match(/class="deck-preview"/g)||[]).length,1);
+});
+
+test('왼쪽 저장 실패는 정답 팝업 없이 같은 카드 유지; 답 확인 저장 실패는 팝업 유지',()=>{
+  const h=quizHarness();h.setFailure(true);h.app.click('mark-review');
+  assert.equal(h.getSaved().session.cursor,0);assert.doesNotMatch(h.app.overlay.innerHTML,/answer-dialog/);
+  h.setFailure(false);h.app.click('retry');
+  assert.equal(h.getSaved().pendingAnswer,'q0');
+  h.setFailure(true);h.app.click('answer-continue');
+  assert.equal(h.getSaved().pendingAnswer,'q0');assert.match(h.app.overlay.innerHTML,/SECRET_MEANING_0/);
+  h.setFailure(false);h.app.click('retry');
+  assert.equal(h.getSaved().pendingAnswer,null);assert.equal(h.getSaved().session.cursor,1);
+});
+
+test('마지막 왼쪽의 답 확인 전에는 요약을 제공하지 않고 재시작해도 답을 복구',()=>{
+  const h=quizHarness(1);h.app.click('mark-review');
+  assert.equal(h.app.screen.dataset.route,'learn');assert.match(h.app.overlay.innerHTML,/See my results/);
+  const restarted=harness(h.storage,{content:h.content});
+  assert.equal(restarted.screen.dataset.route,'learn');assert.match(restarted.overlay.innerHTML,/SECRET_MEANING_0/);
+  restarted.click('answer-continue');
+  assert.equal(restarted.screen.dataset.route,'summary');assert.equal(h.getSaved().pendingAnswer,null);
+});
+
+test('읽기 실패 재시도 후 미확인 답을 복구하고 확인하면 다음 카드로 진행',()=>{
+  const h=quizHarness();h.app.click('mark-review');
+  let failed=false;
+  const storage={...h.storage,getItem(){if(!failed){failed=true;throw new Error('temporary read failure');}return h.storage.getItem();}};
+  const restarted=harness(storage,{content:h.content});
+  assert.equal(restarted.screen.dataset.route,'home');
+  restarted.click('read-retry');
+  assert.equal(restarted.screen.dataset.route,'learn');
+  assert.match(restarted.overlay.innerHTML,/SECRET_MEANING_0/);
+  restarted.click('answer-continue');
+  assert.equal(restarted.screen.dataset.route,'learn');
+  assert.match(restarted.screen.innerHTML,/Sign 2 of 3/);
+  assert.equal(h.getSaved().pendingAnswer,null);
 });

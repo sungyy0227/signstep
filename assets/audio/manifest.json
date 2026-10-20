@@ -453,6 +453,306 @@
       "sha256": "decdcbda89fa0863da67deeac447a20e1873479c54747fc059e90e2a01a9c620",
       "bytes": 49153,
       "generated_at": "2026-10-07T02:42:30.398Z"
+    },
+    "g01": {
+      "file": "g01.mp3",
+      "text": "커피",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "99dc32c01407e3f64f5e864a60c37c464539ebcf163660d56e8cb20fddc0335c",
+      "sha256": "ed314b825e793c8a7fc2a960716226e3adeb49f2e69d8c4fc4e8fa4895970e60",
+      "bytes": 53332,
+      "generated_at": "2026-10-07T02:42:22.904Z"
+    },
+    "g09": {
+      "file": "g09.mp3",
+      "text": "찻집",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "2d697e744cbab8eaa8a0a2cf83fd9ea12c52d9fa0f234aa430a4c3b362a04a20",
+      "sha256": "f503fcf3b5b27615c97f532a37be8dca38f144e3f6cfc1121d6500fd4a6830c2",
+      "bytes": 49153,
+      "generated_at": "2026-10-07T02:42:24.529Z"
+    },
+    "g11": {
+      "file": "g11.mp3",
+      "text": "서점",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "29b3bf5c2d73f834740c0e58fe696af65190c14882d6213a4b486a15f74a8efe",
+      "sha256": "decdcbda89fa0863da67deeac447a20e1873479c54747fc059e90e2a01a9c620",
+      "bytes": 49153,
+      "generated_at": "2026-10-07T02:42:30.398Z"
+    },
+    "g17": {
+      "file": "g17.mp3",
+      "text": "약국",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "0eae426a6457ffd38e08985a67079b6169851d5bd1f6d13e515b2f82a78b8647",
+      "sha256": "73210e6796353492824521bd6efa096caea4a5a98b6bffb3c5afcf87409c46fa",
+      "bytes": 44973,
+      "generated_at": "2026-10-07T02:42:26.977Z"
+    },
+    "g02": {
+      "file": "g02.mp3",
+      "text": "빵집",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "04f379767e49eee19b248f2fe806fa838b1a3be1e9cc7f59963acd7898a497c7",
+      "sha256": "f1a429ffaaf4306fce36e728b8adbfad8a871d39231b4c4ebbeeb71c4a7b7336",
+      "bytes": 44973,
+      "generated_at": "2026-10-20T04:34:02.679Z"
+    },
+    "g03": {
+      "file": "g03.mp3",
+      "text": "떡볶이",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "46ac5d264afa5919202419f842dc5c31905383b3640213d491be1d6e1eb2305e",
+      "sha256": "14abd60f1e475bb7d2d81ce98e8a8be02ff5b17265e7c928a62b87905fdeffcf",
+      "bytes": 44973,
+      "generated_at": "2026-10-20T04:34:03.015Z"
+    },
+    "g04": {
+      "file": "g04.mp3",
+      "text": "김밥",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "870867012fff3f48894adc87c1857ca204a7660123954e6b3b047f43eb01240b",
+      "sha256": "cef7dfda0af43e7e6a6e31a2719e1eb1d6695ef9f80ae7e8e0794bfe2ae18abd",
+      "bytes": 44973,
+      "generated_at": "2026-10-20T04:34:03.389Z"
+    },
+    "g05": {
+      "file": "g05.mp3",
+      "text": "국수",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "fc7b7fd29d787f5ab0273fbeef73baee114f4bbae1cf34217da0d1ac1e5e247c",
+      "sha256": "d92c97472b855f4146ce6f5b9dbe716967e5f09afcd3045e378693a34411ddd2",
+      "bytes": 51243,
+      "generated_at": "2026-10-20T04:34:03.724Z"
+    },
+    "g06": {
+      "file": "g06.mp3",
+      "text": "비빔밥",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "53084d7ae98347570845db8f5f07c230c1584c9ffb8e3532d0f898e1c60d14a2",
+      "sha256": "77546523484c0ea469571ed0d48fd5bf14911eb83c500891b0a7e2c5d8570a92",
+      "bytes": 60647,
+      "generated_at": "2026-10-20T04:34:04.108Z"
+    },
+    "g07": {
+      "file": "g07.mp3",
+      "text": "만두",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "be1751d3cb07b21bca2d6e93d909955ce7a46f7ce627d0a87be2a9e50e030423",
+      "sha256": "ac0bbb95a297d9bf15f7bea383ceb275581fafa60eb0d7d3b122d3a931a063c9",
+      "bytes": 53332,
+      "generated_at": "2026-10-20T04:34:04.454Z"
+    },
+    "g08": {
+      "file": "g08.mp3",
+      "text": "삼겹살",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "49f37e8fd705991245397738cbf94035deae8f7efcb76944594523d9264bf423",
+      "sha256": "39151572f928128a637041ab0f1e88c07ca979be09536d97fe1d3c0d83258fe7",
+      "bytes": 56467,
+      "generated_at": "2026-10-20T04:34:04.826Z"
+    },
+    "g10": {
+      "file": "g10.mp3",
+      "text": "횟집",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "a6f5a8e1bd6c1803d92ea5369a59fd9b7bd2abd380e84adbc7f28df2a80b40be",
+      "sha256": "16f646c06e66cad78c5a7aa626d292dd1b3b8993d1c7bac039fa1ea560aab40c",
+      "bytes": 42884,
+      "generated_at": "2026-10-20T04:34:05.125Z"
+    },
+    "g12": {
+      "file": "g12.mp3",
+      "text": "소품샵",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "9d8835432af16a4974dd13ab0d864f11f9865b0dd5270a93696c7fa4e2029e6d",
+      "sha256": "939f5fcc08cbc717e1515d69d6b97d0d7eeec32313965a22701c92711f1f8b6a",
+      "bytes": 64826,
+      "generated_at": "2026-10-20T04:34:05.559Z"
+    },
+    "g13": {
+      "file": "g13.mp3",
+      "text": "기념품",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "7ce4df41b689ddd59b41c9f5f825ddf93db1e32b68fa8b3ae16f5f0e408a51cd",
+      "sha256": "2cc58bf798c4ebb5b58439e68e27e6dba0d0b06a6c71c477bec6c62f4c79aadf",
+      "bytes": 60647,
+      "generated_at": "2026-10-20T04:34:05.950Z"
+    },
+    "g14": {
+      "file": "g14.mp3",
+      "text": "사진관",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "57a7f0e1165e8c45d0b7312da399a41c3bcda0a8951dbbe98db04836e31458e1",
+      "sha256": "2274c0776dbf4a135be4e4d9baa0d0da266be83741a405dd6143ac1c1f24458a",
+      "bytes": 44973,
+      "generated_at": "2026-10-20T04:34:06.271Z"
+    },
+    "g15": {
+      "file": "g15.mp3",
+      "text": "한복대여",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "cb7a04e806ecc2ab81205e65d1355419d702162f38f306826f6767ffbbf86369",
+      "sha256": "f7340f6d2ab9d21f54d3c66087fa549a620d706345d8390b80f4665322e47e25",
+      "bytes": 62737,
+      "generated_at": "2026-10-20T04:34:06.660Z"
+    },
+    "g16": {
+      "file": "g16.mp3",
+      "text": "편의점",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "ebc1199bca3da7f3424b63a4058bd8d9285afb034144d0626cbd966aea221d3b",
+      "sha256": "cbf0e360e52d93f4c7eb8bd851e4a373f61bdc9a6bb3285258b601e3d824051f",
+      "bytes": 51243,
+      "generated_at": "2026-10-20T04:34:06.988Z"
+    },
+    "g18": {
+      "file": "g18.mp3",
+      "text": "게스트하우스",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "8c8b612db4b015487df5ed86769894d9fb5987e5aa4d98a648238172d1b162a9",
+      "sha256": "6fa3a0db5120e5c1486c9e2011a13c09867aa4dfb8fd773ceec91d1be43c0ee7",
+      "bytes": 66916,
+      "generated_at": "2026-10-20T04:34:07.402Z"
+    },
+    "g19": {
+      "file": "g19.mp3",
+      "text": "꽃집",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "51553b13024f8e8d09b680abf11ff877a0c8ec463ab2ce8ddd51138a8e399ace",
+      "sha256": "5130832732aa8ad3de322b607778e1547e2ddcad79aa7d2c664bef7f543cfca2",
+      "bytes": 42884,
+      "generated_at": "2026-10-20T04:34:07.733Z"
+    },
+    "g20": {
+      "file": "g20.mp3",
+      "text": "공방",
+      "voice_id": "tc_699d27d2f197c861791ac91b",
+      "model": "ssfm-v30",
+      "language": "kor",
+      "output": {
+        "audio_format": "mp3",
+        "audio_tempo": 0.9
+      },
+      "fingerprint": "9316396e47b730e20320baadc88407503e176022cbbe0c080fab1c5b64b5637b",
+      "sha256": "9243c80c909be774ca729d92ed5cf5b8c3b8b23bee4c67a07f73ba657f7bbe17",
+      "bytes": 47063,
+      "generated_at": "2026-10-20T04:34:08.078Z"
     }
   }
 }

@@ -5,9 +5,9 @@ const {makeRequest,cachedAssetValid} = require('./audio_assets.cjs');
 const root = path.join(__dirname,'..');
 const read = name => fs.readFileSync(path.join(root,name),'utf8');
 const credits = JSON.parse(read('assets/photo-credits.json'));
-const used = ['street','bicycle','shelter','entrance','cafe','restaurants','pharmacy','library'];
-const photos = Object.fromEntries(used.map(key=>[key,{...credits[key],data:'data:image/jpeg;base64,'+fs.readFileSync(path.join(root,credits[key].file)).toString('base64')}]));
 const contentContext={window:{}};vm.createContext(contentContext);vm.runInContext(read('src/content.js'),contentContext);
+const used=[...new Set(contentContext.window.SignContent.cards.map(card=>card.photo))];
+const photos = Object.fromEntries(used.map(key=>[key,{...credits[key],data:'data:image/jpeg;base64,'+fs.readFileSync(path.join(root,credits[key].file)).toString('base64')}]));
 const manifest=JSON.parse(read('assets/audio/manifest.json'));
 const audioFolder=path.join(root,'assets/audio');
 const audio=Object.fromEntries(contentContext.window.SignContent.cards.map(card=>{
@@ -21,6 +21,6 @@ const html = `<!DOCTYPE html>
 <div class="stage"><div class="stage-label"><span class="live-dot"></span> A window into your next trip</div><div id="app" class="phone"><div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true">▂▄▆ ▰</span></div><main id="screen"></main><div id="overlay"></div><div class="home-indicator" aria-hidden="true"></div></div><p class="stage-hint">Read it. Reveal it. Swipe it.</p></div>
 <script>window.SignPhotos=${JSON.stringify(photos).replace(/<\//g,'<\\/')};</script>
 <script>window.SignSpeech=${JSON.stringify({...manifest,cards:audio}).replace(/<\//g,'<\\/')};</script>
-<script>${read('src/content.js')}</script><script>${read('src/learning.js')}</script><script>${read('src/audio.js')}</script><script>${read('src/swipe.js')}</script><script>${read('src/app.js')}</script></body></html>`;
+<script>${read('src/content.js')}</script><script>${read('src/learning.js')}</script><script>${read('src/quiz.js')}</script><script>${read('src/audio.js')}</script><script>${read('src/swipe.js')}</script><script>${read('src/app.js')}</script></body></html>`;
 fs.writeFileSync(path.join(root,'index.html'),html);
 console.log(`Built index.html: ${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MB, ${used.length} photographs, ${Object.keys(audio).length} embedded Typecast audio clips.`);

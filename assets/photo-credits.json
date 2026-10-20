@@ -1,82 +1,202 @@
 {
-  "entrance": {
-    "file": "assets/photos/entrance.jpg",
-    "title": "입구 (1).jpg",
-    "author": "포이",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:%EC%9E%85%EA%B5%AC_(1).jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b1/%EC%9E%85%EA%B5%AC_%281%29.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g01": {
+    "file": "assets/scenes/g01.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Ikseon-dong, Seoul",
+    "fictional": true
   },
-  "pharmacy": {
-    "file": "assets/photos/pharmacy.jpg",
-    "title": "COVID19 South Korea pharmacy with sold out sign.jpg",
-    "author": "Rickinasia",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_with_sold_out_sign.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/7/74/COVID19_South_Korea_pharmacy_with_sold_out_sign.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g02": {
+    "file": "assets/scenes/g02.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Seongsu, Seoul",
+    "fictional": true
   },
-  "cafe": {
-    "file": "assets/photos/cafe.jpg",
-    "title": "2012-05-11 shop sign of Starbucks in Insadong.jpg",
-    "author": "Mario Sánchez Prada",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2012-05-11_shop_sign_of_Starbucks_in_Insadong.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/2012-05-11_shop_sign_of_Starbucks_in_Insadong.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g03": {
+    "file": "assets/scenes/g03.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Hongdae, Seoul",
+    "fictional": true
   },
-  "shelter": {
-    "file": "assets/photos/shelter.jpg",
-    "title": "Korean shelter sign.JPG",
-    "author": "Abasaa",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Korean_shelter_sign.JPG",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Korean_shelter_sign.JPG",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g04": {
+    "file": "assets/scenes/g04.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Gwangjang Market, Seoul",
+    "fictional": true
   },
-  "street": {
-    "file": "assets/photos/street.jpg",
-    "title": "Seoul signs.jpg",
-    "author": "Bonnielou2013",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Seoul_signs.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Seoul_signs.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g05": {
+    "file": "assets/scenes/g05.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Myeongdong backstreets, Seoul",
+    "fictional": true
   },
-  "library": {
-    "file": "assets/photos/library.jpg",
-    "title": "Korea-Seoul-Namsan Public Library-01.jpg",
-    "author": "hojusaram",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Namsan_Public_Library-01.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/5/50/Korea-Seoul-Namsan_Public_Library-01.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g06": {
+    "file": "assets/scenes/g06.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Jeonju Hanok Village",
+    "fictional": true
   },
-  "bicycle": {
-    "file": "assets/photos/bicycle.jpg",
-    "title": "보성체육공원 자전거 보관소.jpg",
-    "author": "Hwan",
-    "license": "CC BY-SA 2.0 kr",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:%EB%B3%B4%EC%84%B1%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90_%EC%9E%90%EC%A0%84%EA%B1%B0_%EB%B3%B4%EA%B4%80%EC%86%8C.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%EB%B3%B4%EC%84%B1%EC%B2%B4%EC%9C%A1%EA%B3%B5%EC%9B%90_%EC%9E%90%EC%A0%84%EA%B1%B0_%EB%B3%B4%EA%B4%80%EC%86%8C.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g07": {
+    "file": "assets/scenes/g07.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Haeundae Market, Busan",
+    "fictional": true
   },
-  "restaurants": {
-    "file": "assets/photos/restaurants.jpg",
-    "title": "2012-05-11 shop buildings in Insadong.jpg",
-    "author": "Mario Sánchez Prada",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2012-05-11_shop_buildings_in_Insadong.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c6/2012-05-11_shop_buildings_in_Insadong.jpg",
-    "modification": "Display resize only; source photograph is not cropped or retouched."
+  "g08": {
+    "file": "assets/scenes/g08.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Jeju City",
+    "fictional": true
+  },
+  "g09": {
+    "file": "assets/scenes/g09.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Insadong, Seoul",
+    "fictional": true
+  },
+  "g10": {
+    "file": "assets/scenes/g10.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Jagalchi, Busan",
+    "fictional": true
+  },
+  "g11": {
+    "file": "assets/scenes/g11.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Hwangnidan-gil, Gyeongju",
+    "fictional": true
+  },
+  "g12": {
+    "file": "assets/scenes/g12.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Gamcheon Culture Village, Busan",
+    "fictional": true
+  },
+  "g13": {
+    "file": "assets/scenes/g13.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Dongmun Market, Jeju",
+    "fictional": true
+  },
+  "g14": {
+    "file": "assets/scenes/g14.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Hongdae, Seoul",
+    "fictional": true
+  },
+  "g15": {
+    "file": "assets/scenes/g15.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Seochon near Gyeongbokgung, Seoul",
+    "fictional": true
+  },
+  "g16": {
+    "file": "assets/scenes/g16.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Haeundae, Busan",
+    "fictional": true
+  },
+  "g17": {
+    "file": "assets/scenes/g17.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Myeongdong, Seoul",
+    "fictional": true
+  },
+  "g18": {
+    "file": "assets/scenes/g18.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "a Seoul hanok neighborhood",
+    "fictional": true
+  },
+  "g19": {
+    "file": "assets/scenes/g19.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Mangwon, Seoul",
+    "fictional": true
+  },
+  "g20": {
+    "file": "assets/scenes/g20.jpg",
+    "kind": "generated",
+    "author": "OpenAI imagegen",
+    "license": "AI-generated practice scene",
+    "source": "https://english.visitkorea.or.kr/",
+    "modification": "JPEG encoding only; no cropping or text retouching.",
+    "location": "Jeonju",
+    "fictional": true
   }
 }

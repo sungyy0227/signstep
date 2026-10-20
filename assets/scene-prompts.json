@@ -1,0 +1,306 @@
+{
+  "date": "2026-10-20",
+  "note": "AI-generated fictional storefronts inspired by Korean travel areas; not real business photos or review claims.",
+  "scenes": [
+    {
+      "id": "g01",
+      "word": "커피",
+      "place": "Ikseon-dong, Seoul",
+      "file": "assets/scenes/g01.jpg",
+      "original_file": "exec-917475fb-9928-4ec2-bb24-e6e9b932e9b4.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE portrait 3:4 photorealistic travel street photograph, not a collage, for a Korean vocabulary learning app. An ordinary atmospheric cafe storefront in a narrow Ikseon-dong-inspired Seoul hanok alley. At pedestrian eye level, mid-distance: show the full entrance, roof tiles, weathered plaster, warm window light, part of the alley and neighboring facades. The main real-world business sign above the cafe entrance must read exactly the two Hangul syllables '커피', physically integrated as slightly weathered letters on wood, large enough to read. No translation or English duplicate of this word anywhere. Natural photographic perspective and believable materials, candid travel snapshot, no posed model. Avoid traffic signs, road-name signs, evacuation or information placards, floating labels, vocabulary cards, isolated text, clipart, infographics, app UI, borders or artificial clean studio backgrounds. No actual business logos, no ratings or review badges, no readable telephone numbers. This is a fictional cafe inspired by a real Korean neighborhood, not a photograph claiming to document an actual shop. High quality readable Korean text. Save a standalone scene, one image only.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g02",
+      "word": "빵집",
+      "place": "Seongsu, Seoul",
+      "file": "assets/scenes/g02.jpg",
+      "original_file": "exec-f1ca91c8-2697-42b0-919e-8193f3d2730f.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a small artisan bakery built into a converted red-brick industrial street, trays of bread visible through the window, morning light, inspired by Seongsu, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '빵집' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g03",
+      "word": "떡볶이",
+      "place": "Hongdae, Seoul",
+      "file": "assets/scenes/g03.jpg",
+      "original_file": "exec-6f2a1b40-1089-46cd-b2e6-5b05a3462702.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a lively neighborhood tteokbokki shop, stainless pots visible inside the open entrance, evening storefront lighting and wet pavement, inspired by Hongdae, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '떡볶이' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g04",
+      "word": "김밥",
+      "place": "Gwangjang Market, Seoul",
+      "file": "assets/scenes/g04.jpg",
+      "original_file": "exec-d1dc12ee-62d5-4a06-b523-84ae02421cb4.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a plausible narrow market shop with a permanent fascia sign, seaweed rice rolls in a glass display, a real crowded covered market alley receding behind, inspired by Gwangjang Market, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '김밥' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g05",
+      "word": "국수",
+      "place": "Myeongdong backstreets, Seoul",
+      "file": "assets/scenes/g05.jpg",
+      "original_file": "exec-cc3229c0-466e-4e2d-b71a-44f28b180f9a.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a modest noodle shop in a side lane, warm entrance and steam from the kitchen, neighboring shop fronts, inspired by Myeongdong backstreets, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '국수' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g06",
+      "word": "비빔밥",
+      "place": "Jeonju Hanok Village",
+      "file": "assets/scenes/g06.jpg",
+      "original_file": "exec-de4f9e3b-b66a-4a51-81b6-dc3ac82ffbdc.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a traditional hanok restaurant entrance, tiled eaves, wood and plaster, lunch-hour natural light with alley context, inspired by Jeonju Hanok Village. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '비빔밥' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g07",
+      "word": "만두",
+      "place": "Haeundae Market, Busan",
+      "file": "assets/scenes/g07.jpg",
+      "original_file": "exec-fd4b614b-a2d6-4981-9954-5936ac703e5e.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a dumpling storefront within a covered market, bamboo steamers near the doorway, cozy humid market atmosphere, inspired by Haeundae Market, Busan. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '만두' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g08",
+      "word": "삼겹살",
+      "place": "Jeju City",
+      "file": "assets/scenes/g08.jpg",
+      "original_file": "exec-b4513f0e-8fb1-412e-b737-7ff77eec056f.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a believable Korean pork barbecue restaurant near a market lane, black volcanic-stone wall accents, warm dinner lights and stainless ventilation visible inside, inspired by Jeju City. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '삼겹살' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g09",
+      "word": "찻집",
+      "place": "Insadong, Seoul",
+      "file": "assets/scenes/g09.jpg",
+      "original_file": "exec-f687eabe-9a27-4e19-8f47-8e7ca72956de.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a quiet traditional teahouse exterior in an old stone-and-hanok alley, wooden doorway, ceramic teapots glimpsed through glass, soft afternoon light, inspired by Insadong, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '찻집' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g10",
+      "word": "횟집",
+      "place": "Jagalchi, Busan",
+      "file": "assets/scenes/g10.jpg",
+      "original_file": "exec-3ededcf3-64de-4cb2-b35b-8d164c00e7ac.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a seafood restaurant on a harbor market side street, blue fish tanks beside the actual shop entrance, damp concrete and seaside urban context, inspired by Jagalchi, Busan. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '횟집' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g11",
+      "word": "서점",
+      "place": "Hwangnidan-gil, Gyeongju",
+      "file": "assets/scenes/g11.jpg",
+      "original_file": "exec-cf5bc087-cbd3-4850-9f1a-87fd6ff0d629.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: an independent bookstore in a renovated hanok storefront, books visible in the window, old tiled roofs and a walkable lane, inspired by Hwangnidan-gil, Gyeongju. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '서점' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g12",
+      "word": "소품샵",
+      "place": "Gamcheon Culture Village, Busan",
+      "file": "assets/scenes/g12.jpg",
+      "original_file": "exec-72f154f1-00ac-4ce5-b873-004e2f009506.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a small gift-and-lifestyle shop set among colorful hillside houses, modest doorway and real street perspective, daylight, inspired by Gamcheon Culture Village, Busan. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '소품샵' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g13",
+      "word": "기념품",
+      "place": "Dongmun Market, Jeju",
+      "file": "assets/scenes/g13.jpg",
+      "original_file": "exec-7dbe42dc-9a1b-4891-97dd-26fca8712ae7.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a souvenir storefront beside market stalls, citrus-themed items and small local gifts visible, permanent sign attached to the doorway, inspired by Dongmun Market, Jeju. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '기념품' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g14",
+      "word": "사진관",
+      "place": "Hongdae, Seoul",
+      "file": "assets/scenes/g14.jpg",
+      "original_file": "exec-2f28bbff-f5c0-4514-83e6-2ba06de9d5da.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a cozy Korean portrait-photo studio on an urban shopping lane, sample frames behind the glass, vintage camera in the window, dusk, inspired by Hongdae, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '사진관' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g15",
+      "word": "한복대여",
+      "place": "Seochon near Gyeongbokgung, Seoul",
+      "file": "assets/scenes/g15.jpg",
+      "original_file": "exec-eaf98324-b15d-41d7-a414-f460809b00be.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a hanbok rental shop frontage with colorful traditional garments on racks inside the entrance, old neighborhood street, morning sunshine, inspired by Seochon near Gyeongbokgung, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '한복대여' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g16",
+      "word": "편의점",
+      "place": "Haeundae, Busan",
+      "file": "assets/scenes/g16.jpg",
+      "original_file": "exec-47c57f13-f2cf-4e25-a09a-af67c00a0974.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: an unbranded local convenience store on a beach-town street, refrigerators visible through windows and a sidewalk, evening light, no chain-store logos, inspired by Haeundae, Busan. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '편의점' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g17",
+      "word": "약국",
+      "place": "Myeongdong, Seoul",
+      "file": "assets/scenes/g17.jpg",
+      "original_file": "exec-3fe09606-b85a-43df-b668-852264048902.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a clean everyday pharmacy street-level exterior on a busy shopping lane, medicines visible behind glass, daytime, not a standalone pharmacy-cross icon, inspired by Myeongdong, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '약국' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g18",
+      "word": "게스트하우스",
+      "place": "a Seoul hanok neighborhood",
+      "file": "assets/scenes/g18.jpg",
+      "original_file": "exec-5693a397-a32f-4f40-8788-3aaf17c01674.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a small fictional guesthouse entrance set in a renovated hanok lane, wooden gate and tiled roof, welcoming realistic details, no hotel-review badge, inspired by a Seoul hanok neighborhood. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '게스트하우스' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g19",
+      "word": "꽃집",
+      "place": "Mangwon, Seoul",
+      "file": "assets/scenes/g19.jpg",
+      "original_file": "exec-a26b802e-4464-420f-a1df-b957553736ce.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a florist storefront on an everyday neighborhood lane, buckets of fresh flowers near an open glass door, muted overcast daylight and surrounding brick buildings, inspired by Mangwon, Seoul. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '꽃집' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    },
+    {
+      "id": "g20",
+      "word": "공방",
+      "place": "Jeonju",
+      "file": "assets/scenes/g20.jpg",
+      "original_file": "exec-de7ee8cc-609f-4bdb-b7d8-44f297c155e5.png",
+      "method": "built-in imagegen",
+      "prompt": "Create ONE standalone portrait 3:4 photorealistic candid Korean travel street photograph for a language-learning app. Scene: a small pottery workshop in a hanok side street, shelves of handmade ceramic cups visible beyond the doorway, tile roofs and a real alley, late afternoon, inspired by Jeonju. Pedestrian eye-level mid-distance composition with the actual storefront, entrance, architecture and some neighboring street context; the scene must look like an ordinary place encountered while traveling, not a graphic. The main naturally installed Korean business sign must read EXACTLY '공방' in large legible Hangul as part of the building fascia or permanent storefront sign. Preserve exact spelling. No English translation or romanized duplicate of the target word anywhere. Believable physically integrated lettering with perspective, real weathered materials and natural light. People may be tiny background passersby without recognizable faces; do not obstruct the sign. No flat colored vocabulary cards, isolated text tiles, illustrations, clipart, staged product shots, posters posing as a scene, road direction signs, evacuation placards, app UI, collage, watermark, real chain logos, telephone numbers, star ratings or review badges. This is a fictional business inspired by a Korean neighborhood, not a claim to document an actual shop. One image only, not a contact sheet.",
+      "reference_sources": [
+        "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=253",
+        "https://english.visitkorea.or.kr/svc/sp/TraditionalMarkets?menuSn=977",
+        "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+      ],
+      "fictional": true
+    }
+  ]
+}
