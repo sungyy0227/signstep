@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 이번 문서는 계획이며 앱 구현을 시작한 결과가 아니다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-20 기준 Phase 1 구현·검증·사후 리뷰 완료. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 2 이후는 미착수다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -142,7 +142,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 - [x] RED 실행: 검사 task와 LaunchTest를 실행해 기능 미구현 assertion 실패를 기록한다. Gradle 도구 부재는 RED 대신 먼저 해결한다.
 - [x] 구현: namespace·minSdk 26·SDK/라이브러리 호환 조합을 잠그고 Hilt·Compose·Room·Media3 테스트 의존을 구성한다. HTML의 모바일 바탕·폰트 위계·버튼·시스템 inset·사진 영역을 옮긴다. 20개 사진 중 g01을 실제 표시하되 아직 없는 분류를 완료 기능으로 표시하지 않는다.
 - [x] GREEN: `U+B`와 API 26/현재 target 실행. QLT-01/02를 통과하고 API 26/32/33/target 시험 장치를 등록한다. Java/Kotlin·Gradle·AGP 버전을 보고서에 적는다.
-- [ ] 커밋: `chore: Android 모듈과 프로토타입 시각 기반 구성`.
+- [x] 커밋: `7a2d82d` — `chore: Android 모듈과 프로토타입 시각 기반 구성`. 실제 검증·결정·화면은 [Phase 1 보고서](../../../android/docs/phase-reports/phase-01.md)에 기록한다.
 
 **완료:** 설치 가능한 초기 APK·실제 사진·모듈/DI 검사. 임시 fake는 debug/test에만 허용하고 최종 빌드 잔존 검사를 등록한다. 언어 감수자·시험 참여자 섭외 의존성을 이때 등록한다.
 

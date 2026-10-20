@@ -48,6 +48,7 @@ AGP 9의 Android 내장 Kotlin을 사용하므로 Android 모듈에 별도 Kotli
 | 첫 화면: `launchShowsPrototypeThemeAndFirstScene` | 실행되는 빈 Compose 화면에 제목이 없어 assertion 실패 (`red-assertions.log`) | API 26/37에서 제목·실제 사진·paper RGB·사진 픽셀 다양성 확인 |
 | 실제 DI: `productionGraphProvidesEpochClock` | 기기에 주입된 stub `0`이 epoch 구간 밖이라 실패 | API 26/37 모두 통과 |
 | 교체 DI: `replacesExternalClockWithoutChangingDomain` | test 전용 `@UninstallModules` 계약 검증 | API 26/37에서 `42L` 대역 주입 확인; 실제 바인딩 시험에는 영향 없음 |
+| 리뷰 회귀: `fixedLightScreenKeepsDarkSystemIconsInNightMode` | API 37 야간 리소스에서 상태바 아이콘 가독성 assertion 실패 (`review-red-system-bars.log`) | 명시적 light 스타일 적용 후 API 26/37 모두 상태바·내비게이션 아이콘 검사 통과 |
 
 실제 소스/그래프가 유효한 초기 상태에서 해당 검사가 통과하는 것은 정상이다. 경계 검사 자체의 RED는 별도 잘못된 fixture로 증명했다. 아직 유스케이스/VM이 없으므로 그 행동 검증을 완료했다고 주장하지 않는다. source 경계 검사는 정적 보호 장치이며 모든 가능한 우회 구문을 증명하는 컴파일러는 아니다.
 
@@ -57,7 +58,10 @@ AGP 9의 Android 내장 Kotlin을 사용하므로 Android 모듈에 별도 Kotli
 
 ```powershell
 .\gradlew.bat clean :domain:check :data:check :app:check :app:assembleDebug :app:connectedDebugAndroidTest
-# ANDROID_SERIAL=emulator-5556 (API 37)
+# 초기 구현 clean 검증, ANDROID_SERIAL=emulator-5556 (API 37)
+
+.\gradlew.bat :domain:check :data:check :app:check :app:assembleDebug :app:connectedDebugAndroidTest
+# 리뷰 수정 후 최종 검증, ANDROID_SERIAL=emulator-5556 (API 37)
 
 .\gradlew.bat :app:connectedDebugAndroidTest
 # ANDROID_SERIAL=emulator-5554 (API 26)
@@ -65,11 +69,12 @@ AGP 9의 Android 내장 Kotlin을 사용하므로 Android 모듈에 별도 Kotli
 
 | 검증 | 결과·증거 |
 | --- | --- |
-| clean 전체 검사·APK·API 37 | exit 0, `clean-green-api37.log`, 147 tasks |
+| 초기 clean 전체 검사·APK·API 37 | exit 0, `clean-green-api37.log`, 147 tasks |
+| 리뷰 수정 후 전체 검사·APK·API 37 | exit 0, `review-green-api37.log`, 144 tasks |
 | JVM | app 6개 + data 1개, 실패 0; domain 코어는 포트만 존재 |
-| API 26 instrumented | 3개, 실패 0, `green-api26.log` / `api26-tests.xml` |
-| API 37 instrumented | 3개, 실패 0, `api37-tests.xml` |
-| Lint | 오류 0. 경고 15개: 고정 라이브러리의 새 버전 알림 13개, 추후 backup 규칙·앱 아이콘 2개. 검사 비활성화/기준선으로 숨기지 않음 |
+| API 26 instrumented | 최종 4개, 실패 0, `review-green-api26.log` / `api26-tests.xml` |
+| API 37 instrumented | 최종 4개, 실패 0, `review-green-api37.log` / `api37-tests.xml` |
+| Lint | 오류 0. 최종 경고 16개: 고정 라이브러리의 새 버전 알림 14개, 추후 backup 규칙·앱 아이콘 2개. 검사 비활성화/기준선으로 숨기지 않음 |
 | 일반 APK 실행 | 두 기기 모두 `adb install -r` Success, `am start -W` Status ok. test runner 없이 실제 Application으로 실행 |
 | 기존 웹 회귀 | `node --test tests/*.test.cjs`: 43/43 통과 |
 | HTML 보존 | SHA-256 `1535c506cc894c2ac211f0e6cf6594f53a56c27fa9e46cfa5375340aaae2bec3`, 변경 없음 |
@@ -107,4 +112,14 @@ AGP 9의 Android 내장 Kotlin을 사용하므로 Android 모듈에 별도 Kotli
 
 ## 커밋 후 리뷰
 
-이 보고서를 포함한 구현 커밋을 먼저 생성한 뒤, 그 커밋 범위를 새 문맥의 리뷰어가 검토한다. 결과와 필요한 수정·회귀 검증은 후속 커밋에서 이 절에 기록한다.
+구현 커밋 `7a2d82d` 후 별도 문맥의 리뷰어가 `3e0be10..7a2d82d`를 읽기 전용으로 검토했다. Phase 1 범위에서 명백한 결함 **1건(P2)**을 찾았다.
+
+- **문제:** `enableEdgeToEdge()` 기본값은 기기 야간 모드에서 흰색 아이콘을 고르지만 앱은 항상 밝은 Paper를 표시해 상태바가 읽기 어려워진다.
+- **재현:** 실제 Activity의 `uiMode=UI_MODE_NIGHT_YES`를 확인한 뒤 `isAppearanceLightStatusBars`가 false여서 assertion 실패했다. SDK/테스트 인프라 실패가 아니다.
+- **수정:** `MainActivity`에서 두 시스템 바에 `SystemBarStyle.light`를 명시했다. 사진·레이아웃·다음 Phase 기능은 바꾸지 않았다.
+- **회귀:** 새 `SystemBarThemeTest`를 포함해 API 26/37 각각 4/4, JVM 7/7, 전체 check와 APK 빌드 통과. test의 임시 AppCompat 야간 설정은 `finally`에서 원래 정책으로 복원한다. 초기 `MODE_NIGHT_UNSPECIFIED`는 setter가 허용하는 동일 의미의 `MODE_NIGHT_FOLLOW_SYSTEM`으로 복원한다.
+- **실제 화면:** 일반 APK를 설치하고 `cmd uimode night yes`로 전환해 아래 화면을 직접 확인했다. 검은 시계·배터리·내비게이션 표시가 읽히며 확인 후 기기 모드를 복원했다.
+
+![수정 후 API 37 기기 다크 모드](images/phase-01-api37-night.png)
+
+추가로 확인된 명백한 실행 결함은 없었다. 이는 앱 전체 무결함 보증이나 후속 Phase의 완료 판정이 아니다. 이번 범위의 구현·사후 리뷰·수정·검증을 마쳤으며 결과는 로컬 `codex/android-phase-1` 브랜치에 보존한다.
