@@ -1,0 +1,35 @@
+package com.koreansignswipe.domain.model
+
+/** Every change to persistent learning data. Screens put the session/card they acted on into the command. */
+sealed interface LearningCommand {
+    /**
+     * [cardIds] is the selection frozen when the command was created, so a Retry never re-selects.
+     * Replacing an ACTIVE session requires the learner's explicit [replaceActive] choice (DG-02).
+     */
+    data class StartSession(
+        val request: SessionRequest,
+        val cardIds: List<CardId>,
+        val replaceActive: Boolean = false,
+    ) : LearningCommand
+
+    data class Classify(val sessionId: SessionId, val cardId: CardId, val status: LearningStatus) : LearningCommand
+
+    data class AcknowledgeAnswer(val sessionId: SessionId, val cardId: CardId) : LearningCommand
+
+    data class Undo(val token: UndoToken) : LearningCommand
+
+    data class SkipImage(val sessionId: SessionId, val cardId: CardId) : LearningCommand
+
+    data object ResetLearning : LearningCommand
+}
+
+/**
+ * Process-memory only: never saved to the database or SavedStateHandle.
+ * [previous] is the learning payload before [classifiedCardId] was classified.
+ */
+data class UndoToken(
+    val previous: LearningState,
+    val sessionId: SessionId,
+    val classifiedCardId: CardId,
+    val classificationCommandId: String,
+)

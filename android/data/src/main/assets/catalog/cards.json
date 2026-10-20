@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "file": "src/content.js",
+    "sha256": "191aeaf85d9657a5519cbf049b8349cd781f862d0365ec9b75b9fee11abf4dc7"
+  },
+  "categories": [
+    {
+      "id": "food",
+      "photo": "g01",
+      "icon": "cup"
+    },
+    {
+      "id": "shops",
+      "photo": "g11",
+      "icon": "shop"
+    },
+    {
+      "id": "places",
+      "photo": "g15",
+      "icon": "spark"
+    }
+  ],
+  "cards": [
+    {
+      "id": "g01",
+      "category": "food",
+      "korean": "커피",
+      "photo": "g01",
+      "location": "ikseon-dong-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g02",
+      "category": "food",
+      "korean": "빵집",
+      "photo": "g02",
+      "location": "seongsu-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g03",
+      "category": "food",
+      "korean": "떡볶이",
+      "photo": "g03",
+      "location": "hongdae-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g04",
+      "category": "food",
+      "korean": "김밥",
+      "photo": "g04",
+      "location": "gwangjang-market-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g05",
+      "category": "food",
+      "korean": "국수",
+      "photo": "g05",
+      "location": "myeongdong-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g06",
+      "category": "food",
+      "korean": "비빔밥",
+      "photo": "g06",
+      "location": "hanok-village-jeonju",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g07",
+      "category": "food",
+      "korean": "만두",
+      "photo": "g07",
+      "location": "haeundae-market-busan",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g08",
+      "category": "food",
+      "korean": "삼겹살",
+      "photo": "g08",
+      "location": "market-streets-jeju",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g09",
+      "category": "food",
+      "korean": "찻집",
+      "photo": "g09",
+      "location": "insadong-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g10",
+      "category": "food",
+      "korean": "횟집",
+      "photo": "g10",
+      "location": "jagalchi-busan",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g11",
+      "category": "shops",
+      "korean": "서점",
+      "photo": "g11",
+      "location": "hwangnidan-gil-gyeongju",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g12",
+      "category": "shops",
+      "korean": "소품샵",
+      "photo": "g12",
+      "location": "gamcheon-busan",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g13",
+      "category": "shops",
+      "korean": "기념품",
+      "photo": "g13",
+      "location": "dongmun-market-jeju",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g14",
+      "category": "shops",
+      "korean": "사진관",
+      "photo": "g14",
+      "location": "hongdae-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g15",
+      "category": "places",
+      "korean": "한복대여",
+      "photo": "g15",
+      "location": "seochon-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g16",
+      "category": "shops",
+      "korean": "편의점",
+      "photo": "g16",
+      "location": "haeundae-busan",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g17",
+      "category": "shops",
+      "korean": "약국",
+      "photo": "g17",
+      "location": "myeongdong-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g18",
+      "category": "places",
+      "korean": "게스트하우스",
+      "photo": "g18",
+      "location": "hanok-streets-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g19",
+      "category": "shops",
+      "korean": "꽃집",
+      "photo": "g19",
+      "location": "mangwon-seoul",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g20",
+      "category": "places",
+      "korean": "공방",
+      "photo": "g20",
+      "location": "hanok-streets-jeonju",
+      "meaningRevision": 1
+    }
+  ],
+  "scenes": {
+    "g01": {
+      "path": "scenes/g01.jpg",
+      "sha256": "350a8523ef8f8e7a34de5dd268cd89eae71085fd65a8ff1002400db1eeda0e50"
+    },
+    "g02": {
+      "path": "scenes/g02.jpg",
+      "sha256": "f7cfaccf1ce2c285f6b4ac2e9cbecc839e6f9bffa064f04d2b8583da5d0c9b41"
+    },
+    "g03": {
+      "path": "scenes/g03.jpg",
+      "sha256": "f37d7ef1eec3bfdb15f4b3038d566aab1ca149e69221e099c89fa05af738b437"
+    },
+    "g04": {
+      "path": "scenes/g04.jpg",
+      "sha256": "cc2a62f32b856bb048a4d20d2da15c52bbfe39d8692ae482fbcd33df57adffb2"
+    },
+    "g05": {
+      "path": "scenes/g05.jpg",
+      "sha256": "531bb9d060ad9a10e1b223a4486093fc28dfbaa5a5ee2a326d60beca8d8b9b1f"
+    },
+    "g06": {
+      "path": "scenes/g06.jpg",
+      "sha256": "64dd5a20a48f8fb618eaaf9919fe343462bc9ad25e0c36b83860a042a9e80c9c"
+    },
+    "g07": {
+      "path": "scenes/g07.jpg",
+      "sha256": "ab968110af57f1a8e7ae75d8639ddda57fa8bcf960302dcb27a3ed258638b580"
+    },
+    "g08": {
+      "path": "scenes/g08.jpg",
+      "sha256": "f18ef4b09a5c9271ed4f9d0993b419ad882282e8bdc6007aea2e78f8148af852"
+    },
+    "g09": {
+      "path": "scenes/g09.jpg",
+      "sha256": "d0293126ae3bb8e75ddd1925f2822a92de7a444556dabc8136beff8a46f4f0a4"
+    },
+    "g10": {
+      "path": "scenes/g10.jpg",
+      "sha256": "a61ab56609ae09de0d3855c9897b3a213041bf8bf41928ea5d08514d2b357616"
+    },
+    "g11": {
+      "path": "scenes/g11.jpg",
+      "sha256": "77fa9b7afea3e732f58f111a55cb4e5146a43e1642fe3a9c986f2d490a6de16b"
+    },
+    "g12": {
+      "path": "scenes/g12.jpg",
+      "sha256": "b98f43c8ca9df3f064f93a1efa39c42dabe9f0c14cdb13e4a789cd27ea800efe"
+    },
+    "g13": {
+      "path": "scenes/g13.jpg",
+      "sha256": "3197c447936ff514974f9e806c168fc972bc8811354ca4f99576c544c797fab5"
+    },
+    "g14": {
+      "path": "scenes/g14.jpg",
+      "sha256": "180592207f7dc3e1fcccb7ab0bf547cfdcf9571216ba227f1d2172fae2820728"
+    },
+    "g15": {
+      "path": "scenes/g15.jpg",
+      "sha256": "cc696c83874efb8b71a8f9de82cdeb508a97960f9e8984f21411729a7a539eff"
+    },
+    "g16": {
+      "path": "scenes/g16.jpg",
+      "sha256": "fd4fd6dadeedceae49abe0eb70241b73862f724565de86ba88c2391dc840c64e"
+    },
+    "g17": {
+      "path": "scenes/g17.jpg",
+      "sha256": "a73db8fe55d8fd02608ab3dea46584ab0425b501af0627e42ee357efa2d5e218"
+    },
+    "g18": {
+      "path": "scenes/g18.jpg",
+      "sha256": "8df3bd5176d022a0e1cb8396861f3a751138dc4f569767ecca8730befa85837b"
+    },
+    "g19": {
+      "path": "scenes/g19.jpg",
+      "sha256": "70bd757076c7f2d20b2de3c024143c4eb42cf112a5bf8638d7fef243d3989783"
+    },
+    "g20": {
+      "path": "scenes/g20.jpg",
+      "sha256": "474384d3643893ae66e56548d3cb21352eeec0ae3f59317c4af528d5430ca3e9"
+    }
+  }
+}

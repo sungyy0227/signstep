@@ -1,6 +1,14 @@
-plugins { alias(libs.plugins.kotlin.jvm) }
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    // Shared fakes/fixtures for other modules' tests; never part of production.
+    `java-test-fixtures`
+}
 kotlin { jvmToolchain(17) }
-dependencies { testImplementation(libs.junit) }
+dependencies {
+    // Ports expose Flow/StateFlow; coroutines are the only non-stdlib core dependency.
+    api(libs.kotlinx.coroutines.core)
+    testImplementation(libs.junit)
+}
 
 val reportRuntimeDependencies by tasks.registering {
     val runtime = configurations.named("runtimeClasspath")

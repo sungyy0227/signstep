@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-20 기준 Phase 1 구현·검증·사후 리뷰 완료. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 2 이후는 미착수다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-20 기준 Phase 1 구현·검증·사후 리뷰, Phase 2 구현·검증 완료. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 3 이후는 미착수다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -154,11 +154,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** Produces 설계서 4절의 전체 모델/포트. `SelectionPolicy.select(List<Card>, Map<CardId, LearningRecord>, SessionRequest, Long): List<CardId>`와 `LearningReducer.reduce(LearningState, LearningCommand, Long, SessionId?): TransitionResult`를 고정한다. StartSession에만 새 SessionId가 필수다.
 
-- [ ] RED: `dueReviewComesBeforeNewAndKnown`, `leftCreatesPendingAnswer`, `invalidCurrentCardDoesNotMutate` 및 SEL-01~09, QUIZ-08/09의 순수 규칙을 작성한다. 고정 now=1,000에서 REVIEW 다음 시각=86,401,000, KNOWN=604,801,000을 assert한다.
-- [ ] RED 실행: 해당 domain 테스트를 필터 실행하고 의미 있는 assertion 실패를 기록한다.
-- [ ] 구현: HTML의 20개 ID·원문·의미·맥락·지역·10/7/3 분류를 그대로 추출한다. 사진 20개를 assets로 복사하고 locale 독립 데이터/영어 팩을 분리한다. 최대 10개·ID 순·due 선정·분류·확인·Undo/skip/Reset 전이와 불변식·ResumePolicy를 구현한다.
-- [ ] GREEN: domain check와 카탈로그 hash/ID 검증. 명령 fixture를 저장하고 감수용 영어 의미 브리프·일본어 작업 목록을 만든다. 초기 schema에서 불필요한 번역 DB 열을 만들지 않는다.
-- [ ] 커밋: `feat: 간판 카탈로그와 순수 학습 규칙 구현`.
+- [x] RED: `dueReviewComesBeforeNewAndKnown`, `leftCreatesPendingAnswer`, `invalidCurrentCardDoesNotMutate` 및 SEL-01~09, QUIZ-08/09의 순수 규칙을 작성한다. 고정 now=1,000에서 REVIEW 다음 시각=86,401,000, KNOWN=604,801,000을 assert한다.
+- [x] RED 실행: 해당 domain 테스트를 필터 실행하고 의미 있는 assertion 실패를 기록한다.
+- [x] 구현: HTML의 20개 ID·원문·의미·맥락·지역·10/7/3 분류를 그대로 추출한다. 사진 20개를 assets로 복사하고 locale 독립 데이터/영어 팩을 분리한다. 최대 10개·ID 순·due 선정·분류·확인·Undo/skip/Reset 전이와 불변식·ResumePolicy를 구현한다.
+- [x] GREEN: domain check와 카탈로그 hash/ID 검증. 명령 fixture를 저장하고 감수용 영어 의미 브리프·일본어 작업 목록을 만든다. 초기 schema에서 불필요한 번역 DB 열을 만들지 않는다.
+- [x] 커밋: `feat: 간판 카탈로그와 순수 학습 규칙 구현`. 실제 RED/GREEN·결정·잔여 이슈는 [Phase 2 보고서](../../../android/docs/phase-reports/phase-02.md)에 기록한다. 소비 Phase를 위해 `CatalogPort.readLabels(locale)`를 추가했고 StartSession은 선정된 `cardIds`·`replaceActive`를 담는다.
 
 **완료:** 화면 없이 상태 전이를 재현하며 source 카드 20개와 일치. 공유 fixture는 domain의 java-test-fixtures source set으로 내보내고 다른 모듈 test 의존에 연결한다. production에는 포함하지 않는다. 기존 JavaScript 규칙과 수작업 기대값을 교차 확인한 golden을 보관한다.
 

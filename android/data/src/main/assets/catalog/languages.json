@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "fallback": "en",
+  "languages": [
+    {
+      "tag": "en",
+      "autonym": "English",
+      "pack": "explanations/en.json"
+    }
+  ]
+}

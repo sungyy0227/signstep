@@ -1,6 +1,6 @@
 # Korean Sign Swipe Android
 
-Kotlin Android 앱. 현재 구현 범위는 **Phase 1: 실행·DI·첫 안내 화면의 시각 기반**이다. 학습 시작 버튼은 다음 단계 구현 전까지 비활성 상태다.
+Kotlin Android 앱. 현재 구현 범위는 **Phase 1: 실행·DI·첫 안내 화면의 시각 기반**과 **Phase 2: 20개 카탈로그·순수 학습 규칙**이다. 화면에서 학습을 시작하는 기능은 Phase 4 이후에 연결하므로 학습 시작 버튼은 아직 비활성 상태다.
 
 ## 실행
 
@@ -13,15 +13,21 @@ Kotlin Android 앱. 현재 구현 범위는 **Phase 1: 실행·DI·첫 안내 �
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
+학습 규칙 golden(`test-fixtures/learning-golden.json`)은 Kotlin(`:data:check`)과 기존 JavaScript 규칙 양쪽에서 확인한다. 저장소 루트에서 실행한다.
+
+```powershell
+node --test android/tools/learning-golden.test.cjs
+```
+
 설치본: `app/build/outputs/apk/debug/app-debug.apk`. 기기가 여럿이면 `ANDROID_SERIAL`로 선택한다. 테스트 앱은 test 전용 Hilt Application을 사용하며 release에 포함되지 않는다.
 
 ## 구조·시험 장치
 
-- `domain`: Android 의존이 없는 Kotlin/JVM 포트·향후 정책.
-- `data`: 외부 시스템 어댑터. `domain`만 참조한다.
+- `domain`: Android 의존이 없는 Kotlin/JVM 모델·포트·선정/전이/재개 정책. 공유 테스트 대역은 `src/testFixtures`이며 production에 포함하지 않는다.
+- `data`: 외부 시스템 어댑터. `domain`만 참조한다. `assets/catalog`·`assets/explanations`·`assets/scenes`가 언어 독립 카드·영어 팩·사진 20장이다.
 - `app`: Compose·AppCompat, `bootstrap`의 Hilt 조립. UI는 data 어댑터를 참조하지 않는다.
 - domain 의존 그래프와 source 경계는 JVM 검사로 보호한다. 실제 Hilt 연결·교체와 화면 렌더링은 instrumented test로 검증한다.
 - API 32/33/37 시험 장치는 Gradle `pixelApi32/33/37`로 등록되어 있다. 예: `.\gradlew.bat :app:pixelApi33DebugAndroidTest`. 이는 실행 완료를 뜻하지 않는다.
 - API 26은 build-managed device의 API 27 이상 제약 때문에 `scripts/create-api26-device.ps1`로 별도 등록한다. `SignSwipe_API26`을 실행한 뒤 connected test를 사용한다.
 
-버전·TDD·기기별 실제 검증 결과와 미구현 범위는 [Phase 1 보고서](docs/phase-reports/phase-01.md)에 기록한다.
+버전·TDD·기기별 실제 검증 결과와 미구현 범위는 [Phase 1 보고서](docs/phase-reports/phase-01.md), [Phase 2 보고서](docs/phase-reports/phase-02.md)에 기록한다.

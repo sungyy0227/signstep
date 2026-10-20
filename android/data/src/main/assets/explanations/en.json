@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "en",
+  "revision": 1,
+  "origin": "Prototype copy from src/content.js (embedded in index.html). Not yet independently reviewed.",
+  "categories": {
+    "food": {
+      "name": "Food & cafés",
+      "hint": "Order something delicious, wherever you wander."
+    },
+    "shops": {
+      "name": "Shops & daily life",
+      "hint": "Little discoveries along Korean streets."
+    },
+    "places": {
+      "name": "Culture & stays",
+      "hint": "Stay a little longer. Try something new."
+    }
+  },
+  "locations": {
+    "ikseon-dong-seoul": "Ikseon-dong · Seoul",
+    "seongsu-seoul": "Seongsu · Seoul",
+    "hongdae-seoul": "Hongdae · Seoul",
+    "gwangjang-market-seoul": "Gwangjang Market · Seoul",
+    "myeongdong-seoul": "Myeongdong · Seoul",
+    "hanok-village-jeonju": "Hanok Village · Jeonju",
+    "haeundae-market-busan": "Haeundae Market · Busan",
+    "market-streets-jeju": "Market streets · Jeju",
+    "insadong-seoul": "Insadong · Seoul",
+    "jagalchi-busan": "Jagalchi · Busan",
+    "hwangnidan-gil-gyeongju": "Hwangnidan-gil · Gyeongju",
+    "gamcheon-busan": "Gamcheon · Busan",
+    "dongmun-market-jeju": "Dongmun Market · Jeju",
+    "seochon-seoul": "Seochon · Seoul",
+    "haeundae-busan": "Haeundae · Busan",
+    "hanok-streets-seoul": "Hanok streets · Seoul",
+    "mangwon-seoul": "Mangwon · Seoul",
+    "hanok-streets-jeonju": "Hanok streets · Jeonju"
+  },
+  "cards": {
+    "g01": {
+      "meaning": "Coffee",
+      "context": "A café sign. Step inside for a coffee.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g02": {
+      "meaning": "Bakery",
+      "context": "A shop that sells bread and baked treats.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g03": {
+      "meaning": "Spicy rice cakes",
+      "context": "A popular Korean snack made with chewy rice cakes in a spicy sauce.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g04": {
+      "meaning": "Seaweed rice rolls",
+      "context": "Rice and fillings rolled in seaweed, usually sliced into bite-sized pieces.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g05": {
+      "meaning": "Noodles",
+      "context": "A noodle shop. The exact noodle dish depends on its menu.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g06": {
+      "meaning": "Mixed rice with vegetables",
+      "context": "A rice dish with vegetables and other toppings, mixed together before eating.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g07": {
+      "meaning": "Dumplings",
+      "context": "Filled dumplings that may be steamed, boiled, or fried.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g08": {
+      "meaning": "Pork belly",
+      "context": "A familiar Korean barbecue cut, often grilled at the table.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g09": {
+      "meaning": "Teahouse",
+      "context": "A place to sit down and enjoy tea.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g10": {
+      "meaning": "Raw fish restaurant",
+      "context": "A restaurant specializing in sliced raw fish and seafood.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g11": {
+      "meaning": "Bookstore",
+      "context": "A shop selling books. Independent bookstores often have a small, curated selection.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g12": {
+      "meaning": "Lifestyle & gift shop",
+      "context": "A shop with small decorative items, stationery, and gifts.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g13": {
+      "meaning": "Souvenirs",
+      "context": "Keepsakes and gifts to remember your trip.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g14": {
+      "meaning": "Photo studio",
+      "context": "A studio where you can have portraits or other photographs taken.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g15": {
+      "meaning": "Hanbok rental",
+      "context": "A shop where you can rent traditional Korean clothing.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g16": {
+      "meaning": "Convenience store",
+      "context": "A neighborhood shop for snacks, drinks, and everyday essentials.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g17": {
+      "meaning": "Pharmacy",
+      "context": "A place to buy medicine or ask a pharmacist for advice.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g18": {
+      "meaning": "Guesthouse",
+      "context": "Small-scale accommodation for travelers.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g19": {
+      "meaning": "Flower shop",
+      "context": "A florist selling flowers, bouquets, and plants.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    },
+    "g20": {
+      "meaning": "Craft workshop",
+      "context": "A studio for making handmade items, sometimes offering classes.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null
+      }
+    }
+  }
+}
