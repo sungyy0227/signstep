@@ -1,10 +1,10 @@
 # Korean Sign Swipe — 인터랙티브 HTML 프로토타입
 
-한글을 대략 읽는 한국 방문자·방문 예정자를 위한 간판 암기 앱이다. 영어 안내를 사용한다. [PRD·SRS](PRD_SRS.md)와 [디자이너용 기능 명세](FUNCTIONAL_SPEC_FOR_DESIGN.md)에 현재 동작을 정리했다.
+한글을 대략 읽는 한국 방문자·방문 예정자를 위한 간판 암기 앱이다. 영어 안내를 사용한다. **Android 앱은 현재 index.html의 모바일 화면과 동작을 기준으로 개발한다.** 최종 설계·개발 기준은 [Android PRD·SRS 1.0](PRD_SRS.md)이며 [디자이너용 기능 명세](FUNCTIONAL_SPEC_FOR_DESIGN.md)는 보조 자료다.
 
 ## 실행
 
-`index.html`을 브라우저로 연다. 사진 20장, Typecast 음원 20개, 코드가 약 14.3MB의 단일 HTML에 들어 있어 실행 중 콘텐츠 다운로드나 API 키가 필요 없다.
+`index.html`을 브라우저로 연다. 사진 20장, Typecast 음원 20개와 Gemini 음원 20개, 코드가 약 16.8MiB의 단일 HTML에 들어 있어 실행 중 콘텐츠 다운로드나 API 키가 필요 없다.
 
 안정적인 동일 주소에서 기록을 유지하려면 저장소 루트에서 실행한다.
 
@@ -18,7 +18,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 - 간판 사진을 보고 뜻을 떠올린다. 처음에는 영어 뜻·해설·듣기 버튼을 표시하지 않는다.
 - 실제 다음 카드 최대 2장이 뒤에 쌓인다. 마지막 카드에는 가짜 뒷카드를 만들지 않는다.
-- 왼쪽 `Don’t know`: REVIEW를 저장하고 현재 간판의 한국어·영어 뜻·맥락·부끄 듣기를 팝업으로 제공한다. `Got it, next sign` 확인 후 다음 사진을 표시한다. 마지막은 `See my results` 확인 후 요약으로 이동한다.
+- 왼쪽 `Don’t know`: REVIEW를 저장하고 현재 간판의 한국어·영어 뜻·맥락·선택 음성 듣기를 팝업으로 제공한다. `Got it, next sign` 확인 후 다음 사진을 표시한다. 마지막은 `See my results` 확인 후 요약으로 이동한다.
 - 오른쪽 `I know it`: KNOWN을 저장하고 뜻 공개 없이 다음 사진으로 이동한다.
 - 팝업을 확인하기 전에는 추가 분류·이동을 막는다. 새로고침해도 미확인 답을 복구한다. Esc는 확인과 같은 동작이다.
 - Undo는 직전 분류·복습 시점·진행을 복원한다. 팝업 안에서도 사용할 수 있으며 재실행 시에는 만료된다.
@@ -32,7 +32,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 ## 사진과 콘텐츠
 
-서로 다른 간판 표현 20개에 각기 다른 AI 거리 사진 20장과 음원 20개를 연결했다.
+서로 다른 간판 표현 20개에 각기 다른 AI 거리 사진 20장과 양쪽 목소리 음원 각 20개(총 40개)를 연결했다.
 
 | 카테고리 | 수량 | 표현 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ python -m http.server 4173 --bind 127.0.0.1
 - `assets/scenes/g01.jpg`~`g20.jpg`: 프로토타입용 JPEG. 생성 원본의 JPEG 인코딩만 수행했다.
 - [scene-prompts.json](assets/scene-prompts.json): 표현·지역·생성 프롬프트·참고 자료.
 - [photo-credits.json](assets/photo-credits.json): AI 생성 표시와 사용 근거. 기록 상세에서도 확인 가능하다.
-- 기존 사진·음원 파일 일부는 저장소에 남아 있으나 현재 HTML에는 활성 20개만 포함한다.
+- 기존 사진·음원 파일 일부는 저장소에 남아 있으나 현재 HTML에는 활성 사진 20장과 각 목소리의 음원 20개씩만 포함한다.
 
 영문 해설과 발음의 출시용 독립 감수, 실제 휴대전화 터치 하드웨어·화면 읽기 도구·성능 검증은 별도다.
 
@@ -67,7 +67,7 @@ node --test tests/*.test.cjs
 | `scripts/build.cjs` | 활성 코드·사진·음원 단일 HTML 빌드 |
 | `tests/*.test.cjs` | 학습·퀴즈·저장 실패·음성·제스처 회귀 테스트 |
 
-자동 테스트 37개 통과. 브라우저에서 실제 좌우 드래그, 미확인 답 새로고침 복원, 팝업 확인·Undo, 기존/신규 MP3 디코딩과 재생 시간 진행을 확인했다. 데스크톱과 390×844·320×740 화면에서 카드·팝업을 확인했다.
+현재 자동 테스트 43개 통과. 이번 문서 갱신에서는 HTML의 사진 20장·양쪽 음원 각 20개와 src 코드 일치도 확인했다. 이전 프로토타입 검증에서는 브라우저에서 실제 좌우 드래그, 미확인 답 새로고침 복원, 팝업 확인·Undo, 기존/신규 MP3 디코딩과 재생 시간 진행을 확인했다. 데스크톱과 390×844·320×740 화면에서 카드·팝업을 확인했다.
 
 ## Typecast 음원
 
@@ -82,9 +82,9 @@ npm.cmd run build
 
 `--dry-run`은 API를 호출하지 않는다. 요청 fingerprint와 파일 hash가 일치하면 캐시를 재사용한다. 실제 생성은 API 크레딧을 사용한다. 키는 환경 변수나 Git 제외 `.env`로만 읽으며 이번 제공 키는 파일로 저장하지 않았다.
 
-## Gemini 음원 (선택)
+## Gemini 음원과 앱의 음성 선택
 
-[gemini.config.json](gemini.config.json)의 `gemini-3.8-flash-tts`, 목소리 `Kore`, 스타일 지시로 같은 표현을 미리 생성해 `assets/audio/gemini/*.wav`에 저장한다. 앱은 스트리밍하지 않고 빌드 시 내장된 파일만 재생한다. Gemini 음원이 하나라도 있으면 Settings에 **Korean voice** 선택(부끄 · Typecast / Kore · Gemini)이 나타나며 선택은 기기에 저장된다. 선택한 목소리에 없는 카드는 다른 목소리로 대체하지 않고 "Audio unavailable"로 표시한다.
+[gemini.config.json](gemini.config.json)의 `gemini-3.8-flash-tts`, 목소리 `Kore`, 스타일 지시로 같은 표현을 미리 생성해 `assets/audio/gemini/*.wav`에 저장한다. 앱은 스트리밍하지 않고 빌드 시 내장된 파일만 재생한다. Gemini 음원이 하나라도 있으면 Settings에 **Korean voice** 선택(부끄 · Typecast / Kore · Gemini)이 나타나며 선택은 기기에 저장된다. 선택한 목소리에 없는 카드는 다른 목소리로 대체하지 않고 "Audio unavailable"로 표시한다. 현재 HTML에는 Kore 20개가 모두 들어 있다. 기본 음성은 부끄이며, 설정에서 현재 음성의 커피를 미리 들을 수 있다. 학습 기록 초기화는 음성 선택을 유지한다. 선택 저장에 실패하면 현재 실행에는 적용되지만 재실행 유지가 보장되지 않는 웹 구현 한계가 있다.
 
 ```powershell
 # .env에 GEMINI_API_KEY 입력 (Google AI Studio에서 발급)
