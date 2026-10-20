@@ -197,6 +197,111 @@
       "sha256": "cc8075235acad805367ab835ad5a2a786cf745e7353c9da230157086cb0b76da",
       "bytes": 98278,
       "generated_at": "2026-10-20T05:11:11.042Z"
+    },
+    "g14": {
+      "file": "g14.wav",
+      "text": "사진관",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "3a47f224de125129c9a7df7bcecbe35a94bc7679ad6c1da0f1e4f6fc5280efb4",
+      "sha256": "d3b4ef7fd85f8ad6241f7efc33030471f73e7082a82761cff27e58901c4def9c",
+      "bytes": 113638,
+      "generated_at": "2026-10-20T08:43:40.661Z"
+    },
+    "g15": {
+      "file": "g15.wav",
+      "text": "한복대여",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "d883fa45bef05c0a5b6824299f21d9b67a7409b1ef04520dc436e2738ece8c1b",
+      "sha256": "bbcd6c973777d57fe70ed1b467c74b44b0d4781bb1d8f63f2d42e3d6b58538de",
+      "bytes": 127078,
+      "generated_at": "2026-10-20T08:43:45.601Z"
+    },
+    "g16": {
+      "file": "g16.wav",
+      "text": "편의점",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "ee0037d9b2d0ef80df1746eee15b0c86a899045b79a437c212bcac135f28b03f",
+      "sha256": "a8e984079a1e7c83196481a996e8ade45a26cdaca2d41c9c10ec1c222bcdd304",
+      "bytes": 107878,
+      "generated_at": "2026-10-20T08:43:50.220Z"
+    },
+    "g17": {
+      "file": "g17.wav",
+      "text": "약국",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "d6eeee42288210f4d034bb2925064c31773e665d900f1c8802faf833994357ef",
+      "sha256": "7a0aa65751d3a00325742a215e85462ec7869cb0602ca6347b047c41b69cfea8",
+      "bytes": 79078,
+      "generated_at": "2026-10-20T08:43:56.391Z"
+    },
+    "g18": {
+      "file": "g18.wav",
+      "text": "게스트하우스",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "8e026374be6842df46435056153bfe8011463591241d62e2e2df7d6f7740775e",
+      "sha256": "978b9bce1f6c3659d1c5564e974fe3b018964e162e4c26d4343f0d133fcd13e1",
+      "bytes": 186598,
+      "generated_at": "2026-10-20T08:44:02.130Z"
+    },
+    "g19": {
+      "file": "g19.wav",
+      "text": "꽃집",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "dd3857dad1bc161046397e08a071e9cde049c023de30fa723e3a235534e01617",
+      "sha256": "f1818c7efc4064b960552429252e77dab9b0a1517eaac580b620fa34d5c5f857",
+      "bytes": 86758,
+      "generated_at": "2026-10-20T08:45:03.745Z"
+    },
+    "g20": {
+      "file": "g20.wav",
+      "text": "공방",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "1894783719bd30e3f2b6b0556ce9a62865714880a3f22e4527c4e2b1d457f01c",
+      "sha256": "048bfddac9b78b52164423862041fd9238df4e74e3630f22954758f6f475e73f",
+      "bytes": 94438,
+      "generated_at": "2026-10-20T08:45:08.593Z"
     }
   }
 }
