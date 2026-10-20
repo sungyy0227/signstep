@@ -1,0 +1,10 @@
+{
+  "provider": "Gemini",
+  "voice_name": "Kore",
+  "model": "gemini-3.8-flash-tts",
+  "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+  "output": {
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  }
+}

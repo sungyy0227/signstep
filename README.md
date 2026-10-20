@@ -82,4 +82,17 @@ npm.cmd run build
 
 `--dry-run`은 API를 호출하지 않는다. 요청 fingerprint와 파일 hash가 일치하면 캐시를 재사용한다. 실제 생성은 API 크레딧을 사용한다. 키는 환경 변수나 Git 제외 `.env`로만 읽으며 이번 제공 키는 파일로 저장하지 않았다.
 
+## Gemini 음원 (선택)
+
+[gemini.config.json](gemini.config.json)의 `gemini-3.8-flash-tts`, 목소리 `Kore`, 스타일 지시로 같은 표현을 미리 생성해 `assets/audio/gemini/*.wav`에 저장한다. 앱은 스트리밍하지 않고 빌드 시 내장된 파일만 재생한다. Gemini 음원이 하나라도 있으면 Settings에 **Korean voice** 선택(부끄 · Typecast / Kore · Gemini)이 나타나며 선택은 기기에 저장된다. 선택한 목소리에 없는 카드는 다른 목소리로 대체하지 않고 "Audio unavailable"로 표시한다.
+
+```powershell
+# .env에 GEMINI_API_KEY 입력 (Google AI Studio에서 발급)
+npm.cmd run audio:gemini -- --dry-run
+npm.cmd run audio:gemini
+npm.cmd run build
+```
+
+무료 티어 한도에 걸리면 짧은 대기는 자동 재시도하고, 일일 한도면 중단한다. 다시 실행하면 저장된 파일은 재사용하고 남은 카드만 생성한다. 목소리를 바꾸려면 `voice_name`(예: `Achernar`, `Sulafat`, `Leda`)이나 `style`을 수정 후 다시 생성한다.
+
 [typecast.config.json](typecast.config.json)의 `source=api-page`, `generated_by=codex`를 SDK attribution으로 전달한다. [음원 manifest](assets/audio/manifest.json)에 요청·목소리·설정·해시·생성 시점을 기록한다. 재생 중 상태는 저장하지 않는다. SDK의 MIME 표기 차이를 처리하기 위해 실제 MP3 바이트도 검사한다.

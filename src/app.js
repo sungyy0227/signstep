@@ -9,11 +9,22 @@
   const photo=key=>photos[key].data;
   const creditLine=key=>`<p class="photo-credit">${esc(photos[key].license)} · ${esc(photos[key].author)}</p>`;
   const btn=(text,action,style='primary',attrs='')=>`<button class="${style}" data-action="${action}" ${attrs}>${text}</button>`;
-  const speechAssets=window.SignSpeech?.cards||{};
-  const speech=window.SignAudio.createController({assets:speechAssets,onChange:syncSpeechUI,createAudio:source=>{
+  // Each voice is a full set of pre-generated clips; a card missing from the chosen voice is never filled from another one.
+  const voices=window.SignSpeech?.voices||[{id:'typecast',provider:'Typecast',voice_name:'부끄',cards:window.SignSpeech?.cards||{}}];
+  const voiceKey='korean-sign-swipe-voice';
+  let voice=voices[0];
+  let speechAssets=voice.cards;
+  const createSpeech=()=>window.SignAudio.createController({assets:speechAssets,onChange:syncSpeechUI,createAudio:source=>{
     const audio=new Audio(source);audio.preload='auto';audio.hidden=true;
     document.querySelector('#app').append(audio);return audio;
   }});
+  let speech=createSpeech();
+  function chooseVoice(id){
+    const next=voices.find(v=>v.id===id);if(!next||next===voice)return;
+    speech.stop();voice=next;speechAssets=voice.cards;speech=createSpeech();
+    try { localStorage.setItem(voiceKey,id); } catch {}
+    render();
+  }
   const speakerIcon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
   function speechControl(c){return '<div class="speech-control">'+btn(speakerIcon+'<span class="speech-label">Listen</span>','audio','speech-button',`data-audio-id="${c.id}" aria-label="Listen to ${esc(c.korean)}" ${speechAssets[c.id]?'':'disabled'}`)+'<span class="speech-status" data-audio-status="'+c.id+'" role="status"></span></div>';}
   function syncSpeechUI(){
@@ -25,11 +36,12 @@
       button.classList.toggle('playing',status==='PLAYING');
       button.setAttribute('aria-label',status==='PLAYING'||status==='LOADING'?'Stop Korean audio':'Listen to '+card(id).korean);
       const hint=root.querySelector('[data-audio-status="'+id+'"]');
-      hint.textContent=!speechAssets[id]?'Audio unavailable':{IDLE:'부끄 · Typecast',LOADING:'Loading audio…',PLAYING:'Playing Korean',ERROR:'Couldn’t play. Tap to retry.'}[status];
+      hint.textContent=!speechAssets[id]?'Audio unavailable':{IDLE:voice.voice_name+' · '+voice.provider,LOADING:'Loading audio…',PLAYING:'Playing Korean',ERROR:'Couldn’t play. Tap to retry.'}[status];
     });
   }
   let state,readError=false;
   try { state=L.load(localStorage); } catch { state=L.createState();readError=true; }
+  try { const saved=voices.find(v=>v.id===localStorage.getItem(voiceKey));if(saved){voice=saved;speechAssets=voice.cards;speech=createSpeech();} } catch {}
   let route=readError?'home':state.pendingAnswer?'learn':state.onboarding?'home':'onboarding', previousRoute=route, meaning=false, undoSnapshot=null;
   let browseCategory=categories[0]?.id||'food', recordFilter='ALL', detailId=null, onboardingReplay=false;
   let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false;
@@ -140,7 +152,13 @@
     const source=credit.kind==='generated'?`<p>AI-generated fictional storefront.<br>Inspired by ${esc(c.location)}.<br>${esc(credit.modification)}<br>This is a learning scene, not a real business listing.</p>`:`<p>Photo: ${esc(credit.author)}<br>${esc(credit.license)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>`;
     return `${appbar(c.korean)}<div class="content">${imageView(c,'detail')}<span class="pill">${esc(cat(c.category).name)}</span>${speechControl(c)}<section class="detail-copy"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p></section><dl class="data-list"><div><dt>Your choice</dt><dd>${r.status==='REVIEW'?'↺ Review again':'✓ I know this'}</dd></div><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd>${date(r.nextReviewAt)}${r.nextReviewAt<=Date.now()?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>About this scene</summary>${source}</details></div>`;
   }
-  function settings(){return `${appbar('Settings')}<div class="content"><h2 class="heading">Make yourself<br>at home.</h2><section class="settings-block"><h2 class="section-title">Learning</h2><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('arrow')}</button></section><section class="settings-block"><h2 class="section-title">Data on this device</h2><p>Your progress is stored on this device. It is not synced to an account.</p>${btn('Reset learning progress','reset','danger',!Object.keys(state.records).length&&!state.session&&!readError||busy?'disabled':'')}${!Object.keys(state.records).length&&!state.session&&!readError?'<p class="small">No learning progress to reset.</p>':''}${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</section><div class="settings-block"><p class="small">A little every day goes a long way.</p></div></div>`;}
+  function voiceSettings(){
+    if(voices.length<2)return '';
+    const covered=cards.filter(c=>speechAssets[c.id]).length;
+    const sample=cards.find(c=>speechAssets[c.id]);
+    return `<section class="settings-block"><h2 class="section-title">Korean voice</h2><div class="chips" role="group" aria-label="Korean voice">${voices.map(v=>`<button class="chip${v===voice?' active':''}" data-action="voice" data-voice="${esc(v.id)}" aria-pressed="${v===voice}">${esc(v.voice_name)} · ${esc(v.provider)}</button>`).join('')}</div><p>Choose who reads the Korean words aloud.${covered<cards.length?` ${covered} of ${cards.length} signs have audio in this voice.`:''}</p>${sample?speechControl(sample):''}</section>`;
+  }
+  function settings(){return `${appbar('Settings')}<div class="content"><h2 class="heading">Make yourself<br>at home.</h2><section class="settings-block"><h2 class="section-title">Learning</h2><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('arrow')}</button></section>${voiceSettings()}<section class="settings-block"><h2 class="section-title">Data on this device</h2><p>Your progress is stored on this device. It is not synced to an account.</p>${btn('Reset learning progress','reset','danger',!Object.keys(state.records).length&&!state.session&&!readError||busy?'disabled':'')}${!Object.keys(state.records).length&&!state.session&&!readError?'<p class="small">No learning progress to reset.</p>':''}${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</section><div class="settings-block"><p class="small">A little every day goes a long way.</p></div></div>`;}
   function render(){
     detachSwipe();detachSwipe=()=>{};
     const focusAction=document.activeElement?.dataset?.action;
@@ -200,7 +218,7 @@
       'browse-category':()=>{browseCategory=b.dataset.category;nav('browse');},
       'browse-filter':()=>{browseCategory=b.dataset.category;resetScroll=true;render();},
       set:()=>{const index=Number(b.dataset.set),ids=cards.filter(c=>c.category===browseCategory).slice(index*10,index*10+10).map(c=>c.id);requestSession({mode:'BROWSE',category:browseCategory,ids,set:index});},
-      meaning:()=>{meaning=!meaning;render();},photo:openPhoto,audio:()=>speech.play(b.dataset.audioId),
+      meaning:()=>{meaning=!meaning;render();},photo:openPhoto,audio:()=>speech.play(b.dataset.audioId),voice:()=>chooseVoice(b.dataset.voice),
       'mark-review':()=>mark('REVIEW'),'mark-known':()=>mark('KNOWN'),undo:undoLast,
       'answer-continue':acknowledgeAnswer,
       'record-filter':()=>{recordFilter=b.dataset.filter;resetScroll=true;render();},

@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "test": "node --test tests/*.test.cjs",
-    "audio:generate": "node --env-file-if-exists=.env scripts/generate_audio.cjs"
+    "audio:generate": "node --env-file-if-exists=.env scripts/generate_audio.cjs",
+    "audio:gemini": "node --env-file-if-exists=.env scripts/generate_gemini_audio.cjs"
   },
   "engines": {
     "node": ">=22"

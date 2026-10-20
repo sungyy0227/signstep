@@ -18,7 +18,7 @@ function harness(storage,options={}) {
   const document={activeElement:null,querySelector(selector){return selector==='#screen'?screen:overlay;}};
   const players=[];let speech;
   const audioBoundary={createController(input){speech=A.createController({...input,createAudio(){const listeners={};const player={paused:true,currentTime:0,play(){this.paused=false;listeners.playing?.();return Promise.resolve();},pause(){this.paused=true;},addEventListener(name,callback){listeners[name]=callback;},removeEventListener(name){delete listeners[name];}};players.push(player);return player;}});return speech;}};
-  const context={window:{SignLearning:L,SignQuiz:Q,SignAudio:audioBoundary,SignSpeech:{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:callback=>callback(),Intl,Date,Set,console};
+  const context={window:{SignLearning:L,SignQuiz:Q,SignAudio:audioBoundary,SignSpeech:options.speech||{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:callback=>callback(),Intl,Date,Set,console};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/app.js'),'utf8'),context);
   return {click(action,data={}){handlers.click({target:{closest:()=>({dataset:{action,...data},disabled:false})}});},failPhoto(){imageFailure();},screen,overlay,scroll,players,getSpeechState:()=>speech.getState()};
 }
@@ -109,4 +109,26 @@ test('읽기 실패 재시도 후 미확인 답을 복구하고 확인하면 다
   assert.equal(restarted.screen.dataset.route,'learn');
   assert.match(restarted.screen.innerHTML,/Sign 2 of 3/);
   assert.equal(h.getSaved().pendingAnswer,null);
+});
+
+test('설정에서 Gemini 목소리를 고르면 재생을 멈추고 그 목소리 음원만 사용하며 선택을 기억',()=>{
+  const cards=[{id:'t01',category:'transport',photo:'shelter',korean:'커피'},{id:'t02',category:'transport',photo:'shelter',korean:'약국'}];
+  const speech={voices:[{id:'typecast',provider:'Typecast',voice_name:'부끄',cards:{t01:{data:'data:audio/mpeg;base64,tc'},t02:{data:'data:audio/mpeg;base64,tc2'}}},{id:'gemini',provider:'Gemini',voice_name:'Kore',cards:{t01:{data:'data:audio/wav;base64,gm'}}}]};
+  const stored={};
+  const storage={getItem:key=>key in stored?stored[key]:JSON.stringify({...L.createState(),onboarding:true}),setItem(key,value){stored[key]=value;}};
+  const app=harness(storage,{content:{cards,categories:[{id:'transport',name:'Transport'}]},speech});
+  app.click('settings');
+  assert.match(app.screen.innerHTML,/Korean voice/);assert.match(app.screen.innerHTML,/aria-pressed="true">부끄 · Typecast/);
+  app.click('audio',{audioId:'t01'});assert.equal(app.players[0].paused,false);
+  app.click('voice',{voice:'gemini'});
+  assert.equal(app.players[0].paused,true);
+  assert.match(app.screen.innerHTML,/aria-pressed="true">Kore · Gemini/);
+  assert.match(app.screen.innerHTML,/1 of 2 signs have audio in this voice/);
+  assert.equal(stored['korean-sign-swipe-voice'],'gemini');
+  app.click('audio',{audioId:'t02'});
+  assert.equal(app.players.length,1,'Typecast audio must not fill a missing Gemini clip');
+  assert.equal(app.getSpeechState().status,'ERROR');
+  const restarted=harness(storage,{content:{cards,categories:[{id:'transport',name:'Transport'}]},speech});
+  restarted.click('settings');
+  assert.match(restarted.screen.innerHTML,/aria-pressed="true">Kore · Gemini/);
 });

@@ -23,3 +23,4 @@ coverage/
 artifacts/
 __pycache__/
 assets/audio/*.tmp
+assets/audio/gemini/*.tmp

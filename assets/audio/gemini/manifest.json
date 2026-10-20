@@ -1,0 +1,202 @@
+{
+  "provider": "Gemini",
+  "voice_name": "Kore",
+  "model": "gemini-3.8-flash-tts",
+  "cards": {
+    "g01": {
+      "file": "g01.wav",
+      "text": "커피",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "db83c0a2aade5806bbb6c8af81f9a8acc0789749b8f88c2fc280c41de9b2766b",
+      "sha256": "45eddb4925c2032879daa2ea9616c50f3467019d39399eb0980de03c894dcd18",
+      "bytes": 86758,
+      "generated_at": "2026-10-20T05:08:18.950Z"
+    },
+    "g02": {
+      "file": "g02.wav",
+      "text": "빵집",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "b70c2e60995b45f69705772e94a5302b72e6abb73363fea6f4b8030a9fe717f8",
+      "sha256": "f554765d6da9d4d14ee6c9e471b1cfa1f0dbb842bce742fd1d22dd1e2d745773",
+      "bytes": 79078,
+      "generated_at": "2026-10-20T05:08:24.422Z"
+    },
+    "g03": {
+      "file": "g03.wav",
+      "text": "떡볶이",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "efd666c34ad71f3edcdb6d6368eec704f6c1579945f52c9fdba97452c1bbb997",
+      "sha256": "382f926377791d4defc33ff4332b91f9b9d8a4b101f6b9cc82cb56f7fe1189c1",
+      "bytes": 79078,
+      "generated_at": "2026-10-20T05:08:30.624Z"
+    },
+    "g04": {
+      "file": "g04.wav",
+      "text": "김밥",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "b544da9c2ae85d9daf51139569be3c53044d9c1ee669912e0b9659982146242b",
+      "sha256": "0c92c8ec06d4aebf40e8cb842309f058342085907a6d26834f5fa232ea5ad40b",
+      "bytes": 86758,
+      "generated_at": "2026-10-20T05:08:36.260Z"
+    },
+    "g05": {
+      "file": "g05.wav",
+      "text": "국수",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "442034e0bf4dda33fd2a0608add672db9bdee0293b873e30f6d1f069ecc3035b",
+      "sha256": "4ab2361796ade0ea31fc38612eba76919fb3581aadc40dd1e29f397d73a0cc2b",
+      "bytes": 80998,
+      "generated_at": "2026-10-20T05:08:41.202Z"
+    },
+    "g06": {
+      "file": "g06.wav",
+      "text": "비빔밥",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "6cf38a2f761c64a30cf377f7727c5675ec549d791f477bb69ca654b38cd4fd04",
+      "sha256": "87f4388cf3d09368f85f92aa3aab094e38259d41374ecdc75a399293920245f7",
+      "bytes": 104038,
+      "generated_at": "2026-10-20T05:08:46.546Z"
+    },
+    "g07": {
+      "file": "g07.wav",
+      "text": "만두",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "4bde92a74885ff53a45423e11f7626bfc6b9196364b6c564afd6794ff8402ddf",
+      "sha256": "89bb0ad3f8f95e961b6e9620c4d15c31c59e9817c31f2f867fda9d0a4133aa46",
+      "bytes": 82918,
+      "generated_at": "2026-10-20T05:09:34.609Z"
+    },
+    "g08": {
+      "file": "g08.wav",
+      "text": "삼겹살",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "f3591142bda5512c5113bc287687f14605d879683802941c795e9e30abfa6e3c",
+      "sha256": "7a5d2a8211771125b8e4c0f135e0471eff8428e095a825bd54ba9960a2ecd25d",
+      "bytes": 102118,
+      "generated_at": "2026-10-20T05:09:39.393Z"
+    },
+    "g09": {
+      "file": "g09.wav",
+      "text": "찻집",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "418208d402ded2480e5bbbc65bd89b3f2dac353e9d0249104c8282eda24b3170",
+      "sha256": "887e294f218482c16ea05bfffb7ba4ce57d6e22fc907e5b34b3bd295ba2d1920",
+      "bytes": 73318,
+      "generated_at": "2026-10-20T05:09:44.396Z"
+    },
+    "g10": {
+      "file": "g10.wav",
+      "text": "횟집",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "daf5c4f6ecd8eaa151ea1257d2cf1853781ba92d71c2288721c760dcc9d3e685",
+      "sha256": "be847f19132864cd54c2e83a0369134cdb6d270945a07f9932164701e41d0c67",
+      "bytes": 79078,
+      "generated_at": "2026-10-20T05:09:48.901Z"
+    },
+    "g11": {
+      "file": "g11.wav",
+      "text": "서점",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "dc460af9f578fdb28cf2d0e390d013c0a2ac21399f3a278ce81d3bdf3324e8e4",
+      "sha256": "a7166b5e973bb3ccea8d795c8d9dc084b0b3c94d4fc87164abcad0edbb43b716",
+      "bytes": 88678,
+      "generated_at": "2026-10-20T05:10:05.152Z"
+    },
+    "g12": {
+      "file": "g12.wav",
+      "text": "소품샵",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "d70061584d708ce5e656cdaeed7eedfcc9ab6f1042a3829a7ed7cd970b0c187f",
+      "sha256": "d286c7e2b877eb01390ce258b436d4cb6817a92b069dfad7cc21a6ef3ee7c486",
+      "bytes": 127078,
+      "generated_at": "2026-10-20T05:11:06.666Z"
+    },
+    "g13": {
+      "file": "g13.wav",
+      "text": "기념품",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner",
+      "output": {
+        "mime_type": "audio/wav",
+        "sample_rate": 24000
+      },
+      "fingerprint": "7324fc07dc0abf1d41f5485dec09ea08b03c82011034376d1b7f0c1dc28fc595",
+      "sha256": "cc8075235acad805367ab835ad5a2a786cf745e7353c9da230157086cb0b76da",
+      "bytes": 98278,
+      "generated_at": "2026-10-20T05:11:11.042Z"
+    }
+  }
+}
