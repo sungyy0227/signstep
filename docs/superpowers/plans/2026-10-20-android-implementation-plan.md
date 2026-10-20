@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-20 기준 Phase 1 구현·검증·사후 리뷰, Phase 2 구현·검증 완료. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 3 이후는 미착수다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-21 기준 Phase 1 구현·검증·사후 리뷰, Phase 2·3 구현·검증 완료. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 4 이후는 미착수다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -172,11 +172,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** Consumes LearningReducer/Store 포트. Produces `execute(LearningCommand): CommandResult`, `retry(CommandEnvelope): CommandResult`. Envelope는 frozen commandId·expectedRevision·처리 시각·새 sessionId·LearningChange·Undo 효과를 갖고 Retry에서 재계산하지 않는다.
 
-- [ ] RED: `writeFailureRollsBackEveryField`, `duplicateCommandCommitsOnce`, `lostResponseRetryReturnsLatestState`, `sameIdDifferentDigestRejected`, `corruptOpenDoesNotDeleteFile`을 작성한다. DB-01~10, QLT-03의 실제 adapter 계약과 fake 계약을 같은 기대 결과로 정의한다.
-- [ ] RED 실행: JVM codec·유스케이스 및 실제 Room instrumented tests를 실행한다. SQL write 뒤 receipt 실패 지점도 주입한다.
-- [ ] 구현: aggregate 한 행·선호 테이블·receipt와 revision+1 트랜잭션, canonical digest, 200개 정리, Conflict/AlreadyApplied/실패 결과를 연결한다. 학습 명령을 직렬화하고 성공 상태만 발행한다. 코어 JSON/Room 의존을 막는다. DB open 시 SQLite 기본 손상 처리의 자동 파일 삭제도 차단하고 읽기 보호 오류를 반환한다.
-- [ ] GREEN: `U+I`. 다른 명령 같은 revision은 한 개만 성공하고 old receipt는 옛 snapshot을 반환하지 않아야 한다. app이 실제 Room을 주입받는 wiring smoke test를 통과한다.
-- [ ] 커밋: `feat: 원자적 학습 저장과 중복 명령 보호 구현`.
+- [x] RED: `writeFailureRollsBackEveryField`, `duplicateCommandCommitsOnce`, `lostResponseRetryReturnsLatestState`, `sameIdDifferentDigestRejected`, `corruptOpenDoesNotDeleteFile`을 작성한다. DB-01~10, QLT-03의 실제 adapter 계약과 fake 계약을 같은 기대 결과로 정의한다.
+- [x] RED 실행: JVM codec·유스케이스 및 실제 Room instrumented tests를 실행한다. SQL write 뒤 receipt 실패 지점도 주입한다.
+- [x] 구현: aggregate 한 행·선호 테이블·receipt와 revision+1 트랜잭션, canonical digest, 200개 정리, Conflict/AlreadyApplied/실패 결과를 연결한다. 학습 명령을 직렬화하고 성공 상태만 발행한다. 코어 JSON/Room 의존을 막는다. DB open 시 SQLite 기본 손상 처리의 자동 파일 삭제도 차단하고 읽기 보호 오류를 반환한다.
+- [x] GREEN: `U+I`. 다른 명령 같은 revision은 한 개만 성공하고 old receipt는 옛 snapshot을 반환하지 않아야 한다. app이 실제 Room을 주입받는 wiring smoke test를 통과한다.
+- [x] 커밋: `feat: 원자적 학습 저장과 중복 명령 보호 구현`. 실제 RED/GREEN·기기·결정은 [Phase 3 보고서](../../../android/docs/phase-reports/phase-03.md)에 기록한다. 소비 Phase를 위해 `ExecuteLearningCommand.startSession(request, replaceActive)`와 `CommandResult.CatalogUnavailable`을 추가했고 카탈로그 Hilt 조립도 이 Phase에서 완료했다.
 
 **완료:** UI보다 실제 DB가 진행의 단일 원천. 최초 schema v1과 schema export를 보관하며 destructive migration을 금지한다.
 

@@ -1,0 +1,94 @@
+package com.koreansignswipe.data.storage
+
+import android.database.sqlite.SQLiteDatabaseCorruptException
+import android.database.sqlite.SQLiteException
+import androidx.room.withTransaction
+import com.koreansignswipe.domain.model.CommitLearningResult
+import com.koreansignswipe.domain.model.LearningChange
+import com.koreansignswipe.domain.model.LearningState
+import com.koreansignswipe.domain.model.ReadLearningResult
+import com.koreansignswipe.domain.model.StoreFailure
+import com.koreansignswipe.domain.model.VersionedLearning
+import com.koreansignswipe.domain.port.LearningStore
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
+/**
+ * The learning aggregate in one row. A commit is one Room transaction: read current → receipt →
+ * revision → invariants → state with revision + 1 → receipt → prune. Any failure rolls all of it back,
+ * and only committed states reach [observe] (Room re-queries after a successful transaction).
+ */
+class RoomLearningStore(
+    private val database: SignSwipeDatabase,
+    private val dao: LearningDao = database.learningDao(),
+) : LearningStore {
+    override suspend fun read(): ReadLearningResult = protect(ReadLearningResult::Unavailable) { decode(dao.state()) }
+
+    override fun observe(): Flow<ReadLearningResult> = dao.observeState()
+        .map(::decode)
+        .catch { error -> emit(ReadLearningResult.Unavailable(storeFailureOf(error))) }
+        .distinctUntilChanged()
+
+    override suspend fun commit(change: LearningChange): CommitLearningResult =
+        protect(CommitLearningResult::Failed) { database.withTransaction { commitInTransaction(change) } }
+
+    private suspend fun commitInTransaction(change: LearningChange): CommitLearningResult {
+        val current = when (val read = decode(dao.state())) {
+            is ReadLearningResult.Loaded -> read.learning
+            is ReadLearningResult.Unavailable -> return CommitLearningResult.Failed(read.reason) // never overwrite damage
+        }
+        val digest = LearningStateCodec.digest(change)
+        dao.receipt(change.commandId)?.let { receipt ->
+            return if (receipt.requestDigest == digest) CommitLearningResult.AlreadyApplied(current)
+            else CommitLearningResult.Failed(StoreFailure.COMMAND_ID_REUSED)
+        }
+        if (change.expectedRevision != current.revision) return CommitLearningResult.Conflict(current)
+        if (change.nextState.invariantViolations().isNotEmpty()) return CommitLearningResult.Failed(StoreFailure.INVARIANT_VIOLATION)
+        val next = VersionedLearning(current.revision + 1, change.nextState)
+        dao.writeState(LearningStateEntity(revision = next.revision, schemaVersion = LearningStateCodec.PAYLOAD_SCHEMA_VERSION,
+            payloadJson = LearningStateCodec.encode(next.state)))
+        dao.insertReceipt(CommandReceiptEntity(change.commandId, digest, next.revision))
+        dao.pruneReceipts(RECEIPT_LIMIT)
+        return CommitLearningResult.Applied(next)
+    }
+
+    /** No row is the genuine first install; a row that does not decode is damage. */
+    private fun decode(row: LearningStateEntity?): ReadLearningResult {
+        if (row == null) return ReadLearningResult.Loaded(VersionedLearning(0L, LearningState.EMPTY))
+        return when (val decoded = LearningStateCodec.decode(row.payloadJson, row.schemaVersion)) {
+            is DecodeResult.Decoded -> ReadLearningResult.Loaded(VersionedLearning(row.revision, decoded.state))
+            is DecodeResult.Failed -> ReadLearningResult.Unavailable(decoded.reason)
+        }
+    }
+
+    companion object {
+        const val RECEIPT_LIMIT = 200
+    }
+}
+
+/** Maps storage exceptions to failure codes; cancellation and unrelated programming errors propagate. */
+internal suspend fun <T> protect(failed: (StoreFailure) -> T, block: suspend () -> T): T = try {
+    block()
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: SQLiteException) {
+    failed(storeFailureOf(error))
+} catch (error: IllegalStateException) {
+    if (isSchemaMismatch(error)) failed(StoreFailure.UNSUPPORTED_SCHEMA) else throw error
+}
+
+internal fun storeFailureOf(error: Throwable): StoreFailure = when {
+    generateSequence(error) { it.cause }.any { it is SQLiteDatabaseCorruptException } -> StoreFailure.CORRUPTED
+    error is IllegalStateException && isSchemaMismatch(error) -> StoreFailure.UNSUPPORTED_SCHEMA
+    error is SQLiteException -> StoreFailure.IO
+    else -> throw error
+}
+
+/** Room refuses a file whose version has no migration path, or whose schema does not match v1. */
+private fun isSchemaMismatch(error: IllegalStateException): Boolean {
+    val message = error.message.orEmpty()
+    return message.contains("migration", ignoreCase = true) || message.contains("verify the data integrity", ignoreCase = true)
+}

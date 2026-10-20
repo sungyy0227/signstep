@@ -1,12 +1,27 @@
 package com.koreansignswipe.bootstrap
 
-import com.koreansignswipe.domain.port.EpochClock
+import android.content.Context
+import com.koreansignswipe.data.catalog.AndroidAssetSource
+import com.koreansignswipe.data.catalog.BundledCatalogAdapter
+import com.koreansignswipe.data.storage.RoomLearningStore
+import com.koreansignswipe.data.storage.RoomPreferencesStore
+import com.koreansignswipe.data.storage.SignSwipeDatabase
 import com.koreansignswipe.data.time.SystemClockAdapter
+import com.koreansignswipe.data.time.UuidGenerator
+import com.koreansignswipe.domain.application.ExecuteLearningCommand
+import com.koreansignswipe.domain.port.CatalogPort
+import com.koreansignswipe.domain.port.EpochClock
+import com.koreansignswipe.domain.port.IdGenerator
+import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.PreferencesStore
+import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -14,4 +29,39 @@ object ClockModule {
     @Provides
     @Singleton
     fun provideEpochClock(): EpochClock = SystemClockAdapter()
+}
+
+/** One database and one command path per process; the core is assembled by plain constructors. */
+@Module
+@InstallIn(SingletonComponent::class)
+object LearningModule {
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): SignSwipeDatabase = SignSwipeDatabase.open(context)
+
+    @Provides
+    @Singleton
+    fun provideLearningStore(database: SignSwipeDatabase): LearningStore = RoomLearningStore(database)
+
+    @Provides
+    @Singleton
+    fun providePreferencesStore(database: SignSwipeDatabase): PreferencesStore = RoomPreferencesStore(database)
+
+    @Provides
+    @Singleton
+    fun provideCatalog(@ApplicationContext context: Context): CatalogPort =
+        BundledCatalogAdapter(AndroidAssetSource(context.assets), Dispatchers.IO)
+
+    @Provides
+    @Singleton
+    fun provideIds(): IdGenerator = UuidGenerator()
+
+    @Provides
+    @Singleton
+    fun provideExecuteLearningCommand(store: LearningStore, catalog: CatalogPort, clock: EpochClock, ids: IdGenerator) =
+        ExecuteLearningCommand(store, catalog, clock, ids)
+
+    @Provides
+    @Singleton
+    fun provideLearningCoordinator(execute: ExecuteLearningCommand) = LearningCoordinator(execute)
 }

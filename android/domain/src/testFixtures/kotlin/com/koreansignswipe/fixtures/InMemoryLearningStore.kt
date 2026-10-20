@@ -10,6 +10,8 @@ import com.koreansignswipe.domain.port.LearningStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Stateful fake with the same commit semantics the Room adapter must have: receipt lookup, revision
@@ -23,6 +25,7 @@ class InMemoryLearningStore(
     private val receipts = LinkedHashMap<String, LearningChange>()
     private val published = MutableStateFlow<ReadLearningResult>(ReadLearningResult.Loaded(initial))
     private var current = initial
+    private val lock = Mutex() // one commit at a time, like a database transaction
 
     /** Next read fails with this reason (once), without touching stored data. */
     var failNextRead: StoreFailure? = null
@@ -46,7 +49,9 @@ class InMemoryLearningStore(
 
     override fun observe(): Flow<ReadLearningResult> = published.asStateFlow()
 
-    override suspend fun commit(change: LearningChange): CommitLearningResult {
+    override suspend fun commit(change: LearningChange): CommitLearningResult = lock.withLock { commitLocked(change) }
+
+    private fun commitLocked(change: LearningChange): CommitLearningResult {
         failNextCommit?.let { failNextCommit = null; return CommitLearningResult.Failed(it) }
         receipts[change.commandId]?.let { seen ->
             return if (seen == change) CommitLearningResult.AlreadyApplied(current)

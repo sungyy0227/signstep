@@ -18,4 +18,7 @@ sealed interface CommandResult {
 
     /** Learning could not be read, so no command was computed. */
     data class Unavailable(val reason: StoreFailure) : CommandResult
+
+    /** A new session could not be selected because the bundled catalog is unreadable. */
+    data class CatalogUnavailable(val reason: CatalogFailure) : CommandResult
 }

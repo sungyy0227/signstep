@@ -1,0 +1,192 @@
+package com.koreansignswipe.data.storage
+
+import com.koreansignswipe.domain.model.CardId
+import com.koreansignswipe.domain.model.CategoryId
+import com.koreansignswipe.domain.model.Exclusion
+import com.koreansignswipe.domain.model.ExclusionReason
+import com.koreansignswipe.domain.model.LearningChange
+import com.koreansignswipe.domain.model.LearningCommand
+import com.koreansignswipe.domain.model.LearningRecord
+import com.koreansignswipe.domain.model.LearningState
+import com.koreansignswipe.domain.model.LearningStatus
+import com.koreansignswipe.domain.model.ReviewScope
+import com.koreansignswipe.domain.model.Session
+import com.koreansignswipe.domain.model.SessionId
+import com.koreansignswipe.domain.model.SessionLifecycle
+import com.koreansignswipe.domain.model.SessionRequest
+import com.koreansignswipe.domain.model.StoreFailure
+import java.security.MessageDigest
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+
+sealed interface DecodeResult {
+    data class Decoded(val state: LearningState) : DecodeResult
+    data class Failed(val reason: StoreFailure) : DecodeResult
+}
+
+/**
+ * Learning payload <-> canonical JSON, kept out of the core. Encoding sorts every object key, so the
+ * same state always yields the same text, and [digest] (SHA-256 of a canonical change) is stable.
+ */
+object LearningStateCodec {
+    const val PAYLOAD_SCHEMA_VERSION = 1
+
+    fun encode(state: LearningState): String = canonical(stateTree(state))
+
+    /** Unknown versions, unparsable text and contradictory states are read errors, never an empty state. */
+    fun decode(payloadJson: String, schemaVersion: Int): DecodeResult {
+        if (schemaVersion != PAYLOAD_SCHEMA_VERSION) return DecodeResult.Failed(StoreFailure.UNSUPPORTED_SCHEMA)
+        val state = try {
+            parseState(JSONObject(payloadJson))
+        } catch (_: JSONException) {
+            return DecodeResult.Failed(StoreFailure.CORRUPTED)
+        } catch (_: IllegalArgumentException) {
+            return DecodeResult.Failed(StoreFailure.CORRUPTED)
+        }
+        return if (state.invariantViolations().isEmpty()) DecodeResult.Decoded(state) else DecodeResult.Failed(StoreFailure.CORRUPTED)
+    }
+
+    /** Covers command, expected revision, session/card, frozen time and the whole next payload. */
+    fun digest(change: LearningChange): String {
+        val text = canonical(mapOf(
+            "commandId" to change.commandId,
+            "expectedRevision" to change.expectedRevision,
+            "processedAtMs" to change.processedAtMs,
+            "command" to commandTree(change.command),
+            "nextState" to stateTree(change.nextState),
+        ))
+        return MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    }
+
+    private fun stateTree(state: LearningState): Map<String, Any?> = mapOf(
+        "records" to state.records.values.associate { r ->
+            r.cardId.value to mapOf("status" to r.status.name, "lastClassifiedAtMs" to r.lastClassifiedAtMs, "nextReviewAtMs" to r.nextReviewAtMs)
+        },
+        "session" to state.session?.let { s ->
+            mapOf(
+                "id" to s.id.value,
+                "origin" to requestTree(s.origin),
+                "cardIds" to s.cardIds.map { it.value },
+                "cursor" to s.cursor,
+                "initialCount" to s.initialCount,
+                "exclusions" to s.exclusions.map { mapOf("cardId" to it.cardId.value, "reason" to it.reason.name) },
+                "results" to s.results.entries.associate { (id, status) -> id.value to status.name },
+                "lifecycle" to s.lifecycle.name,
+                "startedAtMs" to s.startedAtMs,
+            )
+        },
+        "pendingAnswer" to state.pendingAnswer?.value,
+    )
+
+    private fun requestTree(request: SessionRequest): Map<String, Any?> = when (request) {
+        is SessionRequest.NewInCategory -> mapOf("mode" to "NEW", "category" to request.categoryId.value)
+        is SessionRequest.Browse -> mapOf("mode" to "BROWSE", "category" to request.categoryId.value, "setIndex" to request.setIndex)
+        is SessionRequest.Review -> when (val scope = request.scope) {
+            ReviewScope.All -> mapOf("mode" to "REVIEW", "scope" to "ALL")
+            is ReviewScope.Session -> mapOf("mode" to "REVIEW", "scope" to "SESSION",
+                "sessionId" to scope.sessionId.value, "cardIds" to scope.cardIds.map { it.value })
+        }
+    }
+
+    private fun commandTree(command: LearningCommand): Map<String, Any?> = when (command) {
+        is LearningCommand.StartSession -> mapOf("type" to "START_SESSION", "request" to requestTree(command.request),
+            "cardIds" to command.cardIds.map { it.value }, "replaceActive" to command.replaceActive)
+        is LearningCommand.Classify -> mapOf("type" to "CLASSIFY", "sessionId" to command.sessionId.value,
+            "cardId" to command.cardId.value, "status" to command.status.name)
+        is LearningCommand.AcknowledgeAnswer -> mapOf("type" to "ACKNOWLEDGE_ANSWER", "sessionId" to command.sessionId.value,
+            "cardId" to command.cardId.value)
+        is LearningCommand.Undo -> mapOf("type" to "UNDO", "sessionId" to command.token.sessionId.value,
+            "classifiedCardId" to command.token.classifiedCardId.value,
+            "classificationCommandId" to command.token.classificationCommandId, "previous" to stateTree(command.token.previous))
+        is LearningCommand.SkipImage -> mapOf("type" to "SKIP_IMAGE", "sessionId" to command.sessionId.value, "cardId" to command.cardId.value)
+        LearningCommand.ResetLearning -> mapOf("type" to "RESET_LEARNING")
+    }
+
+    private fun parseState(json: JSONObject): LearningState {
+        val records = json.getJSONObject("records").let { all ->
+            all.keys().asSequence().associate { raw ->
+                val r = all.getJSONObject(raw)
+                CardId(raw) to LearningRecord(CardId(raw), LearningStatus.valueOf(r.getString("status")),
+                    r.getLong("lastClassifiedAtMs"), r.getLong("nextReviewAtMs"))
+            }
+        }
+        val session = if (json.isNull("session")) null else json.getJSONObject("session").let { s ->
+            Session(
+                id = SessionId(s.getString("id")),
+                origin = parseRequest(s.getJSONObject("origin")),
+                cardIds = s.getJSONArray("cardIds").strings().map(::CardId),
+                cursor = s.getInt("cursor"),
+                initialCount = s.getInt("initialCount"),
+                exclusions = s.getJSONArray("exclusions").let { list ->
+                    List(list.length()) { i ->
+                        list.getJSONObject(i).let { Exclusion(CardId(it.getString("cardId")), ExclusionReason.valueOf(it.getString("reason"))) }
+                    }
+                },
+                results = s.getJSONObject("results").let { r ->
+                    r.keys().asSequence().associate { CardId(it) to LearningStatus.valueOf(r.getString(it)) }
+                },
+                lifecycle = SessionLifecycle.valueOf(s.getString("lifecycle")),
+                startedAtMs = s.getLong("startedAtMs"),
+            )
+        }
+        val pending = if (json.isNull("pendingAnswer")) null else CardId(json.getString("pendingAnswer"))
+        return LearningState(records, session, pending)
+    }
+
+    private fun parseRequest(json: JSONObject): SessionRequest = when (json.getString("mode")) {
+        "NEW" -> SessionRequest.NewInCategory(CategoryId(json.getString("category")))
+        "BROWSE" -> SessionRequest.Browse(CategoryId(json.getString("category")), json.getInt("setIndex"))
+        "REVIEW" -> when (json.getString("scope")) {
+            "ALL" -> SessionRequest.Review(ReviewScope.All)
+            "SESSION" -> SessionRequest.Review(ReviewScope.Session(SessionId(json.getString("sessionId")),
+                json.getJSONArray("cardIds").strings().map(::CardId)))
+            else -> throw JSONException("unknown review scope")
+        }
+        else -> throw JSONException("unknown session mode")
+    }
+
+    private fun JSONArray.strings(): List<String> = List(length()) { getString(it) }
+
+    private fun canonical(value: Any?): String = StringBuilder().also { it.write(value) }.toString()
+
+    private fun StringBuilder.write(value: Any?) {
+        when (value) {
+            null -> append("null")
+            is String -> quote(value)
+            is Boolean, is Int, is Long -> append(value.toString())
+            is Map<*, *> -> {
+                append('{')
+                value.entries.sortedBy { it.key as String }.forEachIndexed { index, (key, item) ->
+                    if (index > 0) append(',')
+                    quote(key as String)
+                    append(':')
+                    write(item)
+                }
+                append('}')
+            }
+            is List<*> -> {
+                append('[')
+                value.forEachIndexed { index, item ->
+                    if (index > 0) append(',')
+                    write(item)
+                }
+                append(']')
+            }
+            else -> error("not encodable: ${value::class}")
+        }
+    }
+
+    private fun StringBuilder.quote(text: String) {
+        append('"')
+        text.forEach { c ->
+            when {
+                c == '"' -> append("\\\"")
+                c == '\\' -> append("\\\\")
+                c < ' ' -> append("\\u%04x".format(c.code))
+                else -> append(c)
+            }
+        }
+        append('"')
+    }
+}

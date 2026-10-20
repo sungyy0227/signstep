@@ -8,6 +8,8 @@ dependencies {
     // Ports expose Flow/StateFlow; coroutines are the only non-stdlib core dependency.
     api(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit)
+    // The shared LearningStore contract suite runs against the fake (JVM) and Room (device).
+    testFixturesImplementation(libs.junit)
 }
 
 val reportRuntimeDependencies by tasks.registering {
