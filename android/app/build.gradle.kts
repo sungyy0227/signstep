@@ -1,0 +1,70 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
+}
+android {
+    namespace = "com.koreansignswipe"
+    compileSdk = 37
+    defaultConfig {
+        applicationId = "com.koreansignswipe"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.1.0"
+        testInstrumentationRunner = "com.koreansignswipe.bootstrap.HiltTestRunner"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures { compose = true }
+    testOptions {
+        managedDevices {
+            // API 26 uses the AVD script: build-managed devices require API 27+.
+            localDevices {
+                listOf(32, 33, 37).forEach { api ->
+                    create("pixelApi$api") {
+                        device = "Pixel 2"
+                        apiLevel = api
+                        systemImageSource = "aosp"
+                    }
+                }
+            }
+        }
+        unitTests.all {
+            it.dependsOn(":domain:reportRuntimeDependencies")
+            it.systemProperty("androidProjectRoot", rootProject.projectDir.absolutePath)
+        }
+    }
+}
+// Lint indexes generated Hilt test sources too. Finish KSP before it reads those
+// directories; otherwise a combined check + connected test can race regeneration.
+tasks.matching { it.name.startsWith("lintAnalyzeDebug") }.configureEach {
+    dependsOn("kspDebugKotlin", "kspDebugUnitTestKotlin", "kspDebugAndroidTestKotlin")
+}
+dependencies {
+    implementation(project(":domain"))
+    implementation(project(":data"))
+    implementation(libs.appcompat)
+    implementation(libs.activity.compose)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.material3)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.test.junit4)
+    androidTestImplementation(libs.android.test.runner)
+    androidTestImplementation(libs.android.test.rules)
+    androidTestImplementation(libs.android.test.junit)
+    // Compose's transitive 3.5.0 reflects an InputManager API removed in API 37.
+    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.hilt.testing)
+    kspAndroidTest(libs.hilt.compiler)
+    debugImplementation(libs.compose.test.manifest)
+}

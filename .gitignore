@@ -17,6 +17,8 @@ Desktop.ini
 node_modules/
 .dart_tool/
 .gradle/
+.kotlin/
+local.properties
 build/
 dist/
 coverage/

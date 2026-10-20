@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.SignSwipe" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#faf8f2</item>
+        <item name="android:colorAccent">#244f40</item>
+    </style>
+</resources>

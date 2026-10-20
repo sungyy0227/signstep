@@ -91,15 +91,16 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 | 접두어 | 정확한 경로 |
 | --- | --- |
 | A | android/app/src/main/kotlin/com/koreansignswipe |
-| D | android/domain/src/main/kotlin/com/koreansignswipe |
-| R | android/data/src/main/kotlin/com/koreansignswipe |
-| AT / DT / RT | 각 모듈 src/test/kotlin/com/koreansignswipe |
+| D | android/domain/src/main/kotlin/com/koreansignswipe/domain |
+| R | android/data/src/main/kotlin/com/koreansignswipe/data |
+| AT | android/app/src/test/kotlin/com/koreansignswipe |
+| DT / RT | domain/data의 src/test/kotlin/com/koreansignswipe/domain 또는 data |
 | AI / RI | app/data의 src/androidTest/kotlin/com/koreansignswipe |
 | F | android/domain/src/testFixtures/kotlin/com/koreansignswipe/fixtures |
 | RES | android/app/src/main/res |
 | ASSET | android/data/src/main/assets |
 
-예를 들어 `D/policy/SelectionPolicy.kt`는 `android/domain/src/main/kotlin/com/koreansignswipe/policy/SelectionPolicy.kt`다. 파일 책임·생성 Phase를 아래에서 고정한다. 이미 만든 파일을 다음 Phase가 확장할 때 Create 대신 Modify로 취급한다.
+예를 들어 `D/policy/SelectionPolicy.kt`는 `android/domain/src/main/kotlin/com/koreansignswipe/domain/policy/SelectionPolicy.kt`다. Phase 1에서 계층별 package 경계를 명시했다. 파일 책임·생성 Phase를 아래에서 고정한다. 이미 만든 파일을 다음 Phase가 확장할 때 Create 대신 Modify로 취급한다.
 
 포트의 기본 시그니처는 설계서 4절을 그대로 사용한다. 모델·추가 인터페이스는 아래 계약을 따른다.
 
@@ -137,10 +138,10 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** Produces `EpochClock.nowMs(): Long`, Compose를 호스트하는 AppCompatActivity, app/domain/data 의존 규칙. Hilt 실제 Clock과 fake 교체가 실행되어야 한다.
 
-- [ ] RED: `domainDoesNotDependOnAndroid`·`uiDoesNotImportDataAdapters`·`launchShowsPrototypeThemeAndFirstScene`를 작성한다. 잘못된 의존 fixture는 검사 실패, 첫 씬은 현재 g01과 paper #faf8f2/green #244f40 기준을 기대한다.
-- [ ] RED 실행: 검사 task와 LaunchTest를 실행해 기능 미구현 assertion 실패를 기록한다. Gradle 도구 부재는 RED 대신 먼저 해결한다.
-- [ ] 구현: namespace·minSdk 26·SDK/라이브러리 호환 조합을 잠그고 Hilt·Compose·Room·Media3 테스트 의존을 구성한다. HTML의 모바일 바탕·폰트 위계·버튼·시스템 inset·사진 영역을 옮긴다. 20개 사진 중 g01을 실제 표시하되 아직 없는 분류를 완료 기능으로 표시하지 않는다.
-- [ ] GREEN: `U+B`와 API 26/현재 target 실행. QLT-01/02를 통과하고 API 26/32/33/target 시험 장치를 등록한다. Java/Kotlin·Gradle·AGP 버전을 보고서에 적는다.
+- [x] RED: `domainDoesNotDependOnAndroid`·`uiDoesNotImportDataAdapters`·`launchShowsPrototypeThemeAndFirstScene`를 작성한다. 잘못된 의존 fixture는 검사 실패, 첫 씬은 현재 g01과 paper #faf8f2/green #244f40 기준을 기대한다.
+- [x] RED 실행: 검사 task와 LaunchTest를 실행해 기능 미구현 assertion 실패를 기록한다. Gradle 도구 부재는 RED 대신 먼저 해결한다.
+- [x] 구현: namespace·minSdk 26·SDK/라이브러리 호환 조합을 잠그고 Hilt·Compose·Room·Media3 테스트 의존을 구성한다. HTML의 모바일 바탕·폰트 위계·버튼·시스템 inset·사진 영역을 옮긴다. 20개 사진 중 g01을 실제 표시하되 아직 없는 분류를 완료 기능으로 표시하지 않는다.
+- [x] GREEN: `U+B`와 API 26/현재 target 실행. QLT-01/02를 통과하고 API 26/32/33/target 시험 장치를 등록한다. Java/Kotlin·Gradle·AGP 버전을 보고서에 적는다.
 - [ ] 커밋: `chore: Android 모듈과 프로토타입 시각 기반 구성`.
 
 **완료:** 설치 가능한 초기 APK·실제 사진·모듈/DI 검사. 임시 fake는 debug/test에만 허용하고 최종 빌드 잔존 검사를 등록한다. 언어 감수자·시험 참여자 섭외 의존성을 이때 등록한다.
