@@ -36,8 +36,13 @@
       const shift=Math.max(-g.width*.45,Math.min(g.width*.45,g.dx*.65));
       const angle=Math.max(-8,Math.min(8,g.dx/25));
       node.style.transform=`translateX(${shift}px) rotate(${angle}deg)`;
-      label.textContent=g.dx>0?'✓ I know this':'↺ Review again';
-      label.style.color=g.dx>0?'#355f45':'#ab5639';label.style.opacity=ready(g)?'1':'.45';
+      // The stamp sits on the edge the card leaves from, tilted against the card.
+      const known=g.dx>0;
+      label.textContent=known?'I know it':'Don’t know';
+      label.style.color=known?'#1f6b55':'#c9471f';
+      label.style.left=known?'18px':'auto';label.style.right=known?'auto':'18px';
+      label.style.transform=`rotate(${known?-10:10}deg)`;
+      label.style.opacity=ready(g)?'1':'.45';
     }
     function up(e){if(!gesture||e.pointerId!==gesture.id)return;move(e);if(gesture)finish(ready(gesture));}
     function pointerCancel(e){if(gesture&&e.pointerId===gesture.id)cancel();}
