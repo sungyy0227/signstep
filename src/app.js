@@ -53,7 +53,7 @@
   try { const saved=voices.find(v=>v.id===localStorage.getItem(voiceKey));if(saved){voice=saved;speechAssets=voice.cards;speech=createSpeech();} } catch {}
   let route=readError?'home':state.pendingAnswer?'learn':state.onboarding?'home':'onboarding', previousRoute=route, meaning=false, undoSnapshot=null;
   let browseCategory=categories[0]?.id||'food', homeIndex=0, recordFilter='ALL', detailId=null, onboardingReplay=false;
-  let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false;
+  let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false, knownCheck=null;
   const scrolls={}, missingPhotos=new Set();
   let detachSwipe=()=>{};
   const current=()=>card(state.session?.cardIds[state.session.cursor]);
@@ -63,7 +63,7 @@
     const content=screen.querySelector('.content');
     if(content)scrolls[route]=content.scrollTop;
     if(route==='summary' && next!=='learn')undoSnapshot=null;
-    previousRoute=route;route=next;notice='';errorMessage='';retryAction=null;
+    previousRoute=route;route=next;notice='';errorMessage='';retryAction=null;knownCheck=null;
     history.pushState(null,'','#'+next);render();
   }
   function appbar(title,back='home',right='') {
@@ -93,13 +93,34 @@
       ]);
     } else start();
   }
-  function mark(status) {
+  // A button "I know it" has no hold-to-peek, so the meaning shows briefly afterwards with a way to change the answer.
+  function mark(status,fromButton=false) {
     if(!current()||busy||errorMessage||state.pendingAnswer||missingPhotos.has(current().photo))return;
-    speech.stop();
-    let result;
-    perform(()=>{result=Q.choose(state,current().id,status,Date.now());return result.state;},()=>{
-      undoSnapshot=result.undo;meaning=false;if(state.session.state==='COMPLETED'&&!state.pendingAnswer)nav('summary');
+    speech.stop();clearKnownCheck();
+    const id=current().id;let result;
+    perform(()=>{result=Q.choose(state,id,status,Date.now());return result.state;},()=>{
+      undoSnapshot=result.undo;meaning=false;
+      if(state.session.state==='COMPLETED'&&!state.pendingAnswer){nav('summary');return;}
+      if(status==='KNOWN'&&fromButton){
+        knownCheck={id,snapshot:result.undo};
+        const shown=knownCheck;setTimeout(()=>{if(knownCheck===shown)clearKnownCheck();},4000);
+      }
     });
+  }
+  function clearKnownCheck(){knownCheck=null;screen.querySelector('.check-toast')?.remove();}
+  function changeToReview(){
+    const check=knownCheck;if(!check||busy)return;clearKnownCheck();
+    let result;
+    perform(()=>{result=Q.choose(L.undo(check.snapshot),check.id,'REVIEW',Date.now());return result.state;},()=>{undoSnapshot=result.undo;},'Couldn’t change your answer.');
+  }
+  function showPeek(on){
+    // Held still on screen (not on the moving card) so it stays readable while the card is tilted aside.
+    const node=screen.querySelector('.quiz-body'),c=current();if(!node||!c)return;
+    node.querySelector('.peek')?.remove();
+    if(!on)return;
+    const panel=document.createElement('div');panel.className='peek';panel.setAttribute('aria-hidden','true');
+    panel.innerHTML=`<strong lang="ko">${esc(c.korean)}</strong><span>${esc(c.meaning)}</span><small>Let go: I know it · Drag back: cancel · Far left: I didn’t</small>`;
+    node.append(panel);
   }
   function undoLast(){if(!undoSnapshot||busy)return;speech.stop();const snapshot=undoSnapshot;perform(()=>L.undo(snapshot),()=>{undoSnapshot=null;meaning=false;closeOverlay();nav('learn');},'Couldn’t undo your last choice.');}
   function acknowledgeAnswer(){
@@ -134,7 +155,9 @@
     const preview=deck.slice(1).map((next,i)=>`<div class="deck-preview" data-depth="${i+1}" aria-hidden="true"><img src="${photo(next.photo)}" alt="" draggable="false"></div>`).reverse().join('');
     const front=missingPhotos.has(c.photo)?imageView(c,'learn'):`<div class="photo-wrap" id="swipe-card" tabindex="0" role="button" aria-label="Open sign photo"><span class="drag-label" aria-hidden="true"></span><img src="${photo(c.photo)}" alt="Korean storefront sign" data-image="${c.photo}" draggable="false"><span class="scene-location">${esc(c.location||'Korean street scene')}</span><button class="expand" data-action="photo" aria-label="Expand photo">${icon('expand')}</button></div>`;
     const locked=busy||errorMessage||missingPhotos.has(c.photo)?'disabled':'';
-    return `${appbar(title,'close',`<span class="count" aria-label="Sign ${index} of ${s.cardIds.length}">${index} / ${s.cardIds.length}</span>${btn('Undo','undo','icon-btn text',!undoSnapshot||busy?'disabled':'')}`)}<div class="session-track" role="progressbar" aria-label="Session completion" aria-valuenow="${s.cursor}" aria-valuemin="0" aria-valuemax="${s.cardIds.length}"><span style="width:${s.cursor/s.cardIds.length*100}%"></span></div><section class="quiz-body"><p class="question">What does this sign mean?</p><div class="card-deck">${preview}${front}</div>${errorBlock()}</section><footer class="learn-footer"><div class="classify-actions">${roundBtn({glyph:icon('back'),label:'Don’t know',aria:'Don’t know — show the meaning',action:'mark-review',tone:'review',attrs:locked})}${roundBtn({glyph:icon('check'),label:'I know it',action:'mark-known',tone:'known',attrs:locked})}</div><p class="quiz-hint">Swipe the photo, or tap a button.</p></footer>`;
+    const checked=knownCheck&&card(knownCheck.id);
+    const check=checked?`<div class="check-toast" role="status"><span><strong lang="ko">${esc(checked.korean)}</strong> ${esc(checked.meaning)}</span>${btn('I didn’t know','not-known','text-btn')}</div>`:'';
+    return `${appbar(title,'close',`<span class="count" aria-label="Sign ${index} of ${s.cardIds.length}">${index} / ${s.cardIds.length}</span>${btn('Undo','undo','icon-btn text',!undoSnapshot||busy?'disabled':'')}`)}<div class="session-track" role="progressbar" aria-label="Session completion" aria-valuenow="${s.cursor}" aria-valuemin="0" aria-valuemax="${s.cardIds.length}"><span style="width:${s.cursor/s.cardIds.length*100}%"></span></div><section class="quiz-body"><p class="question">What does this sign mean?</p><div class="card-deck">${preview}${front}</div>${check}${errorBlock()}</section><footer class="learn-footer"><div class="classify-actions">${roundBtn({glyph:icon('back'),label:'Don’t know',aria:'Don’t know — show the meaning',action:'mark-review',tone:'review',attrs:locked})}${roundBtn({glyph:icon('check'),label:'I know it',action:'mark-known',tone:'known',attrs:locked})}</div><p class="quiz-hint">Not sure? Swipe right and hold to check the meaning.</p></footer>`;
   }
   function home(){
     const known=cards.filter(c=>statusOf(c.id)==='KNOWN').length,review=reviewIds().length,fresh=cards.length-known-review;
@@ -170,7 +193,7 @@
       screen.querySelector('.toast')?.remove();
     },{passive:true});
   }
-  function onboarding(){const example=cards[0];return `<div class="intro"><div class="intro-head"><p class="small">Korean Sign Swipe</p><h1>Read the sign.<br>Swipe your answer.</h1><p>20 AI-created Korean street scenes</p></div><div class="intro-card"><figure><img src="${photo(example?.photo||'shelter')}" alt="Example street scene with a Korean sign"><figcaption>Example</figcaption></figure></div><div class="intro-guide"><div class="guide review"><span class="guide-icon">${icon('back')}</span><strong>Don’t know</strong><span>Swipe left to see the meaning</span></div><div class="guide known"><span class="guide-icon">${icon('check')}</span><strong>I know it</strong><span>Swipe right for the next sign</span></div></div>${errorBlock()}</div><footer class="intro-footer">${btn(onboardingReplay?'Done':'Start','onboarding-done','primary',busy?'disabled':'')}</footer>`;}
+  function onboarding(){const example=cards[0];return `<div class="intro"><div class="intro-head"><p class="small">Korean Sign Swipe</p><h1>Read the sign.<br>Swipe your answer.</h1><p>20 AI-created Korean street scenes</p></div><div class="intro-card"><figure><img src="${photo(example?.photo||'shelter')}" alt="Example street scene with a Korean sign"><figcaption>Example</figcaption></figure></div><div class="intro-guide"><div class="guide review"><span class="guide-icon">${icon('back')}</span><strong>Don’t know</strong><span>Swipe left to see the meaning</span></div><div class="guide known"><span class="guide-icon">${icon('check')}</span><strong>I know it</strong><span>Swipe right. Hold to check the meaning</span></div></div>${errorBlock()}</div><footer class="intro-footer">${btn(onboardingReplay?'Done':'Start','onboarding-done','primary',busy?'disabled':'')}</footer>`;}
   function browse(){
     const items=cards.filter(c=>c.category===browseCategory),sets=[];for(let i=0;i<items.length;i+=10)sets.push(items.slice(i,i+10));
     const kind=id=>statusOf(id)==='KNOWN'?['known','Known']:statusOf(id)==='REVIEW'?['review','Review again']:['new','New'];
@@ -234,7 +257,7 @@
     if(state.pendingAnswer)showAnswer();
   }
   function bindSwipe(node){
-    detachSwipe=window.SignSwipe.bind(node,{frame:document.querySelector('#app'),onCommit:mark,onTap:openPhoto,canStart:()=>!busy&&!errorMessage&&!state.pendingAnswer});
+    detachSwipe=window.SignSwipe.bind(node,{frame:document.querySelector('#app'),onCommit:status=>mark(status),onTap:openPhoto,onPeek:showPeek,canStart:()=>!busy&&!errorMessage&&!state.pendingAnswer});
   }
   function closeOverlay(){overlay.querySelector('dialog')?.close();overlay.innerHTML='';}
   function dialog(title,message,buttons){
@@ -276,7 +299,7 @@
       'browse-filter':()=>{browseCategory=b.dataset.category;resetScroll=true;render();},
       set:()=>{const index=Number(b.dataset.set),ids=cards.filter(c=>c.category===browseCategory).slice(index*10,index*10+10).map(c=>c.id);requestSession({mode:'BROWSE',category:browseCategory,ids,set:index});},
       meaning:()=>{meaning=!meaning;render();},photo:openPhoto,audio:()=>speech.play(b.dataset.audioId),voice:()=>chooseVoice(b.dataset.voice),
-      'mark-review':()=>mark('REVIEW'),'mark-known':()=>mark('KNOWN'),undo:undoLast,
+      'mark-review':()=>mark('REVIEW'),'mark-known':()=>mark('KNOWN',true),'not-known':changeToReview,undo:()=>{clearKnownCheck();undoLast();},
       'answer-continue':acknowledgeAnswer,
       'record-filter':()=>{recordFilter=b.dataset.filter;resetScroll=true;render();},
       'show-all':()=>{recordFilter='ALL';render();},detail:()=>{detailId=b.dataset.id;nav('detail');},

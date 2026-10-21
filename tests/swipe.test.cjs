@@ -16,13 +16,34 @@ function harness() {
   const node={clientWidth:320,style:{},ownerDocument:{defaultView:ownerWindow},
     addEventListener:(type,fn)=>events[type]=fn,removeEventListener:type=>delete events[type],
     setPointerCapture:id=>captures.add(id),hasPointerCapture:id=>captures.has(id),releasePointerCapture:id=>captures.delete(id),querySelector:()=>label};
-  const dispose=swipe.bind(node,{frame,onCommit:value=>commits.push(value),onTap:()=>taps++,canStart:()=>true});
+  const peeks=[];
+  const dispose=swipe.bind(node,{frame,onCommit:value=>commits.push(value),onTap:()=>taps++,onPeek:on=>peeks.push(on),canStart:()=>true});
   function event(type,x,y=300,extra={}) {
     const e={clientX:x,clientY:y,pointerId:1,isPrimary:true,button:0,relatedTarget:null,target:{closest:()=>null},preventDefault(){},...extra};
     (events[type]||windowEvents[type])?.(e);
   }
-  return {event,node,label,commits,captures,dispose,windowEvents,getTaps:()=>taps};
+  return {event,node,label,commits,captures,dispose,windowEvents,peeks,getTaps:()=>taps};
 }
+
+test('오른쪽 기준선을 넘겨 누르고 있으면 뜻을 보여주고 손을 뗄 때만 KNOWN 저장',()=>{
+  const h=harness();h.event('pointerdown',200);h.event('pointermove',300);
+  assert.deepEqual(h.peeks,[true]);assert.deepEqual(h.commits,[]);
+  h.event('pointermove',320);assert.deepEqual(h.peeks,[true]);
+  h.event('pointerup',320);
+  assert.deepEqual(h.commits,['KNOWN']);assert.deepEqual(h.peeks,[true,false]);
+});
+
+test('뜻을 본 뒤 가운데로 되돌리면 저장하지 않고, 왼쪽 끝까지 가면 REVIEW로 바뀜',()=>{
+  const back=harness();back.event('pointerdown',200);back.event('pointermove',300);back.event('pointermove',210);
+  assert.deepEqual(back.peeks,[true,false]);back.event('pointerup',210);assert.deepEqual(back.commits,[]);
+  const flip=harness();flip.event('pointerdown',300);flip.event('pointermove',400);flip.event('pointermove',200);
+  assert.deepEqual(flip.peeks,[true,false]);flip.event('pointerup',200);assert.deepEqual(flip.commits,['REVIEW']);
+});
+
+test('왼쪽 드래그는 뜻을 미리 보여주지 않음',()=>{
+  const h=harness();h.event('pointerdown',300);h.event('pointermove',180);h.event('pointerup',180);
+  assert.deepEqual(h.peeks,[]);assert.deepEqual(h.commits,['REVIEW']);
+});
 
 test('오른쪽 화면 경계를 넘으면 손을 놓기 전에 한 번만 KNOWN 처리',()=>{
   const h=harness();h.event('pointerdown',290);h.event('pointermove',510);

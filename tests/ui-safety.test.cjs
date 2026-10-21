@@ -18,7 +18,7 @@ function harness(storage,options={}) {
   const document={activeElement:null,querySelector(selector){return selector==='#screen'?screen:overlay;}};
   const players=[];let speech;
   const audioBoundary={createController(input){speech=A.createController({...input,createAudio(){const listeners={};const player={paused:true,currentTime:0,play(){this.paused=false;listeners.playing?.();return Promise.resolve();},pause(){this.paused=true;},addEventListener(name,callback){listeners[name]=callback;},removeEventListener(name){delete listeners[name];}};players.push(player);return player;}});return speech;}};
-  const context={window:{SignLearning:L,SignQuiz:Q,SignAudio:audioBoundary,SignSpeech:options.speech||{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:callback=>callback(),Intl,Date,Set,console};
+  const context={window:{SignLearning:L,SignQuiz:Q,SignAudio:audioBoundary,SignSpeech:options.speech||{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:(callback,ms=0)=>{if(ms<1000)callback();},Intl,Date,Set,console};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/app.js'),'utf8'),context);
   return {click(action,data={}){handlers.click({target:{closest:()=>({dataset:{action,...data},disabled:false})}});},failPhoto(){imageFailure();},screen,overlay,scroll,players,getSpeechState:()=>speech.getState()};
 }
@@ -131,4 +131,22 @@ test('설정에서 Gemini 목소리를 고르면 재생을 멈추고 그 목소�
   const restarted=harness(storage,{content:{cards,categories:[{id:'transport',name:'Transport'}]},speech});
   restarted.click('settings');
   assert.match(restarted.screen.innerHTML,/aria-pressed="true">Kore · Gemini/);
+});
+
+test('버튼으로 아는 표현을 고르면 뜻을 잠깐 보여주고, 몰랐다고 바꾸면 REVIEW 저장 후 답 확인',()=>{
+  const h=quizHarness();
+  h.app.click('mark-known');
+  assert.equal(h.getSaved().records.q0.status,'KNOWN');
+  assert.match(h.app.screen.innerHTML,/check-toast[\s\S]*SECRET_MEANING_0/);
+  h.app.click('not-known');
+  assert.equal(h.getSaved().records.q0.status,'REVIEW');
+  assert.equal(h.getSaved().pendingAnswer,'q0');
+  assert.match(h.app.overlay.innerHTML,/SECRET_MEANING_0/);
+  assert.doesNotMatch(h.app.screen.innerHTML,/check-toast/);
+});
+
+test('모른다고 고른 표현은 확인 토스트 없이 기존 답 확인 흐름을 따름',()=>{
+  const h=quizHarness();
+  h.app.click('mark-review');h.app.click('answer-continue');
+  assert.doesNotMatch(h.app.screen.innerHTML,/check-toast/);
 });

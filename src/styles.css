@@ -177,6 +177,16 @@ a{color:var(--known);text-underline-offset:4px}
 .scene-location{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:600;pointer-events:none}
 .drag-label{position:absolute;top:22px;left:18px;z-index:5;padding:6px 12px;border:3px solid currentColor;border-radius:10px;background:var(--bg);font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:0;pointer-events:none}
 .quiz-body>.error{flex-shrink:0;max-height:110px;overflow:auto;margin:30px 0 0}
+/* Held right swipe: the meaning stays on screen until the finger lifts. */
+.peek{position:absolute;left:32px;right:32px;bottom:20px;z-index:8;border:2px solid var(--known);display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:0 8px 24px rgba(35,32,27,.18);pointer-events:none;animation:peek-in .12s ease-out}
+.peek strong{font-size:30px;font-weight:700;line-height:1.15}
+.peek span{font-size:17px;font-weight:600;color:var(--known)}
+.peek small{margin-top:6px;font-size:11px;color:var(--muted)}
+@keyframes peek-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.quiz-body{position:relative}
+.check-toast{position:absolute;left:32px;right:32px;bottom:14px;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 16px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 8px 24px rgba(35,32,27,.25);animation:peek-in .15s ease-out}
+.check-toast strong{font-size:16px;margin-right:4px}
+.check-toast .text-btn{color:#ffb59b;white-space:nowrap}
 .learn-footer{padding:36px 20px 14px;flex-shrink:0}
 .quiz-hint{margin:12px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 

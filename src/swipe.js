@@ -3,16 +3,19 @@
   else root.SignSwipe=factory();
 })(typeof window!=='undefined'?window:this,function(){
   'use strict';
-  function bind(node,{frame,onCommit,onTap,canStart=()=>true}) {
+  // onPeek(true) fires while a right swipe is held past the threshold; nothing is saved until release.
+  function bind(node,{frame,onCommit,onTap,onPeek=()=>{},canStart=()=>true}) {
     const ownerWindow=node.ownerDocument.defaultView;
     const label=node.querySelector('.drag-label');
     let gesture=null,suppressClick=false;
     function reset(){node.style.transform='';node.style.transition='';label.style.opacity='0';}
     function ready(g){return g.axis==='horizontal' && Math.abs(g.dx)>=g.width*.25 && Math.abs(g.dx)>Math.abs(g.dy);}
+    function peek(g,on){if(!!g.peeking!==on){g.peeking=on;onPeek(on);}}
     function finish(commit=false){
       if(!gesture)return;
       const g=gesture;gesture=null;
       suppressClick=Math.abs(g.dx)>8||Math.abs(g.dy)>8;
+      peek(g,false);
       reset();
       if(node.hasPointerCapture(g.id))node.releasePointerCapture(g.id);
       if(commit)onCommit(g.dx>0?'KNOWN':'REVIEW');
@@ -43,6 +46,7 @@
       label.style.left=known?'18px':'auto';label.style.right=known?'auto':'18px';
       label.style.transform=`rotate(${known?-10:10}deg)`;
       label.style.opacity=ready(g)?'1':'.45';
+      peek(g,known&&ready(g));
     }
     function up(e){if(!gesture||e.pointerId!==gesture.id)return;move(e);if(gesture)finish(ready(gesture));}
     function pointerCancel(e){if(gesture&&e.pointerId===gesture.id)cancel();}
