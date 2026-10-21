@@ -64,7 +64,8 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 - 코어 생성자 DI, Hilt는 조립 지점. Clock·IDs·Dispatcher·Player·저장소 대역 교체 가능.
 - REVIEW=86,400,000ms, KNOWN=604,800,000ms, 한 세션 최대 10개.
 - 사진 20개·부끄 MP3 20개·Kore WAV 20개 재사용. API 호출·키·새 이미지 생성 없음.
-- 실제 다음 사진 최대 2개. 왼쪽 저장→같은 사진 답→확인→다음, 오른쪽은 답 없이 다음.
+- 실제 다음 사진 최대 2개. 왼쪽 저장→같은 사진 답→확인→다음, 오른쪽은 저장 후 답 팝업 없이 다음.
+- 오른쪽 기준선을 넘긴 채 누르고 있는 동안만 뜻 미리보기(저장 없음). 해제=KNOWN, 기준선 아래 복귀=취소, 왼쪽 기준선=REVIEW. I know it 버튼 뒤 4초 확인과 I didn’t know 원자적 정정(SRS FR-26, 6.3절).
 - 가로 25%·축 결정 10dp 초과·표시 이동 dx×0.65/폭 ±45%·회전 ±8도. 좌 REVIEW/우 KNOWN.
 - 분류/결과/커서/pending 원자성. revision 단조 증가·명령 receipt 최근 200개·Undo는 프로세스 메모리.
 - 초기 음성 부끄, 기본 언어 기기 설정/미지원 영어, 언어와 음성 독립.
@@ -83,6 +84,7 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 | 저장·답 대기 중 외부 locale 변경·재생성 | 명령 재발행 없음·같은 답/Undo·해설 역전 없음 | P16, LOC-07/08 |
 | ja와 en 해설 모두 손상·Undo 없음 | 무한 로딩/조용한 답 확인 없이 보호 오류 | P17, LOC-09/10 |
 | AAB 언어 분할로 오프라인 ja 전환 실패 | 실제 설치본에 두 UI/팩이 처음부터 존재 | P19, LOC-17, UI-14 |
+| 미리보기 중 경계 통과·포인터 취소·재생성, 정정 저장 실패 | 미리보기만으로 기록 없음·경계는 한 번 처리, 정정 실패 시 KNOWN 유지·재시도 | P6/P7, AC-25/26 |
 
 ## 4. 파일 경로·계약 규칙
 
@@ -212,37 +214,39 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **완료:** 핵심 학습이 실제로 저장되며 가짜 화면 순차 재생이 아니다. Undo·복습 버튼의 후속 연결은 P7/P8에서 완료한다.
 
+**요구 변경(2026-10-21, SRS FR-26):** `rightNeverRevealsMeaning`의 의미를 "오른쪽 KNOWN 저장 뒤 AnswerPending·정답 팝업으로 가지 않으며, 질문 화면·접근성 텍스트에 답을 미리 넣지 않는다"로 좁힌다. 오른쪽 누름 유지 미리보기(P6)와 I know it 버튼 뒤 직전 표현 확인(P7)은 이 테스트의 위반이 아니라 FR-26의 허용 예외다. 해당 Phase에서 테스트 이름·설명을 이 의미에 맞게 갱신하고, 예외 동작은 별도 테스트로 검증한다.
+
 ## Phase 6 (~3 man-day) — 모바일 스와이프
 
 **작업량:** 순수 policy 0.8 + Compose 입력/표시 1.2 + 경계·기기 검증 1.0. **선행:** P5.
 
 **Files:** Create `D/policy/SwipePolicy.kt`, `D/model/Gesture.kt`, `A/ui/learning/SwipeGestureAdapter.kt`, `DT/policy/SwipePolicyTest.kt`, `AI/learning/SwipeTest.kt`; Modify `A/ui/learning/CardDeck.kt`.
 
-**Interfaces:** Produces `reduce(GestureState, GestureSample): GestureDecision` with Continue/Cancel/Commit(status)/Tap. Adapter가 dp→px·pointer ID·고정 앱 경계를 전달하고 Commit을 P5의 classify로 연결한다.
+**Interfaces:** Produces `reduce(GestureState, GestureSample): GestureDecision` with Continue/Cancel/Commit(status)/Tap, 그리고 오른쪽 유효 상태의 진입·이탈을 알리는 Peek(on). Peek는 표시만 바꾸고 저장 명령을 만들지 않는다. Adapter가 dp→px·pointer ID·고정 앱 경계를 전달하고 Commit을 P5의 classify로 연결한다.
 
-- [ ] RED: `quarterWidthCommits`, `verticalFirstNeverClassifies`, `frameExitCommitsOnce`, `secondPointerCannotFinishFirst`, `dragDoesNotOpenPhoto`와 GST-01~09·QUIZ-10을 작성한다. 폭 320에서 79.68/80/80.32px와 동등 dp 입력을 검증한다.
+- [ ] RED: `quarterWidthCommits`, `verticalFirstNeverClassifies`, `frameExitCommitsOnce`, `secondPointerCannotFinishFirst`, `dragDoesNotOpenPhoto`와 GST-01~09·QUIZ-10을 작성한다. 폭 320에서 79.68/80/80.32px와 동등 dp 입력을 검증한다. FR-26 누름 유지 미리보기로 `heldRightPastThresholdPeeksWithoutSaving`, `releaseWhilePeekingCommitsKnown`, `dragBackFromPeekCancels`, `farLeftFromPeekCommitsReview`, `leftDragNeverPeeks`, `peekClosesOnCancelAndFrameExit`를 추가한다(AC-25).
 - [ ] RED 실행: policy JVM과 실제 drag UI를 실행한다.
-- [ ] 구현: 10dp 축·25% 조건·±45% 이동·±8도·한 pointer·경계 완료·취소·up 중복 차단을 연결한다. 사진 버튼/세로 스크롤/저장 중/pending 입력을 분리한다.
-- [ ] GREEN: 양방향 앱 경계·짧은 드래그·다른 손가락·cancel을 API 26/target에서 확인하고 버튼 결과와 비교한다.
+- [ ] 구현: 10dp 축·25% 조건·±45% 이동·±8도·한 pointer·경계 완료·취소·up 중복 차단을 연결한다. 사진 버튼/세로 스크롤/저장 중/pending 입력을 분리한다. 미리보기는 움직이는 카드가 아닌 학습 화면 고정 위치에 한국어·뜻·조작 안내(Let go / Drag back / Far left)로 표시하고 접근성 트리에서 제외한다. 첫 안내·학습 하단 안내 문구(Hold to check the meaning / Not sure? Swipe right and hold…)를 HTML과 맞춘다.
+- [ ] GREEN: 양방향 앱 경계·짧은 드래그·다른 손가락·cancel을 API 26/target에서 확인하고 버튼 결과와 비교한다. 실제 손가락으로 누름 유지→해제/되돌림/왼쪽 전환 세 결과의 DB 기록을 확인한다.
 - [ ] 커밋: `feat: 화면 경계에 맞춘 모바일 스와이프 구현`.
 
-**완료:** HTML처럼 화면 밖 포인터를 무한히 따라가지 않고 실제 다음 카드가 드러난다.
+**완료:** HTML처럼 화면 밖 포인터를 무한히 따라가지 않고 실제 다음 카드가 드러난다. 오른쪽 누름 유지로 저장 전에 뜻을 확인할 수 있다.
 
 ## Phase 7 (~3 man-day) — Undo와 사진 전체 보기
 
-**작업량:** Undo 0.8 + 확대/핀치 1.2 + TDD/복귀 1.0. **선행:** P6.
+**작업량:** Undo 0.8 + 확대/핀치 1.2 + TDD/복귀 1.0 + FR-26 버튼 정정 약 0.5. **선행:** P6. 정정 추가로 3 man-day를 넘으면 정정을 다음 블록으로 나누되 생략하지 않는다.
 
-**Files:** Create `A/ui/photo/{PhotoViewer,ZoomState,ZoomGestureAdapter}.kt`, `AI/learning/UndoFlowTest.kt`, `AI/photo/PhotoViewerTest.kt`, `AT/photo/ZoomStateTest.kt`; Modify `A/ui/learning/{LearningViewModel,AnswerSheet,SessionSummaryScreen}.kt`, `A/ui/navigation/LearningCoordinator.kt`.
+**Files:** Create `A/ui/photo/{PhotoViewer,ZoomState,ZoomGestureAdapter}.kt`, `A/ui/learning/KnownCheckToast.kt`, `AI/learning/{UndoFlowTest,KnownCorrectionTest}.kt`, `AI/photo/PhotoViewerTest.kt`, `AT/photo/ZoomStateTest.kt`; Modify `D/model/LearningCommand.kt`, `D/policy/LearningReducer.kt`, `DT/policy/LearningReducerTest.kt`, `A/ui/learning/{LearningViewModel,AnswerSheet,SessionSummaryScreen}.kt`, `A/ui/navigation/LearningCoordinator.kt`.
 
-**Interfaces:** `undoLast(): Unit`는 메모리 UndoToken으로 새 commit, `PhotoViewer(cardId, onClose)`는 호출 카드를 보존한다. `ZoomState.changeBy(delta: Float)`·`reset()`·`pan()`·`pinch()`는 1.0~4.0 범위다.
+**Interfaces:** `undoLast(): Unit`는 메모리 UndoToken으로 새 commit, `PhotoViewer(cardId, onClose)`는 호출 카드를 보존한다. `ZoomState.changeBy(delta: Float)`·`reset()`·`pan()`·`pinch()`는 1.0~4.0 범위다. 코어 LearningCommand에 `CorrectKnownToReview(undoToken, cardId)`를 추가한다. 직전 KNOWN의 Undo snapshot 복원과 같은 표현의 REVIEW·pendingAnswer 분류를 한 transition·한 commit으로 처리하고, 새 UndoToken은 I know it 이전 상태를 가리킨다. `LearningViewModel.correctToReview()`와 4초 KnownCheck UI 상태(마지막 사진·스와이프 KNOWN에는 없음)를 제공한다.
 
-- [ ] RED: `undoRestoresPreviousDates`, `undoFromPendingAndSummary`, `secondUndoRejected`, `pinchNeverClassifies`, `closePhotoKeepsCard`를 작성한다. UND-01~05·GST-10을 검증한다.
-- [ ] RED 실행: 이전 기록 존재/미존재 fixture와 실제 확대 UI를 실행한다.
-- [ ] 구현: 상단 Undo·팝업 Undo·결과 Undo를 동일 명령에 연결한다. 원본 전체·100~400%·50%p 버튼·Reset view·핀치·이동·닫기·이미지 조작과 분류 분리를 구현한다.
-- [ ] GREEN: DB 기록/날짜/진행 복원·token 1회·사진 전체 가독성과 복귀를 확인한다. revision은 Undo해도 증가하며 Player가 연결된 뒤 확대 stop 회귀에 포함한다.
+- [ ] RED: `undoRestoresPreviousDates`, `undoFromPendingAndSummary`, `secondUndoRejected`, `pinchNeverClassifies`, `closePhotoKeepsCard`를 작성한다. UND-01~05·GST-10을 검증한다. FR-26 정정으로 `buttonKnownShowsCheckForFourSeconds`, `didntKnowCorrectsAtomicallyToReview`, `undoAfterCorrectionRestoresBeforeKnown`, `lastCardButtonKnownSkipsCheck`, `swipeKnownShowsNoCheck`, `correctionSaveFailureKeepsKnown`를 추가한다(AC-26).
+- [ ] RED 실행: 이전 기록 존재/미존재 fixture와 실제 확대 UI를 실행한다. 정정은 receipt·revision 경쟁을 포함한 실제 Room commit으로 실행한다.
+- [ ] 구현: 상단 Undo·팝업 Undo·결과 Undo를 동일 명령에 연결한다. 원본 전체·100~400%·50%p 버튼·Reset view·핀치·이동·닫기·이미지 조작과 분류 분리를 구현한다. 확대 닫기는 학습·상세 화면 이동을 함께 일으키지 않는다(HTML 수정 사항). KnownCheck는 다음 분류·Undo·화면 이동·4초 경과로 닫히고 TalkBack에는 상태 알림으로 읽힌다.
+- [ ] GREEN: DB 기록/날짜/진행 복원·token 1회·사진 전체 가독성과 복귀를 확인한다. revision은 Undo해도 증가하며 Player가 연결된 뒤 확대 stop 회귀에 포함한다. 버튼 KNOWN→I didn’t know→정답 팝업→확인→다음, 정정 뒤 Undo를 실제 기기에서 확인하고 결과 수가 1개로 유지되는지 본다.
 - [ ] 커밋: `feat: 직전 분류 복원과 간판 사진 확대 구현`.
 
-**완료:** HTML의 사진 탭/Expand와 Undo 세 진입점이 모두 동작한다.
+**완료:** HTML의 사진 탭/Expand와 Undo 세 진입점, I know it 버튼 뒤 정정이 모두 동작한다.
 
 ## Phase 8 (~3 man-day) — 전체 보기·자유 학습·복습
 
@@ -410,12 +414,12 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Files:** Create `AI/acceptance/{FullAcceptanceTest,OfflineLanguageTest,AccessibilityTest}.kt`, `android/docs/acceptance-matrix.md`, `android/docs/user-observation.md`; Modify 재현된 결함과 대응 회귀 테스트만.
 
-**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 118개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
+**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 120개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
 
 - [ ] RED: `fullPrototypeJourneyInEnglishAndJapanese`, `questionTalkBackDoesNotLeakAnswers`, `largeTextKeepsConfirmationReachable`, `offlineInstallNeedsNoLanguageDownload` 및 이전 web golden 비교를 작성한다. LOC-16/19·UI-08/09/11/13을 검증한다.
 - [ ] RED 실행: 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
 - [ ] 구현/보정: 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다.
-- [ ] GREEN: AC-01~24·118개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
+- [ ] GREEN: AC-01~26·120개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
 - [ ] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`.
 
 **완료:** HTML 동등성뿐 아니라 SRS 추가 요구가 모두 증거를 가진다. 중요 결함/감수 미완료/인수 실패가 있으면 P19의 보정 대상으로 넘기되 완료 표시하지 않는다.
@@ -449,7 +453,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | FR-03 | 현재 사진·순번·지역·실제 뒷카드 | P5, P6 |
 | FR-04 | 왼쪽 정답·듣기·확인·마지막 결과 | P5, P11 |
 | FR-05 | 전체 원본·확대·축소·이동·Reset | P7 |
-| FR-06 | 오른쪽 KNOWN·7일·답 없이 다음 | P2, P5, P6 |
+| FR-06 | 오른쪽 KNOWN·7일·해제 시 저장·답 팝업 없이 다음 | P2, P5, P6 |
 | FR-07 | 왼쪽 REVIEW·24시간·pending | P2, P3, P5, P6 |
 | FR-08 | 터치/클릭/접근성 분류 버튼 | P5, P6, P18 |
 | FR-09 | 스와이프·경계·pointer·취소 | P6 |
@@ -469,6 +473,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | FR-23 | Android Back·재생성·종료·중단 | P13 |
 | FR-24 | 기기/English/日本語·상태 유지 | P16 |
 | FR-25 | 사용자 언어의 자연스러운 문화 해설 | P17 |
+| FR-26 | 누름 유지 뜻 미리보기·버튼 뒤 확인·원자적 정정 | P6, P7 |
 
 ### 5.2 화면·대화상자·오류·빈 상태 전체
 
@@ -533,7 +538,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | --- | --- | --- |
 | AC-01 | 최초·기본 부끄·10/7/3 | P4/P12 → P18 |
 | AC-02 | 10개·답 비공개·뒷카드 | P5 → P18 |
-| AC-03 | 오른쪽·짧은/세로/다른 pointer | P6 → P18 |
+| AC-03 | 오른쪽 해제·짧은/세로/다른 pointer | P6 → P18 |
 | AC-04 | 왼쪽·답·확인·24시간 | P2/P5 → P18 |
 | AC-05 | 마지막 왼쪽 답 우선 | P5 → P18 |
 | AC-06 | 세 위치 Undo·선호 불변 | P7/P16 → P18 |
@@ -555,8 +560,10 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | AC-22 | 두 언어 UI/20해설·감수 | P17 → P18 |
 | AC-23 | 오프라인 ja·Reset·언어 확장 | P17 → P18/P19 |
 | AC-24 | 경계/DI/TDD·경쟁·실기기 | 전 Phase → P18/P19 |
+| AC-25 | 누름 유지 미리보기·해제/되돌림/왼쪽 전환 | P6 → P18 |
+| AC-26 | 버튼 뒤 4초 확인·정정·Undo | P7 → P18 |
 
-## 6. 설계 테스트 118개의 완료 소유
+## 6. 설계 테스트 120개의 완료 소유
 
 각 케이스의 입력·기대 결과는 구현 설계서 10절을 읽는다. 아래 소유는 해당 케이스를 끝까지 완성할 Phase이며 코어 단위 검증이 먼저 시작될 수 있다. 이후 변경은 관련 케이스를 회귀 실행한다. 소유 Phase가 없는 케이스는 허용하지 않는다.
 
@@ -567,8 +574,8 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | P3 | DB-01~10, QLT-03 |
 | P4 | UND-09, UI-01 |
 | P5 | QUIZ-01~07 |
-| P6 | GST-01~09, QUIZ-10 |
-| P7 | UND-01~05, GST-10 |
+| P6 | GST-01~09, QUIZ-10, QUIZ-13 |
+| P7 | UND-01~05, GST-10, QUIZ-14 |
 | P8 | SEL-10, QUIZ-12 |
 | P9 | QUIZ-11 |
 | P10 | DB-11~12, GST-11, UND-10, UI-07 |
@@ -615,8 +622,8 @@ P3의 fixture는 ACTIVE 세션이 있는 revision 0·동일 분류 2회다. P12�
 ### 7.1 전체 완료 조건
 
 - HTML의 모든 모바일 기능·9화면·4대화상자·20카드·40음원이 실제 Android에서 동작한다.
-- FR-01~25, NFR-01~11, AC-01~24, ER-01~10, EM-01~05와 AP-01~08의 소유/증거가 빠지지 않는다.
-- 118개 설계 케이스는 실제 구현 테스트/감수/기기 인수로 연결된다. 웹의 기존 43개 통과로 Android 통과를 대신하지 않는다.
+- FR-01~26, NFR-01~11, AC-01~26, ER-01~10, EM-01~05와 AP-01~08의 소유/증거가 빠지지 않는다.
+- 120개 설계 케이스는 실제 구현 테스트/감수/기기 인수로 연결된다. 웹의 기존 43개 통과로 Android 통과를 대신하지 않는다.
 - en/ja UI·카드 해설·지역·분류·오류·접근성·서식이 준비되고 문화/원문 감수가 승인된다.
 - 설치본 오프라인 검증·Back·process 복원·음성 중단·누락/저장/읽기 오류에서 데이터 손실·중복 분류가 없다.
 - CI·아키텍처 검사·기기/locale 결과·코어 분기 커버리지 90% 보조 기준을 만족하고 중요 결함이 없다. 수치만으로 미검증을 숨기지 않는다.
