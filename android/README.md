@@ -1,6 +1,6 @@
 # Korean Sign Swipe Android
 
-Kotlin Android 앱. 현재 구현 범위는 **Phase 1: 실행·DI·첫 안내 화면의 시각 기반**, **Phase 2: 20개 카탈로그·순수 학습 규칙**, **Phase 3: Room 원자적 저장·중복 명령 보호**다. 화면에서 학습을 시작하는 기능은 Phase 4 이후에 연결하므로 학습 시작 버튼은 아직 비활성 상태다.
+Kotlin Android 앱. 현재 구현 범위는 **Phase 1: 실행·DI·첫 안내 화면의 시각 기반**, **Phase 2: 20개 카탈로그·순수 학습 규칙**, **Phase 3: Room 원자적 저장·중복 명령 보호**, **Phase 4: 첫 안내·홈·세션 진입(Warm 디자인)**이다. 카테고리를 시작하면 저장된 세션의 첫 사진까지 열리며, 분류·정답 확인은 Phase 5에서 연결한다.
 
 ## 실행
 
@@ -30,4 +30,4 @@ node --test android/tools/learning-golden.test.cjs
 - API 32/33/37 시험 장치는 Gradle `pixelApi32/33/37`로 등록되어 있다. 예: `.\gradlew.bat :app:pixelApi33DebugAndroidTest`. 이는 실행 완료를 뜻하지 않는다.
 - API 26은 build-managed device의 API 27 이상 제약 때문에 `scripts/create-api26-device.ps1`로 별도 등록한다. `SignSwipe_API26`을 실행한 뒤 connected test를 사용한다.
 
-버전·TDD·기기별 실제 검증 결과와 미구현 범위는 [Phase 1 보고서](docs/phase-reports/phase-01.md), [Phase 2 보고서](docs/phase-reports/phase-02.md), [Phase 3 보고서](docs/phase-reports/phase-03.md)에 기록한다.
+버전·TDD·기기별 실제 검증 결과와 미구현 범위는 [Phase 1 보고서](docs/phase-reports/phase-01.md), [Phase 2 보고서](docs/phase-reports/phase-02.md), [Phase 3 보고서](docs/phase-reports/phase-03.md), [Phase 4 보고서](docs/phase-reports/phase-04.md)에 기록한다.

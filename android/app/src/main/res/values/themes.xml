@@ -1,8 +1,9 @@
 <resources>
+    <!-- Window colors before Compose draws; the Warm palette tokens live in ui/theme/Theme.kt. -->
     <style name="Theme.SignSwipe" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">#faf8f2</item>
-        <item name="android:colorAccent">#244f40</item>
+        <item name="android:windowBackground">#fbf7f0</item>
+        <item name="android:colorAccent">#1f6b55</item>
     </style>
 </resources>

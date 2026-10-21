@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.koreansignswipe.domain.port.EpochClock
+import com.koreansignswipe.flow.waitForText
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -24,24 +25,29 @@ class LaunchTest {
     @Inject lateinit var clock: EpochClock
     @Before fun inject() = hilt.inject()
 
+    /** Design baseline: the Warm palette of the prototype (bg #fbf7f0), replacing Phase 1's paper #faf8f2. */
     @Test fun launchShowsPrototypeThemeAndFirstScene() {
-        compose.onNodeWithText("A street.\nA sign.\nA little Korean.").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Korean storefront sign in an Ikseon-dong alley").assertIsDisplayed()
-        val paper = compose.onNodeWithTag("intro-paper").captureToImage().toPixelMap()[2, 2]
-        assertEquals(250, (paper.red * 255).toInt())
-        assertEquals(248, (paper.green * 255).toInt())
-        assertEquals(242, (paper.blue * 255).toInt())
-        val photo = compose.onNodeWithTag("first-scene").captureToImage().toPixelMap()
-        val colors = mutableSetOf<Int>()
-        for (x in 0 until photo.width step 12) for (y in 0 until photo.height step 12) {
-            colors += photo[x, y].hashCode()
-        }
-        assertTrue("The first scene must render a photograph, not a flat placeholder", colors.size > 32)
+        compose.waitForText("Read the sign.\nSwipe your answer.")
+        compose.onNodeWithText("Read the sign.\nSwipe your answer.").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Example street scene with a Korean sign").assertIsDisplayed()
+        val background = compose.onNodeWithTag("screen-background").captureToImage().toPixelMap()[2, 2]
+        assertEquals(251, (background.red * 255).toInt())
+        assertEquals(247, (background.green * 255).toInt())
+        assertEquals(240, (background.blue * 255).toInt())
+        compose.waitUntil(5_000) { photoColors() > 32 }
+        assertTrue("The first scene must render a photograph, not a flat placeholder", photoColors() > 32)
     }
 
     @Test fun productionGraphProvidesEpochClock() {
         val before = System.currentTimeMillis()
         val now = clock.nowMs()
         assertTrue(now in before..System.currentTimeMillis())
+    }
+
+    private fun photoColors(): Int {
+        val photo = compose.onNodeWithTag("scene-g01").captureToImage().toPixelMap()
+        val colors = mutableSetOf<Int>()
+        for (x in 0 until photo.width step 12) for (y in 0 until photo.height step 12) colors += photo[x, y].hashCode()
+        return colors.size
     }
 }

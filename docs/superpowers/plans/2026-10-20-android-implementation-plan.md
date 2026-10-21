@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-21 기준 Phase 1 구현·검증·사후 리뷰, Phase 2·3 구현·검증 완료. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 4 이후는 미착수다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-21 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~4 구현·검증 완료. Phase 4부터 화면은 Warm 디자인을 적용한 HTML(`98b5114`)을 기준으로 한다. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 5 이후는 미착수다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -188,11 +188,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** Consumes ResumePolicy, PreferencesStore, ExecuteLearningCommand. Produces `HomeViewModel.start(categoryId)`, `continueSession()`, `confirmReplace()`; `AppCoordinator`는 저장된 세션으로 SC-04를 연다.
 
-- [ ] RED: `firstLaunchRequiresOnboardingSave`, `homeShowsCountsTenSevenThree`, `replaceCancelPreservesSession`, `continueKeepsFixedOrder`를 작성한다. UI-01·UND-09와 시작 저장 실패를 기대한다.
-- [ ] RED 실행: ViewModel·StartSessionTest를 필터 실행한다.
-- [ ] 구현: SC-01/02의 HTML 카피·사진·방향·카테고리·가능 수·Review 수·Continue·하단 탭·Settings 진입을 연결한다. DG-02의 계속/교체/취소를 실제 저장과 연결한다. 초기 읽기 오류는 학습을 막고 복구를 요청한다.
-- [ ] GREEN: 안내→홈→카테고리→저장된 첫 사진, 홈→Continue, 교체 세 가지 결과를 실제 APK에서 확인한다. 아직 P5 기능은 완료로 표시하지 않는다.
-- [ ] 커밋: `feat: 첫 안내와 홈 및 학습 세션 진입 구현`.
+- [x] RED: `firstLaunchRequiresOnboardingSave`, `homeShowsCountsTenSevenThree`, `replaceCancelPreservesSession`, `continueKeepsFixedOrder`를 작성한다. UI-01·UND-09와 시작 저장 실패를 기대한다.
+- [x] RED 실행: ViewModel·StartSessionTest를 필터 실행한다.
+- [x] 구현: SC-01/02의 HTML 카피·사진·방향·카테고리·가능 수·Review 수·Continue·하단 탭·Settings 진입을 연결한다. DG-02의 계속/교체/취소를 실제 저장과 연결한다. 초기 읽기 오류는 학습을 막고 복구를 요청한다.
+- [x] GREEN: 안내→홈→카테고리→저장된 첫 사진, 홈→Continue, 교체 세 가지 결과를 실제 APK에서 확인한다. 아직 P5 기능은 완료로 표시하지 않는다.
+- [x] 커밋: `feat: 첫 안내와 홈 및 학습 세션 진입 구현`. 실제 RED/GREEN·기기 화면·디자인 기준 변경은 [Phase 4 보고서](../../../android/docs/phase-reports/phase-04.md)에 기록한다. 홈 문구는 새 HTML("0 of 10 learned · 10 ready")을 따르고, Review·Browse·My signs는 소유 Phase까지 비활성이다.
 
 **완료:** 안내 완료·ready 수·고정 세션 순서가 DB에 기반한다. Browse·복습·기록 경로는 후속 Phase 소유로 명시한다.
 

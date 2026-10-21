@@ -14,6 +14,7 @@ import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.IdGenerator
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.PreferencesStore
+import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.Module
 import dagger.Provides
@@ -31,14 +32,19 @@ object ClockModule {
     fun provideEpochClock(): EpochClock = SystemClockAdapter()
 }
 
-/** One database and one command path per process; the core is assembled by plain constructors. */
+/** The device database file; tests replace only this module to start from an empty file. */
 @Module
 @InstallIn(SingletonComponent::class)
-object LearningModule {
+object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): SignSwipeDatabase = SignSwipeDatabase.open(context)
+}
 
+/** One command path and one navigation state per process; the core is assembled by plain constructors. */
+@Module
+@InstallIn(SingletonComponent::class)
+object LearningModule {
     @Provides
     @Singleton
     fun provideLearningStore(database: SignSwipeDatabase): LearningStore = RoomLearningStore(database)
@@ -64,4 +70,8 @@ object LearningModule {
     @Provides
     @Singleton
     fun provideLearningCoordinator(execute: ExecuteLearningCommand) = LearningCoordinator(execute)
+
+    @Provides
+    @Singleton
+    fun provideAppCoordinator(learning: LearningStore, preferences: PreferencesStore) = AppCoordinator(learning, preferences)
 }

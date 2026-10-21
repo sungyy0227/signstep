@@ -1,0 +1,224 @@
+package com.koreansignswipe.ui.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.domain.model.AssetId
+import com.koreansignswipe.domain.model.Card
+import com.koreansignswipe.domain.model.CatalogResult
+import com.koreansignswipe.domain.model.Category
+import com.koreansignswipe.domain.model.CategoryId
+import com.koreansignswipe.domain.model.CommandResult
+import com.koreansignswipe.domain.model.LabelsResult
+import com.koreansignswipe.domain.model.LearnerLocale
+import com.koreansignswipe.domain.model.LearningState
+import com.koreansignswipe.domain.model.LearningStatus
+import com.koreansignswipe.domain.model.LocalizedLabels
+import com.koreansignswipe.domain.model.ReadLearningResult
+import com.koreansignswipe.domain.model.RejectionReason
+import com.koreansignswipe.domain.model.SessionId
+import com.koreansignswipe.domain.model.SessionLifecycle
+import com.koreansignswipe.domain.model.SessionRequest
+import com.koreansignswipe.domain.port.CatalogPort
+import com.koreansignswipe.domain.port.EpochClock
+import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.ui.navigation.AppCoordinator
+import com.koreansignswipe.ui.navigation.LearningCoordinator
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.Locale
+import javax.inject.Inject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class CategoryTile(
+    val id: CategoryId,
+    val name: String,
+    val photo: AssetId,
+    val total: Int,
+    val learned: Int,
+    val ready: Int,
+)
+
+/** [categoryName] is null for a review session. */
+data class ActiveSession(val sessionId: SessionId, val categoryName: String?, val done: Int, val total: Int)
+
+data class HomeUiState(
+    val loading: Boolean = true,
+    val readFailure: Boolean = false,
+    val learned: Int = 0,
+    val toReview: Int = 0,
+    val fresh: Int = 0,
+    val categories: List<CategoryTile> = emptyList(),
+    val active: ActiveSession? = null,
+    val replacePrompt: Boolean = false,
+    val emptyCategory: CategoryId? = null,
+    val busy: Boolean = false,
+    val startFailed: Boolean = false,
+)
+
+/**
+ * SC-02 and DG-02. Counts come from the saved records only. A start is saved first and the
+ * learning screen opens only after that commit; an active session is never replaced without the
+ * learner's explicit "Start new session".
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val store: LearningStore,
+    private val catalog: CatalogPort,
+    private val clock: EpochClock,
+    private val learning: LearningCoordinator,
+    private val app: AppCoordinator,
+) : ViewModel() {
+    private data class Local(
+        val prompt: SessionRequest? = null,
+        val lastRequest: SessionRequest? = null,
+        val emptyCategory: CategoryId? = null,
+        val busy: Boolean = false,
+        val startFailed: Boolean = false,
+    )
+
+    private class Content(val categories: List<Category>, val cards: List<Card>, val labels: LocalizedLabels?)
+
+    private val local = MutableStateFlow(Local())
+    private val reads = MutableStateFlow(0)
+    private val content = flow {
+        val cards = catalog.readCards() as? CatalogResult.Loaded
+        val labels = catalog.readLabels(LearnerLocale(Locale.getDefault().toLanguageTag())) as? LabelsResult.Found
+        emit(cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) })
+    }
+
+    val uiState: StateFlow<HomeUiState> = combine(reads.flatMapLatest { store.observe() }, content, local, ::build)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())
+
+    fun start(categoryId: CategoryId) {
+        val state = uiState.value
+        if (state.readFailure || state.busy || state.loading) return
+        val request = SessionRequest.NewInCategory(categoryId)
+        if (state.active != null) local.update { it.copy(prompt = request, emptyCategory = null) }
+        else run(request, replaceActive = false)
+    }
+
+    fun continueSession() {
+        val active = uiState.value.active ?: return
+        local.update { it.copy(prompt = null) }
+        app.openLearning(active.sessionId)
+    }
+
+    fun confirmReplace() {
+        val request = local.value.prompt ?: return
+        run(request, replaceActive = true)
+    }
+
+    fun cancelReplace() = local.update { it.copy(prompt = null) }
+
+    /**
+     * Re-sends the failed envelope unchanged. Without one (e.g. after a conflict) the request runs
+     * again as a plain start, so an active session still goes through the DG-02 choice.
+     */
+    fun retryStart() {
+        if (local.value.busy) return
+        local.update { it.copy(busy = true, startFailed = false) }
+        viewModelScope.launch {
+            val request = local.value.lastRequest
+            val result = learning.retryFailed()
+            when {
+                result != null -> handle(result, request)
+                request != null -> {
+                    local.update { it.copy(busy = false) }
+                    run(request, replaceActive = false)
+                }
+                else -> local.update { it.copy(busy = false) }
+            }
+        }
+    }
+
+    fun dismissStartError() {
+        learning.cancelFailure()
+        local.update { it.copy(startFailed = false) }
+    }
+
+    fun retryRead() {
+        viewModelScope.launch {
+            app.resolve()
+            reads.update { it + 1 }
+        }
+    }
+
+    fun openSettings() = app.openSettings()
+
+    private fun run(request: SessionRequest, replaceActive: Boolean) {
+        if (local.value.busy) return
+        local.update { it.copy(busy = true, startFailed = false, emptyCategory = null, lastRequest = request) }
+        viewModelScope.launch { handle(learning.startSession(request, replaceActive), request) }
+    }
+
+    private fun handle(result: CommandResult, request: SessionRequest?) {
+        val session = when (result) {
+            is CommandResult.Applied -> result.current.state.session
+            is CommandResult.AlreadyApplied -> result.current.state.session
+            else -> null
+        }
+        val category = (request as? SessionRequest.NewInCategory)?.categoryId
+        when {
+            session != null -> {
+                local.value = Local()
+                app.openLearning(session.id)
+            }
+            result is CommandResult.Rejected && result.reason == RejectionReason.NO_AVAILABLE_CARDS ->
+                local.update { it.copy(busy = false, prompt = null, emptyCategory = category) }
+            result is CommandResult.Rejected && result.reason == RejectionReason.ACTIVE_SESSION_EXISTS ->
+                local.update { it.copy(busy = false, prompt = request) }
+            else -> local.update { it.copy(busy = false, prompt = null, startFailed = true) }
+        }
+    }
+
+    private fun build(read: ReadLearningResult, content: Content?, local: Local): HomeUiState {
+        if (content == null) return HomeUiState(loading = true)
+        val name = { id: CategoryId -> content.labels?.categories?.get(id)?.name ?: id.value }
+        val state = (read as? ReadLearningResult.Loaded)?.learning?.state
+        val records = state?.records.orEmpty()
+        val now = clock.nowMs()
+        val status = { card: Card -> records[card.id]?.status }
+        val tiles = content.categories.map { category ->
+            val cards = content.cards.filter { it.categoryId == category.id }
+            CategoryTile(
+                id = category.id, name = name(category.id), photo = category.photoAssetId, total = cards.size,
+                learned = cards.count { status(it) == LearningStatus.KNOWN },
+                ready = cards.count { records[it.id]?.isDueAt(now) ?: true },
+            )
+        }
+        val known = content.cards.count { status(it) == LearningStatus.KNOWN }
+        val review = content.cards.count { status(it) == LearningStatus.REVIEW }
+        return HomeUiState(
+            loading = false,
+            readFailure = state == null,
+            learned = known,
+            toReview = review,
+            fresh = content.cards.size - known - review,
+            categories = tiles,
+            active = state?.let { active(it, name) },
+            replacePrompt = local.prompt != null,
+            emptyCategory = local.emptyCategory,
+            busy = local.busy,
+            startFailed = local.startFailed,
+        )
+    }
+
+    private fun active(state: LearningState, name: (CategoryId) -> String): ActiveSession? {
+        val session = state.session?.takeIf { it.lifecycle == SessionLifecycle.ACTIVE } ?: return null
+        val category = when (val origin = session.origin) {
+            is SessionRequest.NewInCategory -> origin.categoryId
+            is SessionRequest.Browse -> origin.categoryId
+            is SessionRequest.Review -> null
+        }
+        return ActiveSession(session.id, category?.let(name), session.cursor, session.cardIds.size)
+    }
+}

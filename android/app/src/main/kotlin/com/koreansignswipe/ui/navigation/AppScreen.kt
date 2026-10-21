@@ -1,0 +1,44 @@
+package com.koreansignswipe.ui.navigation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.koreansignswipe.ui.home.HomeScreen
+import com.koreansignswipe.ui.learning.LearningScreen
+import com.koreansignswipe.ui.onboarding.OnboardingScreen
+import com.koreansignswipe.ui.settings.SettingsScreen
+import com.koreansignswipe.ui.theme.SignSwipeSizes
+import com.koreansignswipe.ui.theme.SignSwipeTheme
+
+/** Root screen: reads the saved state once per process, then shows the current route. */
+@Composable
+fun AppScreen(app: AppCoordinator) {
+    val route by app.route.collectAsStateWithLifecycle()
+    LaunchedEffect(app) { if (app.route.value == Route.Loading) app.resolve() }
+    Box(
+        Modifier.fillMaxSize().background(SignSwipeTheme.colors.bg).testTag("screen-background")
+            .windowInsetsPadding(WindowInsets.safeDrawing),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Box(Modifier.widthIn(max = SignSwipeSizes.maxContentWidth).fillMaxSize()) {
+            when (val current = route) {
+                Route.Loading -> Unit
+                is Route.Onboarding -> OnboardingScreen(current.replay)
+                Route.Home -> HomeScreen()
+                is Route.Learning -> LearningScreen()
+                Route.Settings -> SettingsScreen(onBack = app::goHome, onHowSwipingWorks = app::replayOnboarding)
+            }
+        }
+    }
+}

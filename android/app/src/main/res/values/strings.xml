@@ -1,14 +1,72 @@
 <resources>
     <string name="app_name">Korean Sign Swipe</string>
-    <string name="brand_mark" translatable="false">간</string>
-    <string name="intro_kicker">YOUR EVERYDAY KOREAN</string>
-    <string name="practice_scene">PRACTICE SCENE</string>
-    <string name="intro_title">A street.\nA sign.\nA little Korean.</string>
-    <string name="intro_subtitle">Look at a Korean storefront.\nTry to remember what the sign means.</string>
-    <string name="first_scene_description">Korean storefront sign in an Ikseon-dong alley</string>
-    <string name="swipe_left_hint">← Don’t know? Reveal it.</string>
-    <string name="swipe_right_hint">I know it →</string>
-    <string name="intro_hint">Swipe left to learn the meaning, then keep exploring.</string>
-    <string name="intro_start">Let’s explore</string>
-    <string name="intro_footer">One sign at a time.</string>
+
+    <!-- SC-01 first run / How swiping works -->
+    <string name="intro_brand">Korean Sign Swipe</string>
+    <string name="intro_title">Read the sign.\nSwipe your answer.</string>
+    <string name="intro_subtitle">20 AI-created Korean street scenes</string>
+    <string name="intro_example">Example</string>
+    <string name="intro_photo_description">Example street scene with a Korean sign</string>
+    <string name="guide_review_title">Don’t know</string>
+    <string name="guide_review_body">Swipe left to see the meaning</string>
+    <string name="guide_known_title">I know it</string>
+    <string name="guide_known_body">Swipe right for the next sign</string>
+    <string name="intro_start">Start</string>
+    <string name="intro_done">Done</string>
+    <string name="error_onboarding_save">Couldn’t save your preference.</string>
+
+    <!-- SC-02 home -->
+    <string name="home_title">Korean Sign Swipe</string>
+    <string name="settings_description">Settings</string>
+    <string name="home_progress">%1$d learned · %2$d to review · %3$d new</string>
+    <string name="home_progress_description">%1$d known, %2$d to review, %3$d new</string>
+    <string name="read_error">We couldn’t open your progress.</string>
+    <string name="try_again">Try again</string>
+    <string name="continue_title">Continue your session</string>
+    <string name="continue_detail">%1$s · %2$d of %3$d completed</string>
+    <string name="continue_action">Continue</string>
+    <string name="pick_place">Pick a place to explore</string>
+    <string name="categories_description">Categories, up to 10 signs per session</string>
+    <string name="carousel_position">%1$d of %2$d</string>
+    <string name="category_meter">%1$d of %2$d learned · %3$d ready</string>
+    <string name="category_meter_unavailable">— of %1$d learned · — ready</string>
+    <string name="show_category">Show %1$s</string>
+    <string name="empty_category">No signs are ready in %1$s. You can still browse all signs.</string>
+    <string name="browse_this_category">Browse this category</string>
+    <string name="review_label">Review</string>
+    <plurals name="review_description">
+        <item quantity="one">Review %1$d sign</item>
+        <item quantity="other">Review %1$d signs</item>
+    </plurals>
+    <string name="unavailable_count">—</string>
+    <string name="start_label">Start</string>
+    <string name="start_description">Start %1$s</string>
+    <string name="browse_all">Browse all signs</string>
+    <string name="tab_learn">Learn</string>
+    <string name="tab_records">My signs</string>
+    <string name="tabs_description">Main navigation</string>
+
+    <!-- DG-02 active session -->
+    <string name="replace_title">You have a session in progress.</string>
+    <string name="replace_body">Continue it, or start a new session? Your saved choices will be kept.</string>
+    <string name="replace_continue">Continue session</string>
+    <string name="replace_new">Start new session</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="error_start">Couldn’t start a new session.</string>
+
+    <!-- SC-04 entry (the deck and choices arrive in Phase 5) -->
+    <string name="learning_review_title">Review</string>
+    <string name="close_learning">Close learning</string>
+    <string name="sign_count">%1$d / %2$d</string>
+    <string name="sign_count_description">Sign %1$d of %2$d</string>
+    <string name="session_progress_description">Session completion</string>
+    <string name="question">What does this sign mean?</string>
+    <string name="sign_photo_description">Korean storefront sign</string>
+    <string name="scene_fallback_location">Korean street scene</string>
+
+    <!-- SC-08 entry (voice, language and reset arrive in Phases 10, 12 and 16) -->
+    <string name="settings_title">Settings</string>
+    <string name="go_back">Go back</string>
+    <string name="how_swiping_works">How swiping works</string>
 </resources>
