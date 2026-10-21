@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-21 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~4 구현·검증 완료. Phase 4부터 화면은 Warm 디자인을 적용한 HTML(`98b5114`)을 기준으로 한다. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 5 이후는 미착수다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-21 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~5 구현·검증 완료. Phase 4부터 화면은 Warm 디자인을 적용한 HTML(`98b5114`)을 기준으로 한다. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 6 이후는 미착수다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -204,11 +204,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** Consumes 저장 상태·현재 카드·다음 2개 ID. Produces `classify(status)`, `acknowledgeAnswer()`, LearningUiState Question/AnswerPending/Summary/Empty/ReadFailure. 팝업은 별도 커서가 아니라 pendingAnswer로 현재 사진을 결정한다.
 
-- [ ] RED: `leftRevealsOnlyAfterSave`, `rightNeverRevealsMeaning`, `lastLeftWaitsBeforeSummary`, `deckUsesNextRealCards`를 작성한다. QUIZ-01~07을 UI까지 검증한다. 진행 수 0→1, preview 수 2→1→0을 assert한다.
-- [ ] RED 실행: 유스케이스·ViewModel·RecallFlowTest를 순서대로 실행한다.
-- [ ] 구현: SC-04/05와 DG-01 전체 문구·순번·지역·진행·방향·양쪽 버튼·저장 잠금·다음/결과 확인·세션 합계를 구현한다. 음성 자리는 P11에서 실제 연결하며 선택 음원을 자동 재생하지 않는다.
-- [ ] GREEN: 버튼만으로 10개 세션 완료·마지막 왼쪽 답 확인·저장 실패 답 비공개를 확인한다. 접근성 텍스트에도 답을 미리 넣지 않는다.
-- [ ] 커밋: `feat: 사진 덱과 정답 확인 및 세션 결과 구현`.
+- [x] RED: `leftRevealsOnlyAfterSave`, `rightNeverRevealsMeaning`, `lastLeftWaitsBeforeSummary`, `deckUsesNextRealCards`를 작성한다. QUIZ-01~07을 UI까지 검증한다. 진행 수 0→1, preview 수 2→1→0을 assert한다.
+- [x] RED 실행: 유스케이스·ViewModel·RecallFlowTest를 순서대로 실행한다.
+- [x] 구현: SC-04/05와 DG-01 전체 문구·순번·지역·진행·방향·양쪽 버튼·저장 잠금·다음/결과 확인·세션 합계를 구현한다. 음성 자리는 P11에서 실제 연결하며 선택 음원을 자동 재생하지 않는다.
+- [x] GREEN: 버튼만으로 10개 세션 완료·마지막 왼쪽 답 확인·저장 실패 답 비공개를 확인한다. 접근성 텍스트에도 답을 미리 넣지 않는다.
+- [x] 커밋: `feat: 사진 덱과 정답 확인 및 세션 결과 구현`. 실제 RED/GREEN·기기 화면은 [Phase 5 보고서](../../../android/docs/phase-reports/phase-05.md)에 기록한다. Undo(P7)·세션 복습(P8) 버튼은 소유 Phase까지 비활성이다.
 
 **완료:** 핵심 학습이 실제로 저장되며 가짜 화면 순차 재생이 아니다. Undo·복습 버튼의 후속 연결은 P7/P8에서 완료한다.
 

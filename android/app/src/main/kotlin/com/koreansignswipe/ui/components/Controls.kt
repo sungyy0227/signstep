@@ -200,7 +200,13 @@ fun InfoNotice(message: String, modifier: Modifier = Modifier, action: @Composab
  * `scenes` entries of catalog/cards.json, which the data adapter validates.
  */
 @Composable
-fun SceneImage(asset: AssetId, description: String?, modifier: Modifier = Modifier, contentScale: ContentScale = ContentScale.Crop) {
+fun SceneImage(
+    asset: AssetId,
+    description: String?,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Crop,
+    alignment: Alignment = Alignment.Center,
+) {
     val assets = LocalContext.current.assets
     val bitmap by produceState<ImageBitmap?>(null, asset) {
         value = withContext(Dispatchers.IO) {
@@ -212,6 +218,6 @@ fun SceneImage(asset: AssetId, description: String?, modifier: Modifier = Modifi
         }
     }
     Box(modifier.background(SignSwipeTheme.colors.back).testTag("scene-${asset.value}")) {
-        bitmap?.let { Image(it, description, contentScale = contentScale, modifier = Modifier.matchParentSize()) }
+        bitmap?.let { Image(it, description, contentScale = contentScale, alignment = alignment, modifier = Modifier.matchParentSize()) }
     }
 }

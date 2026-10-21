@@ -76,6 +76,12 @@ object SignSwipeSizes {
     val examplePhotoMax = 420.dp
     val barHeight = 6.dp
     val roundGap = 72.dp
+    val deckMinHeight = 160.dp
+    val ring = 88.dp
+    /** Answer sheet photo: `clamp(120px, 24svh, 210px)`. */
+    val answerPhotoMin = 120.dp
+    val answerPhotoMax = 210.dp
+    const val ANSWER_PHOTO_SCREEN_SHARE = 0.24f
 }
 
 private val Sans = FontFamily.SansSerif
@@ -91,6 +97,9 @@ private val Type = Typography(
     bodySmall = TextStyle(fontFamily = Sans, fontSize = 12.sp, lineHeight = 18.sp),
     labelLarge = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 20.sp),
     labelMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp),
+    displayMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 38.sp, lineHeight = 42.sp),
+    displaySmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 34.sp),
+    headlineSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.6).sp),
     labelSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 14.sp),
 )
 

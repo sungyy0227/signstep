@@ -15,6 +15,9 @@ object SignIcons {
     val play = icon("play", "M8 5v14l11-7z")
     val arrow = icon("arrow", "M5 12h14m-5-5 5 5-5 5")
     val close = icon("close", "m6 6 12 12M18 6 6 18")
+    val repeat = icon("repeat", "M4 10a8 8 0 1 1 1 8M4 4v6h6")
+    val home = icon("home", "m3 10 9-7 9 7v10h-6v-7H9v7H3z")
+    val speaker = icon("speaker", "M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14")
     val settings = icon("settings", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2")
 
     private fun icon(name: String, path: String): ImageVector = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).addPath(

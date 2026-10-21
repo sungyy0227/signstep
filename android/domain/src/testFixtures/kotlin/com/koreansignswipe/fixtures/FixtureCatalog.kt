@@ -6,20 +6,30 @@ import com.koreansignswipe.domain.model.Catalog
 import com.koreansignswipe.domain.model.CatalogFailure
 import com.koreansignswipe.domain.model.CatalogResult
 import com.koreansignswipe.domain.model.CategoryLabel
+import com.koreansignswipe.domain.model.EditorialStatus
 import com.koreansignswipe.domain.model.ExplanationResult
 import com.koreansignswipe.domain.model.LabelsResult
 import com.koreansignswipe.domain.model.LearnerLocale
+import com.koreansignswipe.domain.model.LocalizedExplanation
 import com.koreansignswipe.domain.model.LocalizedLabels
+import com.koreansignswipe.domain.model.ReviewMetadata
 import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.domain.port.CatalogPort
 
-/** The 20 fixture cards with English labels, no explanations or audio; [failure] makes the catalog unreadable. */
+/** The 20 fixture cards with English labels and synthetic explanations, no audio; [failure] makes the catalog unreadable. */
 class FixtureCatalog(var failure: CatalogFailure? = null) : CatalogPort {
     override suspend fun readCards(): CatalogResult =
         failure?.let { CatalogResult.Unavailable(it) } ?: CatalogResult.Loaded(Catalog(FixtureCards.categories, FixtureCards.all))
 
-    override suspend fun readExplanation(cardId: CardId, locale: LearnerLocale): ExplanationResult =
-        ExplanationResult.Unavailable(locale, CatalogFailure.MISSING)
+    /** Synthetic English explanation "Meaning of <Korean>" / "Context of <Korean>"; [missingExplanations] are unreadable. */
+    override suspend fun readExplanation(cardId: CardId, locale: LearnerLocale): ExplanationResult {
+        val card = FixtureCards.all.firstOrNull { it.id == cardId }
+        if (card == null || cardId in missingExplanations) return ExplanationResult.Unavailable(locale, CatalogFailure.MISSING)
+        return ExplanationResult.Found(locale, LocalizedExplanation(cardId, LearnerLocale("en"), "Meaning of ${card.koreanText}",
+            "Context of ${card.koreanText}", 1, 1, ReviewMetadata(EditorialStatus.DRAFT)), isFallback = locale.language != "en")
+    }
+
+    var missingExplanations: Set<CardId> = emptySet()
 
     /** English category names of the prototype; location labels are their ids. */
     override suspend fun readLabels(locale: LearnerLocale): LabelsResult = LabelsResult.Found(locale, LocalizedLabels(
