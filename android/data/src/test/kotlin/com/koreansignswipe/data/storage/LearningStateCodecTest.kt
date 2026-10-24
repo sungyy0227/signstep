@@ -16,6 +16,8 @@ import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
+import com.koreansignswipe.domain.model.StudyHistoryEntry
+import com.koreansignswipe.domain.model.StudyMethod
 import com.koreansignswipe.domain.model.UndoToken
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -28,19 +30,24 @@ class LearningStateCodecTest {
     private val g02 = CardId("g02")
     private val g03 = CardId("g03")
     private val records = listOf(
-        LearningRecord(g02, KNOWN, 5L, 604_800_005L),
-        LearningRecord(g01, REVIEW, 1_000L, 86_401_000L),
+        LearningRecord(g02, 4, 1_209_600_005L, 5L, 3, 1, true),
+        LearningRecord(g01, 1, 86_401_000L, 1_000L, 0, 1, true),
+    )
+    private val history = listOf(
+        StudyHistoryEntry(g01, StudyMethod.SWIPE, false, 1_000L, 0, 1, null, 86_401_000L),
+        StudyHistoryEntry(g02, StudyMethod.QUIZ, true, 5L, 3, 4, 4L, 1_209_600_005L),
     )
     private fun session(origin: SessionRequest) = Session(
         id = SessionId("s1"), origin = origin, cardIds = listOf(g01, g02), cursor = 1, initialCount = 3,
         exclusions = listOf(Exclusion(g03, ExclusionReason.IMAGE_UNAVAILABLE)), results = mapOf(g01 to REVIEW),
         lifecycle = SessionLifecycle.ACTIVE, startedAtMs = 900L,
     )
-    private val state = LearningState(records.associateBy { it.cardId }, session(SessionRequest.NewInCategory(CategoryId("food"))), g01)
+    private val state = LearningState(records.associateBy { it.cardId }, session(SessionRequest.NewInCategory(CategoryId("food"))), g01, history)
 
-    private fun decoded(payload: String) =
-        (LearningStateCodec.decode(payload, LearningStateCodec.PAYLOAD_SCHEMA_VERSION) as? DecodeResult.Decoded)?.state
-            ?: error("must decode: ${LearningStateCodec.decode(payload, LearningStateCodec.PAYLOAD_SCHEMA_VERSION)}")
+    /** The payload never holds history; the store passes the study_history rows alongside it. */
+    private fun decoded(payload: String, rows: List<StudyHistoryEntry> = history) =
+        (LearningStateCodec.decode(payload, LearningStateCodec.PAYLOAD_SCHEMA_VERSION, rows) as? DecodeResult.Decoded)?.state
+            ?: error("must decode: ${LearningStateCodec.decode(payload, LearningStateCodec.PAYLOAD_SCHEMA_VERSION, rows)}")
 
     @Test fun roundTripKeepsEveryFieldForEveryOrigin() {
         listOf(
@@ -52,7 +59,9 @@ class LearningStateCodecTest {
             val original = state.copy(session = session(origin))
             assertEquals(origin.toString(), original, decoded(LearningStateCodec.encode(original)))
         }
-        assertEquals(LearningState.EMPTY, decoded(LearningStateCodec.encode(LearningState.EMPTY)))
+        assertEquals(LearningState.EMPTY, decoded(LearningStateCodec.encode(LearningState.EMPTY), emptyList()))
+        assertTrue("history stays out of the payload", !JSONObject(LearningStateCodec.encode(state)).has("history"))
+        assertEquals(2, LearningStateCodec.PAYLOAD_SCHEMA_VERSION)
         val completed = state.copy(session = session(SessionRequest.Browse(CategoryId("food"), 0))
             .copy(cardIds = listOf(g01), cursor = 1, initialCount = 2, lifecycle = SessionLifecycle.COMPLETED))
         assertEquals(completed, decoded(LearningStateCodec.encode(completed)))
@@ -79,6 +88,8 @@ class LearningStateCodecTest {
             change.copy(command = command.copy(status = KNOWN)),
             change.copy(command = command.copy(cardId = g02)),
             change.copy(nextState = state.copy(pendingAnswer = null)),
+            change.copy(nextState = state.copy(history = history.take(1))),
+            change.copy(nextState = state.copy(records = state.records + (g01 to records[1].copy(everMissed = false)))),
             change.copy(command = LearningCommand.Undo(UndoToken(LearningState.EMPTY, SessionId("s1"), g01, "cmd-0"))),
             change.copy(command = LearningCommand.Undo(UndoToken(state, SessionId("s1"), g01, "cmd-0"))),
             change.copy(command = LearningCommand.StartSession(SessionRequest.Review(ReviewScope.All), listOf(g01))),
@@ -96,10 +107,18 @@ class LearningStateCodecTest {
         val valid = LearningStateCodec.encode(state)
         assertEquals(DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode("{\"records\":", version))
         assertEquals(DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode("{}", version))
-        assertEquals(DecodeResult.Failed(StoreFailure.UNSUPPORTED_SCHEMA), LearningStateCodec.decode(valid, version + 1))
-        val wrongStatus = JSONObject(valid).apply { getJSONObject("records").getJSONObject("g01").put("status", "MAYBE") }
-        assertEquals(DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode(wrongStatus.toString(), version))
-        val contradictory = JSONObject(valid).apply { put("pendingAnswer", "g02") }
-        assertEquals(DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode(contradictory.toString(), version))
+        assertEquals(DecodeResult.Failed(StoreFailure.UNSUPPORTED_SCHEMA), LearningStateCodec.decode(valid, version + 1, history))
+        listOf<JSONObject.() -> Unit>(
+            { getJSONObject("records").getJSONObject("g01").put("level", 6) },
+            { getJSONObject("records").getJSONObject("g01").put("level", "one") },
+            { getJSONObject("records").getJSONObject("g01").put("wrongCount", -1) },
+            { getJSONObject("records").getJSONObject("g01").remove("everMissed") },
+            { put("pendingAnswer", "g02") },
+        ).forEach { damage ->
+            val broken = JSONObject(valid).apply(damage).toString()
+            assertEquals(broken, DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode(broken, version, history))
+        }
+        val badRow = history + history[0].copy(toLevel = 0)
+        assertEquals(DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode(valid, version, badRow))
     }
 }

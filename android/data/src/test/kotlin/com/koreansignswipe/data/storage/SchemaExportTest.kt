@@ -6,12 +6,15 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Schema v1 is exported and versioned in git; it holds no per-language translation columns. */
+/**
+ * Schema v1 is exported and versioned in git; it holds no per-language translation columns.
+ * study_history joined v1 before the first release (P6B), so no migration path exists or is needed.
+ */
 class SchemaExportTest {
     private val schemas = File(requireNotNull(System.getProperty("androidProjectRoot")),
         "data/schemas/com.koreansignswipe.data.storage.SignSwipeDatabase")
 
-    @Test fun versionOneSchemaIsExportedWithThreeTables() {
+    @Test fun versionOneSchemaIsExportedWithFourTables() {
         assertEquals(listOf("1.json"), schemas.list()?.sorted())
         val database = JSONObject(File(schemas, "1.json").readText()).getJSONObject("database")
         assertEquals(1, database.getInt("version"))
@@ -21,10 +24,12 @@ class SchemaExportTest {
             val fields = entity.getJSONArray("fields")
             entity.getString("tableName") to (0 until fields.length()).map { fields.getJSONObject(it).getString("columnName") }.toSet()
         }
-        assertEquals(setOf("learning_state", "app_preferences", "command_receipts"), columns.keys)
+        assertEquals(setOf("learning_state", "app_preferences", "command_receipts", "study_history"), columns.keys)
         assertEquals(setOf("singletonId", "revision", "schemaVersion", "payloadJson"), columns["learning_state"])
         assertEquals(setOf("singletonId", "onboardingComplete", "selectedVoiceId", "preferencesRevision"), columns["app_preferences"])
         assertEquals(setOf("commandId", "requestDigest", "committedRevision"), columns["command_receipts"])
+        assertEquals(setOf("position", "cardId", "method", "correct", "atMs", "fromLevel", "toLevel", "previousNextReviewAtMs",
+            "nextReviewAtMs"), columns["study_history"])
         val all = columns.values.flatten()
         assertTrue("no locale columns: $all", all.none { it.contains("locale", true) || it.contains("meaning", true) || it.endsWith("Ja") })
     }

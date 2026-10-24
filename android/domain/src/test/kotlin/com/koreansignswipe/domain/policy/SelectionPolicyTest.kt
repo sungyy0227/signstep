@@ -28,22 +28,30 @@ class SelectionPolicyTest {
     private val cards = FixtureCards.all
 
     private fun ids(vararg raw: String) = raw.map(::CardId)
-    private fun record(raw: String, status: LearningStatus, nextReviewAtMs: Long) =
-        CardId(raw) to LearningRecord(CardId(raw), status, nextReviewAtMs - status.intervalMs, nextReviewAtMs)
+    /** REVIEW is level 1 and KNOWN level 3 unless a level is given. */
+    private fun record(raw: String, status: LearningStatus, nextReviewAtMs: Long, level: Int = if (status == REVIEW) 1 else 3) =
+        CardId(raw) to LearningRecord(CardId(raw), level, nextReviewAtMs, nextReviewAtMs - 1, 0, 0, status == REVIEW)
     private fun select(records: Map<CardId, LearningRecord>, request: SessionRequest, at: Long = now) =
         SelectionPolicy.select(cards, records, request, at)
 
-    @Test fun dueReviewComesBeforeNewAndKnown() { // SEL-01
+    @Test fun dueWordsComeFirstByLowestLevelThenNewWords() { // SEL-01 with AC-29
         val records = mapOf(
             record("g01", KNOWN, now),
             record("g02", KNOWN, now + 1),
             record("g03", REVIEW, now),
             record("g05", REVIEW, now - 5),
+            record("g06", KNOWN, now - 9, level = 5),
+            record("g07", REVIEW, now - 1, level = 2),
         )
         assertEquals(
-            ids("g05", "g03", "g04", "g06", "g07", "g08", "g09", "g10", "g01"),
+            ids("g05", "g03", "g07", "g01", "g06", "g04", "g08", "g09", "g10"),
             select(records, SessionRequest.NewInCategory(FOOD)),
         )
+    }
+
+    @Test fun reviewMeansLevelsOneAndTwo() { // AC-29
+        val records = mapOf(record("g01", REVIEW, now + 9, level = 2), record("g02", KNOWN, now + 1, level = 3), record("g03", REVIEW, now + 5))
+        assertEquals(ids("g03", "g01"), select(records, SessionRequest.Review(ReviewScope.All)))
     }
 
     @Test fun dueBoundaryIncludesExactInstant() { // SEL-02

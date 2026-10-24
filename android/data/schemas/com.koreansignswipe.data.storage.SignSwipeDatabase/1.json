@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "202c004f39133d6ce7d743ba3be57fda",
+    "identityHash": "8f0bb5b03e3f8864f110ceb1a0e74437",
     "entities": [
       {
         "tableName": "learning_state",
@@ -116,11 +116,87 @@
             "createSql": "CREATE INDEX IF NOT EXISTS `index_command_receipts_committedRevision` ON `${TABLE_NAME}` (`committedRevision`)"
           }
         ]
+      },
+      {
+        "tableName": "study_history",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`position` INTEGER NOT NULL, `cardId` TEXT NOT NULL, `method` TEXT NOT NULL, `correct` INTEGER NOT NULL, `atMs` INTEGER NOT NULL, `fromLevel` INTEGER NOT NULL, `toLevel` INTEGER NOT NULL, `previousNextReviewAtMs` INTEGER, `nextReviewAtMs` INTEGER NOT NULL, PRIMARY KEY(`position`))",
+        "fields": [
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cardId",
+            "columnName": "cardId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "method",
+            "columnName": "method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "correct",
+            "columnName": "correct",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "atMs",
+            "columnName": "atMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fromLevel",
+            "columnName": "fromLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "toLevel",
+            "columnName": "toLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "previousNextReviewAtMs",
+            "columnName": "previousNextReviewAtMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "nextReviewAtMs",
+            "columnName": "nextReviewAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "position"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_study_history_cardId",
+            "unique": false,
+            "columnNames": [
+              "cardId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_study_history_cardId` ON `${TABLE_NAME}` (`cardId`)"
+          }
+        ]
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '202c004f39133d6ce7d743ba3be57fda')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8f0bb5b03e3f8864f110ceb1a0e74437')"
     ]
   }
 }

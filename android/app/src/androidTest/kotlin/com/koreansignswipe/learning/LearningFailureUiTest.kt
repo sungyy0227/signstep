@@ -36,7 +36,7 @@ class LearningFailureUiTest {
         compose.onNodeWithText("1 / 10").assertIsDisplayed()
         compose.onNodeWithContentDescription("Don’t know — show the meaning").assertIsNotEnabled()
         compose.onNodeWithContentDescription("I know it").assertIsNotEnabled()
-        assertTrue(compose.onAllNodes(containsAnywhere("Review tomorrow"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodes(containsAnywhere("Learning · review tomorrow"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun failedConfirmationKeepsTheAnswerOpen() {

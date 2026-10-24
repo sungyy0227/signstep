@@ -248,11 +248,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `MemoryPolicy.apply(record: MemoryRecord?, correct: Boolean, method: StudyMethod, nowMs: Long): MemoryOutcome(record, history)`와 `MemoryConfig(intervalsDays = [1,3,7,14,30], startOnCorrect = {SWIPE:3, QUIZ:2}, startOnWrong = 1)`. LearningRecord는 level·nextReviewAt·lastStudiedAt·correctCount·wrongCount·everMissed. `isReview = level <= 2`, `isKnown = level >= 3`, `isDue = now >= nextReviewAt`는 계산 함수다. 학습 이력은 aggregate 밖의 추가 전용 `study_history` 테이블에 같은 트랜잭션으로 쓴다(배포 전이므로 schema v1에 추가하고 export를 갱신한다. 배포된 DB가 생긴 뒤라면 실제 migration으로 처리). codec은 버전 1 aggregate를 읽으면 REVIEW→1단계·everMissed, KNOWN→3단계로 바꾸고 이력은 만들지 않는다. 버전 2는 다시 변환하지 않는다.
 
-- [ ] RED: MEM-01~10으로 `swipeFirstKnownStartsAtThree`, `firstWrongStartsAtOne`, `dueCorrectRaisesOneLevel`, `earlyCorrectKeepsLevelAndDate`, `levelFiveStaysWithThirtyDays`, `anyWrongResetsToOne`, `intervalsComeFromConfig`, `undoRestoresLevelCountsHistory`, `legacyReviewBecomesLevelOneWithMistake`, `migrationRunsOnce`를 작성한다. SelectionPolicy는 Due(낮은 단계 우선) → 미학습 순서로 기대값을 갱신한다(AC-29/30).
-- [ ] RED 실행: 고정 시각 fixture와 버전 1 aggregate 실제 행으로 실행한다.
-- [ ] 구현: 도메인 규칙·설정, reducer의 분류 경로, 이력 테이블·codec·마이그레이션, 학습 화면의 New word/단계 칩을 연결한다. 세션 결과 REVIEW/KNOWN은 이번 세션 선택으로 그대로 둔다.
-- [ ] GREEN: `U+I`, 기기에서 버전 1 데이터가 든 DB로 설치·실행해 단어별 단계·날짜·오답 이력이 보존되는지 확인한다.
-- [ ] 커밋: `feat: 기억 단계와 학습 이력 및 기존 기록 마이그레이션 구현`.
+- [x] RED: MEM-01~10으로 `swipeFirstKnownStartsAtThree`, `firstWrongStartsAtOne`, `dueCorrectRaisesOneLevel`, `earlyCorrectKeepsLevelAndDate`, `levelFiveStaysWithThirtyDays`, `anyWrongResetsToOne`, `intervalsComeFromConfig`, `undoRestoresLevelCountsHistory`, `legacyReviewBecomesLevelOneWithMistake`, `migrationRunsOnce`를 작성한다. SelectionPolicy는 Due(낮은 단계 우선) → 미학습 순서로 기대값을 갱신한다(AC-29/30).
+- [x] RED 실행: 고정 시각 fixture와 버전 1 aggregate 실제 행으로 실행한다.
+- [x] 구현: 도메인 규칙·설정, reducer의 분류 경로, 이력 테이블·codec·마이그레이션, 학습 화면의 New word/단계 칩을 연결한다. 세션 결과 REVIEW/KNOWN은 이번 세션 선택으로 그대로 둔다.
+- [x] GREEN: `U+I`, 기기에서 버전 1 데이터가 든 DB로 설치·실행해 단어별 단계·날짜·오답 이력이 보존되는지 확인한다. 실제 결과와 계획과의 차이(단계 칩은 정답 화면만, 기기 확인은 실제 DB 파일 instrumented)는 [Phase 6B 보고서](../../../android/docs/phase-reports/phase-06b.md)에 기록한다.
+- [x] 커밋: `feat: 기억 단계와 학습 이력 및 기존 기록 마이그레이션 구현`.
 
 **완료:** 모든 판단이 기억 단계·이력으로 저장되고 기존 기록이 손실 없이 이전된다.
 

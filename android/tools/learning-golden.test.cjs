@@ -16,7 +16,8 @@ vm.runInContext(fs.readFileSync(path.join(root, 'src/content.js'), 'utf8'), cont
 const cards = context.window.SignContent.cards;
 
 const toJsRecords = records => Object.fromEntries(Object.entries(records).map(([id, r]) =>
-  [id, {status: r.status, lastClassifiedAt: r.lastClassifiedAtMs, nextReviewAt: r.nextReviewAtMs}]));
+  [id, {level: r.level, nextReviewAt: r.nextReviewAtMs, lastStudiedAt: r.lastStudiedAtMs,
+    correctCount: r.correctCount, wrongCount: r.wrongCount, everMissed: r.everMissed}]));
 // Same shapes app.js builds for its category, set, review and session-review actions.
 const toJsRequest = request => {
   if (request.mode === 'BROWSE') {
@@ -28,13 +29,21 @@ const toJsRequest = request => {
 };
 const project = state => ({
   records: Object.fromEntries(Object.entries(state.records).map(([id, r]) =>
-    [id, {status: r.status, lastClassifiedAtMs: r.lastClassifiedAt, nextReviewAtMs: r.nextReviewAt}])),
+    [id, {level: r.level, nextReviewAtMs: r.nextReviewAt, lastStudiedAtMs: r.lastStudiedAt,
+      correctCount: r.correctCount, wrongCount: r.wrongCount, everMissed: r.everMissed}])),
   session: state.session && {
     cardIds: state.session.cardIds, cursor: state.session.cursor, results: state.session.results,
     lifecycle: state.session.state, initialCount: state.session.initialCardCount,
     excluded: state.session.excludedCards.map(entry => entry.id),
   },
   pendingAnswer: state.pendingAnswer,
+  history: state.history.map(e => ({cardId: e.cardId, method: e.method, correct: e.correct, atMs: e.at,
+    fromLevel: e.fromLevel, toLevel: e.toLevel, previousNextReviewAtMs: e.previousNextReviewAt, nextReviewAtMs: e.nextReviewAt})),
+});
+
+test('golden uses the same memory configuration as the prototype', () => {
+  assert.deepEqual(golden.memory, {intervalsDays: [...L.MEMORY.intervalsDays].slice(1),
+    startOnCorrect: {...L.MEMORY.startOnCorrect}, startOnWrong: L.MEMORY.startOnWrong});
 });
 
 test('golden was cross-checked against the current prototype sources', () => {

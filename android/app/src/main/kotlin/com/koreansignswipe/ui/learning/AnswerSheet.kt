@@ -43,7 +43,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /**
  * DG-01 (confirmed design): covers the learning screen. The classified photo sits on top, then a
- * grey word card (Review tomorrow, location, Korean, meaning, context, Listen) and the confirm button.
+ * grey word card (Learning · review tomorrow, location, Korean, meaning, context, Listen) and the confirm button.
  * Back keeps the unconfirmed answer (PRD 8.2); only the button confirms it.
  */
 @Composable

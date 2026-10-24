@@ -10,7 +10,7 @@ import androidx.room.RoomDatabase
  * newer file is reported as a protected read error and the file is kept.
  */
 @Database(
-    entities = [LearningStateEntity::class, PreferencesEntity::class, CommandReceiptEntity::class],
+    entities = [LearningStateEntity::class, PreferencesEntity::class, CommandReceiptEntity::class, StudyHistoryEntity::class],
     version = 1,
     exportSchema = true,
 )

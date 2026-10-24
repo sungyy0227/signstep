@@ -57,7 +57,7 @@ class ExecuteLearningCommandTest {
         val session = startFood()
         val result = executor.execute(LearningCommand.Classify(session, g01, REVIEW)).applied()
         val state = store.snapshot.state
-        assertEquals(LearningRecord(g01, REVIEW, 1_000L, 86_401_000L), state.records[g01])
+        assertEquals(LearningRecord(g01, 1, 86_401_000L, 1_000L, 0, 1, true), state.records[g01])
         assertEquals(1, state.session?.cursor)
         assertEquals(g01, state.pendingAnswer)
         assertEquals(2L, store.snapshot.revision)
@@ -118,7 +118,7 @@ class ExecuteLearningCommandTest {
     }
 
     @Test fun emptyOrUnreadableCatalogNeverStartsASession() = runBlocking {
-        val allKnown = FixtureCards.byCategory(FixtureCards.PLACES).associate { it.id to LearningRecord(it.id, KNOWN, 0L, 604_800_000L) }
+        val allKnown = FixtureCards.byCategory(FixtureCards.PLACES).associate { it.id to LearningRecord(it.id, 3, 604_800_000L, 0L, 1, 0, false) }
         val known = ExecuteLearningCommand(InMemoryLearningStore(VersionedLearning(5L, LearningState(records = allKnown))),
             catalog, clock, SequenceIds())
         val rejected = known.startSession(SessionRequest.NewInCategory(FixtureCards.PLACES)) as CommandResult.Rejected

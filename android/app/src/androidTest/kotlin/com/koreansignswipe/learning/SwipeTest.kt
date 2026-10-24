@@ -66,13 +66,15 @@ class SwipeTest {
         val swiped = saved()
         val bySwipe = swiped.records.getValue(g01)
         assertEquals(LearningStatus.KNOWN, bySwipe.status)
-        assertEquals(604_800_000L, bySwipe.nextReviewAtMs - bySwipe.lastClassifiedAtMs)
+        assertEquals(3, bySwipe.level)
+        assertEquals(604_800_000L, bySwipe.nextReviewAtMs - bySwipe.lastStudiedAtMs)
         assertNull(swiped.pendingAnswer)
         compose.onNodeWithContentDescription("I know it").performClick()
         compose.waitForText("3 / 10")
         val byButton = saved().records.getValue(CardId("g02"))
         assertEquals("button and swipe save the same thing", bySwipe.status, byButton.status)
-        assertEquals(bySwipe.nextReviewAtMs - bySwipe.lastClassifiedAtMs, byButton.nextReviewAtMs - byButton.lastClassifiedAtMs)
+        assertEquals(bySwipe.level, byButton.level)
+        assertEquals(bySwipe.nextReviewAtMs - bySwipe.lastStudiedAtMs, byButton.nextReviewAtMs - byButton.lastStudiedAtMs)
         assertEquals(2, saved().session?.cursor)
     }
 

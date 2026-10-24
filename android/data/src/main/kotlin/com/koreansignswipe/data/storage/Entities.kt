@@ -32,3 +32,17 @@ data class CommandReceiptEntity(
 )
 
 const val SINGLETON_ID = 1
+
+/** One answered card per row, in answer order ([position] 0, 1, 2…). Written with the aggregate in one transaction. */
+@Entity(tableName = "study_history", indices = [Index("cardId")])
+data class StudyHistoryEntity(
+    @PrimaryKey val position: Int,
+    val cardId: String,
+    val method: String,
+    val correct: Boolean,
+    val atMs: Long,
+    val fromLevel: Int,
+    val toLevel: Int,
+    val previousNextReviewAtMs: Long?,
+    val nextReviewAtMs: Long,
+)

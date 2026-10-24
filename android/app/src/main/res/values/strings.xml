@@ -79,7 +79,7 @@
     <string name="back_to_home">Back to home</string>
 
     <!-- DG-01 answer (playback arrives in Phase 11, the voice choice in Phase 12) -->
-    <string name="answer_review_tomorrow">Review tomorrow</string>
+    <string name="answer_review_tomorrow">Learning · review tomorrow</string>
     <string name="answer_next">Got it, next sign</string>
     <string name="answer_results">See my results</string>
     <string name="explanation_unavailable">Couldn’t load the meaning.</string>

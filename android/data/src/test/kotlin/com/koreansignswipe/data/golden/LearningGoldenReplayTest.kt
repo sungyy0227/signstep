@@ -9,10 +9,12 @@ import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionRequest
+import com.koreansignswipe.domain.model.StudyMethod
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.UndoEffect
 import com.koreansignswipe.domain.model.UndoToken
 import com.koreansignswipe.domain.policy.LearningReducer
+import com.koreansignswipe.domain.policy.MemoryConfig
 import com.koreansignswipe.domain.policy.SelectionPolicy
 import com.koreansignswipe.fixtures.FixtureCards
 import java.io.File
@@ -32,10 +34,14 @@ class LearningGoldenReplayTest {
         "test-fixtures/learning-golden.json").readText())
     private val cards = FixtureCards.all
 
-    @Test fun intervalsMatchTheGolden() {
-        val intervals = golden.getJSONObject("intervalsMs")
-        assertEquals(intervals.getLong("REVIEW"), LearningStatus.REVIEW.intervalMs)
-        assertEquals(intervals.getLong("KNOWN"), LearningStatus.KNOWN.intervalMs)
+    @Test fun memoryConfigMatchesTheGolden() {
+        val memory = golden.getJSONObject("memory")
+        val config = MemoryConfig.DEFAULT
+        assertEquals((0 until memory.getJSONArray("intervalsDays").length()).map { memory.getJSONArray("intervalsDays").getInt(it) },
+            config.intervalsDays)
+        val start = memory.getJSONObject("startOnCorrect")
+        assertEquals(StudyMethod.entries.associateWith { start.getInt(it.name) }, config.startOnCorrect)
+        assertEquals(memory.getInt("startOnWrong"), config.startOnWrong)
     }
 
     @Test fun selectionMatchesHandComputedOrder() {
@@ -94,16 +100,17 @@ class LearningGoldenReplayTest {
 
     private fun records(json: JSONObject): Map<CardId, LearningRecord> = json.keys().asSequence().associate { raw ->
         val r = json.getJSONObject(raw)
-        CardId(raw) to LearningRecord(CardId(raw), LearningStatus.valueOf(r.getString("status")),
-            r.getLong("lastClassifiedAtMs"), r.getLong("nextReviewAtMs"))
+        CardId(raw) to LearningRecord(CardId(raw), r.getInt("level"), r.getLong("nextReviewAtMs"), r.getLong("lastStudiedAtMs"),
+            r.getInt("correctCount"), r.getInt("wrongCount"), r.getBoolean("everMissed"))
     }
 
     /** Same projection as the JS runner. */
     private fun project(state: LearningState): JSONObject = JSONObject().apply {
         put("records", JSONObject().apply {
             state.records.values.forEach { r ->
-                put(r.cardId.value, JSONObject().put("status", r.status.name)
-                    .put("lastClassifiedAtMs", r.lastClassifiedAtMs).put("nextReviewAtMs", r.nextReviewAtMs))
+                put(r.cardId.value, JSONObject().put("level", r.level).put("nextReviewAtMs", r.nextReviewAtMs)
+                    .put("lastStudiedAtMs", r.lastStudiedAtMs).put("correctCount", r.correctCount)
+                    .put("wrongCount", r.wrongCount).put("everMissed", r.everMissed))
             }
         })
         put("session", state.session?.let { s ->
@@ -113,6 +120,11 @@ class LearningGoldenReplayTest {
                 .put("excluded", JSONArray(s.exclusions.map { it.cardId.value }))
         } ?: JSONObject.NULL)
         put("pendingAnswer", state.pendingAnswer?.value ?: JSONObject.NULL)
+        put("history", JSONArray(state.history.map { e ->
+            JSONObject().put("cardId", e.cardId.value).put("method", e.method.name).put("correct", e.correct).put("atMs", e.atMs)
+                .put("fromLevel", e.fromLevel).put("toLevel", e.toLevel)
+                .put("previousNextReviewAtMs", e.previousNextReviewAtMs ?: JSONObject.NULL).put("nextReviewAtMs", e.nextReviewAtMs)
+        }))
     }
 
     /** Order-independent objects, ordered arrays, integral numbers as Long. */
@@ -120,6 +132,7 @@ class LearningGoldenReplayTest {
         is JSONObject -> value.keys().asSequence().associateWith { canonical(value.get(it)) }.toSortedMap()
         is JSONArray -> (0 until value.length()).map { canonical(value.get(it)) }
         is Int -> value.toLong()
+        is Boolean -> value
         JSONObject.NULL -> null
         else -> value
     }

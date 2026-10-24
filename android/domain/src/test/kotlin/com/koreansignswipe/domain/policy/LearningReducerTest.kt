@@ -17,6 +17,8 @@ import com.koreansignswipe.domain.model.RejectionReason
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
+import com.koreansignswipe.domain.model.StudyHistoryEntry
+import com.koreansignswipe.domain.model.StudyMethod.SWIPE
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.UndoEffect
 import com.koreansignswipe.fixtures.FixtureCards.FOOD
@@ -32,6 +34,10 @@ class LearningReducerTest {
     private val g02 = CardId("g02")
     private val g03 = CardId("g03")
     private val food = SessionRequest.NewInCategory(FOOD)
+
+    /** A record that has never been answered since it reached [level]; counts start at zero. */
+    private fun rec(id: CardId, level: Int, nextReviewAtMs: Long, lastStudiedAtMs: Long) =
+        LearningRecord(id, level, nextReviewAtMs, lastStudiedAtMs, 0, 0, false)
 
     private fun reduce(state: LearningState, command: LearningCommand, at: Long = now, sessionId: SessionId? = null) =
         LearningReducer.reduce(state, command, at, sessionId)
@@ -82,8 +88,8 @@ class LearningReducerTest {
         val before = started(listOf(g01, g02, g03))
         val result = applied(before, Classify(s1, g01, REVIEW))
         val after = result.next
-        assertEquals(LearningRecord(g01, REVIEW, 1_000L, 86_401_000L), after.records[g01])
-        assertEquals(86_401_000L, after.records[g01]?.nextReviewAtMs)
+        assertEquals(LearningRecord(g01, 1, 86_401_000L, 1_000L, 0, 1, true), after.records[g01])
+        assertEquals(listOf(StudyHistoryEntry(g01, SWIPE, false, 1_000L, 0, 1, null, 86_401_000L)), after.history)
         assertEquals(mapOf(g01 to REVIEW), after.session?.results)
         assertEquals(1, after.session?.cursor)
         assertEquals(g01, after.pendingAnswer)
@@ -93,7 +99,8 @@ class LearningReducerTest {
 
     @Test fun rightSchedulesKnownWithoutAnswer() { // QUIZ-02
         val after = applied(started(listOf(g01, g02)), Classify(s1, g01, KNOWN)).next
-        assertEquals(LearningRecord(g01, KNOWN, 1_000L, 604_801_000L), after.records[g01])
+        assertEquals(LearningRecord(g01, 3, 604_801_000L, 1_000L, 1, 0, false), after.records[g01])
+        assertEquals(listOf(StudyHistoryEntry(g01, SWIPE, true, 1_000L, 0, 3, null, 604_801_000L)), after.history)
         assertNull(after.pendingAnswer)
         assertEquals(1, after.session?.cursor)
         assertEquals(g02, after.session?.currentCardId)
@@ -139,20 +146,33 @@ class LearningReducerTest {
         rejected(RejectionReason.INVALID_STATE, contradictory, Classify(s1, g01, KNOWN))
     }
 
-    @Test fun reclassifyKeepsOneLatestRecord() { // QUIZ-09
+    @Test fun reclassifyKeepsOneLatestRecord() { // QUIZ-09 with the level rules of MEM-04/06
         val history = LearningState(records = mapOf(
-            g01 to LearningRecord(g01, KNOWN, 0L, 604_800_000L),
-            g02 to LearningRecord(g02, REVIEW, 0L, 86_400_000L),
+            g01 to rec(g01, 3, 604_800_000L, 0L),
+            g02 to rec(g02, 1, 86_400_000L, 0L),
         ))
         val left = applied(started(listOf(g01, g02), from = history), Classify(s1, g01, REVIEW)).next
         val right = applied(applied(left, AcknowledgeAnswer(s1, g01)).next, Classify(s1, g02, KNOWN), at = 2_000L).next
-        assertEquals(LearningRecord(g01, REVIEW, 1_000L, 86_401_000L), right.records[g01])
-        assertEquals(LearningRecord(g02, KNOWN, 2_000L, 604_802_000L), right.records[g02])
+        assertEquals(LearningRecord(g01, 1, 86_401_000L, 1_000L, 0, 1, true), right.records[g01])
+        // Known before the review date: level and date stay, the answer still counts.
+        assertEquals(LearningRecord(g02, 1, 86_400_000L, 2_000L, 1, 0, false), right.records[g02])
         assertEquals(2, right.records.size)
+        assertEquals(listOf(3 to 1, 1 to 1), right.history.map { it.fromLevel to it.toLevel })
+    }
+
+    @Test fun undoRestoresLevelCountsHistory() { // MEM-08
+        val before = started(listOf(g01, g02), from = LearningState(records = mapOf(g01 to rec(g01, 4, 500L, 0L))))
+        val classified = applied(before, Classify(s1, g01, REVIEW))
+        assertEquals(1, classified.next.records.getValue(g01).level)
+        assertEquals(1, classified.next.history.size)
+        val restored = applied(classified.next, Undo((classified.undo as UndoEffect.Issue).token("cmd"))).next
+        assertEquals(rec(g01, 4, 500L, 0L), restored.records[g01])
+        assertEquals(emptyList<StudyHistoryEntry>(), restored.history)
+        assertEquals(before, restored)
     }
 
     @Test fun undoRestoresStateBeforeClassification() { // UND-01..05 at the pure level
-        val history = LearningState(records = mapOf(g01 to LearningRecord(g01, KNOWN, 10L, 604_800_010L)))
+        val history = LearningState(records = mapOf(g01 to rec(g01, 3, 604_800_010L, 10L)))
         val before = started(listOf(g01, g02), from = history)
         val classified = applied(before, Classify(s1, g01, REVIEW))
         val token = (classified.undo as UndoEffect.Issue).token("cmd-1")
@@ -174,7 +194,7 @@ class LearningReducerTest {
     }
 
     @Test fun skipRemovesCardWithoutRecord() {
-        val history = LearningState(records = mapOf(g01 to LearningRecord(g01, KNOWN, 10L, 604_800_010L)))
+        val history = LearningState(records = mapOf(g01 to rec(g01, 3, 604_800_010L, 10L)))
         val result = applied(started(listOf(g01, g02), from = history), SkipImage(s1, g01))
         val session = requireNotNull(result.next.session)
         assertEquals(listOf(g02), session.cardIds)

@@ -3,13 +3,13 @@ package com.koreansignswipe.domain.policy
 import com.koreansignswipe.domain.model.Exclusion
 import com.koreansignswipe.domain.model.ExclusionReason
 import com.koreansignswipe.domain.model.LearningCommand
-import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.RejectionReason
 import com.koreansignswipe.domain.model.Session
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
+import com.koreansignswipe.domain.model.StudyMethod
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.UndoEffect
 
@@ -59,15 +59,18 @@ object LearningReducer {
         val session = activeSession(state, command.sessionId) ?: return sessionRejection(state, command.sessionId)
         if (session.currentCardId != command.cardId) return reject(RejectionReason.NOT_CURRENT_CARD)
         val cursor = session.cursor + 1
+        // The session keeps this choice; the record and history follow the memory levels (SRS 5.5).
+        val memory = MemoryPolicy.apply(command.cardId, state.records[command.cardId], command.status == LearningStatus.KNOWN,
+            StudyMethod.SWIPE, at)
         val next = state.copy(
-            records = state.records + (command.cardId to
-                LearningRecord(command.cardId, command.status, at, at + command.status.intervalMs)),
+            records = state.records + (command.cardId to memory.record),
             session = session.copy(
                 cursor = cursor,
                 results = session.results + (command.cardId to command.status),
                 lifecycle = if (cursor == session.cardIds.size) SessionLifecycle.COMPLETED else SessionLifecycle.ACTIVE,
             ),
             pendingAnswer = command.cardId.takeIf { command.status == LearningStatus.REVIEW },
+            history = state.history + memory.history,
         )
         return TransitionResult.Applied(next, UndoEffect.Issue(state, session.id, command.cardId))
     }

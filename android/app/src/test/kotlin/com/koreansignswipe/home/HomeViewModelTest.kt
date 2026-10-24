@@ -47,7 +47,8 @@ class HomeViewModelTest {
         InMemoryLearningStore(VersionedLearning(0L, state)).let { it to Harness(it, clock) }
 
     private fun record(raw: String, status: com.koreansignswipe.domain.model.LearningStatus, next: Long) =
-        CardId(raw) to LearningRecord(CardId(raw), status, next - status.intervalMs, next)
+        CardId(raw) to LearningRecord(CardId(raw), if (status == com.koreansignswipe.domain.model.LearningStatus.REVIEW) 1 else 3,
+            next, next - 1, 0, 0, status == com.koreansignswipe.domain.model.LearningStatus.REVIEW)
 
     @Test fun homeShowsCountsTenSevenThree() {
         val (_, fresh) = harness()

@@ -1,18 +1,26 @@
 package com.koreansignswipe.domain.model
 
-/** Exact intervals: 24 h and 168 h of epoch time, never "tomorrow" on a local calendar. */
-enum class LearningStatus(val intervalMs: Long) {
-    KNOWN(604_800_000L),
-    REVIEW(86_400_000L),
-}
+/** One swipe or button choice in a session. A card's lasting state is its [LearningRecord] level. */
+enum class LearningStatus { KNOWN, REVIEW }
 
-/** The single latest choice for a card. */
+/**
+ * Current memory state of a studied card (SRS 5.5). Review (levels 1–2) and Known (3–5) are views of
+ * [level], never stored separately; the past lives in [StudyHistoryEntry] rows.
+ */
 data class LearningRecord(
     val cardId: CardId,
-    val status: LearningStatus,
-    val lastClassifiedAtMs: Long,
+    val level: Int,
     val nextReviewAtMs: Long,
+    val lastStudiedAtMs: Long,
+    val correctCount: Int,
+    val wrongCount: Int,
+    val everMissed: Boolean,
 ) {
+    val isReview: Boolean get() = level <= MemoryLevel.LAST_REVIEW
+    val isKnown: Boolean get() = !isReview
+    val status: LearningStatus get() = if (isReview) LearningStatus.REVIEW else LearningStatus.KNOWN
+    val stage: MemoryStage get() = MemoryStage.of(level)
+
     fun isDueAt(nowMs: Long): Boolean = nextReviewAtMs <= nowMs
 }
 
@@ -47,10 +55,21 @@ data class LearningState(
     val records: Map<CardId, LearningRecord> = emptyMap(),
     val session: Session? = null,
     val pendingAnswer: CardId? = null,
+    /** Append-only in normal use; Undo drops the entry of the undone choice and Reset clears it. */
+    val history: List<StudyHistoryEntry> = emptyList(),
 ) {
     /** Contradictions that must be treated as a read failure, never repaired into an empty state. */
     fun invariantViolations(): List<String> = buildList {
-        records.forEach { (key, record) -> if (key != record.cardId) add("record key $key holds ${record.cardId}") }
+        records.forEach { (key, record) ->
+            if (key != record.cardId) add("record key $key holds ${record.cardId}")
+            if (record.level !in MemoryLevel.FIRST..MemoryLevel.MAX) add("record $key level ${record.level} out of range")
+            if (record.correctCount < 0 || record.wrongCount < 0) add("record $key has a negative count")
+        }
+        history.forEachIndexed { index, entry ->
+            if (entry.fromLevel !in MemoryLevel.NEW..MemoryLevel.MAX || entry.toLevel !in MemoryLevel.FIRST..MemoryLevel.MAX) {
+                add("history #$index level out of range")
+            }
+        }
         val s = session
         if (s != null) {
             if (s.cardIds.toSet().size != s.cardIds.size) add("duplicate session card ids")

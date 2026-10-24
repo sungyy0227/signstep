@@ -19,6 +19,16 @@ interface LearningDao {
     @Upsert
     suspend fun writeState(state: LearningStateEntity)
 
+    @Query("SELECT * FROM study_history ORDER BY position")
+    suspend fun history(): List<StudyHistoryEntity>
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertHistory(rows: List<StudyHistoryEntity>)
+
+    /** Undo drops the newest rows and Reset drops them all; ordinary commits only append. */
+    @Query("DELETE FROM study_history WHERE position >= :from")
+    suspend fun deleteHistoryFrom(from: Int)
+
     @Query("SELECT * FROM command_receipts WHERE commandId = :commandId")
     suspend fun receipt(commandId: String): CommandReceiptEntity?
 

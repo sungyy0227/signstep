@@ -8,6 +8,7 @@ import com.koreansignswipe.domain.model.LearningChange
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.ReadLearningResult
 import com.koreansignswipe.domain.model.StoreFailure
+import com.koreansignswipe.domain.model.StudyHistoryEntry
 import com.koreansignswipe.domain.model.VersionedLearning
 import com.koreansignswipe.domain.port.LearningStore
 import kotlin.coroutines.cancellation.CancellationException
@@ -17,18 +18,19 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
- * The learning aggregate in one row. A commit is one Room transaction: read current → receipt →
- * revision → invariants → state with revision + 1 → receipt → prune. Any failure rolls all of it back,
- * and only committed states reach [observe] (Room re-queries after a successful transaction).
+ * The learning aggregate in one row plus its study_history rows. A commit is one Room transaction: read
+ * current → receipt → revision → invariants → state with revision + 1 → history rows → receipt → prune.
+ * Any failure rolls all of it back, and only committed states reach [observe] (Room re-queries after a
+ * successful transaction; every commit rewrites the state row).
  */
 class RoomLearningStore(
     private val database: SignSwipeDatabase,
     private val dao: LearningDao = database.learningDao(),
 ) : LearningStore {
-    override suspend fun read(): ReadLearningResult = protect(ReadLearningResult::Unavailable) { decode(dao.state()) }
+    override suspend fun read(): ReadLearningResult = protect(ReadLearningResult::Unavailable) { readConsistent() }
 
     override fun observe(): Flow<ReadLearningResult> = dao.observeState()
-        .map(::decode)
+        .map { readConsistent() }
         .catch { error -> emit(ReadLearningResult.Unavailable(storeFailureOf(error))) }
         .distinctUntilChanged()
 
@@ -36,7 +38,7 @@ class RoomLearningStore(
         protect(CommitLearningResult::Failed) { database.withTransaction { commitInTransaction(change) } }
 
     private suspend fun commitInTransaction(change: LearningChange): CommitLearningResult {
-        val current = when (val read = decode(dao.state())) {
+        val current = when (val read = decode(dao.state(), dao.history())) {
             is ReadLearningResult.Loaded -> read.learning
             is ReadLearningResult.Unavailable -> return CommitLearningResult.Failed(read.reason) // never overwrite damage
         }
@@ -50,15 +52,29 @@ class RoomLearningStore(
         val next = VersionedLearning(current.revision + 1, change.nextState)
         dao.writeState(LearningStateEntity(revision = next.revision, schemaVersion = LearningStateCodec.PAYLOAD_SCHEMA_VERSION,
             payloadJson = LearningStateCodec.encode(next.state)))
+        writeHistory(current.state.history, next.state.history)
         dao.insertReceipt(CommandReceiptEntity(change.commandId, digest, next.revision))
         dao.pruneReceipts(RECEIPT_LIMIT)
         return CommitLearningResult.Applied(next)
     }
 
-    /** No row is the genuine first install; a row that does not decode is damage. */
-    private fun decode(row: LearningStateEntity?): ReadLearningResult {
-        if (row == null) return ReadLearningResult.Loaded(VersionedLearning(0L, LearningState.EMPTY))
-        return when (val decoded = LearningStateCodec.decode(row.payloadJson, row.schemaVersion)) {
+    /** Appends new rows; Undo and Reset shorten the list, so rows past the shared prefix are replaced. */
+    private suspend fun writeHistory(saved: List<StudyHistoryEntry>, next: List<StudyHistoryEntry>) {
+        val kept = saved.zip(next).takeWhile { (a, b) -> a == b }.size
+        if (kept < saved.size) dao.deleteHistoryFrom(kept)
+        if (kept < next.size) dao.insertHistory(LearningStateCodec.historyRows(next, from = kept))
+    }
+
+    private suspend fun readConsistent(): ReadLearningResult = database.withTransaction { decode(dao.state(), dao.history()) }
+
+    /** No row (and no history) is the genuine first install; anything that does not decode is damage. */
+    private fun decode(row: LearningStateEntity?, rows: List<StudyHistoryEntity>): ReadLearningResult {
+        val history = LearningStateCodec.historyOf(rows) ?: return ReadLearningResult.Unavailable(StoreFailure.CORRUPTED)
+        if (row == null) {
+            return if (history.isEmpty()) ReadLearningResult.Loaded(VersionedLearning(0L, LearningState.EMPTY))
+            else ReadLearningResult.Unavailable(StoreFailure.CORRUPTED)
+        }
+        return when (val decoded = LearningStateCodec.decode(row.payloadJson, row.schemaVersion, history)) {
             is DecodeResult.Decoded -> ReadLearningResult.Loaded(VersionedLearning(row.revision, decoded.state))
             is DecodeResult.Failed -> ReadLearningResult.Unavailable(decoded.reason)
         }

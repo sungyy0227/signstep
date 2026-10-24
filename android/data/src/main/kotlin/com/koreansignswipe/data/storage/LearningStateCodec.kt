@@ -15,6 +15,8 @@ import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
+import com.koreansignswipe.domain.model.StudyHistoryEntry
+import com.koreansignswipe.domain.model.StudyMethod
 import java.security.MessageDigest
 import org.json.JSONArray
 import org.json.JSONException
@@ -28,23 +30,45 @@ sealed interface DecodeResult {
 /**
  * Learning payload <-> canonical JSON, kept out of the core. Encoding sorts every object key, so the
  * same state always yields the same text, and [digest] (SHA-256 of a canonical change) is stable.
+ * History is not part of the payload: it lives in study_history rows and is passed to [decode].
  */
 object LearningStateCodec {
-    const val PAYLOAD_SCHEMA_VERSION = 1
+    /** 2 = memory levels (P6B). 1 = latest swipe choice only, read through [LearningStateMigration]. */
+    const val PAYLOAD_SCHEMA_VERSION = 2
 
-    fun encode(state: LearningState): String = canonical(stateTree(state))
+    fun encode(state: LearningState): String = canonical(stateTree(state, withHistory = false))
 
     /** Unknown versions, unparsable text and contradictory states are read errors, never an empty state. */
-    fun decode(payloadJson: String, schemaVersion: Int): DecodeResult {
-        if (schemaVersion != PAYLOAD_SCHEMA_VERSION) return DecodeResult.Failed(StoreFailure.UNSUPPORTED_SCHEMA)
+    fun decode(payloadJson: String, schemaVersion: Int, history: List<StudyHistoryEntry> = emptyList()): DecodeResult {
         val state = try {
-            parseState(JSONObject(payloadJson))
+            when (schemaVersion) {
+                PAYLOAD_SCHEMA_VERSION -> parseState(JSONObject(payloadJson))
+                // Version 1 had no history table rows, so rows next to it are a contradiction.
+                LearningStateMigration.LEGACY_PAYLOAD_VERSION ->
+                    if (history.isEmpty()) parseState(LearningStateMigration.recordsFromV1(JSONObject(payloadJson)))
+                    else return DecodeResult.Failed(StoreFailure.CORRUPTED)
+                else -> return DecodeResult.Failed(StoreFailure.UNSUPPORTED_SCHEMA)
+            }.copy(history = history)
         } catch (_: JSONException) {
             return DecodeResult.Failed(StoreFailure.CORRUPTED)
         } catch (_: IllegalArgumentException) {
             return DecodeResult.Failed(StoreFailure.CORRUPTED)
         }
         return if (state.invariantViolations().isEmpty()) DecodeResult.Decoded(state) else DecodeResult.Failed(StoreFailure.CORRUPTED)
+    }
+
+    fun historyRows(history: List<StudyHistoryEntry>, from: Int = 0): List<StudyHistoryEntity> =
+        history.drop(from).mapIndexed { index, e ->
+            StudyHistoryEntity(from + index, e.cardId.value, e.method.name, e.correct, e.atMs, e.fromLevel, e.toLevel,
+                e.previousNextReviewAtMs, e.nextReviewAtMs)
+        }
+
+    /** Rows must be numbered 0, 1, 2… with known methods; anything else is damage. */
+    fun historyOf(rows: List<StudyHistoryEntity>): List<StudyHistoryEntry>? = rows.mapIndexed { index, row ->
+        val method = StudyMethod.entries.firstOrNull { it.name == row.method }
+        if (row.position != index || method == null) return null
+        StudyHistoryEntry(CardId(row.cardId), method, row.correct, row.atMs, row.fromLevel, row.toLevel,
+            row.previousNextReviewAtMs, row.nextReviewAtMs)
     }
 
     /** Covers command, expected revision, session/card, frozen time and the whole next payload. */
@@ -54,14 +78,15 @@ object LearningStateCodec {
             "expectedRevision" to change.expectedRevision,
             "processedAtMs" to change.processedAtMs,
             "command" to commandTree(change.command),
-            "nextState" to stateTree(change.nextState),
+            "nextState" to stateTree(change.nextState, withHistory = true),
         ))
         return MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
     }
 
-    private fun stateTree(state: LearningState): Map<String, Any?> = mapOf(
+    private fun stateTree(state: LearningState, withHistory: Boolean): Map<String, Any?> = mapOf(
         "records" to state.records.values.associate { r ->
-            r.cardId.value to mapOf("status" to r.status.name, "lastClassifiedAtMs" to r.lastClassifiedAtMs, "nextReviewAtMs" to r.nextReviewAtMs)
+            r.cardId.value to mapOf("level" to r.level, "nextReviewAtMs" to r.nextReviewAtMs, "lastStudiedAtMs" to r.lastStudiedAtMs,
+                "correctCount" to r.correctCount, "wrongCount" to r.wrongCount, "everMissed" to r.everMissed)
         },
         "session" to state.session?.let { s ->
             mapOf(
@@ -77,7 +102,11 @@ object LearningStateCodec {
             )
         },
         "pendingAnswer" to state.pendingAnswer?.value,
-    )
+    ) + if (withHistory) mapOf("history" to state.history.map { e ->
+        mapOf("cardId" to e.cardId.value, "method" to e.method.name, "correct" to e.correct, "atMs" to e.atMs,
+            "fromLevel" to e.fromLevel, "toLevel" to e.toLevel, "previousNextReviewAtMs" to e.previousNextReviewAtMs,
+            "nextReviewAtMs" to e.nextReviewAtMs)
+    }) else emptyMap()
 
     private fun requestTree(request: SessionRequest): Map<String, Any?> = when (request) {
         is SessionRequest.NewInCategory -> mapOf("mode" to "NEW", "category" to request.categoryId.value)
@@ -98,7 +127,7 @@ object LearningStateCodec {
             "cardId" to command.cardId.value)
         is LearningCommand.Undo -> mapOf("type" to "UNDO", "sessionId" to command.token.sessionId.value,
             "classifiedCardId" to command.token.classifiedCardId.value,
-            "classificationCommandId" to command.token.classificationCommandId, "previous" to stateTree(command.token.previous))
+            "classificationCommandId" to command.token.classificationCommandId, "previous" to stateTree(command.token.previous, withHistory = true))
         is LearningCommand.SkipImage -> mapOf("type" to "SKIP_IMAGE", "sessionId" to command.sessionId.value, "cardId" to command.cardId.value)
         LearningCommand.ResetLearning -> mapOf("type" to "RESET_LEARNING")
     }
@@ -107,8 +136,8 @@ object LearningStateCodec {
         val records = json.getJSONObject("records").let { all ->
             all.keys().asSequence().associate { raw ->
                 val r = all.getJSONObject(raw)
-                CardId(raw) to LearningRecord(CardId(raw), LearningStatus.valueOf(r.getString("status")),
-                    r.getLong("lastClassifiedAtMs"), r.getLong("nextReviewAtMs"))
+                CardId(raw) to LearningRecord(CardId(raw), r.getInt("level"), r.getLong("nextReviewAtMs"), r.getLong("lastStudiedAtMs"),
+                    r.getInt("correctCount"), r.getInt("wrongCount"), r.getBoolean("everMissed"))
             }
         }
         val session = if (json.isNull("session")) null else json.getJSONObject("session").let { s ->

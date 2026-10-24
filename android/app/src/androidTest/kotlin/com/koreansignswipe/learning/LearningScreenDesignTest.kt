@@ -54,7 +54,7 @@ class LearningScreenDesignTest {
     @Test fun answerCoversTheLearningScreenWithTheWordCard() { // DG-01
         val pending = LearningUiState.AnswerPending(header.copy(done = 1), card, answer, SpeechSlot("커피", available = false), isLast = false)
         compose.setContent { SignSwipeTheme { LearningContent(pending, LearningActions()) } }
-        listOf("Review tomorrow", "Ikseon-dong · Seoul", "커피", "Coffee", "A café sign. Step inside for a coffee.", "Got it, next sign")
+        listOf("Learning · review tomorrow", "Ikseon-dong · Seoul", "커피", "Coffee", "A café sign. Step inside for a coffee.", "Got it, next sign")
             .forEach { compose.onNodeWithText(it).assertIsDisplayed() }
         assertFalse("the answer replaces the question screen; no choice buttons under it", anywhere("Don’t know"))
         assertFalse(anywhere("What does this sign mean?"))

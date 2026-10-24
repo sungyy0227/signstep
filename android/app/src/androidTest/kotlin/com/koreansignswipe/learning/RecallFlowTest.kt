@@ -53,7 +53,7 @@ class RecallFlowTest {
     @Test fun leftRevealsOnlyAfterSave() { // QUIZ-01, QUIZ-03
         startFood()
         assertTrue("no meaning, context or answer title before the choice",
-            !visible("Coffee") && !visible("A café sign") && !visible("커피") && !visible("Review tomorrow"))
+            !visible("Coffee") && !visible("A café sign") && !visible("커피") && !visible("Learning · review tomorrow"))
         dontKnow()
         compose.waitForText("Coffee")
         compose.onNodeWithText("커피").assertIsDisplayed()
@@ -68,7 +68,7 @@ class RecallFlowTest {
         startFood()
         knowIt()
         compose.waitForText("2 / 10")
-        assertTrue(!visible("Coffee") && !visible("Review tomorrow"))
+        assertTrue(!visible("Coffee") && !visible("Learning · review tomorrow"))
         val state = saved().state
         assertEquals(LearningStatus.KNOWN, state.records[CardId("g01")]?.status)
         assertNull(state.pendingAnswer)
