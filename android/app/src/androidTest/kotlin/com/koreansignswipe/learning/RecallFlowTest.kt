@@ -16,7 +16,6 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.flow.containsAnywhere
 import com.koreansignswipe.flow.passOnboarding
 import com.koreansignswipe.flow.startVisibleCategory
-import com.koreansignswipe.flow.waitForDescription
 import com.koreansignswipe.flow.waitForText
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -54,11 +53,11 @@ class RecallFlowTest {
     @Test fun leftRevealsOnlyAfterSave() { // QUIZ-01, QUIZ-03
         startFood()
         assertTrue("no meaning, context or answer title before the choice",
-            !visible("Coffee") && !visible("A café sign") && !visible("커피") && !visible("Here’s what it means"))
+            !visible("Coffee") && !visible("A café sign") && !visible("커피") && !visible("Review tomorrow"))
         dontKnow()
         compose.waitForText("Coffee")
         compose.onNodeWithText("커피").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Got it, next sign").assertIsDisplayed()
+        compose.onNodeWithText("Got it, next sign").assertIsDisplayed()
         val state = saved().state
         assertEquals(CardId("g01"), state.pendingAnswer)
         assertEquals(LearningStatus.REVIEW, state.records[CardId("g01")]?.status)
@@ -69,7 +68,7 @@ class RecallFlowTest {
         startFood()
         knowIt()
         compose.waitForText("2 / 10")
-        assertTrue(!visible("Coffee") && !visible("Here’s what it means"))
+        assertTrue(!visible("Coffee") && !visible("Review tomorrow"))
         val state = saved().state
         assertEquals(LearningStatus.KNOWN, state.records[CardId("g01")]?.status)
         assertNull(state.pendingAnswer)
@@ -84,12 +83,12 @@ class RecallFlowTest {
         knowIt()
         compose.waitForText("3 / 3")
         dontKnow()
-        compose.waitForDescription("See my results")
+        compose.waitForText("See my results")
         val pending = saved().state
         assertEquals(SessionLifecycle.COMPLETED, pending.session?.lifecycle)
         assertEquals(CardId("g20"), pending.pendingAnswer)
         assertTrue("the answer comes before the summary", !visible("Session complete"))
-        compose.onNodeWithContentDescription("See my results").performClick()
+        compose.onNodeWithText("See my results").performClick()
         compose.waitForText("Session complete")
         compose.onNodeWithText("3 signs").assertIsDisplayed()
         compose.onNodeWithText("공방").assertIsDisplayed()
@@ -117,9 +116,8 @@ class RecallFlowTest {
             if (index % 2 == 1) {
                 dontKnow()
                 val next = if (index == 10) "See my results" else "Got it, next sign"
-                // The round button carries the accessible name; its visible label is hidden from TalkBack.
-                compose.waitForDescription(next)
-                compose.onNodeWithContentDescription(next).performClick()
+                compose.waitForText(next)
+                compose.onNodeWithText(next).performClick()
             } else {
                 knowIt()
             }

@@ -25,15 +25,16 @@ class LaunchTest {
     @Inject lateinit var clock: EpochClock
     @Before fun inject() = hilt.inject()
 
-    /** Design baseline: the Warm palette of the prototype (bg #fbf7f0), replacing Phase 1's paper #faf8f2. */
+    /** Design baseline: the confirmed design (2026-10-24, white ground #ffffff), replacing the Warm #fbf7f0 of Phase 4. */
     @Test fun launchShowsPrototypeThemeAndFirstScene() {
         compose.waitForText("Read the sign.\nSwipe your answer.")
         compose.onNodeWithText("Read the sign.\nSwipe your answer.").assertIsDisplayed()
         compose.onNodeWithContentDescription("Example street scene with a Korean sign").assertIsDisplayed()
+        compose.onNodeWithText("You know it. Hold to check the meaning.").assertIsDisplayed()
         val background = compose.onNodeWithTag("screen-background").captureToImage().toPixelMap()[2, 2]
-        assertEquals(251, (background.red * 255).toInt())
-        assertEquals(247, (background.green * 255).toInt())
-        assertEquals(240, (background.blue * 255).toInt())
+        assertEquals(255, (background.red * 255).toInt())
+        assertEquals(255, (background.green * 255).toInt())
+        assertEquals(255, (background.blue * 255).toInt())
         compose.waitUntil(5_000) { photoColors() > 32 }
         assertTrue("The first scene must render a photograph, not a flat placeholder", photoColors() > 32)
     }

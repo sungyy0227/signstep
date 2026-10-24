@@ -155,6 +155,43 @@ class LearningViewModelTest {
         assertEquals(1, store.inner.snapshot.state.session?.cursor)
     }
 
+    @Test fun heldRightSwipeShowsTheMeaningWithoutSaving() { // FR-26, QUIZ-13
+        start(FixtureCards.FOOD)
+        val commits = store.inner.commits
+        viewModel.peek(true)
+        assertEquals(Answer("커피", "Meaning of 커피", "Context of 커피"), question().peek)
+        assertEquals("the preview saves nothing", commits, store.inner.commits)
+        viewModel.peek(false)
+        assertNull(question().peek)
+        viewModel.peek(true)
+        viewModel.classify(KNOWN)
+        assertNull("a choice closes the preview", question().peek)
+        assertEquals(CardId("g02"), question().deck.first().cardId)
+    }
+
+    @Test fun previewNeverOpensWhileSavingOrFailed() { // FR-26 6.3
+        start(FixtureCards.FOOD)
+        store.gate = CompletableDeferred()
+        viewModel.classify(KNOWN)
+        viewModel.peek(true)
+        assertNull(question().peek)
+        store.gate!!.complete(Unit)
+        store.inner.failNextCommit = StoreFailure.IO
+        viewModel.classify(KNOWN)
+        viewModel.peek(true)
+        assertNull(question().peek)
+    }
+
+    @Test fun newWordChipOnlyForNeverClassifiedCards() {
+        start(FixtureCards.FOOD)
+        assertTrue(question().deck.first().isNew)
+        viewModel.classify(REVIEW)
+        viewModel.acknowledgeAnswer()
+        viewModel.close()
+        runBlocking { learning.startSession(SessionRequest.Browse(FixtureCards.FOOD, 0), replaceActive = true) }
+        assertFalse("g01 now has a record", question().deck.first().isNew)
+    }
+
     @Test fun summaryHomeEndsTheUndoWindow() {
         start(FixtureCards.PLACES)
         repeat(3) { viewModel.classify(KNOWN) }

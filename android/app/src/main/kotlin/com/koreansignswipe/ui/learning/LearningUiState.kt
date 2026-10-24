@@ -6,8 +6,8 @@ import com.koreansignswipe.domain.model.CardId
 /** Top bar of SC-04/SC-05. [categoryName] is null for a review session. */
 data class SessionHeader(val categoryName: String?, val index: Int, val total: Int, val done: Int)
 
-/** A photo in the deck. Deliberately has no meaning or context: nothing here can reveal the answer. */
-data class DeckCard(val cardId: CardId, val photo: AssetId, val location: String?)
+/** A photo in the deck. Deliberately has no meaning or context: nothing here can reveal the answer. [isNew] = never classified. */
+data class DeckCard(val cardId: CardId, val photo: AssetId, val location: String?, val isNew: Boolean = false)
 
 /** What DG-01 reveals, only after the REVIEW choice is saved. [meaning] is null when no explanation could be read. */
 data class Answer(val korean: String, val meaning: String?, val context: String?)
@@ -31,12 +31,16 @@ sealed interface LearningUiState {
     /** No session, or every photo in it was skipped (EM-05). */
     data object Empty : LearningUiState
 
-    /** [deck] is the current card followed by at most two real next cards. */
+    /**
+     * [deck] is the current card followed by at most two real next cards. [peek] is the current card's
+     * meaning, present only while a right swipe is held past the threshold (FR-26); nothing is saved.
+     */
     data class Question(
         val header: SessionHeader,
         val deck: List<DeckCard>,
         val saving: Boolean = false,
         val failure: LearningFailure? = null,
+        val peek: Answer? = null,
     ) : LearningUiState
 
     data class AnswerPending(

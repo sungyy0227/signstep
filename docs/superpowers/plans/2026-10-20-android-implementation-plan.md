@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-21 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~5 구현·검증 완료. Phase 4부터 화면은 Warm 디자인을 적용한 HTML(`98b5114`)을 기준으로 한다. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 6 이후는 미착수다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 7 이후는 미착수다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -227,12 +227,12 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** Produces `reduce(GestureState, GestureSample): GestureDecision` with Continue/Cancel/Commit(status)/Tap, 그리고 오른쪽 유효 상태의 진입·이탈을 알리는 Peek(on). Peek는 표시만 바꾸고 저장 명령을 만들지 않는다. Adapter가 dp→px·pointer ID·고정 앱 경계를 전달하고 Commit을 P5의 classify로 연결한다.
 
-- [ ] RED: `quarterWidthCommits`, `verticalFirstNeverClassifies`, `frameExitCommitsOnce`, `secondPointerCannotFinishFirst`, `dragDoesNotOpenPhoto`와 GST-01~09·QUIZ-10을 작성한다. 폭 320에서 79.68/80/80.32px와 동등 dp 입력을 검증한다. FR-26 누름 유지 미리보기로 `heldRightPastThresholdPeeksWithoutSaving`, `releaseWhilePeekingCommitsKnown`, `dragBackFromPeekCancels`, `farLeftFromPeekCommitsReview`, `leftDragNeverPeeks`, `peekClosesOnCancelAndFrameExit`를 추가한다(AC-25).
-- [ ] RED 실행: policy JVM과 실제 drag UI를 실행한다.
-- [ ] 구현: Theme 토큰을 확정 디자인 토큰(src/styles.css :root)으로 바꾸고, P5의 SC-04 학습·DG-01 정답 화면을 확정 디자인(원형 버튼·사진 위 칩·전체 화면 정답 카드)으로 고친다. P1/P4 시각 테스트 기대값도 같은 변경에서 갱신한다.
-- [ ] 구현: 10dp 축·25% 조건·±45% 이동·±8도·한 pointer·경계 완료·취소·up 중복 차단을 연결한다. 사진 버튼/세로 스크롤/저장 중/pending 입력을 분리한다. 미리보기는 움직이는 카드가 아닌 학습 화면 고정 위치에 한국어·뜻·조작 안내(Let go / Drag back / Far left)로 표시하고 접근성 트리에서 제외한다. 첫 안내·학습 하단 안내 문구(Hold to check the meaning / Not sure? Swipe right and hold…)를 HTML과 맞춘다.
-- [ ] GREEN: 양방향 앱 경계·짧은 드래그·다른 손가락·cancel을 API 26/target에서 확인하고 버튼 결과와 비교한다. 실제 손가락으로 누름 유지→해제/되돌림/왼쪽 전환 세 결과의 DB 기록을 확인한다.
-- [ ] 커밋: `feat: 화면 경계에 맞춘 모바일 스와이프 구현`.
+- [x] RED: `quarterWidthCommits`, `verticalFirstNeverClassifies`, `frameExitCommitsOnce`, `secondPointerCannotFinishFirst`, `dragDoesNotOpenPhoto`와 GST-01~09·QUIZ-10을 작성한다. 폭 320에서 79.68/80/80.32px와 동등 dp 입력을 검증한다. FR-26 누름 유지 미리보기로 `heldRightPastThresholdPeeksWithoutSaving`, `releaseWhilePeekingCommitsKnown`, `dragBackFromPeekCancels`, `farLeftFromPeekCommitsReview`, `leftDragNeverPeeks`, `peekClosesOnCancelAndFrameExit`를 추가한다(AC-25).
+- [x] RED 실행: policy JVM과 실제 drag UI를 실행한다.
+- [x] 구현: Theme 토큰을 확정 디자인 토큰(src/styles.css :root)으로 바꾸고, P5의 SC-04 학습·DG-01 정답 화면을 확정 디자인(원형 버튼·사진 위 칩·전체 화면 정답 카드)으로 고친다. P1/P4 시각 테스트 기대값도 같은 변경에서 갱신한다.
+- [x] 구현: 10dp 축·25% 조건·±45% 이동·±8도·한 pointer·경계 완료·취소·up 중복 차단을 연결한다. 사진 버튼/세로 스크롤/저장 중/pending 입력을 분리한다. 미리보기는 움직이는 카드가 아닌 학습 화면 고정 위치에 한국어·뜻·조작 안내(Let go / Drag back / Far left)로 표시하고 접근성 트리에서 제외한다. 첫 안내·학습 하단 안내 문구(Hold to check the meaning / Not sure? Swipe right and hold…)를 HTML과 맞춘다.
+- [x] GREEN: 양방향 앱 경계·짧은 드래그·다른 손가락·cancel을 API 26/target에서 확인하고 버튼 결과와 비교한다. 실제 손가락으로 누름 유지→해제/되돌림/왼쪽 전환 세 결과의 DB 기록을 확인한다.
+- [x] 커밋: `feat: 화면 경계에 맞춘 모바일 스와이프 구현`. 실제 RED/GREEN·기기 DB 확인·디자인 기준 변경은 [Phase 6 보고서](../../../android/docs/phase-reports/phase-06.md)에 기록한다. `SwipePolicy.reduce`는 밀도 환산값 `GestureConfig`를 세 번째 인자로 받는다.
 
 **완료:** HTML처럼 화면 밖 포인터를 무한히 따라가지 않고 실제 다음 카드가 드러난다. 오른쪽 누름 유지로 저장 전에 뜻을 확인할 수 있다.
 

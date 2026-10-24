@@ -36,7 +36,7 @@ class LearningFailureUiTest {
         compose.onNodeWithText("1 / 10").assertIsDisplayed()
         compose.onNodeWithContentDescription("Don’t know — show the meaning").assertIsNotEnabled()
         compose.onNodeWithContentDescription("I know it").assertIsNotEnabled()
-        assertTrue(compose.onAllNodes(containsAnywhere("Here’s what it means"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodes(containsAnywhere("Review tomorrow"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun failedConfirmationKeepsTheAnswerOpen() {
@@ -45,7 +45,7 @@ class LearningFailureUiTest {
         compose.setContent { SignSwipeTheme { LearningContent(pending, LearningActions()) } }
         compose.onNodeWithText("Couldn’t save your answer confirmation.").assertIsDisplayed()
         compose.onNodeWithText("Coffee").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Got it, next sign").assertIsNotEnabled()
+        compose.onNodeWithText("Got it, next sign").assertIsNotEnabled()
         compose.onNodeWithText("Audio unavailable").assertIsDisplayed()
     }
 }

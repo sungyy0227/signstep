@@ -54,7 +54,7 @@ fun SessionSummaryScreen(state: LearningUiState.Summary, onHome: () -> Unit) {
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding, vertical = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.summary_title), style = MaterialTheme.typography.headlineSmall, color = colors.ink,
+            Text(stringResource(R.string.summary_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink,
                 modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
             Text(pluralStringResource(R.plurals.summary_count, state.viewed, state.viewed), style = MaterialTheme.typography.bodySmall, color = colors.muted)
             Row(Modifier.padding(vertical = 22.dp), horizontalArrangement = Arrangement.spacedBy(40.dp)) {

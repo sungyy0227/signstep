@@ -1,10 +1,8 @@
 package com.koreansignswipe.ui.components
 
 import android.graphics.BitmapFactory
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -48,13 +47,15 @@ import androidx.compose.ui.unit.dp
 import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
-import com.koreansignswipe.ui.theme.cardShadow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 enum class Tone { Review, Known, Ink }
 
-/** 68dp round button with its label under it; left/REVIEW orange, right/KNOWN green (`.round-action`). */
+/**
+ * 68dp round button with its label under it (`.round-action`): REVIEW is a soft red disc with a red
+ * glyph, KNOWN a green disc with a white glyph and a green glow, Ink a near-black disc.
+ */
 @Composable
 fun RoundAction(
     label: String,
@@ -65,12 +66,11 @@ fun RoundAction(
     glyph: @Composable (Color) -> Unit,
 ) {
     val colors = SignSwipeTheme.colors
-    val accent = when (tone) {
-        Tone.Review -> colors.review
-        Tone.Known -> colors.known
-        Tone.Ink -> colors.ink
+    val (disc, glyphTint, labelColor) = when (tone) {
+        Tone.Review -> Triple(colors.reviewSoft, colors.review, colors.reviewInk)
+        Tone.Known -> Triple(colors.known, colors.raised, colors.knownInk)
+        Tone.Ink -> Triple(colors.ink, colors.raised, colors.ink)
     }
-    val filled = tone != Tone.Review
     Column(
         Modifier.widthIn(min = 88.dp).alpha(if (enabled) 1f else 0.4f),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -78,15 +78,15 @@ fun RoundAction(
     ) {
         Box(
             Modifier.size(SignSwipeSizes.roundButton)
-                .then(if (filled) Modifier.cardShadow(SignSwipeTheme.shapes.round, colors, 6.dp) else Modifier)
+                .then(if (tone == Tone.Known) Modifier.shadow(8.dp, SignSwipeTheme.shapes.round, clip = false,
+                    ambientColor = colors.known.copy(alpha = 0.28f), spotColor = colors.known.copy(alpha = 0.28f)) else Modifier)
                 .clip(SignSwipeTheme.shapes.round)
-                .background(if (filled) accent else colors.bg)
-                .border(2.dp, accent, SignSwipeTheme.shapes.round)
+                .background(disc)
                 .clickable(enabled = enabled, onClick = onClick)
                 .semantics { contentDescription = description; role = Role.Button },
             contentAlignment = Alignment.Center,
-        ) { glyph(if (filled) colors.bg else accent) }
-        Text(label, style = MaterialTheme.typography.labelMedium, color = accent, textAlign = TextAlign.Center,
+        ) { glyph(glyphTint) }
+        Text(label, style = MaterialTheme.typography.labelMedium, color = labelColor, textAlign = TextAlign.Center,
             modifier = Modifier.clearAndSetSemantics {})
     }
 }
@@ -95,20 +95,20 @@ fun RoundAction(
 fun RoundIcon(icon: ImageVector, tint: Color) =
     Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(SignSwipeSizes.roundIcon))
 
-/** Full-width pill button (`.primary` / `.secondary`). */
+/** Full-width 56dp button (`.primary` near-black / `.secondary` grey card). */
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: Boolean = false) {
     val colors = SignSwipeTheme.colors
-    val shape = SignSwipeTheme.shapes.pill
+    val shape = SignSwipeTheme.shapes.notice
     Box(
         modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.primaryButton).clip(shape)
-            .then(if (secondary) Modifier.border(BorderStroke(2.dp, colors.border), shape) else Modifier.background(colors.ink))
+            .background(if (secondary) colors.surface else colors.ink)
             .alpha(if (enabled) 1f else 0.4f)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = if (secondary) colors.ink else colors.bg, textAlign = TextAlign.Center)
+        Text(text, style = MaterialTheme.typography.labelLarge, color = if (secondary) colors.ink else colors.raised, textAlign = TextAlign.Center)
     }
 }
 

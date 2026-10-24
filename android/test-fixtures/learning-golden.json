@@ -4,7 +4,7 @@
   "intervalsMs": { "REVIEW": 86400000, "KNOWN": 604800000 },
   "crossCheckedWith": {
     "src/content.js": "191aeaf85d9657a5519cbf049b8349cd781f862d0365ec9b75b9fee11abf4dc7",
-    "src/learning.js": "64c34416b2340ebbd2daca1efddc79f9d7638a22d39dbc03118fe0649a70c6d4",
+    "src/learning.js": "45e3356b3ee55665533f9d6b02ce7543074764f8ee55bf5c4270f060eda48d81",
     "src/quiz.js": "d12ad06dd71a90a2bb7c752e7f738de23831d80461821cca76867baff998db58"
   },
   "requestShapes": {

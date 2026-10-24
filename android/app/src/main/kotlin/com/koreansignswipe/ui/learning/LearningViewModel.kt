@@ -51,7 +51,7 @@ class LearningViewModel @Inject constructor(
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
 ) : ViewModel() {
-    private data class Local(val saving: Boolean = false, val failure: LearningFailure? = null)
+    private data class Local(val saving: Boolean = false, val failure: LearningFailure? = null, val peeking: Boolean = false)
 
     /** Bundled content read once: cards, labels, explanations and which voice has which clip. */
     private class Content(
@@ -91,6 +91,13 @@ class LearningViewModel @Inject constructor(
         if (pending.saving || pending.failure != null) return
         val session = currentSession() ?: return
         submit(LearningFailure.ACKNOWLEDGE) { learning.submit(LearningCommand.AcknowledgeAnswer(session.id, pending.card.cardId)) }
+    }
+
+    /** A right swipe held past the threshold shows the current card's meaning; nothing is saved (FR-26). */
+    fun peek(on: Boolean) {
+        val question = uiState.value as? LearningUiState.Question
+        if (on && (question == null || question.saving || question.failure != null)) return
+        if (local.value.peeking != on) local.value = local.value.copy(peeking = on)
     }
 
     /** Re-sends the failed command's envelope unchanged. */
@@ -139,7 +146,9 @@ class LearningViewModel @Inject constructor(
         latestSession = session
         val explanation = { id: CardId -> content.explanations[id] }
         val header = header(session, state, content.labels)
-        fun deckCard(id: CardId) = content.cards[id]?.let { DeckCard(it.id, it.photoAssetId, content.labels?.locations?.get(it.locationId)) }
+        fun deckCard(id: CardId) = content.cards[id]?.let {
+            DeckCard(it.id, it.photoAssetId, content.labels?.locations?.get(it.locationId), isNew = it.id !in state.records)
+        }
         val pending = state.pendingAnswer
         return when {
             pending != null -> {
@@ -167,11 +176,16 @@ class LearningViewModel @Inject constructor(
                         .map { ReviewItem(content.cards[it]?.koreanText.orEmpty(), explanation(it)?.meaning) },
                 )
             }
-            else -> LearningUiState.Question(
-                header = header,
-                deck = session.cardIds.drop(session.cursor).take(3).mapNotNull(::deckCard),
-                saving = local.saving, failure = local.failure,
-            )
+            else -> {
+                // The preview exists only while a valid right swipe is held, and never while saving or failed.
+                val peeked = session.currentCardId?.takeIf { local.peeking && !local.saving && local.failure == null }
+                LearningUiState.Question(
+                    header = header,
+                    deck = session.cardIds.drop(session.cursor).take(3).mapNotNull(::deckCard),
+                    saving = local.saving, failure = local.failure,
+                    peek = peeked?.let { id -> Answer(content.cards[id]?.koreanText.orEmpty(), explanation(id)?.meaning, explanation(id)?.context) },
+                )
+            }
         }
     }
 
