@@ -6,7 +6,27 @@
   'use strict';
   const KEY = 'korean-sign-swipe-street-quiz-v2';
   const copy = value => JSON.parse(JSON.stringify(value));
-  function createState() { return {version:1,onboarding:false,records:{},session:null,pendingAnswer:null}; }
+  const DAILY_GOAL = 10;
+  function createState() { return {version:1,onboarding:false,records:{},session:null,pendingAnswer:null,studyDays:{}}; }
+  // Study days are keyed by the device's local calendar date at the moment a classification is saved.
+  const pad = n => String(n).padStart(2,'0');
+  function dayKey(ms) { const d=new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+  function addDays(key,n) { const [y,m,d]=key.split('-').map(Number); return dayKey(new Date(y,m-1,d+n).getTime()); }
+  function weekKeys(now) {
+    const d=new Date(now), monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
+    return Array.from({length:7},(_,i)=>addDays(dayKey(monday.getTime()),i));
+  }
+  function streak(studyDays={},now) {
+    const studied=key=>(studyDays[key]||0)>0, today=dayKey(now);
+    let current=0, cursor=studied(today)?today:addDays(today,-1);
+    while (studied(cursor)) { current++; cursor=addDays(cursor,-1); }
+    let best=0, run=0, previous=null;
+    for (const key of Object.keys(studyDays).filter(studied).sort()) {
+      run=previous && addDays(previous,1)===key ? run+1 : 1; best=Math.max(best,run); previous=key;
+    }
+    const todayCount=studyDays[today]||0;
+    return {current,best,today,todayCount,goal:DAILY_GOAL,goalMet:todayCount>=DAILY_GOAL};
+  }
   function selectCards(cards, records, request, now) {
     let pool = cards.filter(c => !request.category || c.category === request.category);
     if (request.ids) pool = pool.filter(c => request.ids.includes(c.id));
@@ -43,6 +63,8 @@
     next.session.results[id] = status;
     next.session.cursor++;
     if (next.session.cursor === next.session.cardIds.length) next.session.state='COMPLETED';
+    const day=dayKey(now);
+    next.studyDays={...(state.studyDays||{}),[day]:((state.studyDays||{})[day]||0)+1};
     return {state:next,undo:copy(state)};
   }
   function undo(snapshot) {
@@ -63,6 +85,10 @@
     if (!raw) return createState();
     const state=JSON.parse(raw);
     if (state.version!==1 || typeof state.onboarding!=='boolean' || !state.records || typeof state.records!=='object' || Array.isArray(state.records)) throw new Error('Invalid progress');
+    // Progress saved before study days existed starts with none; a malformed value is a read error, never silently cleared.
+    if (state.studyDays===undefined) state.studyDays={};
+    if (!state.studyDays || typeof state.studyDays!=='object' || Array.isArray(state.studyDays) ||
+        Object.entries(state.studyDays).some(([key,count])=>!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Number.isInteger(count) || count<1)) throw new Error('Invalid study days');
     for (const record of Object.values(state.records)) {
       if (!['REVIEW','KNOWN'].includes(record?.status) || !Number.isFinite(record.lastClassifiedAt) || !Number.isFinite(record.nextReviewAt)) throw new Error('Invalid record');
     }
@@ -85,5 +111,5 @@
       throw new Error('Invalid pending answer');
     return state;
   }
-  return {KEY,copy,createState,selectCards,startSession,classify,undo,skip,persist,load};
+  return {KEY,DAILY_GOAL,copy,createState,selectCards,startSession,classify,undo,skip,persist,load,dayKey,addDays,weekKeys,streak};
 });

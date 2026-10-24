@@ -150,3 +150,49 @@ test('모른다고 고른 표현은 확인 토스트 없이 기존 답 확인 �
   h.app.click('mark-review');h.app.click('answer-continue');
   assert.doesNotMatch(h.app.screen.innerHTML,/check-toast/);
 });
+
+function studyHarness(studyDays){
+  const cards=Array.from({length:3},(_,i)=>({id:'q'+i,photo:'shelter',category:'food',korean:'표현'+i,meaning:'M'+i,context:'C'+i,location:'Seoul'}));
+  let saved={...L.createState(),onboarding:true,studyDays};
+  const storage={getItem:()=>JSON.stringify(saved),setItem(key,value){saved=JSON.parse(value);}};
+  const app=harness(storage,{content:{cards,categories:[{id:'food',name:'Food'}]}});
+  return {app,getSaved:()=>saved};
+}
+
+test('홈은 연속 학습 일수·이번 주·오늘 목표를 저장된 학습일로 보여주고 달력 화면으로 이동', () => {
+  const today=L.dayKey(Date.now()),yesterday=L.addDays(today,-1),twoAgo=L.addDays(today,-2);
+  const h=studyHarness({[twoAgo]:10,[yesterday]:4,[today]:3});
+  assert.match(h.app.screen.innerHTML,/3-day streak/);
+  assert.match(h.app.screen.innerHTML,/Today<\/strong> 3 \/ 10 words/);
+  assert.match(h.app.screen.innerHTML,/7 to go/);
+  h.app.click('streak');
+  assert.equal(h.app.screen.dataset.screen,'SC-10');
+  assert.match(h.app.screen.innerHTML,/3 days/);
+  assert.match(h.app.screen.innerHTML,/class="cal-day goal[^"]*"/);
+});
+
+test('세션에서 분류하면 오늘 학습 수가 늘고 결과 화면에 연속 학습이 보임', () => {
+  const h=studyHarness({});
+  h.app.click('category',{category:'food'});
+  for(let i=0;i<3;i++) h.app.click('mark-known');
+  assert.equal(h.getSaved().studyDays[L.dayKey(Date.now())],3);
+  assert.equal(h.app.screen.dataset.screen,'SC-05');
+  assert.match(h.app.screen.innerHTML,/1-day streak!/);
+  assert.match(h.app.screen.innerHTML,/3 of 10 today/);
+});
+
+test('I didn’t know 정정은 오늘 학습 수를 늘리지 않음', () => {
+  const h=studyHarness({});
+  h.app.click('category',{category:'food'});
+  h.app.click('mark-known');
+  h.app.click('not-known');
+  assert.equal(h.getSaved().studyDays[L.dayKey(Date.now())],1);
+  assert.equal(h.getSaved().records.q0.status,'REVIEW');
+});
+
+test('Settings는 하단 탭으로 열리고 탭 목록에 Learn·My words·Settings가 있음', () => {
+  const h=studyHarness({});
+  assert.match(h.app.screen.innerHTML,/<span>Learn<\/span>[\s\S]*<span>My words<\/span>[\s\S]*<span>Settings<\/span>/);
+  h.app.click('settings');
+  assert.match(h.app.screen.innerHTML,/aria-current="page"><svg[^>]*><path[^>]*\/><\/svg><span>Settings<\/span>/);
+});

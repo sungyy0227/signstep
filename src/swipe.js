@@ -42,7 +42,7 @@
       // The stamp sits on the edge the card leaves from, tilted against the card.
       const known=g.dx>0;
       label.textContent=known?'I know it':'Don’t know';
-      label.style.color=known?'#1f6b55':'#c9471f';
+      label.style.color=known?'#2a7853':'#b83229';
       label.style.left=known?'18px':'auto';label.style.right=known?'auto':'18px';
       label.style.transform=`rotate(${known?-10:10}deg)`;
       label.style.opacity=ready(g)?'1':'.45';

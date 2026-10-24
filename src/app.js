@@ -2,17 +2,17 @@
   'use strict';
   const L=window.SignLearning, Q=window.SignQuiz, {cards,categories}=window.SignContent, photos=window.SignPhotos;
   const screen=document.querySelector('#screen'), overlay=document.querySelector('#overlay');
-  const paths={arrow:'M5 12h14m-5-5 5 5-5 5',back:'m14 6-6 6 6 6',close:'m6 6 12 12M18 6 6 18',check:'m5 12 4 4L19 6',repeat:'M4 10a8 8 0 1 1 1 8M4 4v6h6',book:'M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15',home:'m3 10 9-7 9 7v10h-6v-7H9v7H3z',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',train:'M6 4h12v13H6zM8 2h8M6 9h12M9 4v5M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M8 20h8',cup:'M4 8h12v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',shop:'M3 9h18l-2-6H5zM5 9v12h14V9M10 21v-7h4v7',expand:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',leaf:'M20 3C6 2 2 9 6 16s14 1 14-13zM5 21 17 7',spark:'m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z',play:'M8 5v14l11-7z'};
+  const paths={arrow:'M5 12h14m-5-5 5 5-5 5',back:'m14 6-6 6 6 6',close:'m6 6 12 12M18 6 6 18',check:'m5 12 4 4L19 6',repeat:'M4 10a8 8 0 1 1 1 8M4 4v6h6',book:'M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15',home:'m3 10 9-7 9 7v10h-6v-7H9v7H3z',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',train:'M6 4h12v13H6zM8 2h8M6 9h12M9 4v5M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M8 20h8',cup:'M4 8h12v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',shop:'M3 9h18l-2-6H5zM5 9v12h14V9M10 21v-7h4v7',expand:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',leaf:'M20 3C6 2 2 9 6 16s14 1 14-13zM5 21 17 7',spark:'m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z',play:'M8 5v14l11-7z',chev:'m9 6 6 6-6 6'};
+  const flame='<svg class="icon flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.3-3.8 2.5-5 .2 1.8 1 3 2.5 3 0-3.2-1.2-5.5 0-8z"/></svg>';
   const icon=(name)=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.arrow}"/></svg>`;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const cat=id=>categories.find(c=>c.id===id), card=id=>cards.find(c=>c.id===id);
   const photo=key=>photos[key].data;
   const creditLine=key=>`<p class="photo-credit">${esc(photos[key].license)} · ${esc(photos[key].author)}</p>`;
   const btn=(text,action,style='primary',attrs='')=>`<button class="${style}" data-action="${action}" ${attrs}>${text}</button>`;
-  // Round actions carry the swipe colours: review = left/orange, known = right/green, ink = neutral.
+  // Round actions carry the swipe colours: review = left/red, known = right/green, ink = neutral.
   const roundBtn=({glyph,label,action,tone,attrs='',aria=label})=>`<div class="round-action ${tone}">${btn(glyph,action,'round-btn',`aria-label="${esc(aria)}" ${attrs}`)}<span aria-hidden="true">${esc(label)}</span></div>`;
   const statusOf=id=>state.records[id]?.status;
-  const bar=(known,review,total,label)=>`<div class="bar" role="img" aria-label="${esc(label)}"><span class="known" style="width:${total?known/total*100:0}%"></span><span class="review" style="width:${total?review/total*100:0}%"></span></div>`;
   function dueText(record){
     const ms=record.nextReviewAt-Date.now();if(ms<=0)return 'Due now';
     const hours=Math.ceil(ms/3600000);if(hours<24)return `In ${hours} h`;
@@ -52,7 +52,7 @@
   try { state=L.load(localStorage); } catch { state=L.createState();readError=true; }
   try { const saved=voices.find(v=>v.id===localStorage.getItem(voiceKey));if(saved){voice=saved;speechAssets=voice.cards;speech=createSpeech();} } catch {}
   let route=readError?'home':state.pendingAnswer?'learn':state.onboarding?'home':'onboarding', previousRoute=route, meaning=false, undoSnapshot=null;
-  let browseCategory=categories[0]?.id||'food', homeIndex=0, recordFilter='ALL', detailId=null, onboardingReplay=false;
+  let browseCategory=categories[0]?.id||'food', homeIndex=0, streakMonth=0, recordFilter='ALL', detailId=null, onboardingReplay=false;
   let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false, knownCheck=null;
   const scrolls={}, missingPhotos=new Set();
   let detachSwipe=()=>{};
@@ -69,7 +69,10 @@
   function appbar(title,back='home',right='') {
     return `<header class="appbar">${btn(icon(back==='close'?'close':'back'),'back','icon-btn',`aria-label="${back==='close'?'Close learning':'Go back'}" ${busy?'disabled':''}`)}<h1>${esc(title)}</h1>${right}</header>`;
   }
-  function tabs(active) {return `<nav class="nav" aria-label="Main navigation">${btn('Learn','home',active==='home'?'active':'',active==='home'?'aria-current="page"':'')}${btn('My signs','records',active==='records'?'active':'',active==='records'?'aria-current="page"':'')}</nav>`;}
+  function tabs(active) {
+    const tab=(label,action,name)=>btn(`${icon(name)}<span>${label}</span>`,action,active===action?'active':'',active===action?'aria-current="page"':'');
+    return `<nav class="nav" aria-label="Main navigation">${tab('Learn','home','home')}${tab('My words','records','book')}${tab('Settings','settings','settings')}</nav>`;
+  }
   function errorBlock(){return errorMessage?`<div class="error" role="alert">${esc(errorMessage)}<div class="error-actions">${btn('Retry','retry','text-btn')}${btn('Cancel','cancel-error','text-btn')}</div></div>`:'';}
   function perform(makeNext,onSuccess,message='Couldn’t save your choice.') {
     if(busy)return;
@@ -131,74 +134,62 @@
     const c=card(state.pendingAnswer);if(!c)return;
     closeOverlay();
     const next=state.session.state==='COMPLETED'?'See my results':'Got it, next sign';
-    overlay.innerHTML=`<dialog class="dialog answer-dialog" aria-labelledby="answer-title">${missingPhotos.has(c.photo)?'':`<img class="answer-photo" src="${photo(c.photo)}" alt="">`}<div class="answer-body"><p class="answer-kicker">Here’s what it means</p><h2 id="answer-title" lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p class="answer-context">${esc(c.context)}</p>${speechControl(c)}<p class="answer-note">Added to your review signs.</p>${errorBlock()}<div class="answer-actions">${roundBtn({glyph:icon('arrow'),label:next,action:'answer-continue',tone:'ink',attrs:busy?'disabled':''})}${undoSnapshot?btn('Undo this swipe','undo','text-btn',busy?'disabled':''):''}</div></div></dialog>`;
+    overlay.innerHTML=`<dialog class="dialog answer-dialog" aria-labelledby="answer-title"><div class="answer-scroll">${missingPhotos.has(c.photo)?'':`<img class="answer-photo" src="${photo(c.photo)}" alt="">`}<section class="answer-card"><span class="chip-tag review">Review tomorrow</span><span class="small">${esc(c.location)}</span><h2 id="answer-title" lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p class="answer-context">${esc(c.context)}</p>${speechControl(c)}</section>${errorBlock()}</div><div class="answer-actions">${btn(next,'answer-continue','primary',busy?'disabled':'')}${undoSnapshot?btn('Undo this swipe','undo','text-btn',busy?'disabled':''):''}</div></dialog>`;
     const dlg=overlay.querySelector('dialog');
     positionAnswer();dlg.showModal();
     dlg.addEventListener('cancel',e=>{e.preventDefault();acknowledgeAnswer();});
     if(busy)overlay.querySelectorAll('button').forEach(button=>button.disabled=true);
     syncSpeechUI();
   }
+  // The answer covers the learning screen inside the phone frame rather than the whole browser window.
   function positionAnswer(){
-    const dlg=overlay.querySelector('.answer-dialog'),app=document.querySelector('#app');
-    if(!dlg||!app.getBoundingClientRect)return;
-    const r=app.getBoundingClientRect();
-    dlg.style.setProperty('--sheet-left',Math.max(12,r.left+14)+'px');
-    dlg.style.setProperty('--sheet-bottom',Math.max(14,window.innerHeight-r.bottom+24)+'px');
-    dlg.style.setProperty('--sheet-width',Math.max(240,Math.min(r.width-28,window.innerWidth-24))+'px');
+    const dlg=overlay.querySelector('.answer-dialog');
+    if(!dlg||!screen.getBoundingClientRect)return;
+    const r=screen.getBoundingClientRect();
+    dlg.style.setProperty('--sheet-left',r.left+'px');dlg.style.setProperty('--sheet-top',r.top+'px');
+    dlg.style.setProperty('--sheet-width',r.width+'px');dlg.style.setProperty('--sheet-height',Math.min(r.height,window.innerHeight-r.top)+'px');
   }
   function quizLearning(){
     const s=state.session,deck=Q.deck(state,cards),c=deck[0];
     if(!s){route='home';return home();}
     if(!c){if(s.cardIds.length){route='summary';return summary();}return `${appbar('Learning','close')}<div class="content"><div class="empty"><h2>No available signs in this session.</h2>${btn('Back to home','home')}</div></div>`;}
-    const title=s.mode==='REVIEW'?'Review':cat(c.category).name;
     const index=state.pendingAnswer?s.cursor:s.cursor+1;
     const preview=deck.slice(1).map((next,i)=>`<div class="deck-preview" data-depth="${i+1}" aria-hidden="true"><img src="${photo(next.photo)}" alt="" draggable="false"></div>`).reverse().join('');
-    const front=missingPhotos.has(c.photo)?imageView(c,'learn'):`<div class="photo-wrap" id="swipe-card" tabindex="0" role="button" aria-label="Open sign photo"><span class="drag-label" aria-hidden="true"></span><img src="${photo(c.photo)}" alt="Korean storefront sign" data-image="${c.photo}" draggable="false"><span class="scene-location">${esc(c.location||'Korean street scene')}</span><button class="expand" data-action="photo" aria-label="Expand photo">${icon('expand')}</button></div>`;
+    const fresh=!state.records[c.id]?'<span class="photo-chip new">New word</span>':'';
+    const front=missingPhotos.has(c.photo)?imageView(c,'learn'):`<div class="photo-wrap" id="swipe-card" tabindex="0" role="button" aria-label="Open sign photo"><span class="drag-label" aria-hidden="true"></span><img src="${photo(c.photo)}" alt="Korean storefront sign" data-image="${c.photo}" draggable="false">${fresh}<span class="photo-chip location">${esc(c.location||'Korean street scene')}</span><button class="expand" data-action="photo" aria-label="Expand photo">${icon('expand')}</button></div>`;
     const locked=busy||errorMessage||missingPhotos.has(c.photo)?'disabled':'';
     const checked=knownCheck&&card(knownCheck.id);
     const check=checked?`<div class="check-toast" role="status"><span><strong lang="ko">${esc(checked.korean)}</strong> ${esc(checked.meaning)}</span>${btn('I didn’t know','not-known','text-btn')}</div>`:'';
-    return `${appbar(title,'close',`<span class="count" aria-label="Sign ${index} of ${s.cardIds.length}">${index} / ${s.cardIds.length}</span>${btn('Undo','undo','icon-btn text',!undoSnapshot||busy?'disabled':'')}`)}<div class="session-track" role="progressbar" aria-label="Session completion" aria-valuenow="${s.cursor}" aria-valuemin="0" aria-valuemax="${s.cardIds.length}"><span style="width:${s.cursor/s.cardIds.length*100}%"></span></div><section class="quiz-body"><p class="question">What does this sign mean?</p><div class="card-deck">${preview}${front}</div>${check}${errorBlock()}</section><footer class="learn-footer"><div class="classify-actions">${roundBtn({glyph:icon('back'),label:'Don’t know',aria:'Don’t know — show the meaning',action:'mark-review',tone:'review',attrs:locked})}${roundBtn({glyph:icon('check'),label:'I know it',action:'mark-known',tone:'known',attrs:locked})}</div><p class="quiz-hint">Not sure? Swipe right and hold to check the meaning.</p></footer>`;
+    return `<header class="appbar quiz-bar">${btn(icon('close'),'back','icon-btn',`aria-label="Close learning" ${busy?'disabled':''}`)}<span class="count" aria-label="Sign ${index} of ${s.cardIds.length}">${index} / ${s.cardIds.length}</span>${btn('Undo','undo','icon-btn text',!undoSnapshot||busy?'disabled':'')}</header><div class="session-track" role="progressbar" aria-label="Session completion" aria-valuenow="${s.cursor}" aria-valuemin="0" aria-valuemax="${s.cardIds.length}"><span style="width:${s.cursor/s.cardIds.length*100}%"></span></div><section class="quiz-body"><p class="question">What does this sign mean?</p><div class="card-deck">${preview}${front}</div>${check}${errorBlock()}</section><footer class="learn-footer"><div class="classify-actions">${roundBtn({glyph:icon('close'),label:'Don’t know',aria:'Don’t know — show the meaning',action:'mark-review',tone:'review',attrs:locked})}${roundBtn({glyph:icon('check'),label:'I know it',action:'mark-known',tone:'known',attrs:locked})}</div><p class="quiz-hint">Not sure? Swipe right and hold to check</p></footer>`;
+  }
+  const greeting=()=>{const hour=new Date().getHours();return hour<12?'morning':hour<18?'afternoon':'evening';};
+  const readyIn=c=>cards.filter(x=>x.category===c.id&&(!state.records[x.id]||state.records[x.id].nextReviewAt<=Date.now())).length;
+  // Monday-first week; studied days are filled, today is outlined, days still ahead are dashed.
+  function weekStrip(){
+    const now=Date.now(),today=L.dayKey(now),days=state.studyDays||{},keys=L.weekKeys(now);
+    const studied=keys.filter(k=>(days[k]||0)>0).length;
+    return `<span class="week" role="img" aria-label="Studied ${studied} of 7 days this week">${keys.map((k,i)=>{
+      const done=(days[k]||0)>0,kind=[done?'done':k>today?'ahead':'missed',k===today?'today':''].join(' ');
+      return `<span class="day"><span class="day-label">${'MTWTFSS'[i]}</span><span class="day-dot ${kind}">${done?icon('check'):''}</span></span>`;
+    }).join('')}</span>`;
   }
   function home(){
-    const known=cards.filter(c=>statusOf(c.id)==='KNOWN').length,review=reviewIds().length,fresh=cards.length-known-review;
-    const active=state.session?.state==='ACTIVE'?state.session:null;
-    const selected=categories[homeIndex]||categories[0];
-    const slides=categories.map((c,i)=>{
-      const items=cards.filter(x=>x.category===c.id),learned=items.filter(x=>statusOf(x.id)==='KNOWN').length;
-      const ready=items.filter(x=>!state.records[x.id]||state.records[x.id].nextReviewAt<=Date.now()).length;
-      const cover=photos[c.photo]?`<img src="${photo(c.photo)}" alt="" draggable="false">`:'';
-      return `<article class="carousel-card" aria-label="${esc(c.name)}"><div>${cover}<div class="carousel-meta"><div class="carousel-title"><strong>${esc(c.name)}</strong><span>${i+1} of ${categories.length}</span></div><div class="meter"><span style="width:${learned/items.length*100}%"></span></div><span class="small">${readError?'—':learned} of ${items.length} learned · ${readError?'—':ready} ready</span></div></div></article>`;
-    }).join('');
-    return `<header class="appbar"><h1>Korean Sign Swipe</h1>${btn(icon('settings'),'settings','icon-btn','aria-label="Settings"')}</header>
-    <div class="content home">
-    ${readError?`<div class="error" role="alert">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}${btn('Reset progress','reset','text-btn')}</div>`:`<div class="home-progress">${bar(known,review,cards.length,`${known} known, ${review} to review, ${fresh} new`)}<p>${known} learned · ${review} to review · ${fresh} new</p></div>`}
-    ${active?`<section class="continue"><span><strong>Continue your session</strong><span class="small">${esc(active.mode==='REVIEW'?'Review':cat(active.category)?.name)} · ${active.cursor} of ${active.cardIds.length} completed</span></span>${btn(`Continue ${icon('arrow')}`,'continue','chip active',readError?'disabled':'')}</section>`:''}
-    <p class="question">Pick a place to explore</p>
-    <div class="carousel" aria-label="Categories, up to 10 signs per session">${slides}</div>
-    <div class="dots">${categories.map((c,i)=>btn('<span></span>','home-slide','',`data-index="${i}" aria-label="Show ${esc(c.name)}" aria-current="${i===homeIndex}"`)).join('')}</div>
-    ${emptyCategory?`<div class="toast">No signs are ready in ${esc(cat(emptyCategory)?.name)}. You can still browse all signs. ${btn('Browse this category','browse-category','text-btn',`data-category="${emptyCategory}"`)}</div>`:''}
-    <div class="classify-actions">${roundBtn({glyph:`<span class="round-count">${readError?'—':review}</span>`,label:'Review',aria:`Review ${review} signs`,action:'review',tone:'review',attrs:!review||readError?'disabled':''})}${selected?roundBtn({glyph:icon('play'),label:'Start',aria:`Start ${selected.name}`,action:'category',tone:'known',attrs:`data-category="${selected.id}" ${readError?'disabled':''}`}):''}</div>
-    ${btn('Browse all signs','browse','text-btn browse-link')}${errorBlock()}</div>${tabs('home')}`;
+    const review=reviewIds().length,active=state.session?.state==='ACTIVE'?state.session:null;
+    const info=L.streak(state.studyDays,Date.now()),selected=categories[homeIndex]||categories[0];
+    const streakCard=`<button class="streak-card" data-action="streak" aria-label="${info.current}-day streak. Open your study calendar"><span class="streak-head">${flame}<strong>${info.current?`${info.current}-day streak`:'Start a streak today'}</strong><span class="small">Best ${info.best}</span>${icon('chev')}</span>${weekStrip()}<span class="today-goal"><span class="today-row"><span><strong>Today</strong> ${info.todayCount} / ${info.goal} words</span><span class="to-go">${info.goalMet?'Goal met':`${info.goal-info.todayCount} to go`}</span></span><span class="meter"><span style="width:${Math.min(100,info.todayCount/info.goal*100)}%"></span></span></span></button>`;
+    const learn=active
+      ?`<button class="learn-card" data-action="continue" ${readError?'disabled':''}><span class="play">${icon('play')}</span><span><strong>Continue learning</strong><span class="small">${esc(active.mode==='REVIEW'?'Review':cat(active.category)?.name||'All signs')} · word ${active.cursor+1} of ${active.cardIds.length}</span></span></button>`
+      :selected?`<section class="learn-card start"><span class="start-head"><span class="play">${icon('play')}</span><span><strong>Start learning</strong><span class="small">Up to 10 signs per session</span></span></span><span class="chips" role="group" aria-label="Category">${categories.map((c,i)=>btn(`${esc(c.name)} <span class="chip-count">${readError?'—':readyIn(c)}</span>`,'home-cat',`chip ${c===selected?'active':''}`,`data-index="${i}" aria-pressed="${c===selected}"`)).join('')}</span>${btn(`Start ${esc(selected.name)}`,'category','primary',`data-category="${selected.id}" ${readError?'disabled':''}`)}</section>`:'';
+    const empty=emptyCategory?`<div class="toast">No signs are ready in ${esc(cat(emptyCategory)?.name)}. You can still browse all signs. ${btn('Browse this category','browse-category','text-btn',`data-category="${emptyCategory}"`)}</div>`:'';
+    const tiles=`<div class="tile-grid">${btn(`<span class="tile-icon review">${icon('repeat')}</span><span><strong>Review ${readError?'—':review}</strong><span class="small">Words to go over</span></span>`,'review','tile',!review||readError?'disabled':'')}${btn(`<span class="tile-icon">${icon('book')}</span><span><strong>All signs</strong><span class="small">${categories.length} decks · ${cards.length} words</span></span>`,'browse','tile')}</div>`;
+    return `<header class="appbar brand"><span class="logo" aria-hidden="true">간</span><span class="brand-name">Sign Swipe</span></header><div class="content home"><h1 class="greeting">Good <em>${greeting()}!</em></h1>${readError?`<div class="error" role="alert">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}${btn('Reset progress','reset','text-btn')}</div>`:streakCard}${learn}${empty}${tiles}${errorBlock()}</div>${tabs('home')}`;
   }
-  function syncCarousel(){
-    const track=screen.querySelector('.carousel');if(!track)return;
-    track.scrollLeft=homeIndex*track.clientWidth;
-    track.addEventListener('scroll',()=>{
-      const i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth)),c=categories[i];
-      if(!c||i===homeIndex)return;
-      homeIndex=i;emptyCategory=null;
-      const start=screen.querySelector('[data-action="category"]');
-      if(start){start.dataset.category=c.id;start.setAttribute('aria-label','Start '+c.name);}
-      screen.querySelectorAll('[data-action="home-slide"]').forEach(dot=>dot.setAttribute('aria-current',String(Number(dot.dataset.index)===i)));
-      screen.querySelector('.toast')?.remove();
-    },{passive:true});
-  }
-  function onboarding(){const example=cards[0];return `<div class="intro"><div class="intro-head"><p class="small">Korean Sign Swipe</p><h1>Read the sign.<br>Swipe your answer.</h1><p>20 AI-created Korean street scenes</p></div><div class="intro-card"><figure><img src="${photo(example?.photo||'shelter')}" alt="Example street scene with a Korean sign"><figcaption>Example</figcaption></figure></div><div class="intro-guide"><div class="guide review"><span class="guide-icon">${icon('back')}</span><strong>Don’t know</strong><span>Swipe left to see the meaning</span></div><div class="guide known"><span class="guide-icon">${icon('check')}</span><strong>I know it</strong><span>Swipe right. Hold to check the meaning</span></div></div>${errorBlock()}</div><footer class="intro-footer">${btn(onboardingReplay?'Done':'Start','onboarding-done','primary',busy?'disabled':'')}</footer>`;}
+  function onboarding(){const example=cards[0];return `<div class="intro"><div class="intro-head"><span class="logo" aria-hidden="true">간</span><h1>Read the sign.<br>Swipe your answer.</h1><p>20 AI-created Korean street scenes</p></div><figure class="intro-card"><img src="${photo(example?.photo||'shelter')}" alt="Example street scene with a Korean sign"><figcaption>Example</figcaption></figure><div class="intro-guide"><div class="guide review"><span class="guide-icon">${icon('close')}</span><span><strong>Swipe left</strong><span>Don’t know it. See the meaning.</span></span></div><div class="guide known"><span class="guide-icon">${icon('check')}</span><span><strong>Swipe right</strong><span>You know it. Hold to check the meaning.</span></span></div></div>${errorBlock()}</div><footer class="intro-footer">${btn(onboardingReplay?'Done':'Start','onboarding-done','primary',busy?'disabled':'')}</footer>`;}
   function browse(){
     const items=cards.filter(c=>c.category===browseCategory),sets=[];for(let i=0;i<items.length;i+=10)sets.push(items.slice(i,i+10));
     const kind=id=>statusOf(id)==='KNOWN'?['known','Known']:statusOf(id)==='REVIEW'?['review','Review again']:['new','New'];
     const legend=`<div class="legend" aria-hidden="true"><span><span class="dot known"></span>Known</span><span><span class="dot review"></span>Review</span><span><span class="dot new"></span>New</span></div>`;
-    return `${appbar('All signs')}<div class="content"><div class="chips center" role="group" aria-label="Category">${categories.map(c=>btn(esc(c.name),'browse-filter',`chip ${c.id===browseCategory?'active':''}`,`data-category="${c.id}" aria-pressed="${c.id===browseCategory}"`)).join('')}</div>${sets.map((set,i)=>`<p class="question">Set ${i+1} · ${set.length} signs</p><section class="card set-card"><div class="word-grid">${set.map(c=>{const [k,name]=kind(c.id);return `<span class="word-cell"><span lang="ko">${esc(c.korean)}</span><span class="dot ${k}" aria-hidden="true"></span><span class="sr-only">${name}</span></span>`;}).join('')}</div>${legend}</section><div class="classify-actions">${roundBtn({glyph:icon('play'),label:'Start this set',action:'set',tone:'known',attrs:`data-set="${i}" ${busy||readError?'disabled':''}`})}</div>`).join('')}${errorBlock()}</div>`;
+    return `${appbar('All signs')}<div class="content"><div class="chips" role="group" aria-label="Category">${categories.map(c=>btn(esc(c.name),'browse-filter',`chip ${c.id===browseCategory?'active':''}`,`data-category="${c.id}" aria-pressed="${c.id===browseCategory}"`)).join('')}</div>${sets.map((set,i)=>`<section class="set-card"><div class="set-head"><strong>Set ${i+1}</strong><span class="small">${set.length} signs · known ones included</span></div><div class="word-grid">${set.map(c=>{const [k,name]=kind(c.id);return `<span class="word-cell"><span lang="ko">${esc(c.korean)}</span><span class="dot ${k}" aria-hidden="true"></span><span class="sr-only">${name}</span></span>`;}).join('')}</div>${legend}${btn('Start this set','set','primary',`data-set="${i}" ${busy||readError?'disabled':''}`)}</section>`).join('')}${errorBlock()}</div>`;
   }
   function imageView(c,kind){
     if(missingPhotos.has(c.photo))return `<div class="photo-error">${icon('eye')}<strong>Image unavailable</strong>${btn('Try again','image-retry','secondary',`data-photo="${c.photo}"`)}${kind==='learn'?btn('Skip this sign','skip','text-btn'):''}</div>`;
@@ -208,16 +199,19 @@
     const s=state.session;if(!s){route='home';return home();}
     const values=Object.values(s.results),known=values.filter(v=>v==='KNOWN').length,review=values.filter(v=>v==='REVIEW').length;
     const toReview=Object.keys(s.results).filter(id=>s.results[id]==='REVIEW').map(card).filter(Boolean);
-    return `${appbar(s.mode==='REVIEW'?'Review':cat(s.category)?.name||'Session','close')}<div class="content summary"><h1>Session complete</h1><p class="small">${values.length} signs</p><div class="rings"><div class="ring known"><strong>${known}</strong><span>I know it</span></div><div class="ring review"><strong>${review}</strong><span>Review again</span></div></div>${s.excludedCards.length?`<p class="small">Unavailable signs skipped: ${s.excludedCards.length}</p>`:''}${toReview.length?`<section class="card word-list" aria-label="Signs to review">${toReview.map(c=>`<div><strong lang="ko">${esc(c.korean)}</strong><span>${esc(c.meaning)}</span></div>`).join('')}</section>`:'<p class="small">No signs marked for review in this session.</p>'}<div class="classify-actions">${review?roundBtn({glyph:icon('repeat'),label:'Review again',aria:`Review these ${review} signs again`,action:'session-review',tone:'review'}):''}${roundBtn({glyph:icon('home'),label:'Home',aria:'Back to home',action:'home',tone:'ink'})}</div>${undoSnapshot?btn('Undo last swipe','undo','text-btn'):''}${errorBlock()}</div>`;
+    const info=L.streak(state.studyDays,Date.now());
+    const goal=info.goalMet?'today’s goal met':`${info.todayCount} of ${info.goal} today`;
+    const list=toReview.length?`<section class="word-list" aria-label="Signs to review">${toReview.map(c=>`<div><strong lang="ko">${esc(c.korean)}</strong><span>${esc(c.meaning)}</span></div>`).join('')}</section>`:'<p class="small center">No signs marked for review in this session.</p>';
+    return `<header class="appbar">${btn(icon('close'),'back','icon-btn','aria-label="Close results"')}</header><div class="content summary"><div class="summary-head">${flame}<h1>${info.current?`${info.current}-day streak!`:'Session complete'}</h1><p>${info.current?`Session complete · ${goal}`:goal} · ${values.length} signs</p></div><div class="week-card">${weekStrip()}</div><div class="stat-pair"><div class="stat known"><strong>${known}</strong><span>I know it</span></div><div class="stat review"><strong>${review}</strong><span>Review tomorrow</span></div></div>${s.excludedCards.length?`<p class="small center">Unavailable signs skipped: ${s.excludedCards.length}</p>`:''}${list}${errorBlock()}</div><footer class="summary-actions"><div class="action-pair">${review?btn(`Review ${review} again`,'session-review','secondary review'):''}${btn('Back to home','home','primary')}</div>${undoSnapshot?btn('Undo last swipe','undo','text-btn'):''}</footer>`;
   }
   function records(){
     const met=Object.keys(state.records),toReview=met.filter(id=>state.records[id].status==='REVIEW').length,known=met.length-toReview;
     const items=cards.filter(c=>state.records[c.id]&&(recordFilter==='ALL'||state.records[c.id].status===recordFilter));
     items.sort((a,b)=>state.records[b.id].lastClassifiedAt-state.records[a.id].lastClassifiedAt||a.id.localeCompare(b.id));
-    const row=c=>{const r=state.records[c.id],review=r.status==='REVIEW';return `<button class="record-row" data-action="detail" data-id="${c.id}"><img src="${photo(c.photo)}" alt=""/><span class="record-info"><strong lang="ko">${esc(c.korean)}</strong><span class="small">${esc(cat(c.category).name)} · ${dueText(r)}</span></span><span class="mark ${review?'review':'known'}">${review?'Review':'Known'}</span></button>`;};
-    const filters=[['ALL','All',met.length],['REVIEW','Review',toReview],['KNOWN','Known',known]].map(([value,name,n])=>btn(`${name} ${n}`,'record-filter',`chip ${value.toLowerCase()} ${recordFilter===value?'active':''}`,`data-filter="${value}" aria-pressed="${recordFilter===value}"`)).join('');
+    const row=c=>{const r=state.records[c.id],review=r.status==='REVIEW';return `<button class="word-card" data-action="detail" data-id="${c.id}"><span class="chip-tag ${review?'review':'known'}">${review?'Review':'Known'}</span><strong lang="ko">${esc(c.korean)}</strong><span class="small">${esc(cat(c.category).name)} · ${dueText(r)}</span></button>`;};
+    const filters=[['ALL','All',met.length],['REVIEW','To review',toReview],['KNOWN','Known',known]].map(([value,name,n])=>btn(`${name} ${n}`,'record-filter',`tab ${recordFilter===value?'active':''}`,`data-filter="${value}" aria-pressed="${recordFilter===value}"`)).join('');
     const empty=`<div class="empty"><div class="empty-icon">${icon('book')}</div><h2>${met.length?'Nothing in this filter.':'Your collection starts here.'}</h2><p>${met.length?'No signs in this filter.':'Signs you swipe will appear here.'}</p>${btn(met.length?'Show all':'Start learning',met.length?'show-all':'home')}</div>`;
-    return `<header class="appbar"><h1>My signs</h1><span class="count">${met.length} met</span></header><div class="content">${met.length?bar(known,toReview,met.length,`${known} known, ${toReview} to review`):''}<div class="chips center" role="group" aria-label="Filter">${filters}</div>${readError?`<div class="error">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}</div>`:items.length?`<section class="card record-list">${items.map(row).join('')}</section>`:empty}</div>${tabs('records')}`;
+    return `<header class="appbar page-title"><h1>My words</h1></header><div class="tab-row" role="group" aria-label="Filter">${filters}</div><div class="content">${readError?`<div class="error">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}</div>`:items.length?`<div class="word-cards">${items.map(row).join('')}</div>`:empty}</div>${tabs('records')}`;
   }
   const date=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(value);
   function detail(){
@@ -225,7 +219,7 @@
     const credit=photos[c.photo];
     const source=credit.kind==='generated'?`<p>AI-generated fictional storefront.<br>Inspired by ${esc(c.location)}.<br>${esc(credit.modification)}<br>This is a learning scene, not a real business listing.</p>`:`<p>Photo: ${esc(credit.author)}<br>${esc(credit.license)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>`;
     const review=r.status==='REVIEW',due=r.nextReviewAt<=Date.now();
-    return `${appbar(cat(c.category).name,'home',`<span class="mark ${review?'review':'known'}">${review?'Review':'Known'}</span>`)}<div class="content"><article class="card detail-card">${imageView(c,'detail')}<div class="detail-body"><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p><p class="small">${esc(c.location)}</p>${speechControl(c)}</div></article><dl class="detail-stats"><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd class="${due?'due':''}">${date(r.nextReviewAt)}${due?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>About this scene</summary>${source}</details></div>`;
+    return `${appbar(cat(c.category).name,'home',`<span class="chip-tag ${review?'review':'known'}">${review?'Review':'Known'}</span>`)}<div class="content detail">${imageView(c,'detail')}<section class="word-panel"><span class="small">${esc(c.location)}</span><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p>${speechControl(c)}</section><dl class="detail-stats"><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd class="${due?'due':''}">${date(r.nextReviewAt)}${due?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>About this scene</summary>${source}</details></div>`;
   }
   function voiceSettings(){
     if(voices.length<2)return '';
@@ -235,7 +229,24 @@
   }
   function settings(){
     const nothing=!Object.keys(state.records).length&&!state.session&&!readError;
-    return `${appbar('Settings')}<div class="content">${voiceSettings()}<section class="card settings-card"><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('arrow')}</button>${btn('Reset learning progress','reset','link-row danger-row',nothing||busy?'disabled':'')}</section>${nothing?'<p class="small center">No learning progress to reset.</p>':''}<p class="small center">Your progress is stored only on this device. It is not synced to an account.</p>${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</div>`;
+    return `<header class="appbar page-title"><h1>Settings</h1></header><div class="content">${voiceSettings()}<section class="settings-card"><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('chev')}</button>${btn('Reset learning progress','reset','link-row danger-row',nothing||busy?'disabled':'')}</section>${nothing?'<p class="small">No learning progress to reset.</p>':''}<p class="small">Your progress is stored only on this device. It is not synced to an account.</p>${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</div>${tabs('settings')}`;
+  }
+  // SC-10: the month calendar reads the same study-day counts that drive the streak.
+  function streakScreen(){
+    const now=Date.now(),days=state.studyDays||{},info=L.streak(days,now),today=info.today;
+    const base=new Date(now),view=new Date(base.getFullYear(),base.getMonth()-streakMonth,1);
+    const y=view.getFullYear(),m=view.getMonth(),prefix=`${y}-${String(m+1).padStart(2,'0')}`;
+    const studied=Object.keys(days).filter(k=>k.startsWith(prefix)&&days[k]>0),signs=studied.reduce((n,k)=>n+days[k],0);
+    const lead=(view.getDay()+6)%7,length=new Date(y,m+1,0).getDate();
+    const cells=[...Array(lead).fill('<span class="cal-day blank"></span>'),...Array.from({length},(_,i)=>{
+      const k=`${prefix}-${String(i+1).padStart(2,'0')}`,n=days[k]||0;
+      const cls=[n>=info.goal?'goal':n>0?'studied':'',k===today?'today':'',k>today?'future':''].join(' ');
+      return `<span class="cal-day ${cls}" aria-label="${i+1}${n?`: ${n} sign${n===1?'':'s'}`:''}">${i+1}</span>`;
+    })];
+    const month=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'}).format(view),short=new Intl.DateTimeFormat('en-GB',{month:'short'}).format(view);
+    const message=!info.current?'Study 1 sign today to start a streak.':info.todayCount?`Study 1 more sign tomorrow to make it ${info.current+1}.`:'Study 1 sign today to keep it going.';
+    const earliest=Object.keys(days).sort()[0],canPrev=!!earliest&&earliest.slice(0,7)<prefix;
+    return `${appbar('Study streak')}<div class="content streak-page"><section class="streak-hero">${flame}<div><strong>${info.current} day${info.current===1?'':'s'}</strong><span>${message}</span></div></section><div class="stat-row"><div><strong>${info.best}</strong><span>Best streak</span></div><div><strong>${studied.length}</strong><span>Days in ${short}</span></div><div><strong>${signs}</strong><span>Signs in ${short}</span></div></div><section class="calendar" aria-label="${month} study days"><div class="cal-head">${btn(icon('back'),'month-prev','icon-btn',`aria-label="Previous month" ${canPrev?'':'disabled'}`)}<strong>${month}</strong>${btn(icon('chev'),'month-next','icon-btn',`aria-label="Next month" ${streakMonth>0?'':'disabled'}`)}</div><div class="cal-grid">${'MTWTFSS'.split('').map(d=>`<span class="cal-dow" aria-hidden="true">${d}</span>`).join('')}${cells.join('')}</div><div class="legend" aria-hidden="true"><span><span class="dot goal"></span>Goal met (10+)</span><span><span class="dot studied"></span>Studied</span><span><span class="dot today"></span>Today</span></div></section><p class="small">A day counts when you mark at least one sign. Days follow your phone’s local time.</p></div>`;
   }
   function render(){
     detachSwipe();detachSwipe=()=>{};
@@ -243,8 +254,8 @@
     const old=screen.querySelector('.content');
     if(old && screen.dataset.route && !resetScroll)scrolls[screen.dataset.route]=old.scrollTop;
     if(resetScroll){scrolls[route]=0;resetScroll=false;}
-    screen.innerHTML=({home,onboarding,browse,learn:quizLearning,summary,records,detail,settings}[route]||home)();
-    screen.dataset.screen={onboarding:'SC-01',home:'SC-02',browse:'SC-03',learn:'SC-04',summary:'SC-05',records:'SC-06',detail:'SC-07',settings:'SC-08'}[route];
+    screen.innerHTML=({home,onboarding,browse,learn:quizLearning,summary,records,detail,settings,streak:streakScreen}[route]||home)();
+    screen.dataset.screen={onboarding:'SC-01',home:'SC-02',browse:'SC-03',learn:'SC-04',summary:'SC-05',records:'SC-06',detail:'SC-07',settings:'SC-08',streak:'SC-10'}[route];
     screen.dataset.route=route;
     syncSpeechUI();
     const content=screen.querySelector('.content');if(content)content.scrollTop=scrolls[route]||0;
@@ -252,7 +263,6 @@
     if(focusAction&&previousRoute===route)screen.querySelector(`[data-action="${focusAction}"]`)?.focus({preventScroll:true});
     if(busy)screen.querySelectorAll('button').forEach(b=>b.disabled=true);
     const swipe=screen.querySelector('#swipe-card');if(swipe)bindSwipe(swipe);
-    syncCarousel();
     const detailPhoto=screen.querySelector('#detail-photo');if(detailPhoto){detailPhoto.addEventListener('click',openPhoto);detailPhoto.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPhoto();}});}
     if(state.pendingAnswer)showAnswer();
   }
@@ -295,7 +305,8 @@
       'session-review':()=>requestSession({mode:'REVIEW',ids:Object.keys(state.session.results).filter(id=>state.session.results[id]==='REVIEW'),scope:'SESSION_REVIEW'}),
       continue:()=>{meaning=false;nav('learn');},
       'browse-category':()=>{browseCategory=b.dataset.category;nav('browse');},
-      'home-slide':()=>{homeIndex=Number(b.dataset.index);emptyCategory=null;render();},
+      'home-cat':()=>{homeIndex=Number(b.dataset.index);emptyCategory=null;render();},
+      streak:()=>{streakMonth=0;nav('streak');},'month-prev':()=>{streakMonth++;render();},'month-next':()=>{streakMonth=Math.max(0,streakMonth-1);render();},
       'browse-filter':()=>{browseCategory=b.dataset.category;resetScroll=true;render();},
       set:()=>{const index=Number(b.dataset.set),ids=cards.filter(c=>c.category===browseCategory).slice(index*10,index*10+10).map(c=>c.id);requestSession({mode:'BROWSE',category:browseCategory,ids,set:index});},
       meaning:()=>{meaning=!meaning;render();},photo:openPhoto,audio:()=>speech.play(b.dataset.audioId),voice:()=>chooseVoice(b.dataset.voice),

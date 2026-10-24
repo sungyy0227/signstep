@@ -23,8 +23,8 @@
 ### 1.2 인력·시간
 
 - 개발자 **1명**, 순차 작업. 1 man-day는 구현·TDD·자체 리뷰·검증·문서화를 포함한 **8시간의 개발 작업량**이다.
-- 각 Phase 예산은 **최대 약 3 man-day**다. Phase 1~18 기본 작업 54 man-day(432시간), Phase 19 보정·최종 인계 최대 3 man-day를 포함해 **총 예산 57 man-day(456시간)**다.
-- 주 5일 전담 작업 환산 약 11.4주다. 이는 시작일 없는 작업량 추정이며 휴일·외부 감수/시험 참여자 대기 시간은 별도다. 각 Phase를 반드시 3일 채워야 한다는 뜻은 아니다.
+- 각 Phase 예산은 **최대 약 3 man-day**다. Phase 1~18과 10B의 기본 작업 57 man-day(456시간), Phase 19 보정·최종 인계 최대 3 man-day를 포함해 **총 예산 60 man-day(480시간)**다. 10B는 2026-10-24 연속 학습 요구(SRS FR-27) 추가로 생긴 블록이다.
+- 주 5일 전담 작업 환산 약 12주다. 이는 시작일 없는 작업량 추정이며 휴일·외부 감수/시험 참여자 대기 시간은 별도다. 각 Phase를 반드시 3일 채워야 한다는 뜻은 아니다.
 - 일본어 전문 편집·한국어 의미 교차 감수와 사용자 관찰은 개발 병렬 인력이 아니다. 개발자 1명의 초안·통합·검수 대응 시간을 포함하고, 독립 감수자의 가용성은 별도 완료 의존성으로 관리한다.
 - 각 Phase는 실패 테스트·구현·검증을 포함한다. Phase 18만 테스트 기간인 계획이 아니다. 3 man-day를 넘으면 작업을 다음 3 man-day 블록으로 나누며 기능 삭제나 테스트 생략으로 일정을 맞추지 않는다.
 - Phase 19를 넘는 보정이나 외부 승인 지연은 실제 잔여 작업으로 재산정한다. 예산이 소진됐다고 완료 처리하지 않는다.
@@ -45,17 +45,18 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 | 8 | ~3 man-day | D22~24 | 전체 보기·자유 학습·두 범위 복습 |
 | 9 | ~3 man-day | D25~27 | My signs·필터·상세·날짜·장면 출처 |
 | 10 | ~3 man-day | D28~30 | 설정·안내 재보기·초기화·오류/빈 상태 |
-| 11 | ~3 man-day | D31~33 | 실제 부끄/Kore 40개 로컬 음원·재생기 |
-| 12 | ~3 man-day | D34~36 | 음성 선택·샘플·저장·순서 역전 보호 |
-| 13 | ~3 man-day | D37~39 | Android Back·재생성·process death·중단 |
-| 14 | ~3 man-day | D40~42 | DB/명령/복원 장애 통합·생성 테스트 |
-| 15 | ~3 man-day | D43~45 | HTML 전체 기능·시각 1차 동등성·성능 |
-| 16 | ~3 man-day | D46~48 | 앱 언어 설정·en/ja 리소스·상태 보존 |
-| 17 | ~3 man-day | D49~51 | 20개씩 문화 해설·감수·fallback·확장 |
-| 18 | ~3 man-day | D52~54 | 전체 인수·접근성·언어·사용자 관찰 |
-| 19 | ~3 man-day | D55~57 | 보정·최종 설치본·증거·운영 인계 |
+| 10B | ~3 man-day | D31~33 | 연속 학습·하루 목표·학습 달력·3탭 홈 |
+| 11 | ~3 man-day | D34~36 | 실제 부끄/Kore 40개 로컬 음원·재생기 |
+| 12 | ~3 man-day | D37~39 | 음성 선택·샘플·저장·순서 역전 보호 |
+| 13 | ~3 man-day | D40~42 | Android Back·재생성·process death·중단 |
+| 14 | ~3 man-day | D43~45 | DB/명령/복원 장애 통합·생성 테스트 |
+| 15 | ~3 man-day | D46~48 | HTML 전체 기능·시각 1차 동등성·성능 |
+| 16 | ~3 man-day | D49~51 | 앱 언어 설정·en/ja 리소스·상태 보존 |
+| 17 | ~3 man-day | D52~54 | 20개씩 문화 해설·감수·fallback·확장 |
+| 18 | ~3 man-day | D55~57 | 전체 인수·접근성·언어·사용자 관찰 |
+| 19 | ~3 man-day | D58~60 | 보정·최종 설치본·증거·운영 인계 |
 
-**중간 목표:** Phase 5는 버튼으로 저장되는 실제 학습, Phase 7은 스와이프·Undo·확대를 갖춘 핵심 경험, Phase 15는 기존 HTML 전체 동등 구현, Phase 18~19는 다국어를 포함한 SRS 전체 인수다. 중간 목표를 최종 납품으로 대신하지 않는다.
+**중간 목표:** Phase 10B는 연속 학습이 실제 저장 기록으로 동작하는 시점이다. Phase 5는 버튼으로 저장되는 실제 학습, Phase 7은 스와이프·Undo·확대를 갖춘 핵심 경험, Phase 15는 기존 HTML 전체 동등 구현, Phase 18~19는 다국어를 포함한 SRS 전체 인수다. 중간 목표를 최종 납품으로 대신하지 않는다.
 
 ## 2. Global Constraints
 
@@ -65,6 +66,8 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 - REVIEW=86,400,000ms, KNOWN=604,800,000ms, 한 세션 최대 10개.
 - 사진 20개·부끄 MP3 20개·Kore WAV 20개 재사용. API 호출·키·새 이미지 생성 없음.
 - 실제 다음 사진 최대 2개. 왼쪽 저장→같은 사진 답→확인→다음, 오른쪽은 저장 후 답 팝업 없이 다음.
+- 연속 학습: 분류 저장 순간의 현지 날짜별 분류 수(studyDays)를 학습 상태 aggregate에 포함해 같은 commit으로 저장한다. 연속=오늘 또는 어제부터 이어진 학습일, 하루 목표 10장, Undo·Reset과 함께 되돌림·삭제, 알림 없음(SRS FR-27, 5.4절).
+- 시각 기준은 2026-10-24 확정 디자인이 반영된 index.html이다(흰 바탕·연회색 카드·원형 버튼·3탭). 이미 끝난 P4/P5 화면은 P6(학습·정답·Theme 토큰), P9(My words·상세), P10(설정), P10B(홈·결과·3탭·연속 학습)에서 확정 디자인으로 고친다.
 - 오른쪽 기준선을 넘긴 채 누르고 있는 동안만 뜻 미리보기(저장 없음). 해제=KNOWN, 기준선 아래 복귀=취소, 왼쪽 기준선=REVIEW. I know it 버튼 뒤 4초 확인과 I didn’t know 원자적 정정(SRS FR-26, 6.3절).
 - 가로 25%·축 결정 10dp 초과·표시 이동 dx×0.65/폭 ±45%·회전 ±8도. 좌 REVIEW/우 KNOWN.
 - 분류/결과/커서/pending 원자성. revision 단조 증가·명령 receipt 최근 200개·Undo는 프로세스 메모리.
@@ -226,6 +229,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 - [ ] RED: `quarterWidthCommits`, `verticalFirstNeverClassifies`, `frameExitCommitsOnce`, `secondPointerCannotFinishFirst`, `dragDoesNotOpenPhoto`와 GST-01~09·QUIZ-10을 작성한다. 폭 320에서 79.68/80/80.32px와 동등 dp 입력을 검증한다. FR-26 누름 유지 미리보기로 `heldRightPastThresholdPeeksWithoutSaving`, `releaseWhilePeekingCommitsKnown`, `dragBackFromPeekCancels`, `farLeftFromPeekCommitsReview`, `leftDragNeverPeeks`, `peekClosesOnCancelAndFrameExit`를 추가한다(AC-25).
 - [ ] RED 실행: policy JVM과 실제 drag UI를 실행한다.
+- [ ] 구현: Theme 토큰을 확정 디자인 토큰(src/styles.css :root)으로 바꾸고, P5의 SC-04 학습·DG-01 정답 화면을 확정 디자인(원형 버튼·사진 위 칩·전체 화면 정답 카드)으로 고친다. P1/P4 시각 테스트 기대값도 같은 변경에서 갱신한다.
 - [ ] 구현: 10dp 축·25% 조건·±45% 이동·±8도·한 pointer·경계 완료·취소·up 중복 차단을 연결한다. 사진 버튼/세로 스크롤/저장 중/pending 입력을 분리한다. 미리보기는 움직이는 카드가 아닌 학습 화면 고정 위치에 한국어·뜻·조작 안내(Let go / Drag back / Far left)로 표시하고 접근성 트리에서 제외한다. 첫 안내·학습 하단 안내 문구(Hold to check the meaning / Not sure? Swipe right and hold…)를 HTML과 맞춘다.
 - [ ] GREEN: 양방향 앱 경계·짧은 드래그·다른 손가락·cancel을 API 26/target에서 확인하고 버튼 결과와 비교한다. 실제 손가락으로 누름 유지→해제/되돌림/왼쪽 전환 세 결과의 DB 기록을 확인한다.
 - [ ] 커밋: `feat: 화면 경계에 맞춘 모바일 스와이프 구현`.
@@ -295,6 +299,22 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 - [ ] 커밋: `feat: 설정과 기록 초기화 및 실패 복구 구현`.
 
 **완료:** UI의 임시 준비 상태는 음성/언어 외에는 남기지 않는다. Reset으로 콘텐츠·안내·음성을 지우지 않는다.
+
+## Phase 10B (~3 man-day) — 연속 학습·하루 목표·학습 달력
+
+**작업량:** 학습일 모델·연속 계산 0.9 + 홈·결과·연속 화면·3탭 1.3 + TDD/기기 0.8. **선행:** P10. **배경:** 2026-10-24 SRS FR-27·5.4절 추가.
+
+**Files:** Create `D/model/StudyDays.kt`, `D/policy/StreakPolicy.kt`, `D/port/LocalDateProvider.kt`, `R/time/SystemLocalDateAdapter.kt`, `DT/policy/StreakPolicyTest.kt`, `A/ui/streak/{StreakViewModel,StreakScreen,WeekStrip,MonthCalendar}.kt`, `AT/streak/StreakViewModelTest.kt`, `AI/streak/StreakFlowTest.kt`; Modify `D/model/LearningState.kt`, `D/policy/LearningReducer.kt`, `R/storage/LearningStateCodec.kt`, `A/ui/home/{HomeViewModel,HomeScreen}.kt`, `A/ui/learning/SessionSummaryScreen.kt`, `A/ui/navigation/{Route,AppCoordinator}.kt`, `RES/values/strings.xml`, `A/bootstrap/InjectionModules.kt`.
+
+**Interfaces:** `LearningState.studyDays: Map<LocalDateKey, Int>`. Classify 전이가 처리 시각의 현지 날짜 수를 1 늘리며 Undo snapshot·Reset 상태에 포함된다. `LocalDateProvider.dateOf(epochMs): LocalDateKey`(기기 시간대, 테스트 대역 교체 가능). `StreakPolicy.summarize(studyDays, today, goal = 10): StreakSummary(current, best, todayCount, goalMet, week: List<DayMark>)`, `StreakPolicy.month(studyDays, yearMonth, today): List<DayMark>`. Room은 aggregate 한 행의 codec 필드만 늘리며 테이블을 추가하지 않는다. 필드가 없는 기존 행은 빈 학습일로 읽고, 형식이 잘못된 값은 읽기 보호 오류다.
+
+- [ ] RED: STK-01~08로 `firstClassificationOfDayStartsStudyDay`, `yesterdayKeepsStreakUntilTodayEnds`, `twoDayGapResetsToZero`, `undoToZeroRemovesStudyDay`, `correctionKeepsDayCount`, `resetClearsStudyDays`, `localMidnightSplitsDays`, `bestStreakAcrossHistory`를 작성한다. UI는 `homeShowsWeekAndTodayGoal`, `summaryShowsStreakAndGoal`, `calendarMarksGoalStudiedTodayFuture`, `settingsTabKeepsBackBehavior`(AC-27/28).
+- [ ] RED 실행: 고정 시각·시간대 fixture(자정 직전/직후, 시간대 변경)와 실제 Room commit으로 실행한다.
+- [ ] 구현: 홈을 확정 디자인으로 다시 구성한다(인사·연속 카드·이번 주 7칸·오늘 x/10·Continue 또는 Start learning 카테고리 선택·Review·All signs). 결과 화면에 연속·목표·이번 주를 추가하고 SC-10 연속 학습 화면(현재·최고·이번 달 학습일/분류 수·월 달력·이전 달 이동)과 Learn / My words / Settings 3탭을 만든다. 알림·배지·자동 세션은 만들지 않는다.
+- [ ] GREEN: `U+I`, 실제 기기에서 오늘 첫 분류→연속 증가, Undo→감소, Reset→0, 시스템 날짜·시간대를 바꾼 뒤 새 분류의 날짜를 확인한다. HTML의 같은 화면과 시각을 비교한다.
+- [ ] 커밋: `feat: 연속 학습과 하루 목표 및 학습 달력 구현`.
+
+**완료:** 연속 학습이 저장 기록에서 계산되며 Undo·정정·Reset·재실행 후에도 일치한다. 홈·결과·연속 화면이 확정 디자인과 같다.
 
 ## Phase 11 (~3 man-day) — 40개 음원의 실제 로컬 재생
 
@@ -414,12 +434,12 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Files:** Create `AI/acceptance/{FullAcceptanceTest,OfflineLanguageTest,AccessibilityTest}.kt`, `android/docs/acceptance-matrix.md`, `android/docs/user-observation.md`; Modify 재현된 결함과 대응 회귀 테스트만.
 
-**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 120개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
+**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 128개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
 
 - [ ] RED: `fullPrototypeJourneyInEnglishAndJapanese`, `questionTalkBackDoesNotLeakAnswers`, `largeTextKeepsConfirmationReachable`, `offlineInstallNeedsNoLanguageDownload` 및 이전 web golden 비교를 작성한다. LOC-16/19·UI-08/09/11/13을 검증한다.
 - [ ] RED 실행: 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
 - [ ] 구현/보정: 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다.
-- [ ] GREEN: AC-01~26·120개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
+- [ ] GREEN: AC-01~28·128개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
 - [ ] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`.
 
 **완료:** HTML 동등성뿐 아니라 SRS 추가 요구가 모두 증거를 가진다. 중요 결함/감수 미완료/인수 실패가 있으면 P19의 보정 대상으로 넘기되 완료 표시하지 않는다.
@@ -449,7 +469,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | SRS ID | 기능 | 구현 Phase |
 | --- | --- | --- |
 | FR-01 | 최초 안내·다시 보기·완료 저장 | P4, P10 |
-| FR-02 | 카테고리·총수·ready·최대 10개 | P2, P4, P8 |
+| FR-02 | 카테고리·총수·ready·최대 10개 | P2, P4, P8, P10B |
 | FR-03 | 현재 사진·순번·지역·실제 뒷카드 | P5, P6 |
 | FR-04 | 왼쪽 정답·듣기·확인·마지막 결과 | P5, P11 |
 | FR-05 | 전체 원본·확대·축소·이동·Reset | P7 |
@@ -474,6 +494,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | FR-24 | 기기/English/日本語·상태 유지 | P16 |
 | FR-25 | 사용자 언어의 자연스러운 문화 해설 | P17 |
 | FR-26 | 누름 유지 뜻 미리보기·버튼 뒤 확인·원자적 정정 | P6, P7 |
+| FR-27 | 연속 학습·하루 목표·학습 달력 | P10B |
 
 ### 5.2 화면·대화상자·오류·빈 상태 전체
 
@@ -562,8 +583,10 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | AC-24 | 경계/DI/TDD·경쟁·실기기 | 전 Phase → P18/P19 |
 | AC-25 | 누름 유지 미리보기·해제/되돌림/왼쪽 전환 | P6 → P18 |
 | AC-26 | 버튼 뒤 4초 확인·정정·Undo | P7 → P18 |
+| AC-27 | 학습일·연속 규칙·Undo/정정/Reset·자정 | P10B → P18 |
+| AC-28 | 홈·결과·연속 화면 표시 일치 | P10B → P18 |
 
-## 6. 설계 테스트 120개의 완료 소유
+## 6. 설계 테스트 128개의 완료 소유
 
 각 케이스의 입력·기대 결과는 구현 설계서 10절을 읽는다. 아래 소유는 해당 케이스를 끝까지 완성할 Phase이며 코어 단위 검증이 먼저 시작될 수 있다. 이후 변경은 관련 케이스를 회귀 실행한다. 소유 Phase가 없는 케이스는 허용하지 않는다.
 
@@ -579,6 +602,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | P8 | SEL-10, QUIZ-12 |
 | P9 | QUIZ-11 |
 | P10 | DB-11~12, GST-11, UND-10, UI-07 |
+| P10B | STK-01~08 |
 | P11 | AUD-07~08, AUD-14 |
 | P12 | AUD-01~06, AUD-09 |
 | P13 | UND-06~07, AUD-10~11, UI-02~06, UI-10 |
@@ -605,6 +629,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | P8 | `assertEquals(setOf(g01), sessionReviewIds.toSet())`(fixture의 g02는 현재 KNOWN) |
 | P9 | `assertEquals(beforeRead, afterDetailRead)` |
 | P10 | `assertEquals("learn", recovered.route)`; `assertEquals(g01, recovered.pendingAnswer)` |
+| P10B | `assertEquals(5, summary.current)`; `assertEquals(0, afterUndo.studyDays[today] ?: 0)` |
 | P11 | `assertEquals(40, successfullyDecodedClips.size)` |
 | P12 | `assertEquals(VoiceId("typecast"), savedAfterRapidChoices.selectedVoiceId)` |
 | P13 | `assertNull(afterProcessRestart.undoToken)`; `assertEquals(g01, afterProcessRestart.pendingAnswer)` |
@@ -622,8 +647,8 @@ P3의 fixture는 ACTIVE 세션이 있는 revision 0·동일 분류 2회다. P12�
 ### 7.1 전체 완료 조건
 
 - HTML의 모든 모바일 기능·9화면·4대화상자·20카드·40음원이 실제 Android에서 동작한다.
-- FR-01~26, NFR-01~11, AC-01~26, ER-01~10, EM-01~05와 AP-01~08의 소유/증거가 빠지지 않는다.
-- 120개 설계 케이스는 실제 구현 테스트/감수/기기 인수로 연결된다. 웹의 기존 43개 통과로 Android 통과를 대신하지 않는다.
+- FR-01~27, NFR-01~11, AC-01~28, ER-01~10, EM-01~05와 AP-01~08의 소유/증거가 빠지지 않는다.
+- 128개 설계 케이스는 실제 구현 테스트/감수/기기 인수로 연결된다. 웹의 기존 43개 통과로 Android 통과를 대신하지 않는다.
 - en/ja UI·카드 해설·지역·분류·오류·접근성·서식이 준비되고 문화/원문 감수가 승인된다.
 - 설치본 오프라인 검증·Back·process 복원·음성 중단·누락/저장/읽기 오류에서 데이터 손실·중복 분류가 없다.
 - CI·아키텍처 검사·기기/locale 결과·코어 분기 커버리지 90% 보조 기준을 만족하고 중요 결함이 없다. 수치만으로 미검증을 숨기지 않는다.

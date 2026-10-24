@@ -78,3 +78,66 @@ test('필수 필드 또는 진행 결과가 손상된 세션은 읽기 오류로
   }
   assert.deepEqual(L.load({getItem:()=>JSON.stringify(active)}),active);
 });
+
+// Study days use the device's local calendar, so fixtures are built from local dates.
+const at = (y,m,d,h=12,min=0) => new Date(y,m-1,d,h,min).getTime();
+function classifyOn(state,id,status,when){ return L.classify(L.startSession(state,cards,{mode:'BROWSE',ids:[id]},when),id,status,when); }
+
+test('그날 첫 분류가 학습일을 만들고 같은 날 분류는 수만 늘림', () => {
+  let s=classifyOn(L.createState(),'t01','KNOWN',at(2026,10,24,9)).state;
+  s=classifyOn(s,'t02','REVIEW',at(2026,10,24,21)).state;
+  assert.deepEqual(s.studyDays,{'2026-10-24':2});
+  const info=L.streak(s.studyDays,at(2026,10,24,22));
+  assert.equal(info.current,1);assert.equal(info.todayCount,2);assert.equal(info.goalMet,false);
+});
+
+test('현지 자정을 기준으로 날짜가 나뉨', () => {
+  let s=classifyOn(L.createState(),'t01','KNOWN',at(2026,10,23,23,59)).state;
+  s=classifyOn(s,'t02','KNOWN',at(2026,10,24,0,1)).state;
+  assert.deepEqual(s.studyDays,{'2026-10-23':1,'2026-10-24':1});
+});
+
+test('어제까지 이어졌으면 오늘 학습 전에도 연속 유지, 이틀 비면 0', () => {
+  const days={'2026-10-20':3,'2026-10-21':1,'2026-10-22':10,'2026-10-23':2};
+  assert.equal(L.streak(days,at(2026,10,24,8)).current,4);
+  assert.equal(L.streak({...days,'2026-10-24':1},at(2026,10,24,8)).current,5);
+  assert.equal(L.streak(days,at(2026,10,25,8)).current,0);
+});
+
+test('최고 연속은 여러 구간 중 가장 긴 구간이며 달·해 경계를 넘어도 이어짐', () => {
+  const days={'2025-12-30':1,'2025-12-31':1,'2026-01-01':1,'2026-01-02':1,'2026-03-05':1,'2026-03-06':1};
+  assert.equal(L.streak(days,at(2026,3,6)).best,4);
+  assert.equal(L.streak(days,at(2026,3,6)).current,2);
+});
+
+test('Undo는 그날 수까지 되돌려 유일한 분류였다면 학습일이 사라짐', () => {
+  const before=L.startSession(L.createState(),cards,{mode:'BROWSE',ids:['t01']},at(2026,10,24));
+  const result=L.classify(before,'t01','KNOWN',at(2026,10,24));
+  assert.equal(result.state.studyDays['2026-10-24'],1);
+  const restored=L.undo(result.undo);
+  assert.equal(restored.studyDays['2026-10-24'],undefined);
+  assert.equal(L.streak(restored.studyDays,at(2026,10,24)).current,0);
+});
+
+test('하루 목표 10장을 채우면 목표 달성', () => {
+  assert.equal(L.streak({'2026-10-24':10},at(2026,10,24)).goalMet,true);
+  assert.equal(L.streak({'2026-10-24':9},at(2026,10,24)).goalMet,false);
+});
+
+test('이번 주는 월요일부터 7일', () => {
+  assert.deepEqual(L.weekKeys(at(2026,10,24)),['2026-10-19','2026-10-20','2026-10-21','2026-10-22','2026-10-23','2026-10-24','2026-10-25']);
+  assert.equal(L.weekKeys(at(2026,10,19))[0],'2026-10-19');
+  assert.equal(L.weekKeys(at(2026,10,25))[0],'2026-10-19');
+});
+
+test('학습일이 없던 예전 저장은 빈 기록으로 읽고, 형식이 깨진 학습일은 읽기 오류', () => {
+  const old=L.createState();delete old.studyDays;
+  assert.deepEqual(L.load({getItem:()=>JSON.stringify(old)}).studyDays,{});
+  for (const bad of [[],{'24-10-2026':1},{'2026-10-24':0},{'2026-10-24':1.5}]) {
+    assert.throws(()=>L.load({getItem:()=>JSON.stringify({...L.createState(),studyDays:bad})}));
+  }
+});
+
+test('초기화 상태에는 학습일이 없음', () => {
+  assert.deepEqual(L.createState().studyDays,{});
+});

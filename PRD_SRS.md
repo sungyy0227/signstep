@@ -34,6 +34,7 @@ Kotlin·경량 헥사고날·DI·TDD·영어/일본어 현지화의 구현 계�
 | 0.5 | 거리 사진 20장, 실제 뒷카드 덱, 왼쪽 후 정답 팝업, Typecast 부끄 |
 | 1.0 | 현재 HTML을 최종 화면 기준으로 고정, Android 대상 확정, Typecast/Gemini 선택·미리듣기·저장·40개 음원 반영, Android 복원·뒤로가기·수용 기준 명세 |
 | 1.1 | Kotlin·경량 헥사고날·DI·TDD 필수화, 초기 영어/일본어·언어 선택·문화 현지화·인수 조건 추가 |
+| 1.2 | 오른쪽 누름 유지 뜻 미리보기·버튼 뒤 정정(FR-26), 확정 디자인(흰 바탕·연회색 카드·원형 버튼), 연속 학습·하루 목표·달력(FR-27), Learn / My words / Settings 3탭 |
 
 ## 2. PRD: 제품 목적·대상·범위
 
@@ -41,7 +42,7 @@ Kotlin·경량 헥사고날·DI·TDD·영어/일본어 현지화의 구현 계�
 
 한국에 방문했거나 방문할 예정이며 한글을 대략 읽는 외국인이 대상이다. 첫 Android 버전은 영어·일본어 안내와 상황 설명을 지원한다. 현재 HTML은 영어 기준이며 일본어는 Android 구현·콘텐츠 제작에서 추가한다. 글자를 읽어도 간판의 뜻과 이용 상황을 모르는 문제를 사진을 보고 의미를 떠올리는 짧은 반복으로 해결한다.
 
-사진과 한국어 표현·학습자의 언어로 된 의미를 연결하는 것이 핵심이다. 사용자가 뜻을 안다고 스스로 판단하므로 KNOWN은 실제 정답·완전 숙달을 의미하지 않는다. 정답률·점수·숙련도 등급을 만들지 않는다.
+사진과 한국어 표현·학습자의 언어로 된 의미를 연결하는 것이 핵심이다. 사용자가 뜻을 안다고 스스로 판단하므로 KNOWN은 실제 정답·완전 숙달을 의미하지 않는다. 정답률·점수·숙련도 등급을 만들지 않는다. 연속 학습일과 하루 목표는 꾸준함을 보여주는 표시이며 점수나 등급이 아니다.
 
 ### 2.2 제품 목표
 
@@ -50,6 +51,7 @@ Kotlin·경량 헥사고날·DI·TDD·영어/일본어 현지화의 구현 계�
 3. 알고 있는 표현과 다시 볼 표현을 나누고 세션을 이어간다.
 4. 부끄 또는 Kore 중 원하는 목소리로 같은 표현을 듣는다.
 5. 오프라인에서도 학습하고, 앱을 다시 열면 기록·진행·미확인 답·목소리 선택을 유지한다.
+6. 연속 학습일·이번 주 학습·하루 목표를 보여줘 매일 조금씩 이어서 학습하게 한다.
 
 대상 사용자 5명 중 4명 이상이 별도 설명 없이 첫 카드 진입, 방향 이해, 10개 세션 완료를 수행하는 것을 출시 전 관찰 목표로 둔다. 이는 현재 달성 결과가 아니다. 표현 회상 관찰은 콘텐츠 개선 자료이며 사용자 전체의 학습 효과로 일반화하지 않는다.
 
@@ -73,7 +75,7 @@ Android 앱을 Kotlin으로 개발한다. iOS·웹 서비스 출시와 별도 �
 | ID | 기능 | 필수 결과 |
 | --- | --- | --- |
 | FR-01 | 첫 사용 안내 | 목적·사진 예·좌우 방향·왼쪽 후 답 확인. 완료 저장, 설정에서 다시 보기 |
-| FR-02 | 카테고리 시작 | 전체·현재 가능한 표현 수. 해당 카테고리에서 최대 10개 선정 |
+| FR-02 | 카테고리 시작 | 전체·현재 가능한 표현 수. 해당 카테고리에서 최대 10개 선정. 홈의 Start learning 카드에서 카테고리를 고른다 |
 | FR-03 | 사진 덱 | 질문·사진·지역·순번·진행. 실제 다음 사진 최대 2장, 마지막 가짜 뒷카드 없음 |
 | FR-04 | 정답 팝업 | 왼쪽 저장 후 한국어·선택 언어의 뜻·맥락·선택 음성·복습 안내. 확인 후 다음 또는 결과 |
 | FR-05 | 사진 확대 | 원본 전체, 확대·축소·이동·Reset view. 확대 조작으로 분류하지 않음 |
@@ -98,6 +100,7 @@ Android 앱을 Kotlin으로 개발한다. iOS·웹 서비스 출시와 별도 �
 | FR-24 | 안내 언어 선택 | 설정에서 기기 설정 따르기/English/日本語. 미지원 시 영어. 언어 변경에도 카드·진행·답·Undo·목소리 유지 |
 | FR-25 | 문화에 맞춘 해설 | UI·뜻·맥락·접근성·서식은 사용자 언어로 자연스럽게 표현. 직역·문화 오해 방지와 언어별 사람 감수. 한국어 원문·음성 유지 |
 | FR-26 | 아는 표현 확인·정정 | 오른쪽 누름 유지 중 뜻 미리보기와 취소·왼쪽 전환. I know it 버튼 뒤 4초 동안 뜻과 I didn’t know 정정. 6.3절 준수 |
+| FR-27 | 연속 학습·하루 목표 | 하루 1장 이상 분류한 현지 날짜를 학습일로 기록. 연속·최고 연속·하루 목표 10장 진행을 홈·결과·연속 학습 화면(월 달력)에 표시. 알림 없음. 5.4절 준수 |
 
 ## 4. 화면 구조와 전이
 
@@ -105,21 +108,22 @@ Android 앱을 Kotlin으로 개발한다. iOS·웹 서비스 출시와 별도 �
 
 | ID | 화면 | 진입 | 표시·조작 | 종료·이동 |
 | --- | --- | --- | --- | --- |
-| SC-01 | 첫 안내 | 최초 실행, 설정의 How swiping works | 앱 목적·간판 예시·좌우·왼쪽 후 답 확인, Let’s explore 또는 Done | 최초 완료→SC-02. 다시 보기 Done→SC-08 |
-| SC-02 | 홈 | 안내 완료, 일반 재실행, Learn 탭 | 카테고리 3개·가능 수·전체 수·Review 수·Continue·Browse·Settings | 학습→SC-04, 목록→SC-03/06, 설정→SC-08 |
+| SC-01 | 첫 안내 | 최초 실행, 설정의 How swiping works | 앱 목적·간판 예시·좌우·누름 유지 확인 안내, Start 또는 Done | 최초 완료→SC-02. 다시 보기 Done→SC-08 |
+| SC-02 | 홈 | 안내 완료, 일반 재실행, Learn 탭 | 인사·연속 학습 카드(연속·최고·이번 주 7일·오늘 x/10)·Continue 또는 Start learning(카테고리 선택·가능 수)·Review 수·All signs | 학습→SC-04, 연속→SC-10, 목록→SC-03 |
 | SC-03 | Browse all signs | 홈 | 카테고리 선택·한국어 목록·Set n·수량·Start this set | 선택 묶음→SC-04, 뒤로→SC-02 |
 | SC-04 | 학습 | 카테고리·복습·묶음·Continue | 큰 사진·실제 뒷카드·질문·지역·순번·진행·Undo·양방향 판단·확대 | 오른쪽→다음/SC-05, 왼쪽→DG-01, 닫기→SC-02 |
-| SC-05 | 결과 | 마지막 분류, 마지막 왼쪽 답 확인 후 | Signs viewed·I know this·Review again·건너뛴 수·복습·홈·가능한 Undo | 복습→SC-04, 홈→SC-02, Undo→SC-04 |
-| SC-06 | My signs | 하단 My signs 탭 | 수집 수·All/Review again/I know this·최근순 목록 | 상세→SC-07, Learn→SC-02 |
+| SC-05 | 결과 | 마지막 분류, 마지막 왼쪽 답 확인 후 | 연속 학습일·오늘 목표 상태·이번 주 7일·I know it·Review 수와 표현·건너뛴 수·복습·홈·가능한 Undo | 복습→SC-04, 홈→SC-02, Undo→SC-04 |
+| SC-06 | My words | 하단 My words 탭 | All/To review/Known 수·최근순 단어 카드(상태 칩·카테고리·다음 복습) | 상세→SC-07, 다른 탭 |
 | SC-07 | 표현 상세 | 기록 항목 | 사진·카테고리·선택 음성·원문·뜻·맥락·현재 분류·최근/다음 날짜·About this scene | 확대→SC-09, 뒤로→SC-06 |
-| SC-08 | Settings | 홈 Settings | How swiping works·Korean voice·선택 미리듣기·Language·로컬 저장 안내·초기화 | 안내→SC-01, 초기화→DG-03, 뒤로→SC-02 |
+| SC-08 | Settings | 하단 Settings 탭 | How swiping works·Korean voice·선택 미리듣기·Language·로컬 저장 안내·초기화 | 안내→SC-01, 초기화→DG-03, 다른 탭 |
+| SC-10 | 연속 학습 | 홈 연속 학습 카드 | 현재 연속·다음 날 안내·최고 연속·이번 달 학습일·이번 달 분류 수·월 달력(목표 달성/학습/오늘)·이전 달 이동 | 뒤로→SC-02 |
 | SC-09 | 사진 확대 | 학습·상세의 사진 탭/Expand photo | 전체 원본·확대·축소·이동·100%~400%·Reset view·Close photo | 닫기→호출 카드 |
 | DG-01 | 정답 확인 | 왼쪽 분류 저장 성공, 미확인 답 복구 | 한국어·선택 언어 해설·맥락·선택 음성·복습 안내·다음/결과·가능한 Undo | 확인→다음/SC-05, Undo→분류 전 SC-04 |
 | DG-02 | 활성 세션 교체 확인 | 다른 학습 요청 시 ACTIVE 존재 | Continue session / Start new session / Cancel | 계속→기존 SC-04, 교체→새 SC-04, 취소→원래 화면 |
 | DG-03 | 초기화 확인 | 기록/세션이 있거나 읽기 오류일 때 | Reset learning progress? / Reset progress / Cancel | 성공→호출 화면의 초기화 상태, 학습/결과였다면 홈 |
 | DG-04 | 기록 읽기 오류 | 시작·읽기 재시도 실패 | We couldn’t open your progress. / Try again / Reset progress / Cancel | 재시도→복구, 초기화→DG-03, 취소→학습 제한 홈 |
 
-Learn / My signs 하단 탐색은 홈·기록에서 사용한다. 학습 중에는 숨긴다. 정답·확대·확인 대화상자는 배경 조작을 막는다.
+Learn / My words / Settings 하단 탐색은 홈·기록·설정에서 사용한다. 학습·결과·연속 학습 화면에서는 숨긴다. 정답·확대·확인 대화상자는 배경 조작을 막는다.
 
 ### 4.2 핵심 흐름
 
@@ -147,7 +151,9 @@ flowchart TD
   ANSWER -->|확인·저장| NEXT
   ANSWER -->|Undo·저장| CARD
   NEXT -->|있음| CARD
-  NEXT -->|없음| RESULT[완료 결과]
+  NEXT -->|없음| RESULT[완료 결과·연속 학습]
+  HOME -->|연속 학습 카드| STREAK[연속 학습·달력]
+  STREAK --> HOME
   HOME --> SETTING[설정·음성 선택·미리듣기]
   SETTING --> HOME
 ```
@@ -156,16 +162,17 @@ flowchart TD
 
 **SC-01 안내**
 
-- A street. A sign. A little Korean.과 거리 사진 예시를 사용한다.
+- Read the sign. Swipe your answer.와 거리 사진 예시 카드를 사용한다.
 - 왼쪽은 Don’t know? Reveal it., 오른쪽은 I know it 안내다. 오른쪽 안내에 누르고 있으면 뜻을 확인할 수 있다는 문구(Hold to check the meaning)를 함께 둔다. 뜻을 먼저 보여주는 예시는 넣지 않는다.
-- 최초 Let’s explore는 완료 저장 성공 후 홈으로 간다. 실패하면 안내와 오류를 유지한다.
+- 최초 Start는 완료 저장 성공 후 홈으로 간다. 실패하면 안내와 오류를 유지한다.
 - 다시 보기에서는 Done으로 설정에 돌아오며 학습 기록을 바꾸지 않는다.
 
 **SC-02 홈**
 
-- 카테고리별 `{ready} ready · {total} signs`와 Up to 10 per session을 표시한다.
+- 위에서부터 시간대 인사(Good morning/afternoon/evening), 연속 학습 카드, 학습 시작 카드, Review·All signs 두 카드 순서다.
+- 연속 학습 카드: `{n}-day streak`, Best `{best}`, 이번 주 월~일 7칸(학습한 날 채움·오늘 테두리·지나지 않은 날 점선), `Today {count} / 10 words`와 진행 막대. 누르면 SC-10.
+- ACTIVE 세션이 있으면 Continue learning과 `{category} · word {i} of {n}`을 제공한다. 없으면 Start learning과 카테고리 3개 선택(각 `{ready} ready`), 선택한 카테고리에서 최대 10개로 시작한다. 미확인 답 재실행은 홈보다 팝업 복원이 우선이다.
 - ready는 미학습 또는 다음 복습 시각이 현재 이하인 수다. REVIEW 전체 수는 날짜와 관계없는 수다.
-- ACTIVE 세션이 있으면 `{done} of {n} completed`와 Continue를 제공한다. 미확인 답 재실행은 홈보다 팝업 복원이 우선이다.
 - REVIEW 0개면 복습 시작을 비활성화한다. 카테고리 후보 0개는 빈 안내와 Browse this category를 제공한다.
 - 읽기 오류 상태에서는 새 학습·이어가기·분류를 막고 기존 기록을 보호한다.
 
@@ -175,29 +182,29 @@ flowchart TD
 
 **SC-04 학습**
 
-- 상단 카테고리 또는 Review, 닫기, Undo, Sign `{i}` of `{n}`, `{done}` completed를 유지한다.
-- What does this sign mean? 아래 큰 사진과 지역을 표시한다. 뒤에는 실제 다음 사진 최대 2장이 보인다.
+- 상단은 닫기, 가운데 `{i} / {n}`(접근성 이름 Sign `{i}` of `{n}`), Undo와 얇은 진행 막대다.
+- What does this sign mean? 아래 큰 사진 카드를 둔다. 사진 위에 New word(미학습일 때)·지역 칩과 확대 버튼이 있고, 뒤에는 실제 다음 사진 최대 2장이 아래로 겹쳐 보인다. 별도 하단 시트는 두지 않는다.
 - 답이 아직 없으므로 선택 언어의 뜻·맥락·한국어 정답 제목·듣기 버튼·Show meaning을 별도로 제공하지 않는다. 예외는 FR-26의 오른쪽 누름 유지 미리보기와 I know it 버튼 뒤 직전 표현 확인뿐이다.
-- 왼쪽 Don’t know, 오른쪽 I know it과 방향 설명을 함께 제공한다. 드래그와 버튼의 저장 결과는 같다. 하단 안내는 Not sure? Swipe right and hold to check the meaning.이다.
+- 사진 아래 원형 버튼 두 개(왼쪽 연한 빨강 ✕ Don’t know, 오른쪽 차분한 초록 ✓ I know it)와 라벨을 둔다. 드래그와 버튼의 저장 결과는 같다. 하단 안내는 Not sure? Swipe right and hold to check the meaning.이다.
 - 기본 사진은 현재 HTML의 간판 중심 구도를 유지한다. 확대에서는 원본 전체가 확인되어야 한다.
 - 2개 남으면 뒷카드 1장, 마지막이면 0장이다. 빈 공간을 반복 사진으로 채우지 않는다.
 - 닫기는 홈으로 이동하며 세션을 종료·삭제하지 않는다. 정답 대기·저장 중에는 일반 이동을 막는다.
 
 **DG-01 정답**
 
-- 방금 왼쪽으로 분류한 사진이 배경에 남는다. 커서는 이미 다음 위치여도 팝업 배경을 다음 사진으로 바꾸지 않는다.
-- LET’S MAKE IT FAMILIAR → 한국어 원문 → 선택 언어의 뜻 → 맥락 → Listen → Added to your review signs. → 확인 동작 순서를 따른다.
+- 학습 화면을 덮는 정답 화면이다. 방금 왼쪽으로 분류한 사진을 위에 작게 두고, 커서가 이미 다음 위치여도 다음 사진으로 바꾸지 않는다.
+- 연회색 단어 카드에 Review tomorrow 칩 → 지역 → 한국어 원문 → 선택 언어의 뜻 → 맥락 → 현재 음성과 Listen 순서로 표시하고 아래에 확인 버튼을 둔다.
 - 남은 카드가 있으면 Got it, next sign, 마지막이면 See my results다. 확인 저장 성공 후에만 이동한다.
 - 유효한 직전 분류가 있으면 Undo this swipe를 제공한다. 자동 음성 재생은 없다.
 - 저장 오류 중 Retry/Cancel은 오류 처리를 위한 동작이며 답 확인 완료와 같지 않다.
 
 **SC-05 결과**
 
-Session complete, You went through `{n}` signs., Signs viewed, I know this, Review again을 표시한다. 건너뛴 수는 별도로 제공한다. 이번 세션 REVIEW가 있으면 Review again을 제공하고, 없으면 No signs marked for review in this session.을 표시한다. 결과를 떠나면 완료 세션의 Undo는 만료된다.
+`{n}-day streak!`(연속 0이면 Session complete)과 오늘 목표 달성 여부, 이번 주 7칸을 위에 둔다. I know it·Review tomorrow 수와 이번 세션 REVIEW 표현·뜻 목록을 표시한다. 건너뛴 수는 별도로 제공한다. 이번 세션 REVIEW가 있으면 Review `{n}` again을 제공하고, 없으면 No signs marked for review in this session.을 표시한다. Back to home을 제공한다. 결과를 떠나면 완료 세션의 Undo는 만료된다.
 
 **SC-06 기록 / SC-07 상세**
 
-기록은 최근 `lastClassifiedAt` 내림차순, 같으면 ID 순이다. 필터나 상세 조회는 분류·날짜를 바꾸지 않는다. 상세 뒤로 시 필터·목록 위치를 유지한다. 상세에는 한국어·뜻·맥락을 처음부터 표시하고 현재 선택 음성으로 Listen을 제공한다. 시간은 기기 시간대로 일·월·연도·시·분을 표시한다. About this scene에는 AI 생성 가상 점포와 참고 지역·변환 내역을 표시한다.
+My words는 All / To review / Known 탭과 각 수, 연회색 단어 카드(상태 칩·한국어·카테고리·다음 복습까지 남은 시간)로 보여준다. 정렬은 최근 `lastClassifiedAt` 내림차순, 같으면 ID 순이다. 필터나 상세 조회는 분류·날짜를 바꾸지 않는다. 상세 뒤로 시 필터·목록 위치를 유지한다. 상세에는 한국어·뜻·맥락을 처음부터 표시하고 현재 선택 음성으로 Listen을 제공한다. 시간은 기기 시간대로 일·월·연도·시·분을 표시한다. About this scene에는 AI 생성 가상 점포와 참고 지역·변환 내역을 표시한다.
 
 **SC-08 설정**
 
@@ -208,6 +215,12 @@ Session complete, You went through `{n}` signs., Signs viewed, I know this, Revi
 5. 기록·세션·읽기 오류가 모두 없으면 초기화 비활성 및 No learning progress to reset.
 
 현재 두 음성은 각각 20/20개가 준비되어 있으므로 부분 제공 안내는 정상 상태에서 나타나지 않는다. 일부 파일만 제공되는 빌드라면 `{covered} of {total} signs have audio in this voice.`를 표시하고 누락 표현은 재생 불가로 둔다. 초기화는 음성 선택을 바꾸지 않는다.
+
+**SC-10 연속 학습**
+
+- 현재 연속 일수와 다음 날 이어갈 안내(오늘 학습 전이면 오늘 안내), 최고 연속·이번 달 학습일·이번 달 분류 수를 보여준다.
+- 월 달력은 월요일 시작이다. 목표(10장) 달성일은 진하게, 1~9장은 연하게, 오늘은 테두리로 표시한다. 미래 날은 흐리게, 다음 달 이동은 이번 달에서 비활성이다.
+- A day counts when you mark at least one sign. Days follow your phone’s local time. 안내를 둔다.
 
 **SC-09 확대**
 
@@ -248,6 +261,20 @@ Session complete, You went through `{n}` signs., Signs viewed, I know this, Revi
 - 다른 세션을 시작하려면 기존 ACTIVE 세션에 대해 계속/교체/취소를 제공한다. 교체해도 성공한 표현별 기록은 남는다.
 - 사진 건너뛰기는 현재 세션 ID 목록에서 제거하고 사유 IMAGE_UNAVAILABLE을 남긴다. 학습 기록은 만들지 않으며 기존 기록도 삭제하지 않는다. 진행 전체 수를 줄이고 건너뛴 수는 별도로 계산한다.
 - 전부 건너뛰어 유효 사진이 없으면 No available signs in this session.과 홈 경로를 제공한다. 학습 성공으로 집계하지 않는다.
+
+### 5.4 연속 학습·하루 목표
+
+| 항목 | 규칙 |
+| --- | --- |
+| 학습일 | 분류(KNOWN/REVIEW) 저장에 성공한 순간의 기기 현지 날짜(YYYY-MM-DD)에 분류 수를 1 더한다. 수가 1 이상인 날이 학습일이다. 답 확인·건너뛰기·조회는 세지 않는다 |
+| 연속 | 오늘 학습했으면 오늘부터, 아니면 어제부터 거꾸로 이어진 학습일 수. 오늘과 어제 모두 없으면 0. 하루를 통째로 빠지면 다시 센다. 보호 아이템은 없다 |
+| 최고 연속 | 저장된 학습일 전체에서 가장 긴 연속 구간 |
+| 하루 목표 | 하루 10장(한 세션 최대 수). 오늘 분류 수/10과 진행 막대를 보여주며 10장 이상이면 목표 달성일 |
+| Undo·정정 | Undo는 분류 전 학습 상태 전체를 복원하므로 그날 수도 되돌린다. 0이 되면 학습일이 아니다. I didn’t know 정정은 KNOWN을 되돌리고 REVIEW로 다시 세므로 수가 늘지 않는다 |
+| 초기화 | Reset learning progress는 학습일 기록도 삭제한다 |
+| 알림 | 연속이 끊길 때 알림·배지·자동 세션 시작을 만들지 않는다 |
+
+시간대가 바뀌면 이후 분류부터 새 현지 날짜를 쓴다. 이미 저장한 날짜를 다시 계산하거나 기기 시각 변경을 보정하지 않는다.
 
 ## 6. 음성·제스처 세부 계약
 
@@ -328,17 +355,18 @@ Session complete, You went through `{n}` signs., Signs viewed, I know this, Revi
 | LearningPreferences | 안내 완료 여부 |
 | VoicePreference | selectedVoiceId=typecast/gemini, 학습 데이터와 별도 |
 | AudioAsset | voiceId+cardId, 로컬 파일·포맷, 원문, 생성 모델·목소리·설정, 요청 fingerprint, 파일 SHA-256 |
-| UndoSnapshot | 직전 성공 분류 전 학습 상태. 실행 메모리만 유지 |
+| StudyDays | 현지 날짜(YYYY-MM-DD) → 그날 분류 수. 학습 상태의 일부로 분류와 같은 변경에서 저장 |
+| UndoSnapshot | 직전 성공 분류 전 학습 상태(StudyDays 포함). 실행 메모리만 유지 |
 
 ### 불변 조건
 
-- 분류 기록·세션 결과·커서·미확인 답은 하나의 원자적 변경으로 저장한다. 부분 성공 화면을 만들지 않는다.
+- 분류 기록·세션 결과·커서·미확인 답·그날 분류 수는 하나의 원자적 변경으로 저장한다. 부분 성공 화면을 만들지 않는다.
 - cursor는 완료 분류 수이며 `results` 수와 같다. 완료한 ID는 순서 목록의 cursor 이전 구간과 일치한다.
 - pendingAnswer는 `cardIds[cursor-1]`와 같고 그 결과가 REVIEW여야 한다. ACTIVE뿐 아니라 COMPLETED에도 있을 수 있다.
 - initialCardCount는 현재 유효 ID 수+제외 수다. 동일 세션 안에 중복 ID를 넣지 않는다.
 - ACTIVE는 cursor가 유효 ID 수보다 작고, COMPLETED는 같다. 재시작 때 의미가 모순되면 읽기 오류로 취급한다.
 - 정답 확인은 pendingAnswer만 해제한다. 중복 확인·분류 입력은 한 번 처리한다.
-- 전체 초기화는 기록·세션·결과·미확인 답·Undo만 삭제한다. 콘텐츠·안내 완료·VoicePreference는 유지한다.
+- 전체 초기화는 기록·세션·결과·미확인 답·학습일·Undo만 삭제한다. 콘텐츠·안내 완료·VoicePreference는 유지한다.
 - 날짜는 절대 시각으로 저장하고 표시만 기기 시간대를 사용한다. 기기 시각 변경으로 기록을 임의 보정하지 않는다.
 
 웹의 학습 키는 korean-sign-swipe-street-quiz-v2, 음성 키는 korean-sign-swipe-voice다. Android 최초 설치는 자체 로컬 데이터로 시작하며 브라우저 기록 자동 가져오기는 범위에 없다. 예전 웹 컬렉션 기록도 덮어쓰지 않는다.
@@ -440,8 +468,8 @@ Retry는 실패한 변경만 재시도한다. Cancel은 오류 표시·재시도
 
 ### 10.2 UI 기준과 자산 인계
 
-- 사진 중심 카드, 뒤에 쌓인 실제 사진, 간판을 먼저 읽는 위계, 하단 양방향 판단, 아래에서 올라오는 답 팝업을 유지한다.
-- 현재 모바일 UI의 따뜻한 바탕·녹색 주요 동작·왼쪽 보조색·둥근 카드와 버튼·여백을 기준으로 한다. 원본 CSS 토큰은 paper #faf8f2, ink #203a32, green #244f40, sage #e6eddf, orange #c55b37, peach #f8eade, muted #6f7770이다.
+- 사진 중심 카드, 뒤에 쌓인 실제 사진, 간판을 먼저 읽는 위계, 사진 아래 원형 양방향 버튼, 학습 화면을 덮는 정답 카드를 유지한다.
+- 확정 디자인(2026-10-24 디자인 캔버스 확정안)은 흰 바탕, 연회색 둥근 카드, 거의 검정 글자, 작은 상태 칩, 원형 버튼 두 개다. 토큰은 src/styles.css의 :root를 기준으로 한다: bg #ffffff, card #f5f6f8, ink #191b1f, muted #6b7079, line #eceef1, known #3a9468(글자 #2a7853, 연한 #e3f2ea), review #c9342c(글자 #b83229, 연한 #f6dcda), streak #c4561f(진한 #ad4716, 연한 #f3cdb4).
 - Android 폰트·시스템 영역·접근성 대응으로 수치 조정은 가능하지만 문구·기능·정보 순서·간판 구도를 임의 변경하지 않는다. 상호작용을 정적 이미지로 대체하지 않는다.
 - 원본 이미지 전체는 확대에서 보장하며 기본 사진은 간판을 잃지 않는 구도로 채운다. 영어 번역을 사진에 덧씌우지 않는다.
 - 현재 HTML의 애니메이션 인상을 유지하되 저장 성공 전에 다음 카드로 확정하지 않는다. 시스템의 움직임 감소 설정을 존중한다.
@@ -510,6 +538,8 @@ Typecast의 source=api-page, generated_by=codex attribution을 기존 자산 제
 | AC-24 | 의존 경계·DI 대역·TDD 증거·원자성·중복/경쟁·실기기 인수 | NFR-11 |
 | AC-25 | 오른쪽 기준선 넘겨 누름 유지→뜻 표시·기록 없음. 해제→KNOWN, 되돌림→기록 없음, 왼쪽 끝→REVIEW·정답. 왼쪽 드래그는 미리보기 없음 | FR-06/09/26 |
 | AC-26 | I know it 버튼→다음 사진 위 4초 뜻 확인→I didn’t know→REVIEW·정답 팝업, 결과 수 1개 유지. Undo는 I know it 이전 상태로. 마지막 사진은 확인 없이 결과 | FR-08/10/26 |
+| AC-27 | 오늘 첫 분류→학습일·연속 갱신, 어제 학습·오늘 미학습→연속 유지, 이틀 공백→0, Undo로 그날 0→학습일 해제, 정정은 수 불변, Reset→학습일 삭제, 자정 경계는 현지 날짜 | FR-27 |
+| AC-28 | 홈 연속 카드·이번 주 7칸·오늘 x/10, 결과의 연속·목표 표시, 연속 학습 화면의 최고·이번 달 수·달력(목표/학습/오늘/미래)·이전 달 이동이 저장 기록과 일치 | FR-27 |
 
 Android 완료는 위 인수 시나리오, 상태 규칙 단위 테스트, 저장 실패/프로세스 복구 테스트, 실제 기기 터치·재생 검증이 충족되어야 한다. 기존 JavaScript 테스트를 그대로 통과시키는 것만으로 완료하지 않는다.
 
