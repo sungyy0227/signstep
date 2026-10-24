@@ -23,8 +23,8 @@
 ### 1.2 인력·시간
 
 - 개발자 **1명**, 순차 작업. 1 man-day는 구현·TDD·자체 리뷰·검증·문서화를 포함한 **8시간의 개발 작업량**이다.
-- 각 Phase 예산은 **최대 약 3 man-day**다. Phase 1~18과 10B의 기본 작업 57 man-day(456시간), Phase 19 보정·최종 인계 최대 3 man-day를 포함해 **총 예산 60 man-day(480시간)**다. 10B는 2026-10-24 연속 학습 요구(SRS FR-27) 추가로 생긴 블록이다.
-- 주 5일 전담 작업 환산 약 12주다. 이는 시작일 없는 작업량 추정이며 휴일·외부 감수/시험 참여자 대기 시간은 별도다. 각 Phase를 반드시 3일 채워야 한다는 뜻은 아니다.
+- 각 Phase 예산은 **최대 약 3 man-day**다. Phase 1~18과 6B·10B·10C의 기본 작업 63 man-day(504시간), Phase 19 보정·최종 인계 최대 3 man-day를 포함해 **총 예산 66 man-day(528시간)**다. 10B는 2026-10-24 연속 학습(SRS FR-27), 6B·10C는 2026-10-25 기억 단계(FR-28)·4지선다 퀴즈(FR-29/30) 추가로 생긴 블록이다.
+- 주 5일 전담 작업 환산 약 13.2주다. 이는 시작일 없는 작업량 추정이며 휴일·외부 감수/시험 참여자 대기 시간은 별도다. 각 Phase를 반드시 3일 채워야 한다는 뜻은 아니다.
 - 일본어 전문 편집·한국어 의미 교차 감수와 사용자 관찰은 개발 병렬 인력이 아니다. 개발자 1명의 초안·통합·검수 대응 시간을 포함하고, 독립 감수자의 가용성은 별도 완료 의존성으로 관리한다.
 - 각 Phase는 실패 테스트·구현·검증을 포함한다. Phase 18만 테스트 기간인 계획이 아니다. 3 man-day를 넘으면 작업을 다음 3 man-day 블록으로 나누며 기능 삭제나 테스트 생략으로 일정을 맞추지 않는다.
 - Phase 19를 넘는 보정이나 외부 승인 지연은 실제 잔여 작업으로 재산정한다. 예산이 소진됐다고 완료 처리하지 않는다.
@@ -41,22 +41,24 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 | 4 | ~3 man-day | D10~12 | 첫 안내·홈·카테고리·세션 교체·Continue |
 | 5 | ~3 man-day | D13~15 | 실제 카드 덱·분류 버튼·정답 팝업·결과 |
 | 6 | ~3 man-day | D16~18 | 실제 좌우 스와이프·경계·다중 포인터 |
-| 7 | ~3 man-day | D19~21 | Undo·사진 전체 확대·핀치·복귀 |
-| 8 | ~3 man-day | D22~24 | 전체 보기·자유 학습·두 범위 복습 |
-| 9 | ~3 man-day | D25~27 | My signs·필터·상세·날짜·장면 출처 |
-| 10 | ~3 man-day | D28~30 | 설정·안내 재보기·초기화·오류/빈 상태 |
-| 10B | ~3 man-day | D31~33 | 연속 학습·하루 목표·학습 달력·3탭 홈 |
-| 11 | ~3 man-day | D34~36 | 실제 부끄/Kore 40개 로컬 음원·재생기 |
-| 12 | ~3 man-day | D37~39 | 음성 선택·샘플·저장·순서 역전 보호 |
-| 13 | ~3 man-day | D40~42 | Android Back·재생성·process death·중단 |
-| 14 | ~3 man-day | D43~45 | DB/명령/복원 장애 통합·생성 테스트 |
-| 15 | ~3 man-day | D46~48 | HTML 전체 기능·시각 1차 동등성·성능 |
-| 16 | ~3 man-day | D49~51 | 앱 언어 설정·en/ja 리소스·상태 보존 |
-| 17 | ~3 man-day | D52~54 | 20개씩 문화 해설·감수·fallback·확장 |
-| 18 | ~3 man-day | D55~57 | 전체 인수·접근성·언어·사용자 관찰 |
-| 19 | ~3 man-day | D58~60 | 보정·최종 설치본·증거·운영 인계 |
+| 6B | ~3 man-day | D19~21 | 기억 단계·학습 이력·기존 기록 마이그레이션 |
+| 7 | ~3 man-day | D22~24 | Undo·사진 전체 확대·핀치·복귀 |
+| 8 | ~3 man-day | D25~27 | 전체 보기·자유 학습·두 범위 복습 |
+| 9 | ~3 man-day | D28~30 | My signs·필터·상세·날짜·장면 출처 |
+| 10 | ~3 man-day | D31~33 | 설정·안내 재보기·초기화·오류/빈 상태 |
+| 10B | ~3 man-day | D34~36 | 연속 학습·하루 목표·학습 달력·3탭 홈 |
+| 10C | ~3 man-day | D37~39 | 4지선다 어휘 퀴즈 3모드·2유형·채점 설정 |
+| 11 | ~3 man-day | D40~42 | 실제 부끄/Kore 40개 로컬 음원·재생기 |
+| 12 | ~3 man-day | D43~45 | 음성 선택·샘플·저장·순서 역전 보호 |
+| 13 | ~3 man-day | D46~48 | Android Back·재생성·process death·중단 |
+| 14 | ~3 man-day | D49~51 | DB/명령/복원 장애 통합·생성 테스트 |
+| 15 | ~3 man-day | D52~54 | HTML 전체 기능·시각 1차 동등성·성능 |
+| 16 | ~3 man-day | D55~57 | 앱 언어 설정·en/ja 리소스·상태 보존 |
+| 17 | ~3 man-day | D58~60 | 20개씩 문화 해설·감수·fallback·확장 |
+| 18 | ~3 man-day | D61~63 | 전체 인수·접근성·언어·사용자 관찰 |
+| 19 | ~3 man-day | D64~66 | 보정·최종 설치본·증거·운영 인계 |
 
-**중간 목표:** Phase 10B는 연속 학습이 실제 저장 기록으로 동작하는 시점이다. Phase 5는 버튼으로 저장되는 실제 학습, Phase 7은 스와이프·Undo·확대를 갖춘 핵심 경험, Phase 15는 기존 HTML 전체 동등 구현, Phase 18~19는 다국어를 포함한 SRS 전체 인수다. 중간 목표를 최종 납품으로 대신하지 않는다.
+**중간 목표:** Phase 6B 이후 모든 학습 판단이 기억 단계로 저장되고, Phase 10C에서 퀴즈가 같은 단계를 공유한다. Phase 10B는 연속 학습이 실제 저장 기록으로 동작하는 시점이다. Phase 5는 버튼으로 저장되는 실제 학습, Phase 7은 스와이프·Undo·확대를 갖춘 핵심 경험, Phase 15는 기존 HTML 전체 동등 구현, Phase 18~19는 다국어를 포함한 SRS 전체 인수다. 중간 목표를 최종 납품으로 대신하지 않는다.
 
 ## 2. Global Constraints
 
@@ -66,7 +68,9 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 - REVIEW=86,400,000ms, KNOWN=604,800,000ms, 한 세션 최대 10개.
 - 사진 20개·부끄 MP3 20개·Kore WAV 20개 재사용. API 호출·키·새 이미지 생성 없음.
 - 실제 다음 사진 최대 2개. 왼쪽 저장→같은 사진 답→확인→다음, 오른쪽은 저장 후 답 팝업 없이 다음.
-- 연속 학습: 분류 저장 순간의 현지 날짜별 분류 수(studyDays)를 학습 상태 aggregate에 포함해 같은 commit으로 저장한다. 연속=오늘 또는 어제부터 이어진 학습일, 하루 목표 10장, Undo·Reset과 함께 되돌림·삭제, 알림 없음(SRS FR-27, 5.4절).
+- 기억 단계: 표현별 1~5단계·다음 복습·마지막 학습 시각·누적 정답/오답·오답 이력 여부를 현재 상태로, 학습 이력을 추가 전용 기록으로 분리 저장한다. 간격 1/3/7/14/30일과 시작 단계(스와이프 정답 3, 퀴즈 정답 2, 오답 1)는 한 설정에서 관리한다. 예정일 전 정답은 불변, 오답은 1단계. Review=1~2단계, Known=3~5단계는 계산값으로 저장하지 않는다(SRS FR-28, 5.5절). 기존 status 기록은 REVIEW→1단계·오답 이력, KNOWN→3단계로 손실 없이 이전하며 이력을 지어내지 않는다.
+- 4지선다 퀴즈: 같은 기억 단계·학습일을 쓰며 Random/Mistake/Category 3모드, DEFINITION/SITUATION 문제, 혼동 쌍 제외, 즉시/확인 후 채점 설정(SRS FR-29/30, 5.6절). 문제 문장은 로컬 번들이며 실행 중 AI·네트워크 호출이 없다.
+- 연속 학습: 분류 또는 퀴즈 답 제출 순간의 현지 날짜별 수(studyDays)를 학습 상태 aggregate에 포함해 같은 commit으로 저장한다. 연속=오늘 또는 어제부터 이어진 학습일, 하루 목표 10장, Undo·Reset과 함께 되돌림·삭제, 알림 없음(SRS FR-27, 5.4절).
 - 시각 기준은 2026-10-24 확정 디자인이 반영된 index.html이다(흰 바탕·연회색 카드·원형 버튼·3탭). 이미 끝난 P4/P5 화면은 P6(학습·정답·Theme 토큰), P9(My words·상세), P10(설정), P10B(홈·결과·3탭·연속 학습)에서 확정 디자인으로 고친다.
 - 오른쪽 기준선을 넘긴 채 누르고 있는 동안만 뜻 미리보기(저장 없음). 해제=KNOWN, 기준선 아래 복귀=취소, 왼쪽 기준선=REVIEW. I know it 버튼 뒤 4초 확인과 I didn’t know 원자적 정정(SRS FR-26, 6.3절).
 - 가로 25%·축 결정 10dp 초과·표시 이동 dx×0.65/폭 ±45%·회전 ±8도. 좌 REVIEW/우 KNOWN.
@@ -236,13 +240,29 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **완료:** HTML처럼 화면 밖 포인터를 무한히 따라가지 않고 실제 다음 카드가 드러난다. 오른쪽 누름 유지로 저장 전에 뜻을 확인할 수 있다.
 
+## Phase 6B (~3 man-day) — 기억 단계·학습 이력·기존 기록 마이그레이션
+
+**작업량:** 도메인 규칙·설정 0.9 + 저장/마이그레이션 1.1 + TDD/화면 표시 1.0. **선행:** P6. **배경:** 2026-10-25 SRS FR-28·5.5절 추가. P7의 Undo·정정이 이 모델 위에서 동작하므로 P7보다 먼저 한다.
+
+**Files:** Create `D/model/{MemoryLevel,StudyHistory}.kt`, `D/policy/MemoryPolicy.kt`, `DT/policy/MemoryPolicyTest.kt`, `R/storage/LearningStateMigration.kt`, `RT/storage/LearningStateMigrationTest.kt`, `RI/storage/StudyHistoryStoreTest.kt`; Modify `D/model/{Card,LearningState}.kt`, `D/policy/{SelectionPolicy,LearningReducer}.kt`, `R/storage/{Entities,LearningStateCodec,RoomLearningStore}.kt`, `A/ui/learning/{LearningScreen,AnswerSheet}.kt`(단계 칩).
+
+**Interfaces:** `MemoryPolicy.apply(record: MemoryRecord?, correct: Boolean, method: StudyMethod, nowMs: Long): MemoryOutcome(record, history)`와 `MemoryConfig(intervalsDays = [1,3,7,14,30], startOnCorrect = {SWIPE:3, QUIZ:2}, startOnWrong = 1)`. LearningRecord는 level·nextReviewAt·lastStudiedAt·correctCount·wrongCount·everMissed. `isReview = level <= 2`, `isKnown = level >= 3`, `isDue = now >= nextReviewAt`는 계산 함수다. 학습 이력은 aggregate 밖의 추가 전용 `study_history` 테이블에 같은 트랜잭션으로 쓴다(배포 전이므로 schema v1에 추가하고 export를 갱신한다. 배포된 DB가 생긴 뒤라면 실제 migration으로 처리). codec은 버전 1 aggregate를 읽으면 REVIEW→1단계·everMissed, KNOWN→3단계로 바꾸고 이력은 만들지 않는다. 버전 2는 다시 변환하지 않는다.
+
+- [ ] RED: MEM-01~10으로 `swipeFirstKnownStartsAtThree`, `firstWrongStartsAtOne`, `dueCorrectRaisesOneLevel`, `earlyCorrectKeepsLevelAndDate`, `levelFiveStaysWithThirtyDays`, `anyWrongResetsToOne`, `intervalsComeFromConfig`, `undoRestoresLevelCountsHistory`, `legacyReviewBecomesLevelOneWithMistake`, `migrationRunsOnce`를 작성한다. SelectionPolicy는 Due(낮은 단계 우선) → 미학습 순서로 기대값을 갱신한다(AC-29/30).
+- [ ] RED 실행: 고정 시각 fixture와 버전 1 aggregate 실제 행으로 실행한다.
+- [ ] 구현: 도메인 규칙·설정, reducer의 분류 경로, 이력 테이블·codec·마이그레이션, 학습 화면의 New word/단계 칩을 연결한다. 세션 결과 REVIEW/KNOWN은 이번 세션 선택으로 그대로 둔다.
+- [ ] GREEN: `U+I`, 기기에서 버전 1 데이터가 든 DB로 설치·실행해 단어별 단계·날짜·오답 이력이 보존되는지 확인한다.
+- [ ] 커밋: `feat: 기억 단계와 학습 이력 및 기존 기록 마이그레이션 구현`.
+
+**완료:** 모든 판단이 기억 단계·이력으로 저장되고 기존 기록이 손실 없이 이전된다.
+
 ## Phase 7 (~3 man-day) — Undo와 사진 전체 보기
 
 **작업량:** Undo 0.8 + 확대/핀치 1.2 + TDD/복귀 1.0 + FR-26 버튼 정정 약 0.5. **선행:** P6. 정정 추가로 3 man-day를 넘으면 정정을 다음 블록으로 나누되 생략하지 않는다.
 
 **Files:** Create `A/ui/photo/{PhotoViewer,ZoomState,ZoomGestureAdapter}.kt`, `A/ui/learning/KnownCheckToast.kt`, `AI/learning/{UndoFlowTest,KnownCorrectionTest}.kt`, `AI/photo/PhotoViewerTest.kt`, `AT/photo/ZoomStateTest.kt`; Modify `D/model/LearningCommand.kt`, `D/policy/LearningReducer.kt`, `DT/policy/LearningReducerTest.kt`, `A/ui/learning/{LearningViewModel,AnswerSheet,SessionSummaryScreen}.kt`, `A/ui/navigation/LearningCoordinator.kt`.
 
-**Interfaces:** `undoLast(): Unit`는 메모리 UndoToken으로 새 commit, `PhotoViewer(cardId, onClose)`는 호출 카드를 보존한다. `ZoomState.changeBy(delta: Float)`·`reset()`·`pan()`·`pinch()`는 1.0~4.0 범위다. 코어 LearningCommand에 `CorrectKnownToReview(undoToken, cardId)`를 추가한다. 직전 KNOWN의 Undo snapshot 복원과 같은 표현의 REVIEW·pendingAnswer 분류를 한 transition·한 commit으로 처리하고, 새 UndoToken은 I know it 이전 상태를 가리킨다. `LearningViewModel.correctToReview()`와 4초 KnownCheck UI 상태(마지막 사진·스와이프 KNOWN에는 없음)를 제공한다.
+**Interfaces:** `undoLast(): Unit`는 메모리 UndoToken으로 새 commit, `PhotoViewer(cardId, onClose)`는 호출 카드를 보존한다. `ZoomState.changeBy(delta: Float)`·`reset()`·`pan()`·`pinch()`는 1.0~4.0 범위다. 코어 LearningCommand에 `CorrectKnownToReview(undoToken, cardId)`를 추가한다. 직전 KNOWN의 Undo snapshot 복원(P6B의 단계·누적·이력 포함)과 같은 표현의 오답 규칙(1단계)·pendingAnswer 분류를 한 transition·한 commit으로 처리하고, 새 UndoToken은 I know it 이전 상태를 가리킨다. `LearningViewModel.correctToReview()`와 4초 KnownCheck UI 상태(마지막 사진·스와이프 KNOWN에는 없음)를 제공한다.
 
 - [ ] RED: `undoRestoresPreviousDates`, `undoFromPendingAndSummary`, `secondUndoRejected`, `pinchNeverClassifies`, `closePhotoKeepsCard`를 작성한다. UND-01~05·GST-10을 검증한다. FR-26 정정으로 `buttonKnownShowsCheckForFourSeconds`, `didntKnowCorrectsAtomicallyToReview`, `undoAfterCorrectionRestoresBeforeKnown`, `lastCardButtonKnownSkipsCheck`, `swipeKnownShowsNoCheck`, `correctionSaveFailureKeepsKnown`를 추가한다(AC-26).
 - [ ] RED 실행: 이전 기록 존재/미존재 fixture와 실제 확대 UI를 실행한다. 정정은 receipt·revision 경쟁을 포함한 실제 Room commit으로 실행한다.
@@ -315,6 +335,22 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 - [ ] 커밋: `feat: 연속 학습과 하루 목표 및 학습 달력 구현`.
 
 **완료:** 연속 학습이 저장 기록에서 계산되며 Undo·정정·Reset·재실행 후에도 일치한다. 홈·결과·연속 화면이 확정 디자인과 같다.
+
+## Phase 10C (~3 man-day) — 4지선다 어휘 퀴즈
+
+**작업량:** 문제 은행·출제 엔진 1.0 + 퀴즈 화면·설정 1.1 + TDD/기기 0.9. **선행:** P10B. **배경:** 2026-10-25 SRS FR-29/30·5.6절 추가.
+
+**Files:** Create `D/model/{QuizQuestion,QuizItem,QuizMode}.kt`, `D/policy/{QuizSelectionPolicy,DistractorPolicy,QuizGrader}.kt`, `D/port/QuizBankPort.kt`, `R/catalog/{BundledQuizBankAdapter,QuizBankValidator}.kt`, `ASSET/quiz/questions.json`, `DT/policy/{QuizSelectionPolicyTest,DistractorPolicyTest,QuizGraderTest}.kt`, `RT/catalog/QuizBankValidatorTest.kt`, `A/ui/quiz/{QuizViewModel,QuizStartScreen,QuizQuestionScreen,QuizResultScreen}.kt`, `AT/quiz/QuizViewModelTest.kt`, `AI/quiz/QuizFlowTest.kt`; Modify `A/ui/home/HomeScreen.kt`(Quiz 카드), `A/ui/settings/SettingsScreen.kt`(채점 방식), `R/storage/RoomPreferencesStore.kt`, `D/application/ExecuteLearningCommand.kt`(AnswerQuiz 명령), `RES/values/strings.xml`.
+
+**Interfaces:** `QuizSelectionPolicy.candidates(mode, cards, records, category): List<CardId>`(Random=문제 있는 전체, Mistake=1~2단계∧everMissed, Category=카테고리), `DistractorPolicy.pick(answer, cards, confusablePairs, random): List<CardId>?`(같은 카테고리 우선, 부족하면 다른 카테고리, 4개 불가 시 null), `QuizGrader`는 채점만 하고 단계 변경은 `LearningCommand.AnswerQuiz(cardId, chosenId, itemId)`가 P6B MemoryPolicy(QUIZ)로 처리한다. 같은 itemId는 receipt로 한 번만 반영한다. 채점 방식은 PreferencesStore의 `quizGrading = INSTANT|CHECK`이며 Reset에서 유지한다. 문제 은행은 영어 en 문장과 검수 상태를 가지며 ja는 P17에서 추가한다.
+
+- [ ] RED: MCQ-01~12로 `randomIncludesUnlearned`, `mistakeNeedsLevelOneTwoAndMissedBefore`, `categoryCountsPerCategory`, `optionsAreFourDistinctWithOneAnswer`, `confusablePairsNeverShareOptions`, `oneQuestionPerCardPerQuiz`, `shortPoolReportsAvailableCount`, `noValidOptionsSkipsQuestion`, `answerCommitsOnceEvenOnDoubleTap`, `leavingMidQuizKeepsAnswered`, `quizAnswerCountsTowardStudyDay`, `checkModeSubmitsOnlyOnConfirm`, 문제 은행 검증(정답 한국어 미노출·ID 연결·유형)을 작성한다(AC-31/32).
+- [ ] RED 실행: 고정 seed 난수와 실제 Room commit으로 실행한다.
+- [ ] 구현: 홈 Quiz 카드→SC-11 시작(모드·카테고리·가능 수)→SC-12 문제(진행률·유형·영어 문제·보기 4개·즉시/확인 후 채점·정답 단어와 뜻·다음)→SC-13 결과(정답 수·정답률·틀린 단어·Review wrong words·Play again). 퀴즈 답은 스와이프 Undo를 만료시킨다. 퀴즈에는 Undo가 없다.
+- [ ] GREEN: `U+I`, 기기에서 세 모드·두 채점 방식·중도 이탈·학습일 반영을 확인하고 HTML의 같은 화면과 비교한다.
+- [ ] 커밋: `feat: 기억 단계와 연동된 4지선다 어휘 퀴즈 구현`.
+
+**완료:** 퀴즈와 스와이프가 같은 기억 단계를 쓰며 퀴즈 결과가 Review·Mistake·학습일에 일관되게 반영된다.
 
 ## Phase 11 (~3 man-day) — 40개 음원의 실제 로컬 재생
 
@@ -422,7 +458,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 - [ ] RED: `missingJapaneseContextFallsBackWholeItem`, `bothPacksMissingKeepsPendingAndShowsError`, `draftCannotShip`, `newLanguageDoesNotChangeLearningSchema`를 작성한다. LOC-09~15/17/18/20·UI-12·QLT-04다.
 - [ ] RED 실행: ja 한 필드만 누락·en까지 손상·미감수·인자 뒤바뀜·가상 새 언어 fixture를 실행한다.
-- [ ] 구현: 20개씩 en/ja 의미·맥락·분류·지역과 UI 문구를 문화에 맞게 편집한다. 김밥/국수/소품샵/한복대여 등을 단어별로 오역하지 않는다. 원문 의미·현지 자연스러움을 독립 검토하고 승인/날짜/reviewer/source revision을 남긴다. 두 팩 모두 없으면 답을 확인한 것으로 만들지 않고 오류·재시도·가능 Undo를 제공한다.
+- [ ] 구현: 20개씩 en/ja 의미·맥락·분류·지역과 UI 문구, P10C 퀴즈 문제 문장(ja)을 문화에 맞게 편집한다. 김밥/국수/소품샵/한복대여 등을 단어별로 오역하지 않는다. 원문 의미·현지 자연스러움을 독립 검토하고 승인/날짜/reviewer/source revision을 남긴다. 두 팩 모두 없으면 답을 확인한 것으로 만들지 않고 오류·재시도·가능 Undo를 제공한다.
 - [ ] GREEN: en/ja 각 20/20 승인·UI 키/인자/숫자/날짜·두 언어 오프라인·Reset 선택 유지·새 언어 fixture. 독립 감수가 미완료면 draft를 승인으로 바꾸지 않고 Phase 미완료/대기로 기록한다.
 - [ ] 커밋: `feat: 문화에 맞춘 영어 일본어 해설과 현지화 검증 구현`.
 
@@ -434,12 +470,12 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Files:** Create `AI/acceptance/{FullAcceptanceTest,OfflineLanguageTest,AccessibilityTest}.kt`, `android/docs/acceptance-matrix.md`, `android/docs/user-observation.md`; Modify 재현된 결함과 대응 회귀 테스트만.
 
-**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 128개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
+**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 150개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
 
 - [ ] RED: `fullPrototypeJourneyInEnglishAndJapanese`, `questionTalkBackDoesNotLeakAnswers`, `largeTextKeepsConfirmationReachable`, `offlineInstallNeedsNoLanguageDownload` 및 이전 web golden 비교를 작성한다. LOC-16/19·UI-08/09/11/13을 검증한다.
 - [ ] RED 실행: 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
 - [ ] 구현/보정: 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다.
-- [ ] GREEN: AC-01~28·128개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
+- [ ] GREEN: AC-01~32·150개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
 - [ ] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`.
 
 **완료:** HTML 동등성뿐 아니라 SRS 추가 요구가 모두 증거를 가진다. 중요 결함/감수 미완료/인수 실패가 있으면 P19의 보정 대상으로 넘기되 완료 표시하지 않는다.
@@ -494,7 +530,10 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | FR-24 | 기기/English/日本語·상태 유지 | P16 |
 | FR-25 | 사용자 언어의 자연스러운 문화 해설 | P17 |
 | FR-26 | 누름 유지 뜻 미리보기·버튼 뒤 확인·원자적 정정 | P6, P7 |
-| FR-27 | 연속 학습·하루 목표·학습 달력 | P10B |
+| FR-27 | 연속 학습·하루 목표·학습 달력 | P10B, P10C |
+| FR-28 | 기억 단계·학습 이력·마이그레이션 | P6B, P7 |
+| FR-29 | 4지선다 어휘 퀴즈 | P10C |
+| FR-30 | 채점 방식 설정 | P10C |
 
 ### 5.2 화면·대화상자·오류·빈 상태 전체
 
@@ -585,8 +624,12 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | AC-26 | 버튼 뒤 4초 확인·정정·Undo | P7 → P18 |
 | AC-27 | 학습일·연속 규칙·Undo/정정/Reset·자정 | P10B → P18 |
 | AC-28 | 홈·결과·연속 화면 표시 일치 | P10B → P18 |
+| AC-29 | 단계 규칙·간격·Undo 복구 | P6B/P7 → P18 |
+| AC-30 | 버전 1 기록 마이그레이션 | P6B → P18 |
+| AC-31 | 퀴즈 3모드·2유형·보기 검증·제출 1회 | P10C → P18 |
+| AC-32 | 채점 방식·학습일·Undo 만료 | P10C → P18 |
 
-## 6. 설계 테스트 128개의 완료 소유
+## 6. 설계 테스트 150개의 완료 소유
 
 각 케이스의 입력·기대 결과는 구현 설계서 10절을 읽는다. 아래 소유는 해당 케이스를 끝까지 완성할 Phase이며 코어 단위 검증이 먼저 시작될 수 있다. 이후 변경은 관련 케이스를 회귀 실행한다. 소유 Phase가 없는 케이스는 허용하지 않는다.
 
@@ -598,11 +641,13 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | P4 | UND-09, UI-01 |
 | P5 | QUIZ-01~07 |
 | P6 | GST-01~09, QUIZ-10, QUIZ-13 |
+| P6B | MEM-01~10 |
 | P7 | UND-01~05, GST-10, QUIZ-14 |
 | P8 | SEL-10, QUIZ-12 |
 | P9 | QUIZ-11 |
 | P10 | DB-11~12, GST-11, UND-10, UI-07 |
 | P10B | STK-01~08 |
+| P10C | MCQ-01~12 |
 | P11 | AUD-07~08, AUD-14 |
 | P12 | AUD-01~06, AUD-09 |
 | P13 | UND-06~07, AUD-10~11, UI-02~06, UI-10 |
@@ -629,7 +674,9 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 | P8 | `assertEquals(setOf(g01), sessionReviewIds.toSet())`(fixture의 g02는 현재 KNOWN) |
 | P9 | `assertEquals(beforeRead, afterDetailRead)` |
 | P10 | `assertEquals("learn", recovered.route)`; `assertEquals(g01, recovered.pendingAnswer)` |
+| P6B | `assertEquals(3, afterFirstSwipeKnown.level)`; `assertEquals(1, migratedReview.level)`; `assertTrue(migratedReview.everMissed)` |
 | P10B | `assertEquals(5, summary.current)`; `assertEquals(0, afterUndo.studyDays[today] ?: 0)` |
+| P10C | `assertEquals(4, item.options.distinct().size)`; `assertEquals(1, historyAfterDoubleTap.size)` |
 | P11 | `assertEquals(40, successfullyDecodedClips.size)` |
 | P12 | `assertEquals(VoiceId("typecast"), savedAfterRapidChoices.selectedVoiceId)` |
 | P13 | `assertNull(afterProcessRestart.undoToken)`; `assertEquals(g01, afterProcessRestart.pendingAnswer)` |
@@ -647,8 +694,8 @@ P3의 fixture는 ACTIVE 세션이 있는 revision 0·동일 분류 2회다. P12�
 ### 7.1 전체 완료 조건
 
 - HTML의 모든 모바일 기능·9화면·4대화상자·20카드·40음원이 실제 Android에서 동작한다.
-- FR-01~27, NFR-01~11, AC-01~28, ER-01~10, EM-01~05와 AP-01~08의 소유/증거가 빠지지 않는다.
-- 128개 설계 케이스는 실제 구현 테스트/감수/기기 인수로 연결된다. 웹의 기존 43개 통과로 Android 통과를 대신하지 않는다.
+- FR-01~30, NFR-01~11, AC-01~32, ER-01~10, EM-01~05와 AP-01~08의 소유/증거가 빠지지 않는다.
+- 150개 설계 케이스는 실제 구현 테스트/감수/기기 인수로 연결된다. 웹의 기존 43개 통과로 Android 통과를 대신하지 않는다.
 - en/ja UI·카드 해설·지역·분류·오류·접근성·서식이 준비되고 문화/원문 감수가 승인된다.
 - 설치본 오프라인 검증·Back·process 복원·음성 중단·누락/저장/읽기 오류에서 데이터 손실·중복 분류가 없다.
 - CI·아키텍처 검사·기기/locale 결과·코어 분기 커버리지 90% 보조 기준을 만족하고 중요 결함이 없다. 수치만으로 미검증을 숨기지 않는다.

@@ -356,6 +356,51 @@ a{color:var(--known-ink);text-underline-offset:4px}
 @media(max-width:700px){body{display:block;background:var(--bg)}.studio,.stage-label,.stage-hint{display:none}.stage{padding:0;display:block;min-height:100svh}.phone{width:100%;height:100svh;max-width:500px;margin:auto;border:0;border-radius:0;box-shadow:none}.status-bar{height:30px;padding:2px 24px 0}#screen{height:calc(100% - 44px)}.home-indicator{bottom:5px}.photo-dialog{height:100svh;max-height:none;max-width:100vw;width:100vw;border-radius:0}}
 @media(max-width:350px){.content,.quiz-body,.learn-footer,.intro{padding-left:16px;padding-right:16px}.classify-actions{gap:40px}.chip{padding:0 12px;font-size:12px}.answer-dialog h2{font-size:34px}.day-dot{width:28px;height:28px}}
 @media(max-height:700px){.learn-footer{padding-top:30px}.round-btn{width:60px;height:60px}}
+
+/* Memory levels (SC-06, SC-07): five small dots, filled up to the current level. */
+.level-dots{display:inline-flex;gap:3px;flex-shrink:0}
+.level-dots span{width:7px;height:7px;border-radius:50%;background:#dadde2}
+.level-dots span.on{background:var(--known)}
+.word-card-foot{display:flex;align-items:center;gap:10px}
+.level-panel{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:var(--radius);background:var(--card)}
+.level-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.level-head>span{display:flex;flex-direction:column;gap:2px}
+.level-head strong{font-size:16px}
+.level-panel .detail-stats{margin:0}
+.level-panel .detail-stats div+div{border-left-color:#e3e6ea}
+
+/* Home quiz tile spans the row. */
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:72px}
+.tile-icon.quiz{background:var(--streak-bg);color:var(--streak-ink)}
+
+/* SC-11 quiz start */
+.quiz-lead{margin:6px 0 16px;font-size:15px;line-height:1.5;color:var(--text2)}
+.mode-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.mode-option{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:2px solid transparent;border-radius:16px;background:var(--card);text-align:left;color:var(--ink)}
+.mode-option>span:first-child{display:flex;flex-direction:column;gap:2px}
+.mode-option strong{font-size:15px}
+.mode-option.active{border-color:var(--ink);background:#fff}
+.mode-count{min-width:32px;height:32px;padding:0 8px;border-radius:16px;display:grid;place-items:center;background:#e7e9ee;font-size:13px;font-weight:700}
+.mode-option.active .mode-count{background:var(--ink);color:#fff}
+.quiz-info{margin:8px 0 2px;font-size:13px;color:var(--text2)}
+
+/* SC-12 quiz question */
+.appbar-spacer{width:44px;flex-shrink:0}
+.quiz-type{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.quiz-prompt{margin:0 0 20px;font-size:21px;font-weight:700;line-height:1.4}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-option{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;padding:0 18px;border:2px solid transparent;border-radius:16px;background:var(--card);font-size:20px;font-weight:600;text-align:left;color:var(--ink)}
+.quiz-option.picked{border-color:var(--ink);background:#fff}
+.quiz-option:disabled{opacity:1}
+.quiz-option.correct{background:var(--known-soft);border-color:var(--known);color:var(--known-ink)}
+.quiz-option.wrong{background:var(--review-soft);border-color:var(--review);color:var(--review-ink)}
+.quiz-option.dim{color:var(--faint)}
+.quiz-feedback{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:14px 16px;border-radius:16px}
+.quiz-feedback.known{background:var(--known-soft);color:#1f5e41}
+.quiz-feedback.review{background:var(--review-soft);color:#8f2620}
+.quiz-feedback strong{font-size:16px}
+.quiz-feedback>span{font-size:15px}
+.quiz-feedback .speech-control{margin-top:4px}
 </style></head>
 <body><aside class="studio"><div class="studio-brand"><span class="brand-mark">간</span>Korean Sign Swipe</div><div class="studio-copy"><p class="eyebrow">SMALL SIGNS. BIG DISCOVERIES.</p><h1>A little Korean.<br>A lot more<br><em>Korea.</em></h1><p>Turn the signs around you into words<br>you’ll remember. One swipe at a time.</p><div class="studio-directions"><span>← Keep learning</span><span>Know it →</span></div></div><div class="studio-bottom"><span>INTERACTIVE MOBILE DESIGN</span><span>01 / EVERYDAY KOREAN</span></div></aside>
 <div class="stage"><div class="stage-label"><span class="live-dot"></span> A window into your next trip</div><div id="app" class="phone"><div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true">▂▄▆ ▰</span></div><main id="screen"></main><div id="overlay"></div><div class="home-indicator" aria-hidden="true"></div></div><p class="stage-hint">Read it. Reveal it. Swipe it.</p></div>
@@ -400,7 +445,53 @@ window.SignContent = {
   const KEY = 'korean-sign-swipe-street-quiz-v2';
   const copy = value => JSON.parse(JSON.stringify(value));
   const DAILY_GOAL = 10;
-  function createState() { return {version:1,onboarding:false,records:{},session:null,pendingAnswer:null,studyDays:{}}; }
+  const DAY = 86400000;
+  // One place for the spaced-repetition policy (SRS 5.5): level n waits intervalsDays[n] days.
+  const MEMORY = Object.freeze({
+    maxLevel:5,
+    intervalsDays:Object.freeze([0,1,3,7,14,30]),
+    startOnCorrect:Object.freeze({SWIPE:3,QUIZ:2}),
+    startOnWrong:1
+  });
+  const METHODS = ['SWIPE','QUIZ'];
+  function createState() { return {version:2,onboarding:false,records:{},session:null,pendingAnswer:null,studyDays:{},history:[]}; }
+  // Review (learning) and Known are views of the level, never stored separately.
+  const isReview = record => !!record && record.level <= 2;
+  const isKnown = record => !!record && record.level >= 3;
+  const isDue = (record,now) => !!record && record.nextReviewAt <= now;
+  const statusOf = record => !record ? null : isReview(record) ? 'REVIEW' : 'KNOWN';
+  const intervalFor = level => MEMORY.intervalsDays[level]*DAY;
+  function applyAnswer(record,correct,method,now) {
+    if (!METHODS.includes(method)) throw new Error('Invalid study method');
+    let level, nextReviewAt;
+    if (!correct) { level=MEMORY.startOnWrong; nextReviewAt=now+intervalFor(level); }
+    else if (!record) { level=MEMORY.startOnCorrect[method]; nextReviewAt=now+intervalFor(level); }
+    else if (isDue(record,now)) { level=Math.min(MEMORY.maxLevel,record.level+1); nextReviewAt=now+intervalFor(level); }
+    else { level=record.level; nextReviewAt=record.nextReviewAt; } // early correct answers never inflate the level
+    const updated={level,nextReviewAt,lastStudiedAt:now,
+      correctCount:(record?.correctCount||0)+(correct?1:0),wrongCount:(record?.wrongCount||0)+(correct?0:1),
+      everMissed:!!record?.everMissed||!correct};
+    return {record:updated,entry:{method,correct,at:now,fromLevel:record?record.level:0,toLevel:level,previousNextReviewAt:record?record.nextReviewAt:null,nextReviewAt}};
+  }
+  // Records the answer, its history entry and today's study count in one change on an already-copied state.
+  function recordStudy(next,id,correct,method,now) {
+    const {record,entry}=applyAnswer(next.records[id],correct,method,now);
+    next.records[id]=record;
+    next.history=[...(next.history||[]),{cardId:id,...entry}];
+    const day=dayKey(now);
+    next.studyDays={...(next.studyDays||{}),[day]:((next.studyDays||{})[day]||0)+1};
+    return next;
+  }
+  function study(state,id,correct,method,now) { return recordStudy(copy(state),id,correct,method,now); }
+  // Version 1 kept only the last swipe choice. REVIEW means the learner missed it at least once; counts and history are unknown and stay empty.
+  function migrateV1(state) {
+    const records={};
+    for (const [id,old] of Object.entries(state.records||{})) {
+      records[id]={level:old.status==='REVIEW'?1:3,nextReviewAt:old.nextReviewAt,lastStudiedAt:old.lastClassifiedAt,
+        correctCount:0,wrongCount:0,everMissed:old.status==='REVIEW'};
+    }
+    return {...state,version:2,records,history:[]};
+  }
   // Study days are keyed by the device's local calendar date at the moment a classification is saved.
   const pad = n => String(n).padStart(2,'0');
   function dayKey(ms) { const d=new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
@@ -423,12 +514,13 @@ window.SignContent = {
   function selectCards(cards, records, request, now) {
     let pool = cards.filter(c => !request.category || c.category === request.category);
     if (request.ids) pool = pool.filter(c => request.ids.includes(c.id));
-    const due = c => records[c.id] && records[c.id].nextReviewAt <= now;
-    if (request.mode === 'REVIEW') pool = pool.filter(c => records[c.id]?.status === 'REVIEW');
-    if (request.mode === 'NEW') pool = pool.filter(c => !records[c.id] || due(c));
-    const priority = c => !records[c.id] ? 1 : records[c.id].status === 'REVIEW' ? 0 : 2;
+    if (request.mode === 'REVIEW') pool = pool.filter(c => isReview(records[c.id]));
+    if (request.mode === 'NEW') pool = pool.filter(c => !records[c.id] || isDue(records[c.id],now));
+    // New sessions show due words first (lowest level first), then unseen words.
+    const priority = c => records[c.id] ? 0 : 1;
     pool.sort((a,b) => {
       if (request.mode === 'NEW' && priority(a) !== priority(b)) return priority(a)-priority(b);
+      if (request.mode === 'NEW' && records[a.id] && records[a.id].level !== records[b.id].level) return records[a.id].level-records[b.id].level;
       if (request.mode !== 'BROWSE') {
         const difference = (records[a.id]?.nextReviewAt || 0) - (records[b.id]?.nextReviewAt || 0);
         if (difference) return difference;
@@ -451,13 +543,10 @@ window.SignContent = {
     if (!['REVIEW','KNOWN'].includes(status)) throw new Error('Invalid classification');
     if (state.session?.state !== 'ACTIVE' || state.session.cardIds[state.session.cursor] !== id)
       throw new Error('Not the current sign');
-    const next = copy(state);
-    next.records[id] = {status,lastClassifiedAt:now,nextReviewAt:now+(status==='REVIEW'?86400000:604800000)};
+    const next = recordStudy(copy(state),id,status==='KNOWN','SWIPE',now);
     next.session.results[id] = status;
     next.session.cursor++;
     if (next.session.cursor === next.session.cardIds.length) next.session.state='COMPLETED';
-    const day=dayKey(now);
-    next.studyDays={...(state.studyDays||{}),[day]:((state.studyDays||{})[day]||0)+1};
     return {state:next,undo:copy(state)};
   }
   function undo(snapshot) {
@@ -476,15 +565,27 @@ window.SignContent = {
   function load(storage) {
     const raw=storage.getItem(KEY);
     if (!raw) return createState();
-    const state=JSON.parse(raw);
-    if (state.version!==1 || typeof state.onboarding!=='boolean' || !state.records || typeof state.records!=='object' || Array.isArray(state.records)) throw new Error('Invalid progress');
+    let state=JSON.parse(raw);
+    if (!state || ![1,2].includes(state.version) || typeof state.onboarding!=='boolean' || !state.records || typeof state.records!=='object' || Array.isArray(state.records)) throw new Error('Invalid progress');
+    if (state.version===1) {
+      for (const record of Object.values(state.records)) {
+        if (!['REVIEW','KNOWN'].includes(record?.status) || !Number.isFinite(record.lastClassifiedAt) || !Number.isFinite(record.nextReviewAt)) throw new Error('Invalid record');
+      }
+      state=migrateV1(state);
+    }
     // Progress saved before study days existed starts with none; a malformed value is a read error, never silently cleared.
     if (state.studyDays===undefined) state.studyDays={};
     if (!state.studyDays || typeof state.studyDays!=='object' || Array.isArray(state.studyDays) ||
         Object.entries(state.studyDays).some(([key,count])=>!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Number.isInteger(count) || count<1)) throw new Error('Invalid study days');
+    const count=value=>Number.isInteger(value) && value>=0;
     for (const record of Object.values(state.records)) {
-      if (!['REVIEW','KNOWN'].includes(record?.status) || !Number.isFinite(record.lastClassifiedAt) || !Number.isFinite(record.nextReviewAt)) throw new Error('Invalid record');
+      if (!record || !Number.isInteger(record.level) || record.level<1 || record.level>MEMORY.maxLevel || !Number.isFinite(record.nextReviewAt) ||
+          !Number.isFinite(record.lastStudiedAt) || !count(record.correctCount) || !count(record.wrongCount) || typeof record.everMissed!=='boolean') throw new Error('Invalid record');
     }
+    if (!Array.isArray(state.history) || state.history.some(e=>!e || typeof e.cardId!=='string' || !Number.isFinite(e.at) || !METHODS.includes(e.method) ||
+        typeof e.correct!=='boolean' || !Number.isInteger(e.fromLevel) || e.fromLevel<0 || e.fromLevel>MEMORY.maxLevel ||
+        !Number.isInteger(e.toLevel) || e.toLevel<1 || e.toLevel>MEMORY.maxLevel || !Number.isFinite(e.nextReviewAt) ||
+        !(e.previousNextReviewAt===null || Number.isFinite(e.previousNextReviewAt)))) throw new Error('Invalid history');
     if (state.session) {
       const s=state.session;
       const object=value=>value && typeof value==='object' && !Array.isArray(value);
@@ -504,7 +605,8 @@ window.SignContent = {
       throw new Error('Invalid pending answer');
     return state;
   }
-  return {KEY,DAILY_GOAL,copy,createState,selectCards,startSession,classify,undo,skip,persist,load,dayKey,addDays,weekKeys,streak};
+  return {KEY,DAILY_GOAL,MEMORY,copy,createState,selectCards,startSession,classify,undo,skip,persist,load,dayKey,addDays,weekKeys,streak,
+    isReview,isKnown,isDue,statusOf,applyAnswer,study,migrateV1};
 });
 </script><script>(function(root,factory){
   if(typeof module==='object'&&module.exports)module.exports=factory(require('./learning.js'));
@@ -528,6 +630,139 @@ window.SignContent = {
     return session.cardIds.slice(start,start+3).map(id=>cards.find(card=>card.id===id)).filter(Boolean);
   }
   return {choose,acknowledge,deck};
+});
+</script><script>// English prompts for the four-choice vocabulary quiz (SRS 5.6). Drafted by AI; every prompt waits for human review.
+// Japanese prompts arrive with the Android localisation phase.
+(function(root,factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory();
+  else root.SignQuizBank=factory();
+})(typeof window!=='undefined'?window:this,function(){
+  'use strict';
+  const prompts={
+    g01:['A drink made from roasted beans, served at cafés.','You need a caffeine boost before a long day of sightseeing.'],
+    g02:['A shop that bakes and sells bread.','You want a fresh croissant for breakfast.'],
+    g03:['Chewy rice cakes cooked in a spicy red sauce.','A friend wants to try a spicy street snack made with rice cakes.'],
+    g04:['Rice and fillings rolled in seaweed and cut into slices.','You want a cheap rolled lunch you can eat on the train.'],
+    g05:['Long strands made from flour, served in soup or cold.','You are craving a warm bowl of noodle soup.'],
+    g06:['A bowl of rice topped with vegetables that you stir together before eating.','In Jeonju you want to try the city’s famous mixed rice bowl.'],
+    g07:['Small parcels of dough filled with meat or vegetables.','You want some steamed dumplings as a quick snack.'],
+    g08:['A thick cut of pork you grill at the table.','Your group wants Korean barbecue with grilled pork belly.'],
+    g09:['A quiet place to sit and drink tea.','You want to try traditional Korean tea in Insadong.'],
+    g10:['A restaurant serving sliced raw fish.','At a seaside market you want to eat fresh raw fish.'],
+    g11:['A shop that sells books.','You are looking for a travel guide or a novel to read.'],
+    g12:['A small shop with decorative items, stationery and cute goods.','You want to browse cute stationery and small home decor.'],
+    g13:['Keepsakes you buy to remember a trip.','Before flying home, you want keychains and magnets from Jeju.'],
+    g14:['A studio where your portrait is taken.','You need a passport photo taken.'],
+    g15:['A shop that lends traditional Korean clothing for the day.','You want to wear traditional clothing while visiting a palace.'],
+    g16:['A small 24-hour shop for snacks, drinks and essentials.','It is midnight and you need a bottle of water and a snack.'],
+    g17:['A place where a pharmacist sells medicine.','You have a headache and want to ask a pharmacist for advice.'],
+    g18:['Small, budget-friendly lodging for travelers.','You need a cheap place to sleep and meet other travelers.'],
+    g19:['A shop selling flowers and bouquets.','You want to buy a bouquet for a friend’s birthday.'],
+    g20:['A studio where people make handmade items.','You want to join a class and make your own pottery.']
+  };
+  const questions=Object.entries(prompts).flatMap(([cardId,[definition,situation]])=>[
+    {id:cardId+'-def',cardId,type:'DEFINITION',prompt:definition,reviewStatus:'draft'},
+    {id:cardId+'-sit',cardId,type:'SITUATION',prompt:situation,reviewStatus:'draft'}
+  ]);
+  // Words a learner could reasonably pick for each other's prompts; never offered as each other's distractors.
+  const confusable=[['g01','g09'],['g12','g13'],['g12','g20']];
+  return {questions,confusable};
+});
+</script><script>// Four-choice vocabulary quiz (SRS 5.6): English prompt, four Korean words, one correct answer.
+(function(root,factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./learning.js'));
+  else root.SignMCQ=factory(root.SignLearning);
+})(typeof window!=='undefined'?window:this,function(L){
+  'use strict';
+  const MODES=['RANDOM','MISTAKE','CATEGORY'];
+  const DEFAULT_LENGTH=10;
+  const OPTIONS=4;
+  const shuffle=(items,rng)=>{
+    const out=[...items];
+    for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+    return out;
+  };
+  const questionsFor=(bank,id)=>bank.questions.filter(q=>q.cardId===id);
+  const isConfusable=(bank,a,b)=>bank.confusable.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+  // A distractor must be a different word with a different meaning that the prompt cannot also describe.
+  function distractorPool(card,cards,bank){
+    return cards.filter(other=>other.id!==card.id&&other.korean!==card.korean&&other.meaning!==card.meaning&&!isConfusable(bank,card.id,other.id));
+  }
+  // Same-category words first, then other categories; null when four distinct options cannot be made.
+  function pickDistractors(card,cards,bank,rng=Math.random){
+    const pool=distractorPool(card,cards,bank);
+    const same=shuffle(pool.filter(c=>c.category===card.category),rng);
+    const others=shuffle(pool.filter(c=>c.category!==card.category),rng);
+    const picked=[];
+    for(const c of [...same,...others]){
+      if(picked.length===OPTIONS-1)break;
+      if(!picked.some(p=>p.korean===c.korean))picked.push(c);
+    }
+    return picked.length===OPTIONS-1?picked:null;
+  }
+  function candidates(cards,bank,records,request){
+    if(!MODES.includes(request.mode))throw new Error('Invalid quiz mode');
+    return cards.filter(card=>{
+      if(!questionsFor(bank,card.id).length)return false;
+      if(request.mode==='CATEGORY'&&card.category!==request.category)return false;
+      if(request.mode==='MISTAKE'&&!(L.isReview(records[card.id])&&records[card.id].everMissed))return false;
+      return new Set(distractorPool(card,cards,bank).map(c=>c.korean)).size>=OPTIONS-1;
+    }).map(card=>card.id);
+  }
+  // One question per card; the answer lands in a random position.
+  function buildQuiz(cards,bank,records,request,rng=Math.random){
+    const length=request.length||DEFAULT_LENGTH;
+    const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
+    const questions=[];
+    for(const id of shuffle(candidates(cards,bank,records,request),rng)){
+      if(questions.length===length)break;
+      const card=byId[id];
+      const distractors=pickDistractors(card,cards,bank,rng);
+      if(!distractors)continue;
+      const prompts=questionsFor(bank,id);
+      const q=prompts[Math.floor(rng()*prompts.length)];
+      const answerIndex=Math.floor(rng()*OPTIONS);
+      const choices=[...distractors];choices.splice(answerIndex,0,card);
+      questions.push({cardId:id,type:q.type,prompt:q.prompt,options:choices.map(c=>c.korean),optionIds:choices.map(c=>c.id),answerIndex});
+    }
+    return {mode:request.mode,category:request.category||null,questions,answers:[],index:0,shortfall:Math.max(0,length-questions.length)};
+  }
+  // An answer is saved the moment it is confirmed; the quiz has no undo.
+  function answer(run,state,choice,now){
+    if(run.answers.length!==run.index||run.index>=run.questions.length)throw new Error('This question was already answered');
+    if(!Number.isInteger(choice)||choice<0||choice>=OPTIONS)throw new Error('Invalid choice');
+    const q=run.questions[run.index];
+    const correct=choice===q.answerIndex;
+    const nextRun={...run,answers:[...run.answers,{cardId:q.cardId,choice,correct}]};
+    return {run:nextRun,state:L.study(state,q.cardId,correct,'QUIZ',now),correct};
+  }
+  function advance(run){
+    if(run.answers.length!==run.index+1)throw new Error('Answer the question first');
+    return {...run,index:run.index+1};
+  }
+  const finished=run=>run.index>=run.questions.length;
+  // Accuracy comes from this quiz's answers only; memory levels change separately.
+  function summary(run){
+    const correct=run.answers.filter(a=>a.correct).length;
+    return {total:run.answers.length,correct,rate:run.answers.length?Math.round(correct/run.answers.length*100):0,
+      wrongIds:run.answers.filter(a=>!a.correct).map(a=>a.cardId)};
+  }
+  // Content checks: every prompt links to a card and is English only, without its Korean answer.
+  function validateBank(cards,bank){
+    const errors=[];const ids=new Set(cards.map(c=>c.id));const seen=new Set();
+    for(const q of bank.questions){
+      if(seen.has(q.id))errors.push(`${q.id}: duplicate id`);
+      seen.add(q.id);
+      if(!ids.has(q.cardId)){errors.push(`${q.id}: unknown card`);continue;}
+      if(!['DEFINITION','SITUATION'].includes(q.type))errors.push(`${q.id}: unknown type`);
+      if(!q.prompt||/[가-힣]/.test(q.prompt))errors.push(`${q.id}: prompt must be English without Korean`);
+    }
+    for(const pair of bank.confusable)if(pair.length!==2||!pair.every(id=>ids.has(id)))errors.push(`confusable ${pair}: unknown card`);
+    const words=cards.map(c=>c.korean);
+    if(new Set(words).size!==words.length)errors.push('two cards share a Korean word');
+    return errors;
+  }
+  return {MODES,DEFAULT_LENGTH,candidates,pickDistractors,buildQuiz,answer,advance,finished,summary,validateBank};
 });
 </script><script>(function(root,factory){
   if(typeof module==='object'&&module.exports)module.exports=factory();
@@ -637,7 +872,7 @@ window.SignContent = {
 });
 </script><script>(() => {
   'use strict';
-  const L=window.SignLearning, Q=window.SignQuiz, {cards,categories}=window.SignContent, photos=window.SignPhotos;
+  const L=window.SignLearning, Q=window.SignQuiz, M=window.SignMCQ, bank=window.SignQuizBank, {cards,categories}=window.SignContent, photos=window.SignPhotos;
   const screen=document.querySelector('#screen'), overlay=document.querySelector('#overlay');
   const paths={arrow:'M5 12h14m-5-5 5 5-5 5',back:'m14 6-6 6 6 6',close:'m6 6 12 12M18 6 6 18',check:'m5 12 4 4L19 6',repeat:'M4 10a8 8 0 1 1 1 8M4 4v6h6',book:'M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15',home:'m3 10 9-7 9 7v10h-6v-7H9v7H3z',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',train:'M6 4h12v13H6zM8 2h8M6 9h12M9 4v5M8 14h.1M16 14h.1M8 17l-3 4m11-4 3 4M8 20h8',cup:'M4 8h12v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',shop:'M3 9h18l-2-6H5zM5 9v12h14V9M10 21v-7h4v7',expand:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',leaf:'M20 3C6 2 2 9 6 16s14 1 14-13zM5 21 17 7',spark:'m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z',play:'M8 5v14l11-7z',chev:'m9 6 6 6-6 6'};
   const flame='<svg class="icon flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.3-3.8 2.5-5 .2 1.8 1 3 2.5 3 0-3.2-1.2-5.5 0-8z"/></svg>';
@@ -649,7 +884,11 @@ window.SignContent = {
   const btn=(text,action,style='primary',attrs='')=>`<button class="${style}" data-action="${action}" ${attrs}>${text}</button>`;
   // Round actions carry the swipe colours: review = left/red, known = right/green, ink = neutral.
   const roundBtn=({glyph,label,action,tone,attrs='',aria=label})=>`<div class="round-action ${tone}">${btn(glyph,action,'round-btn',`aria-label="${esc(aria)}" ${attrs}`)}<span aria-hidden="true">${esc(label)}</span></div>`;
-  const statusOf=id=>state.records[id]?.status;
+  const statusOf=id=>L.statusOf(state.records[id]);
+  // SRS 5.5 display names: 1–2 Learning, 3–4 Almost there, 5 Mastered.
+  const levelName=level=>['New','Learning','Learning','Almost there','Almost there','Mastered'][level];
+  const levelChip=r=>`<span class="chip-tag ${L.isReview(r)?'review':'known'}">${levelName(r.level)}</span>`;
+  const levelDots=level=>`<span class="level-dots" role="img" aria-label="Level ${level} of 5">${[1,2,3,4,5].map(i=>`<span class="${i<=level?'on':''}"></span>`).join('')}</span>`;
   function dueText(record){
     const ms=record.nextReviewAt-Date.now();if(ms<=0)return 'Due now';
     const hours=Math.ceil(ms/3600000);if(hours<24)return `In ${hours} h`;
@@ -665,6 +904,15 @@ window.SignContent = {
     document.querySelector('#app').append(audio);return audio;
   }});
   let speech=createSpeech();
+  // Quiz grading is a device preference kept apart from learning progress, so resetting progress keeps it.
+  const gradingKey='korean-sign-swipe-quiz-grading';
+  let grading='INSTANT';
+  function chooseGrading(value){
+    if(!['INSTANT','CHECK'].includes(value))return;
+    grading=value;quizPick=null;
+    try { localStorage.setItem(gradingKey,value); } catch {}
+    render();
+  }
   function chooseVoice(id){
     const next=voices.find(v=>v.id===id);if(!next||next===voice)return;
     speech.stop();voice=next;speechAssets=voice.cards;speech=createSpeech();
@@ -688,13 +936,15 @@ window.SignContent = {
   let state,readError=false;
   try { state=L.load(localStorage); } catch { state=L.createState();readError=true; }
   try { const saved=voices.find(v=>v.id===localStorage.getItem(voiceKey));if(saved){voice=saved;speechAssets=voice.cards;speech=createSpeech();} } catch {}
+  try { if(localStorage.getItem(gradingKey)==='CHECK')grading='CHECK'; } catch {}
   let route=readError?'home':state.pendingAnswer?'learn':state.onboarding?'home':'onboarding', previousRoute=route, meaning=false, undoSnapshot=null;
   let browseCategory=categories[0]?.id||'food', homeIndex=0, streakMonth=0, recordFilter='ALL', detailId=null, onboardingReplay=false;
   let busy=false, errorMessage='', retryAction=null, notice='', emptyCategory=null, resetScroll=false, knownCheck=null;
+  let quizRun=null, quizPick=null, quizSetup={mode:'RANDOM',category:categories[0]?.id};
   const scrolls={}, missingPhotos=new Set();
   let detachSwipe=()=>{};
   const current=()=>card(state.session?.cardIds[state.session.cursor]);
-  const reviewIds=()=>cards.filter(c=>state.records[c.id]?.status==='REVIEW').map(c=>c.id);
+  const reviewIds=()=>cards.filter(c=>L.isReview(state.records[c.id])).map(c=>c.id);
   function nav(next) {
     speech.stop();
     const content=screen.querySelector('.content');
@@ -771,7 +1021,7 @@ window.SignContent = {
     const c=card(state.pendingAnswer);if(!c)return;
     closeOverlay();
     const next=state.session.state==='COMPLETED'?'See my results':'Got it, next sign';
-    overlay.innerHTML=`<dialog class="dialog answer-dialog" aria-labelledby="answer-title"><div class="answer-scroll">${missingPhotos.has(c.photo)?'':`<img class="answer-photo" src="${photo(c.photo)}" alt="">`}<section class="answer-card"><span class="chip-tag review">Review tomorrow</span><span class="small">${esc(c.location)}</span><h2 id="answer-title" lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p class="answer-context">${esc(c.context)}</p>${speechControl(c)}</section>${errorBlock()}</div><div class="answer-actions">${btn(next,'answer-continue','primary',busy?'disabled':'')}${undoSnapshot?btn('Undo this swipe','undo','text-btn',busy?'disabled':''):''}</div></dialog>`;
+    overlay.innerHTML=`<dialog class="dialog answer-dialog" aria-labelledby="answer-title"><div class="answer-scroll">${missingPhotos.has(c.photo)?'':`<img class="answer-photo" src="${photo(c.photo)}" alt="">`}<section class="answer-card"><span class="chip-tag review">Learning · review tomorrow</span><span class="small">${esc(c.location)}</span><h2 id="answer-title" lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p class="answer-context">${esc(c.context)}</p>${speechControl(c)}</section>${errorBlock()}</div><div class="answer-actions">${btn(next,'answer-continue','primary',busy?'disabled':'')}${undoSnapshot?btn('Undo this swipe','undo','text-btn',busy?'disabled':''):''}</div></dialog>`;
     const dlg=overlay.querySelector('dialog');
     positionAnswer();dlg.showModal();
     dlg.addEventListener('cancel',e=>{e.preventDefault();acknowledgeAnswer();});
@@ -818,7 +1068,7 @@ window.SignContent = {
       ?`<button class="learn-card" data-action="continue" ${readError?'disabled':''}><span class="play">${icon('play')}</span><span><strong>Continue learning</strong><span class="small">${esc(active.mode==='REVIEW'?'Review':cat(active.category)?.name||'All signs')} · word ${active.cursor+1} of ${active.cardIds.length}</span></span></button>`
       :selected?`<section class="learn-card start"><span class="start-head"><span class="play">${icon('play')}</span><span><strong>Start learning</strong><span class="small">Up to 10 signs per session</span></span></span><span class="chips" role="group" aria-label="Category">${categories.map((c,i)=>btn(`${esc(c.name)} <span class="chip-count">${readError?'—':readyIn(c)}</span>`,'home-cat',`chip ${c===selected?'active':''}`,`data-index="${i}" aria-pressed="${c===selected}"`)).join('')}</span>${btn(`Start ${esc(selected.name)}`,'category','primary',`data-category="${selected.id}" ${readError?'disabled':''}`)}</section>`:'';
     const empty=emptyCategory?`<div class="toast">No signs are ready in ${esc(cat(emptyCategory)?.name)}. You can still browse all signs. ${btn('Browse this category','browse-category','text-btn',`data-category="${emptyCategory}"`)}</div>`:'';
-    const tiles=`<div class="tile-grid">${btn(`<span class="tile-icon review">${icon('repeat')}</span><span><strong>Review ${readError?'—':review}</strong><span class="small">Words to go over</span></span>`,'review','tile',!review||readError?'disabled':'')}${btn(`<span class="tile-icon">${icon('book')}</span><span><strong>All signs</strong><span class="small">${categories.length} decks · ${cards.length} words</span></span>`,'browse','tile')}</div>`;
+    const tiles=`<div class="tile-grid">${btn(`<span class="tile-icon review">${icon('repeat')}</span><span><strong>Review ${readError?'—':review}</strong><span class="small">Words to go over</span></span>`,'review','tile',!review||readError?'disabled':'')}${btn(`<span class="tile-icon">${icon('book')}</span><span><strong>All signs</strong><span class="small">${categories.length} decks · ${cards.length} words</span></span>`,'browse','tile')}${btn(`<span class="tile-icon quiz">${icon('spark')}</span><span><strong>Quiz</strong><span class="small">Pick the word that fits · 4 choices</span></span>`,'quiz','tile wide',readError?'disabled':'')}</div>`;
     return `<header class="appbar brand"><span class="logo" aria-hidden="true">간</span><span class="brand-name">Sign Swipe</span></header><div class="content home"><h1 class="greeting">Good <em>${greeting()}!</em></h1>${readError?`<div class="error" role="alert">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}${btn('Reset progress','reset','text-btn')}</div>`:streakCard}${learn}${empty}${tiles}${errorBlock()}</div>${tabs('home')}`;
   }
   function onboarding(){const example=cards[0];return `<div class="intro"><div class="intro-head"><span class="logo" aria-hidden="true">간</span><h1>Read the sign.<br>Swipe your answer.</h1><p>20 AI-created Korean street scenes</p></div><figure class="intro-card"><img src="${photo(example?.photo||'shelter')}" alt="Example street scene with a Korean sign"><figcaption>Example</figcaption></figure><div class="intro-guide"><div class="guide review"><span class="guide-icon">${icon('close')}</span><span><strong>Swipe left</strong><span>Don’t know it. See the meaning.</span></span></div><div class="guide known"><span class="guide-icon">${icon('check')}</span><span><strong>Swipe right</strong><span>You know it. Hold to check the meaning.</span></span></div></div>${errorBlock()}</div><footer class="intro-footer">${btn(onboardingReplay?'Done':'Start','onboarding-done','primary',busy?'disabled':'')}</footer>`;}
@@ -842,10 +1092,10 @@ window.SignContent = {
     return `<header class="appbar">${btn(icon('close'),'back','icon-btn','aria-label="Close results"')}</header><div class="content summary"><div class="summary-head">${flame}<h1>${info.current?`${info.current}-day streak!`:'Session complete'}</h1><p>${info.current?`Session complete · ${goal}`:goal} · ${values.length} signs</p></div><div class="week-card">${weekStrip()}</div><div class="stat-pair"><div class="stat known"><strong>${known}</strong><span>I know it</span></div><div class="stat review"><strong>${review}</strong><span>Review tomorrow</span></div></div>${s.excludedCards.length?`<p class="small center">Unavailable signs skipped: ${s.excludedCards.length}</p>`:''}${list}${errorBlock()}</div><footer class="summary-actions"><div class="action-pair">${review?btn(`Review ${review} again`,'session-review','secondary review'):''}${btn('Back to home','home','primary')}</div>${undoSnapshot?btn('Undo last swipe','undo','text-btn'):''}</footer>`;
   }
   function records(){
-    const met=Object.keys(state.records),toReview=met.filter(id=>state.records[id].status==='REVIEW').length,known=met.length-toReview;
-    const items=cards.filter(c=>state.records[c.id]&&(recordFilter==='ALL'||state.records[c.id].status===recordFilter));
-    items.sort((a,b)=>state.records[b.id].lastClassifiedAt-state.records[a.id].lastClassifiedAt||a.id.localeCompare(b.id));
-    const row=c=>{const r=state.records[c.id],review=r.status==='REVIEW';return `<button class="word-card" data-action="detail" data-id="${c.id}"><span class="chip-tag ${review?'review':'known'}">${review?'Review':'Known'}</span><strong lang="ko">${esc(c.korean)}</strong><span class="small">${esc(cat(c.category).name)} · ${dueText(r)}</span></button>`;};
+    const met=Object.keys(state.records),toReview=met.filter(id=>L.isReview(state.records[id])).length,known=met.length-toReview;
+    const items=cards.filter(c=>state.records[c.id]&&(recordFilter==='ALL'||statusOf(c.id)===recordFilter));
+    items.sort((a,b)=>state.records[b.id].lastStudiedAt-state.records[a.id].lastStudiedAt||a.id.localeCompare(b.id));
+    const row=c=>{const r=state.records[c.id];return `<button class="word-card" data-action="detail" data-id="${c.id}">${levelChip(r)}<strong lang="ko">${esc(c.korean)}</strong><span class="word-card-foot">${levelDots(r.level)}<span class="small">${esc(cat(c.category).name)} · ${dueText(r)}</span></span></button>`;};
     const filters=[['ALL','All',met.length],['REVIEW','To review',toReview],['KNOWN','Known',known]].map(([value,name,n])=>btn(`${name} ${n}`,'record-filter',`tab ${recordFilter===value?'active':''}`,`data-filter="${value}" aria-pressed="${recordFilter===value}"`)).join('');
     const empty=`<div class="empty"><div class="empty-icon">${icon('book')}</div><h2>${met.length?'Nothing in this filter.':'Your collection starts here.'}</h2><p>${met.length?'No signs in this filter.':'Signs you swipe will appear here.'}</p>${btn(met.length?'Show all':'Start learning',met.length?'show-all':'home')}</div>`;
     return `<header class="appbar page-title"><h1>My words</h1></header><div class="tab-row" role="group" aria-label="Filter">${filters}</div><div class="content">${readError?`<div class="error">We couldn’t open your progress.${btn('Try again','read-retry','text-btn')}</div>`:items.length?`<div class="word-cards">${items.map(row).join('')}</div>`:empty}</div>${tabs('records')}`;
@@ -855,8 +1105,8 @@ window.SignContent = {
     const c=card(detailId),r=state.records[detailId];if(!c||!r){route='records';return records();}
     const credit=photos[c.photo];
     const source=credit.kind==='generated'?`<p>AI-generated fictional storefront.<br>Inspired by ${esc(c.location)}.<br>${esc(credit.modification)}<br>This is a learning scene, not a real business listing.</p>`:`<p>Photo: ${esc(credit.author)}<br>${esc(credit.license)}</p><a href="${esc(credit.source)}" target="_blank" rel="noopener">View original photograph ↗</a>`;
-    const review=r.status==='REVIEW',due=r.nextReviewAt<=Date.now();
-    return `${appbar(cat(c.category).name,'home',`<span class="chip-tag ${review?'review':'known'}">${review?'Review':'Known'}</span>`)}<div class="content detail">${imageView(c,'detail')}<section class="word-panel"><span class="small">${esc(c.location)}</span><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p>${speechControl(c)}</section><dl class="detail-stats"><div><dt>Last marked</dt><dd>${date(r.lastClassifiedAt)}</dd></div><div><dt>Next review</dt><dd class="${due?'due':''}">${date(r.nextReviewAt)}${due?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>About this scene</summary>${source}</details></div>`;
+    const due=L.isDue(r,Date.now());
+    return `${appbar(cat(c.category).name,'home',levelChip(r))}<div class="content detail">${imageView(c,'detail')}<section class="word-panel"><span class="small">${esc(c.location)}</span><h2 lang="ko">${esc(c.korean)}</h2><h3>${esc(c.meaning)}</h3><p>${esc(c.context)}</p>${speechControl(c)}</section><section class="level-panel"><div class="level-head"><span><span class="small">Memory level</span><strong>${levelName(r.level)} · ${r.level} of 5</strong></span>${levelDots(r.level)}</div><dl class="detail-stats"><div><dt>Correct</dt><dd>${r.correctCount}</dd></div><div><dt>Wrong</dt><dd>${r.wrongCount}</dd></div></dl></section><dl class="detail-stats"><div><dt>Last studied</dt><dd>${date(r.lastStudiedAt)}</dd></div><div><dt>Next review</dt><dd class="${due?'due':''}">${date(r.nextReviewAt)}${due?'<br>Ready to revisit':''}</dd></div></dl><details class="source"><summary>About this scene</summary>${source}</details></div>`;
   }
   function voiceSettings(){
     if(voices.length<2)return '';
@@ -866,7 +1116,7 @@ window.SignContent = {
   }
   function settings(){
     const nothing=!Object.keys(state.records).length&&!state.session&&!readError;
-    return `<header class="appbar page-title"><h1>Settings</h1></header><div class="content">${voiceSettings()}<section class="settings-card"><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('chev')}</button>${btn('Reset learning progress','reset','link-row danger-row',nothing||busy?'disabled':'')}</section>${nothing?'<p class="small">No learning progress to reset.</p>':''}<p class="small">Your progress is stored only on this device. It is not synced to an account.</p>${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</div>${tabs('settings')}`;
+    return `<header class="appbar page-title"><h1>Settings</h1></header><div class="content">${voiceSettings()}<section class="settings-section"><h2>Quiz grading</h2><div class="chips" role="group" aria-label="Quiz grading">${[['INSTANT','Instant'],['CHECK','Check first']].map(([value,name])=>`<button class="chip${grading===value?' active':''}" data-action="grading" data-grading="${value}" aria-pressed="${grading===value}">${name}</button>`).join('')}</div><p class="small">${grading==='INSTANT'?'Tapping a choice submits it right away.':'Tap a choice, then press Check answer. You can change your choice before checking.'}</p></section><section class="settings-card"><button class="link-row" data-action="tutorial"><span>How swiping works</span>${icon('chev')}</button>${btn('Reset learning progress','reset','link-row danger-row',nothing||busy?'disabled':'')}</section>${nothing?'<p class="small">No learning progress to reset.</p>':''}<p class="small">Your progress is stored only on this device. It is not synced to an account.</p>${notice?`<div class="toast" role="status">${esc(notice)}</div>`:''}${errorBlock()}</div>${tabs('settings')}`;
   }
   // SC-10: the month calendar reads the same study-day counts that drive the streak.
   function streakScreen(){
@@ -883,7 +1133,71 @@ window.SignContent = {
     const month=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'}).format(view),short=new Intl.DateTimeFormat('en-GB',{month:'short'}).format(view);
     const message=!info.current?'Study 1 sign today to start a streak.':info.todayCount?`Study 1 more sign tomorrow to make it ${info.current+1}.`:'Study 1 sign today to keep it going.';
     const earliest=Object.keys(days).sort()[0],canPrev=!!earliest&&earliest.slice(0,7)<prefix;
-    return `${appbar('Study streak')}<div class="content streak-page"><section class="streak-hero">${flame}<div><strong>${info.current} day${info.current===1?'':'s'}</strong><span>${message}</span></div></section><div class="stat-row"><div><strong>${info.best}</strong><span>Best streak</span></div><div><strong>${studied.length}</strong><span>Days in ${short}</span></div><div><strong>${signs}</strong><span>Signs in ${short}</span></div></div><section class="calendar" aria-label="${month} study days"><div class="cal-head">${btn(icon('back'),'month-prev','icon-btn',`aria-label="Previous month" ${canPrev?'':'disabled'}`)}<strong>${month}</strong>${btn(icon('chev'),'month-next','icon-btn',`aria-label="Next month" ${streakMonth>0?'':'disabled'}`)}</div><div class="cal-grid">${'MTWTFSS'.split('').map(d=>`<span class="cal-dow" aria-hidden="true">${d}</span>`).join('')}${cells.join('')}</div><div class="legend" aria-hidden="true"><span><span class="dot goal"></span>Goal met (10+)</span><span><span class="dot studied"></span>Studied</span><span><span class="dot today"></span>Today</span></div></section><p class="small">A day counts when you mark at least one sign. Days follow your phone’s local time.</p></div>`;
+    return `${appbar('Study streak')}<div class="content streak-page"><section class="streak-hero">${flame}<div><strong>${info.current} day${info.current===1?'':'s'}</strong><span>${message}</span></div></section><div class="stat-row"><div><strong>${info.best}</strong><span>Best streak</span></div><div><strong>${studied.length}</strong><span>Days in ${short}</span></div><div><strong>${signs}</strong><span>Signs in ${short}</span></div></div><section class="calendar" aria-label="${month} study days"><div class="cal-head">${btn(icon('back'),'month-prev','icon-btn',`aria-label="Previous month" ${canPrev?'':'disabled'}`)}<strong>${month}</strong>${btn(icon('chev'),'month-next','icon-btn',`aria-label="Next month" ${streakMonth>0?'':'disabled'}`)}</div><div class="cal-grid">${'MTWTFSS'.split('').map(d=>`<span class="cal-dow" aria-hidden="true">${d}</span>`).join('')}${cells.join('')}</div><div class="legend" aria-hidden="true"><span><span class="dot goal"></span>Goal met (10+)</span><span><span class="dot studied"></span>Studied</span><span><span class="dot today"></span>Today</span></div></section><p class="small">A day counts when you mark a sign or answer a quiz question. Days follow your phone’s local time.</p></div>`;
+  }
+  // SC-11 to SC-13: four-choice quiz. Answers are saved as they are submitted; the quiz itself has no undo.
+  const quizRequest=()=>({mode:quizSetup.mode,category:quizSetup.mode==='CATEGORY'?quizSetup.category:undefined});
+  const quizAvailable=request=>readError?0:M.candidates(cards,bank,state.records,request).length;
+  function quizStart(){
+    const modes=[['RANDOM','Random','Any word, new ones included'],['MISTAKE','Mistakes','Words you missed and are still learning'],['CATEGORY','Category','Words from one deck']];
+    const n=quizAvailable(quizRequest()),length=Math.min(M.DEFAULT_LENGTH,n);
+    const list=modes.map(([mode,name,hint])=>{const count=quizAvailable({mode,category:mode==='CATEGORY'?quizSetup.category:undefined});return btn(`<span><strong>${name}</strong><span class="small">${hint}</span></span><span class="mode-count">${count}</span>`,'quiz-mode',`mode-option ${quizSetup.mode===mode?'active':''}`,`data-mode="${mode}" aria-pressed="${quizSetup.mode===mode}"`);}).join('');
+    const catChips=quizSetup.mode==='CATEGORY'?`<div class="chips" role="group" aria-label="Quiz category">${categories.map(c=>btn(`${esc(c.name)} <span class="chip-count">${quizAvailable({mode:'CATEGORY',category:c.id})}</span>`,'quiz-cat',`chip ${c.id===quizSetup.category?'active':''}`,`data-category="${c.id}" aria-pressed="${c.id===quizSetup.category}"`)).join('')}</div>`:'';
+    const info=!n?(quizSetup.mode==='MISTAKE'?'No mistakes to practise right now. Words you miss in a swipe or a quiz show up here while you are still learning them.':'No questions are available here yet.')
+      :n<M.DEFAULT_LENGTH?`Only ${n} word${n===1?'':'s'} available, so this quiz has ${n} question${n===1?'':'s'}.`:`${length} questions · one per word`;
+    return `${appbar('Quiz')}<div class="content quiz-start"><p class="quiz-lead">Read the English clue and pick the Korean word that fits.</p><div class="mode-list" role="group" aria-label="Quiz mode">${list}</div>${catChips}<p class="small quiz-info" role="status">${info}</p><p class="small">Grading: ${grading==='INSTANT'?'Instant':'Check first'} · change it in Settings.</p>${errorBlock()}</div><footer class="summary-actions">${btn('Start quiz','quiz-start','primary',n?'':'disabled')}</footer>`;
+  }
+  function quizScreen(){
+    if(!quizRun||M.finished(quizRun)){route='quiz-start';return quizStart();}
+    const q=quizRun.questions[quizRun.index],done=quizRun.answers.length>quizRun.index,given=done?quizRun.answers[quizRun.index]:null;
+    const total=quizRun.questions.length,c=card(q.cardId);
+    const options=q.options.map((word,i)=>{
+      const look=done?(i===q.answerIndex?'correct':i===given.choice?'wrong':'dim'):(quizPick===i?'picked':'');
+      const mark=done&&i===q.answerIndex?icon('check'):done&&i===given.choice?icon('close'):'';
+      return `<button class="quiz-option ${look}" data-action="quiz-option" data-index="${i}" lang="ko" ${done?'disabled':''} aria-pressed="${quizPick===i||given?.choice===i}">${esc(word)}${mark}</button>`;
+    }).join('');
+    const feedback=done?`<section class="quiz-feedback ${given.correct?'known':'review'}" role="status"><strong>${given.correct?'Correct':'Not quite'}</strong><span><span lang="ko">${esc(c.korean)}</span> · ${esc(c.meaning)}</span>${speechControl(c)}</section>`:'';
+    const last=quizRun.index+1===total;
+    const action=done?btn(last?'See results':'Next question','quiz-next','primary'):grading==='CHECK'?btn('Check answer','quiz-check','primary',quizPick===null?'disabled':''):'';
+    return `<header class="appbar quiz-bar">${btn(icon('close'),'back','icon-btn','aria-label="Leave quiz"')}<span class="count" aria-label="Question ${quizRun.index+1} of ${total}">${quizRun.index+1} / ${total}</span><span class="appbar-spacer"></span></header><div class="session-track" role="progressbar" aria-label="Quiz progress" aria-valuenow="${quizRun.answers.length}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${quizRun.answers.length/total*100}%"></span></div><div class="content quiz-question"><p class="quiz-type">${q.type==='SITUATION'?'Situation':'Definition'}</p><h2 class="quiz-prompt">${esc(q.prompt)}</h2><div class="quiz-options" role="group" aria-label="Choices">${options}</div>${feedback}${errorBlock()}</div><footer class="summary-actions">${action}</footer>`;
+  }
+  function quizResult(){
+    if(!quizRun){route='quiz-start';return quizStart();}
+    const s=M.summary(quizRun),wrong=s.wrongIds.map(card).filter(Boolean);
+    const list=wrong.length?`<section class="word-list" aria-label="Words you missed">${wrong.map(c=>`<div><strong lang="ko">${esc(c.korean)}</strong><span>${esc(c.meaning)}</span></div>`).join('')}</section>`:'<p class="small center">No wrong answers this time.</p>';
+    return `<header class="appbar">${btn(icon('close'),'back','icon-btn','aria-label="Close results"')}</header><div class="content summary"><div class="summary-head"><h1>Quiz complete</h1><p>${s.correct} of ${s.total} correct</p></div><div class="stat-pair"><div class="stat known"><strong>${s.rate}%</strong><span>Accuracy</span></div><div class="stat review"><strong>${wrong.length}</strong><span>To review</span></div></div>${list}${errorBlock()}</div><footer class="summary-actions"><div class="action-pair">${wrong.length?btn('Review wrong words','quiz-review-wrong','secondary review'):''}${btn('Play again','quiz-again','primary')}</div>${btn('Back to home','home','text-btn')}</footer>`;
+  }
+  function startQuiz(){
+    if(readError){progressError();return;}
+    const run=M.buildQuiz(cards,bank,state.records,quizRequest());
+    if(!run.questions.length){render();return;}
+    quizRun=run;quizPick=null;nav('quiz');
+  }
+  function submitQuiz(choice){
+    if(!quizRun||busy||quizRun.answers.length>quizRun.index)return;
+    speech.stop();
+    let out;
+    perform(()=>{out=M.answer(quizRun,state,choice,Date.now());return out.state;},()=>{
+      // A quiz answer changes the records, so the last swipe can no longer be undone.
+      quizRun=out.run;quizPick=null;undoSnapshot=null;clearKnownCheck();
+    },'Couldn’t save your answer.');
+  }
+  function pickQuiz(choice){
+    if(!quizRun||busy||quizRun.answers.length>quizRun.index)return;
+    if(grading==='INSTANT')submitQuiz(choice);else{quizPick=choice;render();}
+  }
+  function nextQuiz(){
+    if(!quizRun||busy||quizRun.answers.length===quizRun.index)return;
+    speech.stop();quizRun=M.advance(quizRun);
+    if(M.finished(quizRun))nav('quiz-result');else{resetScroll=true;render();}
+  }
+  function leaveQuiz(){
+    const answered=quizRun.answers.length;
+    if(!answered||M.finished(quizRun)){quizRun=null;nav('home');return;}
+    dialog('Leave this quiz?',`Your ${answered} answer${answered===1?' is':'s are'} saved. The remaining questions will be dropped.`,[
+      {text:'Leave quiz',action:()=>{closeOverlay();quizRun=null;nav('home');}},
+      {text:'Keep going',style:'text-btn',action:closeOverlay}
+    ]);
   }
   function render(){
     detachSwipe();detachSwipe=()=>{};
@@ -891,8 +1205,8 @@ window.SignContent = {
     const old=screen.querySelector('.content');
     if(old && screen.dataset.route && !resetScroll)scrolls[screen.dataset.route]=old.scrollTop;
     if(resetScroll){scrolls[route]=0;resetScroll=false;}
-    screen.innerHTML=({home,onboarding,browse,learn:quizLearning,summary,records,detail,settings,streak:streakScreen}[route]||home)();
-    screen.dataset.screen={onboarding:'SC-01',home:'SC-02',browse:'SC-03',learn:'SC-04',summary:'SC-05',records:'SC-06',detail:'SC-07',settings:'SC-08',streak:'SC-10'}[route];
+    screen.innerHTML=({home,onboarding,browse,learn:quizLearning,summary,records,detail,settings,streak:streakScreen,'quiz-start':quizStart,quiz:quizScreen,'quiz-result':quizResult}[route]||home)();
+    screen.dataset.screen={onboarding:'SC-01',home:'SC-02',browse:'SC-03',learn:'SC-04',summary:'SC-05',records:'SC-06',detail:'SC-07',settings:'SC-08',streak:'SC-10','quiz-start':'SC-11',quiz:'SC-12','quiz-result':'SC-13'}[route];
     screen.dataset.route=route;
     syncSpeechUI();
     const content=screen.querySelector('.content');if(content)content.scrollTop=scrolls[route]||0;
@@ -917,7 +1231,7 @@ window.SignContent = {
   function readAgain(){try{state=L.load(localStorage);readError=false;route=state.pendingAnswer?'learn':state.onboarding?'home':'onboarding';closeOverlay();render();}catch{readError=true;progressError();}}
   function resetDialog(){dialog('Reset learning progress?','This removes your saved choices and current session from this device. The sign photos will stay.',[{text:'Reset progress',style:'danger',action:()=>{
     overlay.querySelectorAll('button').forEach(b=>b.disabled=true);
-    perform(()=>({...L.createState(),onboarding:readError?true:state.onboarding}),()=>{readError=false;undoSnapshot=null;recordFilter='ALL';for(const key in scrolls)delete scrolls[key];closeOverlay();notice='Learning progress reset.';if(route==='learn'||route==='summary')nav('home');},'Couldn’t reset your progress.');
+    perform(()=>({...L.createState(),onboarding:readError?true:state.onboarding}),()=>{readError=false;undoSnapshot=null;quizRun=null;recordFilter='ALL';for(const key in scrolls)delete scrolls[key];closeOverlay();notice='Learning progress reset.';if(route==='learn'||route==='summary')nav('home');},'Couldn’t reset your progress.');
     closeOverlay();
   }},{text:'Cancel',style:'text-btn',action:closeOverlay}]);}
   function openPhoto(){if(busy)return;speech.stop();const c=route==='learn'?current():card(detailId);if(!c||missingPhotos.has(c.photo))return;closeOverlay();overlay.innerHTML=`<dialog class="dialog photo-dialog" data-screen="SC-09">${appbar('Photo','close','<span class="zoom-label">100%</span>')}<div class="zoom-canvas"><img src="${photo(c.photo)}" alt="${esc(c.korean)}"/></div><div class="zoom-controls">${roundBtn({glyph:icon('minus'),label:'Zoom out',action:'zoom-out',tone:'ink'})}${roundBtn({glyph:icon('repeat'),label:'Reset view',action:'zoom-reset',tone:'ink'})}${roundBtn({glyph:icon('plus'),label:'Zoom in',action:'zoom-in',tone:'ink'})}</div></dialog>`;const dlg=overlay.querySelector('dialog');dlg.querySelector('[data-action="back"]').setAttribute('aria-label','Close photo');dlg.showModal();dlg.addEventListener('cancel',e=>{e.preventDefault();closeOverlay();});dlg.querySelector('[data-action="back"]').addEventListener('click',e=>{e.stopPropagation();closeOverlay();});
@@ -934,7 +1248,7 @@ window.SignContent = {
     if(state.pendingAnswer&&!['answer-continue','undo','audio','retry','cancel-error'].includes(action))return;
     const actions={
       home:()=>nav('home'),records:()=>nav('records'),settings:()=>nav('settings'),browse:()=>nav('browse'),
-      back:()=>nav(({detail:'records',learn:'home',summary:'home',settings:'home',browse:'home'})[route]||'home'),
+      back:()=>route==='quiz'?leaveQuiz():nav(({detail:'records',learn:'home',summary:'home',settings:'home',browse:'home','quiz-start':'home','quiz-result':'home'})[route]||'home'),
       'onboarding-done':()=>{if(readError){progressError();return;}if(onboardingReplay){onboardingReplay=false;nav('settings');}else perform(()=>({...state,onboarding:true}),()=>nav('home'),'Couldn’t save your preference.');},
       tutorial:()=>{onboardingReplay=true;nav('onboarding');},
       category:()=>requestSession({mode:'NEW',category:b.dataset.category}),
@@ -949,6 +1263,11 @@ window.SignContent = {
       meaning:()=>{meaning=!meaning;render();},photo:openPhoto,audio:()=>speech.play(b.dataset.audioId),voice:()=>chooseVoice(b.dataset.voice),
       'mark-review':()=>mark('REVIEW'),'mark-known':()=>mark('KNOWN',true),'not-known':changeToReview,undo:()=>{clearKnownCheck();undoLast();},
       'answer-continue':acknowledgeAnswer,
+      quiz:()=>nav('quiz-start'),'quiz-mode':()=>{quizSetup={...quizSetup,mode:b.dataset.mode};render();},'quiz-cat':()=>{quizSetup={...quizSetup,category:b.dataset.category};render();},
+      'quiz-start':startQuiz,'quiz-option':()=>pickQuiz(Number(b.dataset.index)),'quiz-check':()=>{if(quizPick!==null)submitQuiz(quizPick);},'quiz-next':nextQuiz,
+      'quiz-again':()=>{quizRun=null;nav('quiz-start');},
+      'quiz-review-wrong':()=>{const ids=M.summary(quizRun).wrongIds;requestSession({mode:'REVIEW',ids});},
+      grading:()=>chooseGrading(b.dataset.grading),
       'record-filter':()=>{recordFilter=b.dataset.filter;resetScroll=true;render();},
       'show-all':()=>{recordFilter='ALL';render();},detail:()=>{detailId=b.dataset.id;nav('detail');},
       reset:resetDialog,'read-retry':readAgain,
@@ -958,7 +1277,7 @@ window.SignContent = {
     };actions[action]?.();
   }
   screen.addEventListener('click',handleAction);overlay.addEventListener('click',handleAction);
-  window.addEventListener('popstate',()=>{if(busy)return;speech.stop();closeOverlay();if(route==='summary')undoSnapshot=null;route=state.pendingAnswer?'learn':location.hash.slice(1)||'home';if(route==='learn'&&!state.session)route='home';render();});
+  window.addEventListener('popstate',()=>{if(busy)return;speech.stop();closeOverlay();if(route==='summary')undoSnapshot=null;route=state.pendingAnswer?'learn':location.hash.slice(1)||'home';if(route==='learn'&&!state.session)route='home';if((route==='quiz'||route==='quiz-result')&&!quizRun)route='quiz-start';render();});
   window.addEventListener('resize',positionAnswer);
   window.addEventListener('pagehide',()=>speech.stop());
   window.addEventListener('visibilitychange',()=>{if(document.hidden)speech.stop();});

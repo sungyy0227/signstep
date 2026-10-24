@@ -6,6 +6,7 @@ const path=require('node:path');
 const L=require('../src/learning.js');
 const A=require('../src/audio.js');
 const Q=require('../src/quiz.js');
+const M=require('../src/mcq.js');
 
 // Only the platform boundary is simulated; this executes the real UI event handler.
 function harness(storage,options={}) {
@@ -18,7 +19,7 @@ function harness(storage,options={}) {
   const document={activeElement:null,querySelector(selector){return selector==='#screen'?screen:overlay;}};
   const players=[];let speech;
   const audioBoundary={createController(input){speech=A.createController({...input,createAudio(){const listeners={};const player={paused:true,currentTime:0,play(){this.paused=false;listeners.playing?.();return Promise.resolve();},pause(){this.paused=true;},addEventListener(name,callback){listeners[name]=callback;},removeEventListener(name){delete listeners[name];}};players.push(player);return player;}});return speech;}};
-  const context={window:{SignLearning:L,SignQuiz:Q,SignAudio:audioBoundary,SignSpeech:options.speech||{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:(callback,ms=0)=>{if(ms<1000)callback();},Intl,Date,Set,console};
+  const context={window:{SignLearning:L,SignQuiz:Q,SignMCQ:M,SignQuizBank:options.bank||{questions:[],confusable:[]},SignAudio:audioBoundary,SignSpeech:options.speech||{cards:options.assets||{}},SignPhotos:{shelter:{data:'data:image/jpeg;base64,'}},SignContent:options.content||{cards:[],categories:[]},addEventListener(){}},document,localStorage:storage,history:{pushState(){},replaceState(){}},setTimeout:(callback,ms=0)=>{if(ms<1000)callback();},Intl,Date,Set,console};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/app.js'),'utf8'),context);
   return {click(action,data={}){handlers.click({target:{closest:()=>({dataset:{action,...data},disabled:false})}});},failPhoto(){imageFailure();},screen,overlay,scroll,players,getSpeechState:()=>speech.getState()};
 }
@@ -136,10 +137,10 @@ test('설정에서 Gemini 목소리를 고르면 재생을 멈추고 그 목소�
 test('버튼으로 아는 표현을 고르면 뜻을 잠깐 보여주고, 몰랐다고 바꾸면 REVIEW 저장 후 답 확인',()=>{
   const h=quizHarness();
   h.app.click('mark-known');
-  assert.equal(h.getSaved().records.q0.status,'KNOWN');
+  assert.equal(L.statusOf(h.getSaved().records.q0),'KNOWN');
   assert.match(h.app.screen.innerHTML,/check-toast[\s\S]*SECRET_MEANING_0/);
   h.app.click('not-known');
-  assert.equal(h.getSaved().records.q0.status,'REVIEW');
+  assert.equal(L.statusOf(h.getSaved().records.q0),'REVIEW');
   assert.equal(h.getSaved().pendingAnswer,'q0');
   assert.match(h.app.overlay.innerHTML,/SECRET_MEANING_0/);
   assert.doesNotMatch(h.app.screen.innerHTML,/check-toast/);
@@ -187,7 +188,7 @@ test('I didn’t know 정정은 오늘 학습 수를 늘리지 않음', () => {
   h.app.click('mark-known');
   h.app.click('not-known');
   assert.equal(h.getSaved().studyDays[L.dayKey(Date.now())],1);
-  assert.equal(h.getSaved().records.q0.status,'REVIEW');
+  assert.equal(L.statusOf(h.getSaved().records.q0),'REVIEW');
 });
 
 test('Settings는 하단 탭으로 열리고 탭 목록에 Learn·My words·Settings가 있음', () => {
@@ -195,4 +196,127 @@ test('Settings는 하단 탭으로 열리고 탭 목록에 Learn·My words·Sett
   assert.match(h.app.screen.innerHTML,/<span>Learn<\/span>[\s\S]*<span>My words<\/span>[\s\S]*<span>Settings<\/span>/);
   h.app.click('settings');
   assert.match(h.app.screen.innerHTML,/aria-current="page"><svg[^>]*><path[^>]*\/><\/svg><span>Settings<\/span>/);
+});
+
+// ---- Four-choice quiz (SC-11 to SC-13) ----
+function mcqHarness({records={},grading=null,session=null}={}){
+  const cards=Array.from({length:6},(_,i)=>({id:'q'+i,photo:'shelter',category:'food',korean:'표현'+i,meaning:'Meaning '+i,context:'C'+i,location:'Seoul'}));
+  const bank={questions:cards.map(c=>({id:c.id+'-def',cardId:c.id,type:'DEFINITION',prompt:'PROMPT_'+c.id,reviewStatus:'draft'})),confusable:[]};
+  const KEY_GRADING='korean-sign-swipe-quiz-grading';
+  const store={[L.KEY]:JSON.stringify({...L.createState(),onboarding:true,records,session})};
+  if(grading)store[KEY_GRADING]=grading;
+  const storage={getItem:key=>store[key]??null,setItem(key,value){store[key]=value;}};
+  const app=harness(storage,{content:{cards,categories:[{id:'food',name:'Food'}]},bank});
+  const saved=()=>JSON.parse(store[L.KEY]);
+  // Reads the rendered question to find the correct choice without exposing quiz internals.
+  const correctIndex=()=>{
+    const id=app.screen.innerHTML.match(/PROMPT_(q\d)/)[1];
+    const words=[...app.screen.innerHTML.matchAll(/data-index="(\d)" lang="ko"[^>]*>(표현\d)/g)].map(m=>m[2]);
+    return words.indexOf(cards.find(c=>c.id===id).korean);
+  };
+  return {app,store,saved,correctIndex,KEY_GRADING};
+}
+const rec=(level,extra={})=>({level,nextReviewAt:Date.now()+86400000,lastStudiedAt:Date.now()-1,correctCount:0,wrongCount:1,everMissed:true,...extra});
+
+test('홈의 Quiz 카드로 퀴즈 시작 화면을 열고 모드별 출제 가능 수를 보여줌',()=>{
+  const h=mcqHarness({records:{q1:rec(1)}});
+  assert.match(h.app.screen.innerHTML,/<strong>Quiz<\/strong>/);
+  assert.match(h.app.screen.innerHTML,/<span>Learn<\/span>[\s\S]*<span>My words<\/span>[\s\S]*<span>Settings<\/span>/);
+  h.app.click('quiz');
+  assert.equal(h.app.screen.dataset.screen,'SC-11');
+  assert.match(h.app.screen.innerHTML,/Only 6 words available, so this quiz has 6 questions/);
+  h.app.click('quiz-mode',{mode:'MISTAKE'});
+  assert.match(h.app.screen.innerHTML,/Only 1 word available/);
+});
+
+test('Mistake Quiz 대상이 없으면 안내를 보여주고 시작할 수 없음',()=>{
+  const h=mcqHarness({records:{q1:rec(3)}});
+  h.app.click('quiz');h.app.click('quiz-mode',{mode:'MISTAKE'});
+  assert.match(h.app.screen.innerHTML,/No mistakes to practise right now/);
+  assert.match(h.app.screen.innerHTML,/data-action="quiz-start" disabled/);
+  h.app.click('quiz-start');
+  assert.equal(h.app.screen.dataset.screen,'SC-11');
+});
+
+test('즉시 채점은 보기를 누르는 순간 저장하고 같은 문제를 다시 제출할 수 없음',()=>{
+  const h=mcqHarness();
+  h.app.click('quiz');h.app.click('quiz-start');
+  assert.equal(h.app.screen.dataset.screen,'SC-12');
+  assert.match(h.app.screen.innerHTML,/1 \/ 6/);
+  const right=h.correctIndex();
+  h.app.click('quiz-option',{index:String(right)});
+  const after=h.saved();
+  assert.equal(after.history.length,1);assert.equal(after.history[0].method,'QUIZ');
+  assert.equal(Object.values(after.records)[0].level,2);
+  assert.equal(after.studyDays[L.dayKey(Date.now())],1);
+  assert.match(h.app.screen.innerHTML,/Correct/);
+  h.app.click('quiz-option',{index:String((right+1)%4)});
+  assert.deepEqual(h.saved(),after);
+  h.app.click('quiz-next');
+  assert.match(h.app.screen.innerHTML,/2 \/ 6/);
+});
+
+test('확인 후 채점은 고른 뒤 Check answer를 눌러야 저장되고 그 전에는 선택을 바꿀 수 있음',()=>{
+  const h=mcqHarness({grading:'CHECK'});
+  h.app.click('quiz');h.app.click('quiz-start');
+  const right=h.correctIndex(),wrong=(right+1)%4;
+  h.app.click('quiz-option',{index:String(wrong)});
+  assert.equal(h.saved().history.length,0);
+  assert.match(h.app.screen.innerHTML,/quiz-option picked" data-action="quiz-option" data-index="\d" lang="ko"  aria-pressed="true">/);
+  h.app.click('quiz-option',{index:String(right)});
+  h.app.click('quiz-check');
+  assert.equal(h.saved().history.length,1);assert.equal(h.saved().history[0].correct,true);
+});
+
+test('채점 방식 설정은 따로 저장되고 학습 기록 초기화 후에도 유지됨',()=>{
+  const h=mcqHarness({records:{q1:rec(2)}});
+  h.app.click('settings');
+  assert.match(h.app.screen.innerHTML,/Quiz grading/);
+  h.app.click('grading',{grading:'CHECK'});
+  assert.equal(h.store[h.KEY_GRADING],'CHECK');
+  h.app.click('reset');
+  assert.equal(h.store[h.KEY_GRADING],'CHECK');
+});
+
+test('퀴즈에 답하면 직전 스와이프 Undo는 사라짐',()=>{
+  const h=mcqHarness();
+  h.app.click('category',{category:'food'});h.app.click('mark-known');
+  assert.match(h.app.screen.innerHTML,/data-action="undo" >Undo/);
+  h.app.click('back');h.app.click('quiz');h.app.click('quiz-start');
+  h.app.click('quiz-option',{index:String(h.correctIndex())});
+  const before=JSON.stringify(h.saved());
+  h.app.click('quiz-next');h.app.click('back');h.app.click('modal-0');
+  h.app.click('continue');h.app.click('undo');
+  assert.equal(JSON.stringify(h.saved()),before);
+});
+
+test('결과는 정답률과 틀린 단어를 보여주고 Review wrong words는 그 단어로 복습 세션을 시작',()=>{
+  const h=mcqHarness();
+  h.app.click('quiz');h.app.click('quiz-start');
+  const missed=[];
+  for(let i=0;i<6;i++){
+    const right=h.correctIndex();
+    if(i<2)missed.push(h.app.screen.innerHTML.match(/PROMPT_(q\d)/)[1]);
+    h.app.click('quiz-option',{index:String(i<2?(right+1)%4:right)});
+    h.app.click('quiz-next');
+  }
+  assert.equal(h.app.screen.dataset.screen,'SC-13');
+  assert.match(h.app.screen.innerHTML,/4 of 6 correct/);
+  assert.match(h.app.screen.innerHTML,/67%/);
+  for(const id of missed)assert.match(h.app.screen.innerHTML,new RegExp('표현'+id.slice(1)));
+  h.app.click('quiz-review-wrong');
+  assert.equal(h.app.screen.dataset.screen,'SC-04');
+  assert.deepEqual([...h.saved().session.cardIds].sort(),missed.sort());
+  assert.equal(h.saved().session.mode,'REVIEW');
+});
+
+test('My words는 기억 단계 이름과 점으로 표시하고 상세에서 누적 정답·오답을 보여줌',()=>{
+  const h=mcqHarness({records:{q1:rec(1),q2:rec(4,{correctCount:3,wrongCount:0,everMissed:false}),q3:rec(5,{correctCount:6,wrongCount:0,everMissed:false})}});
+  h.app.click('records');
+  assert.match(h.app.screen.innerHTML,/To review 1/);assert.match(h.app.screen.innerHTML,/Known 2/);
+  assert.match(h.app.screen.innerHTML,/>Learning</);assert.match(h.app.screen.innerHTML,/>Almost there</);assert.match(h.app.screen.innerHTML,/>Mastered</);
+  assert.match(h.app.screen.innerHTML,/Level 4 of 5/);
+  h.app.click('detail',{id:'q2'});
+  assert.match(h.app.screen.innerHTML,/Almost there · 4 of 5/);
+  assert.match(h.app.screen.innerHTML,/<dt>Correct<\/dt><dd>3<\/dd>/);
 });

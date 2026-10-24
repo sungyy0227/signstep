@@ -10,7 +10,7 @@ const fresh=()=>L.startSession(L.createState(),cards,{mode:'NEW',category:'food'
 test('왼쪽은 REVIEW 저장 후 답 확인 대기; 확인 전 다음 카드를 분류할 수 없음',()=>{
   assert.equal(typeof Q.choose,'function','Quiz state transitions must exist');
   const result=Q.choose(fresh(),'a','REVIEW',10);
-  assert.equal(result.state.records.a.status,'REVIEW');
+  assert.equal(L.statusOf(result.state.records.a),'REVIEW');
   assert.equal(result.state.pendingAnswer,'a');
   assert.throws(()=>Q.choose(result.state,'b','KNOWN',20));
   assert.deepEqual(Q.deck(result.state,cards).map(card=>card.id),['a','b','c']);

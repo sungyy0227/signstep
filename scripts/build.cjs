@@ -30,6 +30,6 @@ const html = `<!DOCTYPE html>
 <div class="stage"><div class="stage-label"><span class="live-dot"></span> A window into your next trip</div><div id="app" class="phone"><div class="status-bar"><span>9:41</span><span class="status-icons" aria-hidden="true">▂▄▆ ▰</span></div><main id="screen"></main><div id="overlay"></div><div class="home-indicator" aria-hidden="true"></div></div><p class="stage-hint">Read it. Reveal it. Swipe it.</p></div>
 <script>window.SignPhotos=${JSON.stringify(photos).replace(/<\//g,'<\\/')};</script>
 <script>window.SignSpeech=${JSON.stringify({voices}).replace(/<\//g,'<\\/')};</script>
-<script>${read('src/content.js')}</script><script>${read('src/learning.js')}</script><script>${read('src/quiz.js')}</script><script>${read('src/audio.js')}</script><script>${read('src/swipe.js')}</script><script>${read('src/app.js')}</script></body></html>`;
+<script>${read('src/content.js')}</script><script>${read('src/learning.js')}</script><script>${read('src/quiz.js')}</script><script>${read('src/quiz-bank.js')}</script><script>${read('src/mcq.js')}</script><script>${read('src/audio.js')}</script><script>${read('src/swipe.js')}</script><script>${read('src/app.js')}</script></body></html>`;
 fs.writeFileSync(path.join(root,'index.html'),html);
 console.log(`Built index.html: ${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MB, ${used.length} photographs, ${Object.keys(audio).length} Typecast and ${Object.keys(geminiAudio).length}/${cards.length} Gemini audio clips.`);
