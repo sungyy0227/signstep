@@ -369,6 +369,58 @@ class LearningViewModelTest {
         assertEquals(1, summary.skipped)
     }
 
+    @Test fun photoErrorBlocksChoiceAndZoomThenRetries() { // ER-06, GST-11
+        start(FixtureCards.PLACES)
+        viewModel.photoFailed(CardId("g15"))
+        assertTrue(question().photoUnavailable)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.openPhoto()
+        assertEquals("no choice on a missing photo", 0, question().header.done)
+        assertNull("no zoom either", question().viewer)
+        viewModel.retryPhoto()
+        assertFalse(question().photoUnavailable)
+        viewModel.classify(KNOWN)
+        assertEquals(1, question().header.done)
+    }
+
+    @Test fun skipAllDoesNotCountAsLearning() { // GST-11, EM-05
+        start(FixtureCards.PLACES)
+        repeat(3) {
+            viewModel.photoFailed(question().deck.first().cardId)
+            viewModel.skipPhoto()
+        }
+        assertEquals(LearningUiState.Empty, state)
+        val saved = store.inner.snapshot.state
+        assertTrue("skipping records nothing", saved.records.isEmpty())
+        assertTrue(saved.history.isEmpty())
+        assertEquals(3, saved.session?.exclusions?.size)
+    }
+
+    @Test fun skipFailureKeepsTheCard() { // ER-06
+        start(FixtureCards.PLACES)
+        viewModel.photoFailed(CardId("g15"))
+        store.inner.failNextCommit = StoreFailure.IO
+        viewModel.skipPhoto()
+        assertEquals(LearningFailure.SKIP, question().failure)
+        assertEquals(CardId("g15"), question().deck.first().cardId)
+        viewModel.retry()
+        assertEquals(CardId("g18"), question().deck.first().cardId)
+        assertEquals("the skipped photo is not counted", 0, question().header.done)
+    }
+
+    @Test fun cancelErrorDoesNotConfirmAnswer() { // ER-02, UI boundary of DB-03
+        start(FixtureCards.FOOD)
+        viewModel.classify(REVIEW)
+        store.inner.failNextCommit = StoreFailure.IO
+        viewModel.acknowledgeAnswer()
+        val commits = store.inner.commits
+        viewModel.cancelFailure()
+        assertEquals(commits, store.inner.commits)
+        assertEquals("the answer stays open", CardId("g01"), answer().card.cardId)
+        viewModel.acknowledgeAnswer()
+        assertEquals(CardId("g02"), question().deck.first().cardId)
+    }
+
     @Test fun summaryHomeEndsTheUndoWindow() {
         start(FixtureCards.PLACES)
         repeat(3) { viewModel.classify(KNOWN) }

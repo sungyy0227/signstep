@@ -53,6 +53,29 @@ class ExecuteLearningCommandTest {
         assertEquals(VersionedLearning(1L, result.current.state), store.snapshot)
     }
 
+    @Test fun explicitResetReplacesOnlyUnreadableLearning() = runBlocking { // ER-05, DB-11/12, UND-10
+        startFood()
+        val readable = executor.reset().applied()
+        assertEquals("readable learning goes through the normal command", LearningCommand.ResetLearning, readable.envelope.change.command)
+        assertEquals(VersionedLearning(2L, LearningState.EMPTY), store.snapshot)
+
+        startFood()
+        store.damaged = StoreFailure.CORRUPTED
+        assertEquals("nothing else may overwrite damage", CommandResult.Unavailable(StoreFailure.CORRUPTED), executor.startSession(food))
+        val replaced = executor.reset().applied()
+        assertEquals(VersionedLearning(4L, LearningState.EMPTY), replaced.current)
+        assertEquals(UndoEffect.Expire, replaced.envelope.undoEffect)
+        assertEquals(VersionedLearning(4L, LearningState.EMPTY), store.snapshot)
+        assertNull(store.damaged)
+    }
+
+    @Test fun failedUnreadableResetKeepsTheDamage() = runBlocking { // ER-09
+        store.damaged = StoreFailure.UNSUPPORTED_SCHEMA
+        store.failNextCommit = StoreFailure.IO
+        assertEquals(CommandResult.Unavailable(StoreFailure.IO), executor.reset())
+        assertEquals(StoreFailure.UNSUPPORTED_SCHEMA, store.damaged)
+    }
+
     @Test fun classifyCommitsRecordResultCursorAndPendingTogether() = runBlocking { // QUIZ-03 through the store
         val session = startFood()
         val result = executor.execute(LearningCommand.Classify(session, g01, REVIEW)).applied()

@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -312,11 +312,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `retryFailedCommand()`, `cancelFailure()`, `retryRead()`, `requestReset()`·`confirmReset()`는 실패 명령/명시적 확인을 구분한다. 재시도 envelope는 P3에서 재사용한다.
 
-- [ ] RED: `readRetryRestoresPendingThenNext`, `resetKeepsOnboardingAndVoice`, `skipAllDoesNotCountAsLearning`, `cancelErrorDoesNotConfirmAnswer`를 작성한다. DB-11/12·GST-11·UND-10·UI-07을 포함한다.
-- [ ] RED 실행: 분류/확인/Undo/start/skip/reset 저장 실패와 read 손상을 실제 UI 경계에 주입한다.
-- [ ] 구현: How swiping works 재보기→Done→설정, Data on this device, Reset 활성 조건·DG-03, 읽기 오류 DG-04·제한 홈, Retry/Cancel, 사진 Try again/Skip, 전부 skip·후보/복습/기록/필터 빈 상태를 완성한다. 에러 종류별 원래 데이터를 보존한다.
-- [ ] GREEN: ER-01~06/09·EM-01~05 전부 시연. 답 확인 저장 실패는 팝업을 남기고, 읽기 재시도 후 확인은 다음 사진/결과로 이어져야 한다.
-- [ ] 커밋: `feat: 설정과 기록 초기화 및 실패 복구 구현`.
+- [x] RED: `readRetryRestoresPendingThenNext`, `resetKeepsOnboardingAndVoice`, `skipAllDoesNotCountAsLearning`, `cancelErrorDoesNotConfirmAnswer`를 작성한다. DB-11/12·GST-11·UND-10·UI-07을 포함한다.
+- [x] RED 실행: 분류/확인/Undo/start/skip/reset 저장 실패와 read 손상을 실제 UI 경계에 주입한다.
+- [x] 구현: How swiping works 재보기→Done→설정, Data on this device, Reset 활성 조건·DG-03, 읽기 오류 DG-04·제한 홈, Retry/Cancel, 사진 Try again/Skip, 전부 skip·후보/복습/기록/필터 빈 상태를 완성한다. 에러 종류별 원래 데이터를 보존한다.
+- [x] GREEN: ER-01~06/09·EM-01~05 전부 시연. 답 확인 저장 실패는 팝업을 남기고, 읽기 재시도 후 확인은 다음 사진/결과로 이어져야 한다.
+- [x] 커밋: `feat: 설정과 기록 초기화 및 실패 복구 구현`. 실제 RED/GREEN·기기·결정은 [Phase 10 보고서](../../../android/docs/phase-reports/phase-10.md)에 기록한다. 읽기 손상 상태의 명시적 초기화를 위해 `LearningStore.replaceUnreadable()`을 추가했고, 파일 자체가 열리지 않는 손상은 지우지 않는다.
 
 **완료:** UI의 임시 준비 상태는 음성/언어 외에는 남기지 않는다. Reset으로 콘텐츠·안내·음성을 지우지 않는다.
 

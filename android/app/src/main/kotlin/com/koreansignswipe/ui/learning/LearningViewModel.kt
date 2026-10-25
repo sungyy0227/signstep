@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
@@ -77,6 +78,11 @@ class LearningViewModel @Inject constructor(
 
     private val locale = LearnerLocale(Locale.getDefault().toLanguageTag())
     private val local = MutableStateFlow(Local())
+
+    /** Photos that failed to load (ER-06) and a counter that makes Try again decode them anew. Not saved. */
+    private data class Photos(val missing: Set<CardId> = emptySet(), val attempt: Int = 0)
+
+    private val photos = MutableStateFlow(Photos())
     private var checkTimer: Job? = null
     private val content = flow {
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty().associateBy { it.id }
@@ -90,7 +96,9 @@ class LearningViewModel @Inject constructor(
     }
     private val voice = preferences.observe().map { (it as? PreferencesResult.Loaded)?.preferences?.selectedVoiceId ?: VoiceId.DEFAULT }
 
-    val uiState: StateFlow<LearningUiState> = combine(store.observe(), content, voice, local, learning.undoToken, ::build)
+    val uiState: StateFlow<LearningUiState> = combine(store.observe(), content, voice, combine(local, photos, ::Pair), learning.undoToken) {
+        read, content, voice, (local, photos), token -> build(read, content, voice, local, photos, token)
+    }
         .stateIn(viewModelScope, SharingStarted.Eagerly, LearningUiState.Loading)
 
     /**
@@ -99,7 +107,7 @@ class LearningViewModel @Inject constructor(
      */
     fun classify(status: LearningStatus, viaButton: Boolean = false) {
         val question = uiState.value as? LearningUiState.Question ?: return
-        if (question.saving || question.failure != null || question.viewer != null) return
+        if (question.saving || question.failure != null || question.viewer != null || question.photoUnavailable) return
         val session = currentSession() ?: return
         val card = session.currentCardId ?: return
         submit(LearningFailure.CLASSIFY, settled = { result ->
@@ -139,7 +147,24 @@ class LearningViewModel @Inject constructor(
     fun openPhoto() {
         val question = uiState.value as? LearningUiState.Question ?: return
         val card = question.deck.firstOrNull()?.cardId ?: return
-        if (!question.saving) local.value = local.value.copy(viewer = card, peeking = false)
+        if (!question.saving && !question.photoUnavailable) local.value = local.value.copy(viewer = card, peeking = false)
+    }
+
+    /** The photo could not be decoded: choices and zoom stop until Try again or Skip this sign (ER-06). */
+    fun photoFailed(cardId: CardId) = photos.update { it.copy(missing = it.missing + cardId) }
+
+    fun retryPhoto() {
+        val card = (uiState.value as? LearningUiState.Question)?.deck?.firstOrNull()?.cardId ?: return
+        photos.update { Photos(it.missing - card, it.attempt + 1) }
+    }
+
+    /** Takes the current card out of the session; no record or study is written (GST-11). */
+    fun skipPhoto() {
+        val question = uiState.value as? LearningUiState.Question ?: return
+        if (!question.photoUnavailable || question.saving) return
+        val session = currentSession() ?: return
+        val card = session.currentCardId ?: return
+        submit(LearningFailure.SKIP) { learning.submit(LearningCommand.SkipImage(session.id, card)) }
     }
 
     fun closePhoto() {
@@ -222,7 +247,7 @@ class LearningViewModel @Inject constructor(
 
     private fun currentSession(): Session? = latestSession
 
-    private fun build(read: ReadLearningResult, content: Content, voice: VoiceId, local: Local, token: UndoToken?): LearningUiState {
+    private fun build(read: ReadLearningResult, content: Content, voice: VoiceId, local: Local, photos: Photos, token: UndoToken?): LearningUiState {
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state ?: return LearningUiState.ReadFailure
         val session = state.session ?: return LearningUiState.Empty.also { latestSession = null }
         latestSession = session
@@ -272,6 +297,8 @@ class LearningViewModel @Inject constructor(
                     canUndo = canUndo,
                     knownCheck = checked?.let { KnownCheck(content.cards[it]?.koreanText.orEmpty(), explanation(it)?.meaning) },
                     viewer = local.viewer?.let { id -> content.cards[id]?.let { PhotoView(id, it.photoAssetId) } },
+                    photoUnavailable = session.currentCardId in photos.missing,
+                    photoAttempt = photos.attempt,
                 )
             }
         }

@@ -43,7 +43,7 @@ fun AppScreen(app: AppCoordinator) {
                 Route.Records -> RecordsScreen(onTab = app::openTab)
                 is Route.Detail -> DetailScreen(current.cardId)
                 is Route.Learning -> LearningScreen()
-                Route.Settings -> SettingsScreen(onBack = app::goHome, onHowSwipingWorks = app::replayOnboarding)
+                Route.Settings -> SettingsScreen()
             }
         }
     }

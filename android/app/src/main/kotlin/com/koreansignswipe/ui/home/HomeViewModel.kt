@@ -66,6 +66,8 @@ data class HomeUiState(
     val emptyCategory: CategoryId? = null,
     val busy: Boolean = false,
     val startFailed: Boolean = false,
+    val confirmReset: Boolean = false,
+    val resetFailed: Boolean = false,
 )
 
 /**
@@ -88,6 +90,8 @@ class HomeViewModel @Inject constructor(
         val emptyCategory: CategoryId? = null,
         val busy: Boolean = false,
         val startFailed: Boolean = false,
+        val confirmReset: Boolean = false,
+        val resetFailed: Boolean = false,
     )
 
     private class Content(val categories: List<Category>, val cards: List<Card>, val labels: LocalizedLabels?)
@@ -176,6 +180,20 @@ class HomeViewModel @Inject constructor(
     }
 
     fun openSettings() = app.openSettings()
+    /** DG-04 → DG-03: while learning cannot be read, the learner may choose to reset it (ER-05). */
+    fun requestReset() = local.update { it.copy(confirmReset = true, resetFailed = false) }
+
+    fun cancelReset() = local.update { it.copy(confirmReset = false) }
+
+    fun confirmReset() {
+        if (local.value.busy) return
+        local.update { it.copy(busy = true, resetFailed = false) }
+        viewModelScope.launch {
+            val ok = learning.reset().let { it is CommandResult.Applied || it is CommandResult.AlreadyApplied }
+            if (ok) app.resolve()
+            local.update { it.copy(busy = false, confirmReset = false, resetFailed = !ok) }
+        }
+    }
     fun openTab(tab: AppTab) = app.openTab(tab)
     /** On resume: the device may have slept past a due time. */
     fun refresh() = ticks.update { it + 1 }
@@ -247,6 +265,8 @@ class HomeViewModel @Inject constructor(
             emptyCategory = local.emptyCategory,
             busy = local.busy,
             startFailed = local.startFailed,
+            confirmReset = local.confirmReset,
+            resetFailed = local.resetFailed,
         )
     }
 

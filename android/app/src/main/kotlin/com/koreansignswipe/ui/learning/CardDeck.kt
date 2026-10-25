@@ -70,6 +70,7 @@ fun CardDeck(
     onPeek: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onOpenPhoto: () -> Unit = {},
+    photo: PhotoStatus = PhotoStatus(),
 ) {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
@@ -97,7 +98,7 @@ fun CardDeck(
         deck.firstOrNull()?.let { front ->
             Box(
                 Modifier.fillMaxSize().zIndex(3f).testTag("deck-front")
-                    .swipeToClassify(swipeEnabled, frame) { decision ->
+                    .swipeToClassify(swipeEnabled && !photo.unavailable, frame) { decision ->
                         handle(decision, onSwipe, onPeek, onOpenPhoto) { v, d -> visual = v; dragging = d }
                     }
                     .graphicsLayer {
@@ -107,7 +108,12 @@ fun CardDeck(
                     }
                     .cardShadow(shapes.deck, colors).clip(shapes.deck).background(colors.surface),
             ) {
-                SceneImage(front.photo, stringResource(R.string.sign_photo_description), Modifier.matchParentSize(), alignment = SignFocus)
+                if (photo.unavailable) {
+                    PhotoError(photo, Modifier.matchParentSize())
+                    return@Box
+                }
+                SceneImage(front.photo, stringResource(R.string.sign_photo_description), Modifier.matchParentSize(), alignment = SignFocus,
+                    attempt = photo.attempt, onFailure = { photo.onFailed(front.cardId) })
                 if (front.isNew) {
                     Chip(stringResource(R.string.chip_new_word), colors.knownSoft, colors.knownInk, Modifier.align(Alignment.TopStart))
                 }
@@ -137,6 +143,30 @@ private fun handle(
         is GestureOutcome.Commit -> onSwipe(outcome.status)
         GestureOutcome.Tap -> onTap() // a tap (never a drag) opens the full photo, as the prototype's photo button
         else -> Unit
+    }
+}
+
+/** ER-06 for the front photo: [unavailable] stops choices and zoom until Try again or Skip this sign. */
+data class PhotoStatus(
+    val unavailable: Boolean = false,
+    val attempt: Int = 0,
+    val enabled: Boolean = true,
+    val onFailed: (com.koreansignswipe.domain.model.CardId) -> Unit = {},
+    val onRetry: () -> Unit = {},
+    val onSkip: () -> Unit = {},
+)
+
+/** `.photo-error`: eye icon, Image unavailable, Try again and Skip this sign. */
+@Composable
+private fun PhotoError(photo: PhotoStatus, modifier: Modifier) {
+    val colors = SignSwipeTheme.colors
+    androidx.compose.foundation.layout.Column(modifier.background(colors.surface).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
+        Icon(SignIcons.eye, contentDescription = null, tint = colors.muted, modifier = Modifier.size(28.dp))
+        Text(stringResource(R.string.image_unavailable), style = MaterialTheme.typography.titleMedium, color = colors.ink)
+        com.koreansignswipe.ui.components.PillButton(stringResource(R.string.try_again), photo.onRetry, enabled = photo.enabled, secondary = true)
+        com.koreansignswipe.ui.components.TextAction(stringResource(R.string.skip_sign), photo.onSkip, enabled = photo.enabled)
     }
 }
 

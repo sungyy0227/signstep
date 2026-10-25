@@ -179,4 +179,20 @@
     <string name="settings_title">Settings</string>
     <string name="go_back">Go back</string>
     <string name="how_swiping_works">How swiping works</string>
+    <string name="reset_row">Reset learning progress</string>
+    <string name="reset_nothing">No learning progress to reset.</string>
+    <string name="data_note">Your progress is stored only on this device. It is not synced to an account.</string>
+    <string name="reset_done">Learning progress reset.</string>
+    <string name="error_reset">Couldn’t reset your progress.</string>
+
+    <!-- DG-03 / DG-04 -->
+    <string name="reset_title">Reset learning progress?</string>
+    <string name="reset_body">This removes your saved choices and current session from this device. The sign photos will stay.</string>
+    <string name="reset_confirm">Reset progress</string>
+    <string name="read_error_body">Try again, or reset your learning progress to start over.</string>
+
+    <!-- ER-06 photo -->
+    <string name="image_unavailable">Image unavailable</string>
+    <string name="skip_sign">Skip this sign</string>
+    <string name="error_skip">Couldn’t skip this sign.</string>
 </resources>

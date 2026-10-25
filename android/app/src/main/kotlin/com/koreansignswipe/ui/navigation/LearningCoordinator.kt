@@ -45,6 +45,8 @@ class LearningCoordinator(private val executor: ExecuteLearningCommand) {
         token.value?.takeIf { it.classifiedCardId == cardId }?.let { track(executor.execute(LearningCommand.CorrectKnownToReview(it, cardId))) }
     }
 
+    suspend fun reset(): CommandResult = lock.withLock { track(executor.reset()) }
+
     /** Null when no failed command is waiting. */
     suspend fun retryFailed(): CommandResult? = lock.withLock {
         failed.value?.let { track(executor.retry(it)) }

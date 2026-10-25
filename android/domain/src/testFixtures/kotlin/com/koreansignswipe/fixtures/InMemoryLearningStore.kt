@@ -30,6 +30,16 @@ class InMemoryLearningStore(
     /** Next read fails with this reason (once), without touching stored data. */
     var failNextRead: StoreFailure? = null
 
+    /**
+     * Saved learning that cannot be decoded (bad payload, unsupported version, contradiction): every read
+     * and observe reports it and every commit fails without writing, until [replaceUnreadable].
+     */
+    var damaged: StoreFailure? = null
+        set(value) {
+            field = value
+            published.value = value?.let { ReadLearningResult.Unavailable(it) } ?: ReadLearningResult.Loaded(current)
+        }
+
     /** Next commit fails before writing anything (once). */
     var failNextCommit: StoreFailure? = null
 
@@ -44,7 +54,17 @@ class InMemoryLearningStore(
 
     override suspend fun read(): ReadLearningResult {
         failNextRead?.let { failNextRead = null; return ReadLearningResult.Unavailable(it) }
+        damaged?.let { return ReadLearningResult.Unavailable(it) }
         return ReadLearningResult.Loaded(current)
+    }
+
+    override suspend fun replaceUnreadable(): CommitLearningResult = lock.withLock {
+        failNextCommit?.let { failNextCommit = null; return@withLock CommitLearningResult.Failed(it) }
+        if (damaged == null) return@withLock CommitLearningResult.Conflict(current)
+        current = VersionedLearning(current.revision + 1, LearningState.EMPTY)
+        commits++
+        damaged = null
+        CommitLearningResult.Applied(current)
     }
 
     override fun observe(): Flow<ReadLearningResult> = published.asStateFlow()
@@ -53,6 +73,7 @@ class InMemoryLearningStore(
 
     private fun commitLocked(change: LearningChange): CommitLearningResult {
         failNextCommit?.let { failNextCommit = null; return CommitLearningResult.Failed(it) }
+        damaged?.let { return CommitLearningResult.Failed(it) } // never overwrite damage
         receipts[change.commandId]?.let { seen ->
             return if (seen == change) CommitLearningResult.AlreadyApplied(current)
             else CommitLearningResult.Failed(StoreFailure.COMMAND_ID_REUSED)

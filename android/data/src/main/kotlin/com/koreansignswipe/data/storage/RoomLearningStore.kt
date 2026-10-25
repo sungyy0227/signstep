@@ -37,6 +37,26 @@ class RoomLearningStore(
     override suspend fun commit(change: LearningChange): CommitLearningResult =
         protect(CommitLearningResult::Failed) { database.withTransaction { commitInTransaction(change) } }
 
+    /**
+     * Only an undecodable row (bad payload, unsupported payload version, contradiction, broken history) is
+     * replaced, in one transaction. A file Room cannot open fails here and stays on disk untouched.
+     */
+    override suspend fun replaceUnreadable(): CommitLearningResult = protect(CommitLearningResult::Failed) {
+        database.withTransaction {
+            val row = dao.state()
+            when (val read = decode(row, dao.history())) {
+                is ReadLearningResult.Loaded -> CommitLearningResult.Conflict(read.learning)
+                is ReadLearningResult.Unavailable -> {
+                    val next = VersionedLearning((row?.revision ?: 0L) + 1, LearningState.EMPTY)
+                    dao.writeState(LearningStateEntity(revision = next.revision, schemaVersion = LearningStateCodec.PAYLOAD_SCHEMA_VERSION,
+                        payloadJson = LearningStateCodec.encode(next.state)))
+                    dao.deleteHistoryFrom(0)
+                    CommitLearningResult.Applied(next)
+                }
+            }
+        }
+    }
+
     private suspend fun commitInTransaction(change: LearningChange): CommitLearningResult {
         val current = when (val read = decode(dao.state(), dao.history())) {
             is ReadLearningResult.Loaded -> read.learning

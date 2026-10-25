@@ -9,6 +9,7 @@ import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.ReadLearningResult
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionRequest
+import com.koreansignswipe.domain.model.UndoEffect
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.VersionedLearning
 import com.koreansignswipe.domain.policy.LearningReducer
@@ -56,6 +57,26 @@ class ExecuteLearningCommand(
     }
 
     suspend fun retry(envelope: CommandEnvelope): CommandResult = serial.withLock { commit(envelope) }
+
+    /**
+     * "Reset progress" confirmed by the learner. Readable learning goes through the ResetLearning command
+     * (receipt, revision, Retry). Unreadable learning is the one case the store may replace (ER-05); its
+     * result carries a synthetic envelope so the Undo token expires, and a failure is retried by resetting again.
+     */
+    suspend fun reset(): CommandResult = serial.withLock {
+        when (val current = readCurrent()) {
+            is Current.Readable -> compute(LearningCommand.ResetLearning, current.learning, clock.nowMs())
+            is Current.Unreadable -> when (val replaced = store.replaceUnreadable()) {
+                is CommitLearningResult.Applied -> CommandResult.Applied(replaced.current, CommandEnvelope(
+                    LearningChange(ids.next(), replaced.current.revision - 1, LearningCommand.ResetLearning, clock.nowMs(), replaced.current.state),
+                    null, UndoEffect.Expire))
+                is CommitLearningResult.Failed -> CommandResult.Unavailable(replaced.reason)
+                is CommitLearningResult.Conflict, is CommitLearningResult.AlreadyApplied -> // readable again meanwhile
+                    compute(LearningCommand.ResetLearning, (store.read() as? ReadLearningResult.Loaded)?.learning ?: return@withLock current.result,
+                        clock.nowMs())
+            }
+        }
+    }
 
     private suspend fun compute(command: LearningCommand, current: VersionedLearning, at: Long): CommandResult {
         val commandId = ids.next()

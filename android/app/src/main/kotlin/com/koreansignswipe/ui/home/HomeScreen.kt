@@ -64,6 +64,7 @@ import com.koreansignswipe.ui.components.RoundIcon
 import com.koreansignswipe.ui.components.SceneImage
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.components.Tone
+import com.koreansignswipe.ui.navigation.ResetDialog
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -92,7 +93,10 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             if (state.readFailure) {
                 ErrorNotice(stringResource(R.string.read_error), side) {
                     TextAction(stringResource(R.string.try_again), viewModel::retryRead, color = colors.errorInk)
+                    TextAction(stringResource(R.string.reset_confirm), viewModel::requestReset, color = colors.errorInk)
                 }
+                Text(stringResource(R.string.read_error_body), style = MaterialTheme.typography.bodySmall, color = colors.muted, modifier = side)
+                if (state.resetFailed) ErrorNotice(stringResource(R.string.error_reset), side)
             } else {
                 Column(side.padding(top = 4.dp)) {
                     ProgressBar(state.learned, state.toReview, state.learned + state.toReview + state.fresh,
@@ -116,6 +120,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
         }
         BottomTabs(AppTab.LEARN, viewModel::openTab)
     }
+    if (state.confirmReset) ResetDialog(busy = state.busy, onConfirm = viewModel::confirmReset, onCancel = viewModel::cancelReset)
     if (state.replacePrompt) {
         ReplaceSessionDialog(
             onContinue = viewModel::continueSession,

@@ -12,7 +12,7 @@ data class DeckCard(val cardId: CardId, val photo: AssetId, val location: String
 /** What DG-01 reveals, only after the REVIEW choice is saved. [meaning] is null when no explanation could be read. */
 data class Answer(val korean: String, val meaning: String?, val context: String?)
 
-enum class LearningFailure { CLASSIFY, ACKNOWLEDGE, UNDO, CORRECT, START }
+enum class LearningFailure { CLASSIFY, ACKNOWLEDGE, UNDO, CORRECT, START, SKIP }
 
 /** The meaning shown for four seconds after the "I know it" button, with a way to change the answer (FR-26). */
 data class KnownCheck(val korean: String, val meaning: String?)
@@ -50,6 +50,9 @@ sealed interface LearningUiState {
         val canUndo: Boolean = false,
         val knownCheck: KnownCheck? = null,
         val viewer: PhotoView? = null,
+        /** The front photo failed to load: only Try again or Skip this sign (ER-06). */
+        val photoUnavailable: Boolean = false,
+        val photoAttempt: Int = 0,
     ) : LearningUiState
 
     data class AnswerPending(

@@ -104,6 +104,20 @@ class AtomicCommitTest {
         assertEquals("nor replaced by an empty database", damaged, file.sha256())
     }
 
+    @Test fun explicitResetReplacesOnlyUndecodableLearning() = runBlocking { // ER-05, DB-12
+        val (name, db) = databases.fresh()
+        val store = RoomLearningStore(db)
+        store.commit(startChange)
+        val readable = (store.read() as ReadLearningResult.Loaded).learning
+        assertEquals("readable learning is never replaced this way", CommitLearningResult.Conflict(readable), store.replaceUnreadable())
+
+        db.learningDao().writeState(LearningStateEntity(revision = 9L, schemaVersion = 2, payloadJson = "{ damaged"))
+        assertEquals(ReadLearningResult.Unavailable(StoreFailure.CORRUPTED), store.read())
+        assertEquals(CommitLearningResult.Applied(VersionedLearning(10L, LearningState.EMPTY)), store.replaceUnreadable())
+        assertEquals(ReadLearningResult.Loaded(VersionedLearning(10L, LearningState.EMPTY)), RoomLearningStore(databases.reopen(name)).read())
+        assertTrue(db.learningDao().history().isEmpty())
+    }
+
     @Test fun newerSchemaFileIsReportedAndKept() = runBlocking { // no destructive migration
         val (name, db) = databases.fresh()
         RoomLearningStore(db).commit(startChange)

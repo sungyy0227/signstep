@@ -209,9 +209,12 @@ fun SceneImage(
     sampleSize: Int = 2,
     background: Color = SignSwipeTheme.colors.back,
     imageModifier: Modifier = Modifier,
+    attempt: Int = 0,
+    onFailure: (() -> Unit)? = null,
 ) {
     val assets = LocalContext.current.assets
-    val bitmap by produceState<ImageBitmap?>(null, asset, sampleSize) {
+    val bitmap by produceState<ImageBitmap?>(null, asset, sampleSize, attempt) {
+        value = null
         value = withContext(Dispatchers.IO) {
             runCatching {
                 assets.open("scenes/${asset.value}.jpg").use { stream ->
@@ -219,6 +222,7 @@ fun SceneImage(
                 }
             }.getOrNull()
         }
+        if (value == null) onFailure?.invoke()
     }
     Box(modifier.background(background).testTag("scene-${asset.value}")) {
         bitmap?.let { Image(it, description, contentScale = contentScale, alignment = alignment, modifier = Modifier.matchParentSize().then(imageModifier)) }

@@ -75,6 +75,9 @@ data class LearningActions(
     val openPhoto: () -> Unit = {},
     val closePhoto: () -> Unit = {},
     val reviewAgain: () -> Unit = {},
+    val photoFailed: (com.koreansignswipe.domain.model.CardId) -> Unit = {},
+    val retryPhoto: () -> Unit = {},
+    val skipPhoto: () -> Unit = {},
 )
 
 @Composable
@@ -86,7 +89,8 @@ fun LearningScreen(viewModel: LearningViewModel = hiltViewModel()) {
         peek = viewModel::peek, acknowledge = viewModel::acknowledgeAnswer, retry = viewModel::retry,
         cancelFailure = viewModel::cancelFailure, close = viewModel::close, finishSummary = viewModel::finishSummary,
         undo = viewModel::undo, correct = viewModel::correctToReview, openPhoto = viewModel::openPhoto, closePhoto = viewModel::closePhoto,
-        reviewAgain = viewModel::reviewAgain,
+        reviewAgain = viewModel::reviewAgain, photoFailed = viewModel::photoFailed, retryPhoto = viewModel::retryPhoto,
+        skipPhoto = viewModel::skipPhoto,
     ))
 }
 
@@ -114,7 +118,7 @@ fun LearningContent(state: LearningUiState, actions: LearningActions) {
 @Composable
 private fun Question(state: LearningUiState.Question, actions: LearningActions) {
     val colors = SignSwipeTheme.colors
-    val locked = state.saving || state.failure != null
+    val locked = state.saving || state.failure != null || state.photoUnavailable
     var frame by remember { mutableStateOf<Rect?>(null) }
     Column(Modifier.fillMaxSize().onGloballyPositioned { frame = it.boundsInWindow() }) {
         Row(Modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.appBar).padding(start = 8.dp, end = 8.dp, top = 4.dp),
@@ -134,11 +138,14 @@ private fun Question(state: LearningUiState.Question, actions: LearningActions) 
                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 14.dp))
                 CardDeck(state.deck, swipeEnabled = !locked, frame = { frame }, onSwipe = actions.classify, onPeek = actions.peek,
                     modifier = Modifier.weight(1f).heightIn(min = SignSwipeSizes.deckMinHeight).fillMaxWidth(),
-                    onOpenPhoto = actions.openPhoto)
+                    onOpenPhoto = actions.openPhoto,
+                    photo = PhotoStatus(state.photoUnavailable, state.photoAttempt, enabled = !state.saving,
+                        onFailed = actions.photoFailed, onRetry = actions.retryPhoto, onSkip = actions.skipPhoto))
                 val error = when (state.failure) {
                     LearningFailure.CLASSIFY -> R.string.error_classify
                     LearningFailure.UNDO -> R.string.error_undo
                     LearningFailure.CORRECT -> R.string.error_correct
+                    LearningFailure.SKIP -> R.string.error_skip
                     LearningFailure.ACKNOWLEDGE, LearningFailure.START, null -> null
                 }
                 if (error != null) {
