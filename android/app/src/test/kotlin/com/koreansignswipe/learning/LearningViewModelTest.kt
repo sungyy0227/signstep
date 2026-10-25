@@ -7,6 +7,7 @@ import com.koreansignswipe.domain.model.CommitLearningResult
 import com.koreansignswipe.domain.model.LearningChange
 import com.koreansignswipe.domain.model.LearningStatus.KNOWN
 import com.koreansignswipe.domain.model.LearningStatus.REVIEW
+import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.port.LearningStore
@@ -18,6 +19,7 @@ import com.koreansignswipe.fixtures.InMemoryLearningStore
 import com.koreansignswipe.fixtures.SequenceIds
 import com.koreansignswipe.home.MainDispatcherRule
 import com.koreansignswipe.ui.learning.Answer
+import com.koreansignswipe.ui.learning.KnownCheck
 import com.koreansignswipe.ui.learning.LearningFailure
 import com.koreansignswipe.ui.learning.LearningUiState
 import com.koreansignswipe.ui.learning.LearningViewModel
@@ -190,6 +192,144 @@ class LearningViewModelTest {
         viewModel.close()
         runBlocking { learning.startSession(SessionRequest.Browse(FixtureCards.FOOD, 0), replaceActive = true) }
         assertFalse("g01 now has a record", question().deck.first().isNew)
+    }
+
+    private fun record(id: String) = store.inner.snapshot.state.records[CardId(id)]
+
+    @Test fun undoFromQuestionPendingAndSummary() { // UND-01..04: the three entry points use the same command
+        start(FixtureCards.PLACES)
+        assertFalse("nothing to undo before the first choice", question().canUndo)
+        viewModel.classify(KNOWN)
+        assertTrue(question().canUndo)
+        viewModel.undo()
+        assertEquals(1, question().header.index)
+        assertNull("the record made by the undone choice is gone", record("g15"))
+
+        viewModel.classify(REVIEW)
+        assertTrue(answer().canUndo)
+        viewModel.undo()
+        assertEquals(CardId("g15"), question().deck.first().cardId)
+        assertNull(store.inner.snapshot.state.pendingAnswer)
+
+        repeat(3) { viewModel.classify(KNOWN) }
+        val summary = state as? LearningUiState.Summary ?: error("expected Summary, got $state")
+        assertTrue(summary.canUndo)
+        viewModel.undo()
+        assertEquals("the last photo comes back", 3, question().header.index)
+        assertEquals(SessionLifecycle.ACTIVE, store.inner.snapshot.state.session?.lifecycle)
+    }
+
+    @Test fun secondUndoRejected() { // UND-05: one Undo per choice
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN)
+        viewModel.classify(KNOWN)
+        viewModel.undo()
+        val commits = store.inner.commits
+        assertFalse(question().canUndo)
+        viewModel.undo()
+        assertEquals("a second Undo writes nothing", commits, store.inner.commits)
+        assertEquals(2, question().header.index)
+    }
+
+    @Test fun undoFailureKeepsTheChoice() {
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN)
+        store.inner.failNextCommit = StoreFailure.IO
+        viewModel.undo()
+        assertEquals(LearningFailure.UNDO, question().failure)
+        assertEquals(KNOWN, record("g01")?.status)
+        viewModel.retry()
+        assertNull(question().failure)
+        assertNull(record("g01"))
+    }
+
+    @Test fun buttonKnownShowsCheckForFourSeconds() { // FR-26, AC-26
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN, viaButton = true)
+        assertEquals(KnownCheck("커피", "Meaning of 커피"), question().knownCheck)
+        main.advanceBy(3_999)
+        assertEquals(KnownCheck("커피", "Meaning of 커피"), question().knownCheck)
+        main.advanceBy(1)
+        assertNull("the check closes after four seconds", question().knownCheck)
+    }
+
+    @Test fun knownCheckClosesOnNextChoiceUndoAndLeaving() {
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.classify(KNOWN, viaButton = false)
+        assertNull("a next choice closes it", question().knownCheck)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.undo()
+        assertNull("Undo closes it", question().knownCheck)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.close()
+        assertNull("leaving the screen closes it", question().knownCheck)
+    }
+
+    @Test fun didntKnowCorrectsAtomicallyToReview() { // AC-26 through the store
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN, viaButton = true)
+        val commits = store.inner.commits
+        viewModel.correctToReview()
+        assertEquals("one commit for the whole correction", commits + 1, store.inner.commits)
+        val opened = answer()
+        assertEquals(CardId("g01"), opened.card.cardId)
+        assertEquals(1, opened.header.done)
+        val g01 = record("g01")!!
+        assertEquals(Triple(1, 0, 1), Triple(g01.level, g01.correctCount, g01.wrongCount))
+        assertEquals(1, store.inner.snapshot.state.history.size)
+    }
+
+    @Test fun undoAfterCorrectionRestoresBeforeKnown() {
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.correctToReview()
+        viewModel.undo()
+        assertEquals(1, question().header.index)
+        assertNull(record("g01"))
+        assertTrue(store.inner.snapshot.state.history.isEmpty())
+    }
+
+    @Test fun lastCardButtonKnownSkipsCheck() {
+        start(FixtureCards.PLACES)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.classify(KNOWN, viaButton = true)
+        viewModel.classify(KNOWN, viaButton = true)
+        assertTrue("the last choice goes straight to the summary", state is LearningUiState.Summary)
+    }
+
+    @Test fun swipeKnownShowsNoCheck() {
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN, viaButton = false)
+        assertNull(question().knownCheck)
+        viewModel.classify(REVIEW, viaButton = true)
+        viewModel.acknowledgeAnswer()
+        assertNull("only I know it shows the check", question().knownCheck)
+    }
+
+    @Test fun correctionSaveFailureKeepsKnown() {
+        start(FixtureCards.FOOD)
+        viewModel.classify(KNOWN, viaButton = true)
+        store.inner.failNextCommit = StoreFailure.IO
+        viewModel.correctToReview()
+        assertEquals(LearningFailure.CORRECT, question().failure)
+        assertEquals(KNOWN, record("g01")?.status)
+        assertNull(store.inner.snapshot.state.pendingAnswer)
+        viewModel.retry()
+        assertEquals(CardId("g01"), answer().card.cardId)
+        assertEquals(REVIEW, record("g01")?.status)
+    }
+
+    @Test fun closePhotoKeepsCard() { // GST-10
+        start(FixtureCards.FOOD)
+        viewModel.openPhoto()
+        assertEquals(CardId("g01"), question().viewer?.cardId)
+        viewModel.classify(KNOWN)
+        assertEquals("no choice while the photo is open", 0, question().header.done)
+        viewModel.closePhoto()
+        assertNull(question().viewer)
+        assertEquals(CardId("g01"), question().deck.first().cardId)
+        assertEquals(1, question().header.index)
     }
 
     @Test fun summaryHomeEndsTheUndoWindow() {

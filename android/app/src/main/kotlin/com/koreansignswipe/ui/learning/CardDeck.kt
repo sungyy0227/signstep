@@ -5,10 +5,13 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,7 +31,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -42,6 +49,7 @@ import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.PeekChange
 import com.koreansignswipe.domain.model.SwipeVisual
 import com.koreansignswipe.ui.components.SceneImage
+import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 import com.koreansignswipe.ui.theme.cardShadow
 
@@ -61,6 +69,7 @@ fun CardDeck(
     onSwipe: (LearningStatus) -> Unit,
     onPeek: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenPhoto: () -> Unit = {},
 ) {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
@@ -88,7 +97,9 @@ fun CardDeck(
         deck.firstOrNull()?.let { front ->
             Box(
                 Modifier.fillMaxSize().zIndex(3f).testTag("deck-front")
-                    .swipeToClassify(swipeEnabled, frame) { decision -> handle(decision, onSwipe, onPeek) { v, d -> visual = v; dragging = d } }
+                    .swipeToClassify(swipeEnabled, frame) { decision ->
+                        handle(decision, onSwipe, onPeek, onOpenPhoto) { v, d -> visual = v; dragging = d }
+                    }
                     .graphicsLayer {
                         transformOrigin = TransformOrigin(0.5f, 0.9f)
                         translationX = shift
@@ -102,6 +113,7 @@ fun CardDeck(
                 }
                 Chip(front.location ?: stringResource(R.string.scene_fallback_location), colors.raised, colors.ink,
                     Modifier.align(Alignment.BottomStart))
+                ExpandButton(swipeEnabled, onOpenPhoto, Modifier.align(Alignment.TopEnd))
                 visual.stamp?.let { Stamp(it, visual.stampStrong) }
             }
         }
@@ -112,6 +124,7 @@ private fun handle(
     decision: GestureDecision,
     onSwipe: (LearningStatus) -> Unit,
     onPeek: (Boolean) -> Unit,
+    onTap: () -> Unit,
     show: (SwipeVisual, Boolean) -> Unit,
 ) {
     show(decision.visual, decision.state is GestureState.Tracking)
@@ -120,9 +133,24 @@ private fun handle(
         PeekChange.HIDE -> onPeek(false)
         PeekChange.NONE -> Unit
     }
-    val outcome = decision.outcome
-    if (outcome is GestureOutcome.Commit) onSwipe(outcome.status)
-    // A tap opens the full photo in Phase 7.
+    when (val outcome = decision.outcome) {
+        is GestureOutcome.Commit -> onSwipe(outcome.status)
+        GestureOutcome.Tap -> onTap() // a tap (never a drag) opens the full photo, as the prototype's photo button
+        else -> Unit
+    }
+}
+
+/** `.expand`: a white round button on the photo's top-right corner. */
+@Composable
+private fun ExpandButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val colors = SignSwipeTheme.colors
+    val description = stringResource(R.string.expand_photo)
+    Box(
+        modifier.padding(12.dp).size(40.dp).clip(SignSwipeTheme.shapes.round).background(colors.raised)
+            .clickable(enabled = enabled, onClick = onClick)
+            .semantics { contentDescription = description; role = Role.Button },
+        contentAlignment = Alignment.Center,
+    ) { Icon(SignIcons.expand, contentDescription = null, tint = colors.ink, modifier = Modifier.size(20.dp)) }
 }
 
 /** `.photo-chip`: a small chip on the photo (New word on top, location at the bottom). */

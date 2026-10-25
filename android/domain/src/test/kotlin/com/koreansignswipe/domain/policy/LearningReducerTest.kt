@@ -6,6 +6,7 @@ import com.koreansignswipe.domain.model.ExclusionReason
 import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningCommand.AcknowledgeAnswer
 import com.koreansignswipe.domain.model.LearningCommand.Classify
+import com.koreansignswipe.domain.model.LearningCommand.CorrectKnownToReview
 import com.koreansignswipe.domain.model.LearningCommand.SkipImage
 import com.koreansignswipe.domain.model.LearningCommand.StartSession
 import com.koreansignswipe.domain.model.LearningCommand.Undo
@@ -191,6 +192,49 @@ class LearningReducerTest {
         assertEquals(lastBefore, restored)
         assertEquals(SessionLifecycle.ACTIVE, restored.session?.lifecycle)
         rejected(RejectionReason.INVALID_UNDO, last.next, Undo((first.undo as UndoEffect.Issue).token("cmd-2")))
+    }
+
+    @Test fun undoRestoresPreviousDates() { // UND-01: a card studied before gets its old level and dates back
+        val old = rec(g01, 3, 604_800_010L, 10L)
+        val before = started(listOf(g01, g02), from = LearningState(records = mapOf(g01 to old)))
+        val classified = applied(before, Classify(s1, g01, KNOWN), at = 700_000_000L)
+        assertEquals("a due correct answer raises the level", 4, classified.next.records.getValue(g01).level)
+        val restored = applied(classified.next, Undo((classified.undo as UndoEffect.Issue).token("cmd"))).next
+        assertEquals(old, restored.records[g01])
+        assertEquals(0, restored.session?.cursor)
+    }
+
+    @Test fun didntKnowCorrectsAtomicallyToReview() { // FR-26, AC-26
+        val before = started(listOf(g01, g02))
+        val known = applied(before, Classify(s1, g01, KNOWN))
+        val token = (known.undo as UndoEffect.Issue).token("cmd-known")
+        val corrected = applied(known.next, CorrectKnownToReview(token, g01), at = 2_000L)
+        // One wrong answer from the state before "I know it": the correct answer is not counted.
+        assertEquals(LearningRecord(g01, 1, 86_402_000L, 2_000L, 0, 1, true), corrected.next.records[g01])
+        assertEquals(listOf(StudyHistoryEntry(g01, SWIPE, false, 2_000L, 0, 1, null, 86_402_000L)), corrected.next.history)
+        assertEquals(mapOf(g01 to REVIEW), corrected.next.session?.results)
+        assertEquals(1, corrected.next.session?.cursor)
+        assertEquals("the answer opens like a left choice", g01, corrected.next.pendingAnswer)
+        assertEquals("the new Undo points before I know it", UndoEffect.Issue(before, s1, g01), corrected.undo)
+    }
+
+    @Test fun undoAfterCorrectionRestoresBeforeKnown() { // AC-26
+        val before = started(listOf(g01, g02))
+        val known = applied(before, Classify(s1, g01, KNOWN))
+        val corrected = applied(known.next, CorrectKnownToReview((known.undo as UndoEffect.Issue).token("k"), g01))
+        val restored = applied(corrected.next, Undo((corrected.undo as UndoEffect.Issue).token("c"))).next
+        assertEquals(before, restored)
+    }
+
+    @Test fun correctionNeedsTheLatestKnownChoice() {
+        val before = started(listOf(g01, g02, g03))
+        val known = applied(before, Classify(s1, g01, KNOWN))
+        val token = (known.undo as UndoEffect.Issue).token("k")
+        rejected(RejectionReason.INVALID_CORRECTION, known.next, CorrectKnownToReview(token, g02))
+        val moved = applied(known.next, Classify(s1, g02, KNOWN)).next
+        rejected(RejectionReason.INVALID_CORRECTION, moved, CorrectKnownToReview(token, g01))
+        val review = applied(before, Classify(s1, g01, REVIEW))
+        rejected(RejectionReason.INVALID_CORRECTION, review.next, CorrectKnownToReview((review.undo as UndoEffect.Issue).token("r"), g01))
     }
 
     @Test fun skipRemovesCardWithoutRecord() {

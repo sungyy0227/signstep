@@ -47,7 +47,13 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
  * Back keeps the unconfirmed answer (PRD 8.2); only the button confirms it.
  */
 @Composable
-fun AnswerSheet(state: LearningUiState.AnswerPending, onNext: () -> Unit, onRetry: () -> Unit, onCancelFailure: () -> Unit) {
+fun AnswerSheet(
+    state: LearningUiState.AnswerPending,
+    onNext: () -> Unit,
+    onRetry: () -> Unit,
+    onCancelFailure: () -> Unit,
+    onUndo: () -> Unit = {},
+) {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
     val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
@@ -76,19 +82,22 @@ fun AnswerSheet(state: LearningUiState.AnswerPending, onNext: () -> Unit, onRetr
                 }
                 SpeechControl(state.speech)
             }
-            if (state.failure == LearningFailure.ACKNOWLEDGE) {
-                ErrorNotice(stringResource(R.string.error_acknowledge)) {
+            if (state.failure == LearningFailure.ACKNOWLEDGE || state.failure == LearningFailure.UNDO) {
+                ErrorNotice(stringResource(if (state.failure == LearningFailure.UNDO) R.string.error_undo else R.string.error_acknowledge)) {
                     TextAction(stringResource(R.string.retry), onRetry, enabled = !state.saving, color = colors.errorInk)
                     TextAction(stringResource(R.string.cancel), onCancelFailure, enabled = !state.saving, color = colors.errorInk)
                 }
             }
         }
-        PillButton(
-            stringResource(if (state.isLast) R.string.answer_results else R.string.answer_next), onNext,
-            enabled = !state.saving && state.failure == null,
-            modifier = Modifier.padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 14.dp, bottom = 18.dp),
-        )
-        // "Undo this swipe" joins here in Phase 7.
+        Column(
+            Modifier.fillMaxWidth().padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 14.dp, bottom = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            PillButton(stringResource(if (state.isLast) R.string.answer_results else R.string.answer_next), onNext,
+                enabled = !state.saving && state.failure == null)
+            if (state.canUndo) TextAction(stringResource(R.string.undo_this_swipe), onUndo, enabled = !state.saving)
+        }
     }
 }
 

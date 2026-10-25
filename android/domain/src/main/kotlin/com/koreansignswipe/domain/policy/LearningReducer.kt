@@ -12,6 +12,7 @@ import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.StudyMethod
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.UndoEffect
+import com.koreansignswipe.domain.model.UndoToken
 
 /**
  * Pure learning transitions (PRD 5.2/5.3, 7). Time and the new session id are inputs, so a Retry of
@@ -25,6 +26,7 @@ object LearningReducer {
             is LearningCommand.Classify -> classify(state, command, processedAtMs)
             is LearningCommand.AcknowledgeAnswer -> acknowledge(state, command)
             is LearningCommand.Undo -> undo(state, command)
+            is LearningCommand.CorrectKnownToReview -> correct(state, command, processedAtMs)
             is LearningCommand.SkipImage -> skip(state, command)
             LearningCommand.ResetLearning -> TransitionResult.Applied(LearningState.EMPTY, UndoEffect.Expire)
         }
@@ -83,17 +85,32 @@ object LearningReducer {
     }
 
     /** Valid only while the token's classification is still the latest one of the same session. */
-    private fun undo(state: LearningState, command: LearningCommand.Undo): TransitionResult {
+    private fun undo(state: LearningState, command: LearningCommand.Undo): TransitionResult =
+        if (isLatest(state, command.token)) TransitionResult.Applied(command.token.previous, UndoEffect.Expire)
+        else reject(RejectionReason.INVALID_UNDO)
+
+    /**
+     * Replays the latest KNOWN choice as REVIEW from the state before it, in one transition: the record,
+     * history and session result are the left choice's, and the new Undo still points before "I know it".
+     */
+    private fun correct(state: LearningState, command: LearningCommand.CorrectKnownToReview, at: Long): TransitionResult {
         val token = command.token
+        val valid = token.classifiedCardId == command.cardId && state.pendingAnswer == null &&
+            state.session?.results?.get(command.cardId) == LearningStatus.KNOWN && isLatest(state, token)
+        if (!valid) return reject(RejectionReason.INVALID_CORRECTION)
+        return classify(token.previous, LearningCommand.Classify(token.sessionId, command.cardId, LearningStatus.REVIEW), at)
+            .takeIf { it is TransitionResult.Applied } ?: reject(RejectionReason.INVALID_CORRECTION)
+    }
+
+    private fun isLatest(state: LearningState, token: UndoToken): Boolean {
         val session = state.session
         val previous = token.previous.session
-        val matches = session != null && previous != null &&
+        return session != null && previous != null &&
             session.id == token.sessionId && previous.id == token.sessionId &&
             session.lastClassifiedCardId == token.classifiedCardId &&
             previous.currentCardId == token.classifiedCardId &&
             previous.cursor == session.cursor - 1 && previous.cardIds == session.cardIds &&
             token.previous.invariantViolations().isEmpty()
-        return if (matches) TransitionResult.Applied(token.previous, UndoEffect.Expire) else reject(RejectionReason.INVALID_UNDO)
     }
 
     /** Removes the current card from the session; records are neither created nor deleted. */

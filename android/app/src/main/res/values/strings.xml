@@ -55,7 +55,7 @@
     <string name="retry">Retry</string>
     <string name="error_start">Couldn’t start a new session.</string>
 
-    <!-- SC-04 learning (Undo and the photo viewer arrive in Phase 7) -->
+    <!-- SC-04 learning -->
     <string name="learning_review_title">Review</string>
     <string name="close_learning">Close learning</string>
     <string name="sign_count">%1$d / %2$d</string>
@@ -75,6 +75,10 @@
     <string name="peek_hint">Let go: I know it · Drag back: cancel · Far left: I didn’t</string>
     <string name="error_classify">Couldn’t save your choice.</string>
     <string name="error_acknowledge">Couldn’t save your answer confirmation.</string>
+    <string name="error_undo">Couldn’t undo your last choice.</string>
+    <string name="error_correct">Couldn’t change your answer.</string>
+    <string name="not_known">I didn’t know</string>
+    <string name="expand_photo">Expand photo</string>
     <string name="empty_session">No available signs in this session.</string>
     <string name="back_to_home">Back to home</string>
 
@@ -86,6 +90,17 @@
     <string name="listen">Listen</string>
     <string name="listen_description">Listen to %1$s</string>
     <string name="audio_unavailable">Audio unavailable</string>
+    <string name="undo_this_swipe">Undo this swipe</string>
+    <string name="undo_last_swipe">Undo last swipe</string>
+
+    <!-- SC-09 photo -->
+    <string name="photo_title">Photo</string>
+    <string name="close_photo">Close photo</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="zoom_reset">Reset view</string>
+    <string name="zoom_percent">%1$d%%</string>
+    <string name="zoom_percent_description">Zoom %1$d percent</string>
 
     <!-- SC-05 summary -->
     <string name="summary_title">Session complete</string>

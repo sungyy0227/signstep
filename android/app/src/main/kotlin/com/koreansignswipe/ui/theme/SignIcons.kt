@@ -17,6 +17,13 @@ object SignIcons {
     val close = icon("close", "m6 6 12 12M18 6 6 18")
     val repeat = icon("repeat", "M4 10a8 8 0 1 1 1 8M4 4v6h6")
     val home = icon("home", "m3 10 9-7 9 7v10h-6v-7H9v7H3z")
+    val expand = icon("expand", "M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5")
+    val plus = icon("plus", "M12 5v14M5 12h14")
+    val minus = icon("minus", "M5 12h14")
+    val book = icon("book", "M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15")
+    val spark = icon("spark", "m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z")
+    val chev = icon("chev", "m9 6 6 6-6 6")
+    val eye = icon("eye", "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6")
     val speaker = icon("speaker", "M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14")
     /** `.round-btn .icon` / `.guide-icon .icon` use a heavier stroke. */
     val closeBold = icon("close-bold", "m6 6 12 12M18 6 6 18", 2.6f)

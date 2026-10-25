@@ -18,6 +18,12 @@ sealed interface LearningCommand {
 
     data class Undo(val token: UndoToken) : LearningCommand
 
+    /**
+     * "I didn't know" right after the "I know it" button (FR-26): goes back to [token]'s state and
+     * classifies the same card as REVIEW in one transition, so the KNOWN answer is never counted.
+     */
+    data class CorrectKnownToReview(val token: UndoToken, val cardId: CardId) : LearningCommand
+
     data class SkipImage(val sessionId: SessionId, val cardId: CardId) : LearningCommand
 
     data object ResetLearning : LearningCommand

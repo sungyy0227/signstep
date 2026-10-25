@@ -55,6 +55,8 @@ data class SignSwipeColors(
     val streakInk: Color = Color(0xFF8A3A14),
     val errorInk: Color = Color(0xFF7D2018),
     val scrim: Color = Color(0x66191B1F),
+    /** `.check-toast .text-btn`: "I didn't know" on the dark check. */
+    val checkAction: Color = Color(0xFFFFB4AB),
 )
 
 @Immutable

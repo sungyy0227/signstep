@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록하며 Phase 7 이후는 미착수다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -264,11 +264,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `undoLast(): Unit`는 메모리 UndoToken으로 새 commit, `PhotoViewer(cardId, onClose)`는 호출 카드를 보존한다. `ZoomState.changeBy(delta: Float)`·`reset()`·`pan()`·`pinch()`는 1.0~4.0 범위다. 코어 LearningCommand에 `CorrectKnownToReview(undoToken, cardId)`를 추가한다. 직전 KNOWN의 Undo snapshot 복원(P6B의 단계·누적·이력 포함)과 같은 표현의 오답 규칙(1단계)·pendingAnswer 분류를 한 transition·한 commit으로 처리하고, 새 UndoToken은 I know it 이전 상태를 가리킨다. `LearningViewModel.correctToReview()`와 4초 KnownCheck UI 상태(마지막 사진·스와이프 KNOWN에는 없음)를 제공한다.
 
-- [ ] RED: `undoRestoresPreviousDates`, `undoFromPendingAndSummary`, `secondUndoRejected`, `pinchNeverClassifies`, `closePhotoKeepsCard`를 작성한다. UND-01~05·GST-10을 검증한다. FR-26 정정으로 `buttonKnownShowsCheckForFourSeconds`, `didntKnowCorrectsAtomicallyToReview`, `undoAfterCorrectionRestoresBeforeKnown`, `lastCardButtonKnownSkipsCheck`, `swipeKnownShowsNoCheck`, `correctionSaveFailureKeepsKnown`를 추가한다(AC-26).
-- [ ] RED 실행: 이전 기록 존재/미존재 fixture와 실제 확대 UI를 실행한다. 정정은 receipt·revision 경쟁을 포함한 실제 Room commit으로 실행한다.
-- [ ] 구현: 상단 Undo·팝업 Undo·결과 Undo를 동일 명령에 연결한다. 원본 전체·100~400%·50%p 버튼·Reset view·핀치·이동·닫기·이미지 조작과 분류 분리를 구현한다. 확대 닫기는 학습·상세 화면 이동을 함께 일으키지 않는다(HTML 수정 사항). KnownCheck는 다음 분류·Undo·화면 이동·4초 경과로 닫히고 TalkBack에는 상태 알림으로 읽힌다.
-- [ ] GREEN: DB 기록/날짜/진행 복원·token 1회·사진 전체 가독성과 복귀를 확인한다. revision은 Undo해도 증가하며 Player가 연결된 뒤 확대 stop 회귀에 포함한다. 버튼 KNOWN→I didn’t know→정답 팝업→확인→다음, 정정 뒤 Undo를 실제 기기에서 확인하고 결과 수가 1개로 유지되는지 본다.
-- [ ] 커밋: `feat: 직전 분류 복원과 간판 사진 확대 구현`.
+- [x] RED: `undoRestoresPreviousDates`, `undoFromPendingAndSummary`, `secondUndoRejected`, `pinchNeverClassifies`, `closePhotoKeepsCard`를 작성한다. UND-01~05·GST-10을 검증한다. FR-26 정정으로 `buttonKnownShowsCheckForFourSeconds`, `didntKnowCorrectsAtomicallyToReview`, `undoAfterCorrectionRestoresBeforeKnown`, `lastCardButtonKnownSkipsCheck`, `swipeKnownShowsNoCheck`, `correctionSaveFailureKeepsKnown`를 추가한다(AC-26).
+- [x] RED 실행: 이전 기록 존재/미존재 fixture와 실제 확대 UI를 실행한다. 정정은 receipt·revision 경쟁을 포함한 실제 Room commit으로 실행한다.
+- [x] 구현: 상단 Undo·팝업 Undo·결과 Undo를 동일 명령에 연결한다. 원본 전체·100~400%·50%p 버튼·Reset view·핀치·이동·닫기·이미지 조작과 분류 분리를 구현한다. 확대 닫기는 학습·상세 화면 이동을 함께 일으키지 않는다(HTML 수정 사항). KnownCheck는 다음 분류·Undo·화면 이동·4초 경과로 닫히고 TalkBack에는 상태 알림으로 읽힌다.
+- [x] GREEN: DB 기록/날짜/진행 복원·token 1회·사진 전체 가독성과 복귀를 확인한다. revision은 Undo해도 증가하며 Player가 연결된 뒤 확대 stop 회귀에 포함한다. 버튼 KNOWN→I didn’t know→정답 팝업→확인→다음, 정정 뒤 Undo를 실제 기기에서 확인하고 결과 수가 1개로 유지되는지 본다.
+- [x] 커밋: `feat: 직전 분류 복원과 간판 사진 확대 구현`. 실제 RED/GREEN·기기·결정은 [Phase 7 보고서](../../../android/docs/phase-reports/phase-07.md)에 기록한다. 정정은 토큰의 이전 상태에서 REVIEW로 다시 분류하는 한 전이로 만들었고, 거절 사유 `INVALID_CORRECTION`을 추가했다.
 
 **완료:** HTML의 사진 탭/Expand와 Undo 세 진입점, I know it 버튼 뒤 정정이 모두 동작한다.
 

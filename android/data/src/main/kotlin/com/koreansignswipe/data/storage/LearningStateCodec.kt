@@ -128,6 +128,9 @@ object LearningStateCodec {
         is LearningCommand.Undo -> mapOf("type" to "UNDO", "sessionId" to command.token.sessionId.value,
             "classifiedCardId" to command.token.classifiedCardId.value,
             "classificationCommandId" to command.token.classificationCommandId, "previous" to stateTree(command.token.previous, withHistory = true))
+        is LearningCommand.CorrectKnownToReview -> mapOf("type" to "CORRECT_KNOWN_TO_REVIEW", "cardId" to command.cardId.value,
+            "sessionId" to command.token.sessionId.value, "classificationCommandId" to command.token.classificationCommandId,
+            "previous" to stateTree(command.token.previous, withHistory = true))
         is LearningCommand.SkipImage -> mapOf("type" to "SKIP_IMAGE", "sessionId" to command.sessionId.value, "cardId" to command.cardId.value)
         LearningCommand.ResetLearning -> mapOf("type" to "RESET_LEARNING")
     }

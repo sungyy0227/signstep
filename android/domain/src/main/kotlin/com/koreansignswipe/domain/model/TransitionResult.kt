@@ -32,4 +32,5 @@ enum class RejectionReason {
     ANSWER_PENDING,
     NO_PENDING_ANSWER,
     INVALID_UNDO,
+    INVALID_CORRECTION,
 }

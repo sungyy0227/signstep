@@ -28,11 +28,17 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -48,26 +54,38 @@ import com.koreansignswipe.ui.components.RoundAction
 import com.koreansignswipe.ui.components.RoundIcon
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.components.Tone
+import com.koreansignswipe.ui.photo.PhotoViewer
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /** Callbacks of the learning screens, so the content can be shown without a ViewModel in UI tests. */
 data class LearningActions(
+    /** A swipe; [choose] is the same choice from the round buttons. */
     val classify: (LearningStatus) -> Unit = {},
+    val choose: (LearningStatus) -> Unit = classify,
     val peek: (Boolean) -> Unit = {},
     val acknowledge: () -> Unit = {},
     val retry: () -> Unit = {},
     val cancelFailure: () -> Unit = {},
     val close: () -> Unit = {},
     val finishSummary: () -> Unit = {},
+    val undo: () -> Unit = {},
+    val correct: () -> Unit = {},
+    val openPhoto: () -> Unit = {},
+    val closePhoto: () -> Unit = {},
 )
 
 @Composable
 fun LearningScreen(viewModel: LearningViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LearningContent(state, LearningActions(viewModel::classify, viewModel::peek, viewModel::acknowledgeAnswer, viewModel::retry,
-        viewModel::cancelFailure, viewModel::close, viewModel::finishSummary))
+    LearningContent(state, LearningActions(
+        classify = { viewModel.classify(it) },
+        choose = { viewModel.classify(it, viaButton = true) },
+        peek = viewModel::peek, acknowledge = viewModel::acknowledgeAnswer, retry = viewModel::retry,
+        cancelFailure = viewModel::cancelFailure, close = viewModel::close, finishSummary = viewModel::finishSummary,
+        undo = viewModel::undo, correct = viewModel::correctToReview, openPhoto = viewModel::openPhoto, closePhoto = viewModel::closePhoto,
+    ))
 }
 
 @Composable
@@ -76,9 +94,14 @@ fun LearningContent(state: LearningUiState, actions: LearningActions) {
         LearningUiState.Loading -> Unit
         LearningUiState.ReadFailure -> Message(stringResource(R.string.read_error), actions.close)
         LearningUiState.Empty -> Message(stringResource(R.string.empty_session), actions.close)
-        is LearningUiState.Question -> Question(state, actions)
-        is LearningUiState.AnswerPending -> AnswerSheet(state, onNext = actions.acknowledge, onRetry = actions.retry, onCancelFailure = actions.cancelFailure)
-        is LearningUiState.Summary -> SessionSummaryScreen(state, actions.finishSummary)
+        is LearningUiState.Question -> Box(Modifier.fillMaxSize()) {
+            Question(state, actions)
+            state.viewer?.let { PhotoViewer(it.photo, stringResource(R.string.sign_photo_description), actions.closePhoto) }
+        }
+        is LearningUiState.AnswerPending -> AnswerSheet(state, onNext = actions.acknowledge, onRetry = actions.retry,
+            onCancelFailure = actions.cancelFailure, onUndo = actions.undo)
+        is LearningUiState.Summary -> SessionSummaryScreen(state, actions.finishSummary, onUndo = actions.undo,
+            onRetry = actions.retry, onCancelFailure = actions.cancelFailure)
     }
 }
 
@@ -99,8 +122,8 @@ private fun Question(state: LearningUiState.Question, actions: LearningActions) 
             Text(stringResource(R.string.sign_count, state.header.index, state.header.total), style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold, color = colors.ink, textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f).semantics { contentDescription = description })
-            // Undo is wired in Phase 7.
-            TextAction(stringResource(R.string.undo), {}, enabled = false, color = colors.ink)
+            TextAction(stringResource(R.string.undo), actions.undo, enabled = state.canUndo && !state.saving,
+                color = if (state.canUndo) colors.ink else colors.faint)
         }
         SessionTrack(state.header.done, state.header.total)
         Box(Modifier.weight(1f).padding(horizontal = SignSwipeSizes.screenPadding)) {
@@ -108,22 +131,30 @@ private fun Question(state: LearningUiState.Question, actions: LearningActions) 
                 Text(stringResource(R.string.question), style = MaterialTheme.typography.headlineSmall, color = colors.ink,
                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 14.dp))
                 CardDeck(state.deck, swipeEnabled = !locked, frame = { frame }, onSwipe = actions.classify, onPeek = actions.peek,
-                    modifier = Modifier.weight(1f).heightIn(min = SignSwipeSizes.deckMinHeight).fillMaxWidth())
-                if (state.failure == LearningFailure.CLASSIFY) {
-                    ErrorNotice(stringResource(R.string.error_classify), Modifier.padding(top = 30.dp)) {
+                    modifier = Modifier.weight(1f).heightIn(min = SignSwipeSizes.deckMinHeight).fillMaxWidth(),
+                    onOpenPhoto = actions.openPhoto)
+                val error = when (state.failure) {
+                    LearningFailure.CLASSIFY -> R.string.error_classify
+                    LearningFailure.UNDO -> R.string.error_undo
+                    LearningFailure.CORRECT -> R.string.error_correct
+                    LearningFailure.ACKNOWLEDGE, null -> null
+                }
+                if (error != null) {
+                    ErrorNotice(stringResource(error), Modifier.padding(top = 30.dp)) {
                         TextAction(stringResource(R.string.retry), actions.retry, enabled = !state.saving, color = colors.errorInk)
                         TextAction(stringResource(R.string.cancel), actions.cancelFailure, enabled = !state.saving, color = colors.errorInk)
                     }
                 }
             }
             state.peek?.let { Peek(it, Modifier.align(Alignment.BottomCenter)) }
+            state.knownCheck?.let { CheckToast(it, enabled = !state.saving, onNotKnown = actions.correct, modifier = Modifier.align(Alignment.BottomCenter)) }
         }
         Column(Modifier.fillMaxWidth().padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 40.dp, bottom = 14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(SignSwipeSizes.roundGap, Alignment.CenterHorizontally)) {
                 RoundAction(stringResource(R.string.classify_review_label), stringResource(R.string.classify_review_description), Tone.Review,
-                    enabled = !locked, onClick = { actions.classify(LearningStatus.REVIEW) }) { tint -> RoundIcon(SignIcons.closeBold, tint) }
+                    enabled = !locked, onClick = { actions.choose(LearningStatus.REVIEW) }) { tint -> RoundIcon(SignIcons.closeBold, tint) }
                 RoundAction(stringResource(R.string.classify_known_label), stringResource(R.string.classify_known_label), Tone.Known,
-                    enabled = !locked, onClick = { actions.classify(LearningStatus.KNOWN) }) { tint -> RoundIcon(SignIcons.checkBold, tint) }
+                    enabled = !locked, onClick = { actions.choose(LearningStatus.KNOWN) }) { tint -> RoundIcon(SignIcons.checkBold, tint) }
             }
             Text(stringResource(R.string.quiz_hint), style = MaterialTheme.typography.bodySmall, color = colors.muted,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
@@ -151,6 +182,33 @@ private fun Peek(answer: Answer, modifier: Modifier) {
             fontWeight = FontWeight.SemiBold, color = colors.knownInk)
         Text(stringResource(R.string.peek_hint), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
             color = colors.muted, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+/**
+ * `.check-toast`: after the I know it button, the meaning for four seconds with "I didn't know".
+ * TalkBack reads it as a polite status update.
+ */
+@Composable
+private fun CheckToast(check: KnownCheck, enabled: Boolean, onNotKnown: () -> Unit, modifier: Modifier) {
+    val colors = SignSwipeTheme.colors
+    val shape = SignSwipeTheme.shapes.pill
+    Row(
+        modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 14.dp).testTag("known-check")
+            .shadow(12.dp, shape).clip(shape).background(colors.ink).padding(start = 16.dp, top = 6.dp, bottom = 6.dp, end = 6.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp, localeList = LocaleList("ko"))) { append(check.korean) }
+                append("  ")
+                append(check.meaning ?: "")
+            },
+            style = MaterialTheme.typography.bodyMedium, color = colors.raised, maxLines = 2, modifier = Modifier.weight(1f),
+        )
+        TextAction(stringResource(R.string.not_known), onNotKnown, enabled = enabled, color = colors.checkAction)
     }
 }
 

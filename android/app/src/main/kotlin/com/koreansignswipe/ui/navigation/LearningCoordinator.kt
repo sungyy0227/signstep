@@ -1,6 +1,7 @@
 package com.koreansignswipe.ui.navigation
 
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
+import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CommandEnvelope
 import com.koreansignswipe.domain.model.CommandResult
 import com.koreansignswipe.domain.model.LearningCommand
@@ -37,6 +38,11 @@ class LearningCoordinator(private val executor: ExecuteLearningCommand) {
     /** Null when there is nothing to undo. */
     suspend fun undoLast(): CommandResult? = lock.withLock {
         token.value?.let { track(executor.execute(LearningCommand.Undo(it))) }
+    }
+
+    /** "I didn't know" after the I know it button; null unless [cardId] is the choice the token can undo. */
+    suspend fun correctToReview(cardId: CardId): CommandResult? = lock.withLock {
+        token.value?.takeIf { it.classifiedCardId == cardId }?.let { track(executor.execute(LearningCommand.CorrectKnownToReview(it, cardId))) }
     }
 
     /** Null when no failed command is waiting. */

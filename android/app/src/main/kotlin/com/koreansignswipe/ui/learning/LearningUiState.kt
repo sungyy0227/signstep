@@ -12,7 +12,13 @@ data class DeckCard(val cardId: CardId, val photo: AssetId, val location: String
 /** What DG-01 reveals, only after the REVIEW choice is saved. [meaning] is null when no explanation could be read. */
 data class Answer(val korean: String, val meaning: String?, val context: String?)
 
-enum class LearningFailure { CLASSIFY, ACKNOWLEDGE }
+enum class LearningFailure { CLASSIFY, ACKNOWLEDGE, UNDO, CORRECT }
+
+/** The meaning shown for four seconds after the "I know it" button, with a way to change the answer (FR-26). */
+data class KnownCheck(val korean: String, val meaning: String?)
+
+/** SC-09: the full photo of [cardId] over the screen that opened it. */
+data class PhotoView(val cardId: CardId, val photo: AssetId)
 
 /** Playback is Phase 11; until then the control shows whether the selected voice has the clip. */
 data class SpeechSlot(val korean: String, val available: Boolean)
@@ -41,6 +47,9 @@ sealed interface LearningUiState {
         val saving: Boolean = false,
         val failure: LearningFailure? = null,
         val peek: Answer? = null,
+        val canUndo: Boolean = false,
+        val knownCheck: KnownCheck? = null,
+        val viewer: PhotoView? = null,
     ) : LearningUiState
 
     data class AnswerPending(
@@ -51,6 +60,7 @@ sealed interface LearningUiState {
         val isLast: Boolean,
         val saving: Boolean = false,
         val failure: LearningFailure? = null,
+        val canUndo: Boolean = false,
     ) : LearningUiState
 
     data class Summary(
@@ -60,5 +70,8 @@ sealed interface LearningUiState {
         val review: Int,
         val skipped: Int,
         val toReview: List<ReviewItem>,
+        val canUndo: Boolean = false,
+        val saving: Boolean = false,
+        val failure: LearningFailure? = null,
     ) : LearningUiState
 }

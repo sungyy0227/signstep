@@ -30,9 +30,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.koreansignswipe.R
 import com.koreansignswipe.ui.components.AppBar
+import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.IconAction
 import com.koreansignswipe.ui.components.RoundAction
 import com.koreansignswipe.ui.components.RoundIcon
+import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.components.Tone
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
@@ -41,11 +43,17 @@ import com.koreansignswipe.ui.theme.cardShadow
 
 /**
  * SC-05. Classified count = I know it + Review again; skipped photos are counted apart.
- * "Review again" (session review) is Phase 8 and "Undo last swipe" Phase 7, so the first is shown
- * disabled and the second not yet.
+ * "Review again" (session review) is Phase 8, so it is shown disabled. "Undo last swipe" brings the
+ * last photo back (UND-03).
  */
 @Composable
-fun SessionSummaryScreen(state: LearningUiState.Summary, onHome: () -> Unit) {
+fun SessionSummaryScreen(
+    state: LearningUiState.Summary,
+    onHome: () -> Unit,
+    onUndo: () -> Unit = {},
+    onRetry: () -> Unit = {},
+    onCancelFailure: () -> Unit = {},
+) {
     val colors = SignSwipeTheme.colors
     Column(Modifier.fillMaxSize()) {
         AppBar(state.header.categoryName ?: stringResource(R.string.learning_review_title),
@@ -93,10 +101,17 @@ fun SessionSummaryScreen(state: LearningUiState.Summary, onHome: () -> Unit) {
                         pluralStringResource(R.plurals.review_again_description, state.review, state.review),
                         Tone.Review, enabled = false, onClick = {}) { tint -> RoundIcon(SignIcons.repeat, tint) }
                 }
-                RoundAction(stringResource(R.string.home_label), stringResource(R.string.back_to_home), Tone.Ink, enabled = true, onClick = onHome) { tint ->
+                RoundAction(stringResource(R.string.home_label), stringResource(R.string.back_to_home), Tone.Ink, enabled = !state.saving, onClick = onHome) { tint ->
                     RoundIcon(SignIcons.home, tint)
                 }
             }
+            if (state.failure == LearningFailure.UNDO) {
+                ErrorNotice(stringResource(R.string.error_undo)) {
+                    TextAction(stringResource(R.string.retry), onRetry, enabled = !state.saving, color = colors.errorInk)
+                    TextAction(stringResource(R.string.cancel), onCancelFailure, enabled = !state.saving, color = colors.errorInk)
+                }
+            }
+            if (state.canUndo) TextAction(stringResource(R.string.undo_last_swipe), onUndo, enabled = !state.saving)
         }
     }
 }

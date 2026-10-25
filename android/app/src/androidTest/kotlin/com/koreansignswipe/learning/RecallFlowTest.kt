@@ -64,11 +64,16 @@ class RecallFlowTest {
         assertEquals(1, state.session?.cursor)
     }
 
+    /**
+     * QUIZ-02 as narrowed by FR-26: a KNOWN choice never opens the answer and the next question carries
+     * no meaning. The four-second check of the card just answered with the button is the allowed exception.
+     */
     @Test fun rightNeverRevealsMeaning() { // QUIZ-02
         startFood()
         knowIt()
         compose.waitForText("2 / 10")
-        assertTrue(!visible("Coffee") && !visible("Learning · review tomorrow"))
+        assertTrue("no answer sheet and nothing of the next card",
+            !visible("Learning · review tomorrow") && !visible("Got it, next sign") && !visible("Bakery") && !visible("빵집"))
         val state = saved().state
         assertEquals(LearningStatus.KNOWN, state.records[CardId("g01")]?.status)
         assertNull(state.pendingAnswer)

@@ -196,8 +196,8 @@ fun InfoNotice(message: String, modifier: Modifier = Modifier, action: @Composab
 }
 
 /**
- * A bundled scene photo, decoded off the main thread at a reduced size. The path follows the
- * `scenes` entries of catalog/cards.json, which the data adapter validates.
+ * A bundled scene photo, decoded off the main thread at 1/[sampleSize] size (the full photo viewer
+ * uses 1). The path follows the `scenes` entries of catalog/cards.json, which the data adapter validates.
  */
 @Composable
 fun SceneImage(
@@ -206,18 +206,21 @@ fun SceneImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
     alignment: Alignment = Alignment.Center,
+    sampleSize: Int = 2,
+    background: Color = SignSwipeTheme.colors.back,
+    imageModifier: Modifier = Modifier,
 ) {
     val assets = LocalContext.current.assets
-    val bitmap by produceState<ImageBitmap?>(null, asset) {
+    val bitmap by produceState<ImageBitmap?>(null, asset, sampleSize) {
         value = withContext(Dispatchers.IO) {
             runCatching {
                 assets.open("scenes/${asset.value}.jpg").use { stream ->
-                    BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 2 })?.asImageBitmap()
+                    BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = sampleSize })?.asImageBitmap()
                 }
             }.getOrNull()
         }
     }
-    Box(modifier.background(SignSwipeTheme.colors.back).testTag("scene-${asset.value}")) {
-        bitmap?.let { Image(it, description, contentScale = contentScale, alignment = alignment, modifier = Modifier.matchParentSize()) }
+    Box(modifier.background(background).testTag("scene-${asset.value}")) {
+        bitmap?.let { Image(it, description, contentScale = contentScale, alignment = alignment, modifier = Modifier.matchParentSize().then(imageModifier)) }
     }
 }
