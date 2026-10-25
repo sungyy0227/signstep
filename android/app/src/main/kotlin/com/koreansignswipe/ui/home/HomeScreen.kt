@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -91,8 +92,10 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     Column(Modifier.fillMaxSize().testTag("home")) {
         Row(Modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.appBar).padding(start = 20.dp, end = 20.dp, top = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(30.dp).clip(SignSwipeTheme.shapes.round).background(colors.accentSoft), contentAlignment = Alignment.Center) {
-                Text("간", style = MaterialTheme.typography.titleSmall.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.SemiBold, color = colors.accentInk)
+            // The decorative mark (aria-hidden in the prototype) grows with large text instead of spilling out.
+            Box(Modifier.sizeIn(minWidth = 30.dp, minHeight = 30.dp).clip(SignSwipeTheme.shapes.round).background(colors.accentSoft)
+                .padding(3.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+                Text(stringResource(R.string.brand_mark), style = MaterialTheme.typography.titleSmall.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.SemiBold, color = colors.accentInk)
             }
             Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = colors.muted)
         }
@@ -185,9 +188,13 @@ private fun StreakCard(streak: StreakSummary, onOpen: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Flame(22.dp)
-            Text(if (streak.current > 0) pluralStringResource(R.plurals.streak_days, streak.current, streak.current) else stringResource(R.string.streak_start),
-                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.ink)
-            Text(stringResource(R.string.best_streak, streak.best), style = MaterialTheme.typography.bodySmall, color = colors.muted, modifier = Modifier.weight(1f))
+            // With large text, Best moves under the title instead of being squeezed beside it.
+            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (streak.current > 0) pluralStringResource(R.plurals.streak_days, streak.current, streak.current) else stringResource(R.string.streak_start),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.alignByBaseline())
+                Text(stringResource(R.string.best_streak, streak.best), style = MaterialTheme.typography.bodySmall, color = colors.muted,
+                    maxLines = 1, modifier = Modifier.alignByBaseline())
+            }
             Icon(SignIcons.chev, contentDescription = null, tint = colors.muted, modifier = Modifier.size(16.dp))
         }
         WeekStrip(streak.week)
@@ -261,7 +268,7 @@ private fun StartLearning(state: HomeUiState, viewModel: HomeViewModel) {
                     Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (isSelected) colors.navy else colors.raised)
                         .clickable(role = Role.Button) { selectedIndex = index }
                         .semantics(mergeDescendants = true) { contentDescription = label; selected = isSelected }
-                        .padding(horizontal = 14.dp),
+                        .padding(horizontal = SignSwipeSizes.chipPadding),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     val tint = if (isSelected) colors.raised else colors.ink

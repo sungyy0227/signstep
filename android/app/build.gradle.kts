@@ -36,6 +36,11 @@ android {
         unitTests.all {
             it.dependsOn(":domain:reportRuntimeDependencies")
             it.systemProperty("androidProjectRoot", rootProject.projectDir.absolutePath)
+            // HtmlParityChecklistTest reads these, so a changed checklist, prototype or evidence reruns it.
+            it.inputs.file(rootProject.file("docs/html-parity-checklist.md"))
+            it.inputs.file(rootProject.file("../src/app.js"))
+            it.inputs.dir(rootProject.file("app/src/androidTest"))
+            it.inputs.dir(rootProject.file("data/src/androidTest"))
         }
     }
 }

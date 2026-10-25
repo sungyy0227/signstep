@@ -62,7 +62,7 @@ fun AnswerSheet(
                 Text(stringResource(R.string.answer_review_tomorrow), style = MaterialTheme.typography.labelSmall, color = colors.reviewInk,
                     modifier = Modifier.clip(shapes.tag).background(colors.reviewSoft).padding(horizontal = 9.dp, vertical = 3.dp))
                 state.card.location?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.muted) }
-                Text(state.answer.korean, style = MaterialTheme.typography.displayLarge.copy(localeList = LocaleList("ko")), color = colors.ink,
+                Text(state.answer.korean, style = MaterialTheme.typography.displayLarge.copy(fontSize = SignSwipeSizes.answerWord, localeList = LocaleList("ko")), color = colors.ink,
                     modifier = Modifier.padding(top = 4.dp))
                 Text(state.answer.meaning ?: stringResource(R.string.explanation_unavailable), style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.SemiBold, color = colors.ink)

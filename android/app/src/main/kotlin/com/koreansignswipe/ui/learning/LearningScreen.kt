@@ -61,6 +61,7 @@ import com.koreansignswipe.ui.components.RoundIcon
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.components.Tone
 import com.koreansignswipe.ui.photo.PhotoViewer
+import com.koreansignswipe.ui.photo.underPhotoViewer
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -130,7 +131,7 @@ fun LearningContent(state: LearningUiState, actions: LearningActions) {
         LearningUiState.ReadFailure -> Message(stringResource(R.string.read_error), actions.close)
         LearningUiState.Empty -> Message(stringResource(R.string.empty_session), actions.close)
         is LearningUiState.Question -> Box(Modifier.fillMaxSize()) {
-            Question(state, actions)
+            Box(Modifier.fillMaxSize().underPhotoViewer(state.viewer != null)) { Question(state, actions) }
             state.viewer?.let { PhotoViewer(it.photo, stringResource(R.string.sign_photo_description), actions.closePhoto) }
         }
         is LearningUiState.AnswerPending -> AnswerSheet(state, onNext = actions.acknowledge, onRetry = actions.retry,

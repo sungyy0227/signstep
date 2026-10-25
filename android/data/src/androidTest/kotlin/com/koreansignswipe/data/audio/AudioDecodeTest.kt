@@ -61,6 +61,21 @@ class AudioDecodeTest {
         assertTrue("Listen again starts from the beginning", speech.positionMs() < 400)
     }
 
+    /** Leaving the app frees the player and its playback thread; the next Listen builds a new one (AUD-12, QLT-06). */
+    @Test fun backgroundStopReleasesThePlayer() = runBlocking {
+        fun playbackThreads() = Thread.getAllStackTraces().keys.count { it.isAlive && it.name.startsWith("ExoPlayer:Playback") }
+        val before = playbackThreads()
+        speech.play(clip(VoiceId.TYPECAST, "g01"), "first")
+        waitFor(10_000) { it is PlaybackState.Playing }
+        assertEquals("one player while listening", before + 1, playbackThreads())
+        speech.stop(StopReason.BACKGROUND)
+        assertEquals(PlaybackState.Idle, speech.state.value)
+        withTimeout(5_000) { while (playbackThreads() > before) delay(50) }
+        speech.play(clip(VoiceId.TYPECAST, "g01"), "after")
+        waitFor(10_000) { it is PlaybackState.Playing && it.requestId == "after" }
+        assertEquals("Listen works again on a new player", before + 1, playbackThreads())
+    }
+
     @Test fun cancelWhileLoadingStaysSilent() = runBlocking { // AUD-08/09
         speech.play(clip(VoiceId.TYPECAST, "g01"), "cancelled")
         speech.stop(StopReason.USER)

@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.DayMark
 import com.koreansignswipe.ui.theme.SignIcons
+import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /** `.flame`: soft orange fill with an orange outline (the prototype's streak icon). */
@@ -69,7 +70,7 @@ fun WeekStrip(week: List<DayMark>, modifier: Modifier = Modifier) {
                 Text(labels[index].toString(), style = MaterialTheme.typography.labelSmall, color = colors.muted)
                 val shape = SignSwipeTheme.shapes.round
                 Box(
-                    Modifier.size(32.dp).clip(shape)
+                    Modifier.size(SignSwipeSizes.dayDot).clip(shape)
                         .background(when {
                             day.studied -> colors.streakSoft
                             day.isToday -> colors.raised

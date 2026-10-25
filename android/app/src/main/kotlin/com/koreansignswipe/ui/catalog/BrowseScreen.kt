@@ -7,10 +7,10 @@ import com.koreansignswipe.ui.navigation.Route
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,6 +28,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -65,8 +68,9 @@ fun BrowseScreen(categoryId: CategoryId?, viewModel: BrowseViewModel = hiltViewM
     Column(Modifier.fillMaxSize()) {
         AppBar(stringResource(R.string.all_signs_title), leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), viewModel::back) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 8.dp, bottom = 22.dp)) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // `.chips` wraps: every category stays readable on a narrow screen.
+            FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 state.categories.forEach { chip -> Chip(chip.name, chip.id == state.selected) { viewModel.select(chip.id) } }
             }
             if (state.readFailure) ErrorNotice(stringResource(R.string.read_error))
@@ -91,14 +95,14 @@ fun Chip(text: String, active: Boolean, onClick: () -> Unit) {
     val colors = SignSwipeTheme.colors
     Box(
         Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (active) colors.accent else colors.surface)
-            .clickable(role = Role.Button, onClick = onClick).semantics { selected = active }.padding(horizontal = 14.dp),
+            .clickable(role = Role.Button, onClick = onClick).semantics { selected = active }.padding(horizontal = SignSwipeSizes.chipPadding),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, style = MaterialTheme.typography.labelMedium, color = if (active) colors.raised else colors.ink, maxLines = 1)
     }
 }
 
-/** `.set-card`: Set n, its words in a three-column grid with status dots, the legend and Start this set. */
+/** `.set-card`: Set n, its words in a white two-column list with status dots, the legend and Start this set. */
 @Composable
 private fun SetCard(set: BrowseSet, enabled: Boolean, onStart: () -> Unit) {
     val colors = SignSwipeTheme.colors
@@ -111,11 +115,12 @@ private fun SetCard(set: BrowseSet, enabled: Boolean, onStart: () -> Unit) {
                 fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.weight(1f))
             Text(pluralStringResource(R.plurals.set_detail, set.words.size, set.words.size), style = MaterialTheme.typography.bodySmall, color = colors.muted)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            set.words.chunked(3).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // `.word-grid`: rows of two `.word-cell`s, each underlined by a hairline.
+        Column(Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.notice).background(colors.raised).padding(horizontal = 14.dp, vertical = 4.dp)) {
+            set.words.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     row.forEach { WordCellView(it, Modifier.weight(1f)) }
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(2 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
@@ -138,13 +143,15 @@ private fun WordCellView(word: WordCell, modifier: Modifier) {
     })
     val description = "${word.korean}, $status"
     Row(
-        modifier.heightIn(min = 44.dp).clip(SignSwipeTheme.shapes.tag).background(colors.raised).padding(horizontal = 10.dp)
-            .semantics(mergeDescendants = true) { contentDescription = description },
+        modifier.heightIn(min = 44.dp).drawBehind {
+            val line = 1.dp.toPx()
+            drawRect(colors.line, topLeft = Offset(0f, size.height - line), size = Size(size.width, line))
+        }.semantics(mergeDescendants = true) { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(word.korean, style = MaterialTheme.typography.bodyMedium.copy(localeList = LocaleList("ko")), color = colors.ink,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(word.korean, style = MaterialTheme.typography.titleMedium.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.Bold,
+            color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         when (word.status) {
             WordStatus.KNOWN -> Dot(colors.known, null)
             WordStatus.REVIEW -> Dot(colors.review, null)

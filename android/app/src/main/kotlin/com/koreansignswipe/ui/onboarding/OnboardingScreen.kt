@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -77,7 +78,8 @@ private fun OnboardingContent(replay: Boolean, state: OnboardingUiState, viewMod
             Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 24.dp),
         ) {
-            Box(Modifier.size(30.dp).clip(shapes.round).background(colors.knownSoft).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+            Box(Modifier.sizeIn(minWidth = 30.dp, minHeight = 30.dp).clip(shapes.round).background(colors.knownSoft).padding(3.dp).clearAndSetSemantics {},
+                contentAlignment = Alignment.Center) {
                 Text(stringResource(R.string.brand_mark), style = MaterialTheme.typography.labelLarge.copy(localeList = LocaleList("ko")),
                     color = colors.knownInk)
             }

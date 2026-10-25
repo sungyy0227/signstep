@@ -78,7 +78,7 @@ class ReviewScopeTest {
         compose.onNodeWithText("See my results").performClick()
         compose.waitForTextContaining("Session complete")
 
-        compose.onNodeWithContentDescription("Review these 2 signs again").performScrollTo().performClick()
+        compose.onNodeWithText("Review 2 again").performClick() // the summary footer is fixed
         compose.waitForText("1 / 2")
         val sessionReview = state().session!!
         assertTrue(sessionReview.origin is SessionRequest.Review && (sessionReview.origin as SessionRequest.Review).scope is ReviewScope.Session)
@@ -98,7 +98,7 @@ class ReviewScopeTest {
     @Test fun allSignsStartsAKnownSetAgain() { // SEL-10
         compose.passOnboarding()
         finishPlacesWithTwoReviews()
-        compose.onNodeWithContentDescription("Back to home").performScrollTo().performClick()
+        compose.onNodeWithText("Back to home").performClick()
         compose.waitForHome()
         compose.onNodeWithContentDescription("All signs").performScrollTo().performClick()
         compose.waitForText("Set 1")

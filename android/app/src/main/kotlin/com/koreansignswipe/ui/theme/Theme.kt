@@ -8,15 +8,18 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -105,6 +108,10 @@ data class SignSwipeShapes(
 
 /** Touch and layout sizes shared by every screen. */
 object SignSwipeSizes {
+    @Composable @ReadOnlyComposable
+    private fun narrow() = LocalConfiguration.current.screenWidthDp < NARROW_SCREEN_DP
+    private const val NARROW_SCREEN_DP = 350
+
     val roundButton = 68.dp
     val roundIcon = 26.dp
     val guideIcon = 34.dp
@@ -113,19 +120,21 @@ object SignSwipeSizes {
     val tabBar = 54.dp
     val appBar = 54.dp
     val icon = 20.dp
-    val screenPadding = 20.dp
+    /** 20dp, or 16dp on screens narrower than 350dp (the prototype's `max-width: 350px` rule). */
+    val screenPadding: Dp @Composable @ReadOnlyComposable get() = if (narrow()) 16.dp else 20.dp
     val maxContentWidth = 500.dp
-    /** Mobile rule of the prototype: `clamp(170px, 30svh, 280px)`. */
-    val categoryPhotoMin = 170.dp
-    val categoryPhotoMax = 280.dp
-    const val CATEGORY_PHOTO_SCREEN_SHARE = 0.30f
     /** The example card shrinks to fit the screen (`flex: 1; min-height: 180px`). */
     val examplePhotoMin = 180.dp
     val examplePhotoMax = 420.dp
-    val barHeight = 6.dp
-    val roundGap = 72.dp
+    /** Space between the two round choices: 72dp, 40dp on a narrow screen. */
+    val roundGap: Dp @Composable @ReadOnlyComposable get() = if (narrow()) 40.dp else 72.dp
+    /** Chip side padding: 14dp, 12dp on a narrow screen. */
+    val chipPadding: Dp @Composable @ReadOnlyComposable get() = if (narrow()) 12.dp else 14.dp
+    /** The Korean word on the answer: 42sp, 34sp on a narrow screen. */
+    val answerWord: TextUnit @Composable @ReadOnlyComposable get() = if (narrow()) 34.sp else 42.sp
+    /** Week-strip day dot: 32dp, 28dp on a narrow screen. */
+    val dayDot: Dp @Composable @ReadOnlyComposable get() = if (narrow()) 28.dp else 32.dp
     val deckMinHeight = 160.dp
-    val ring = 88.dp
     /** Answer photo: `clamp(140px, 26svh, 210px)`. */
     val answerPhotoMin = 140.dp
     val answerPhotoMax = 210.dp

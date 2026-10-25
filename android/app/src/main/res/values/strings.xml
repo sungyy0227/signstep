@@ -16,32 +16,15 @@
     <string name="error_onboarding_save">Couldn’t save your preference.</string>
 
     <!-- SC-02 home -->
-    <string name="home_title">Korean Sign Swipe</string>
-    <string name="settings_description">Settings</string>
-    <string name="home_progress">%1$d learned · %2$d to review · %3$d new</string>
-    <string name="home_progress_description">%1$d known, %2$d to review, %3$d new</string>
     <string name="read_error">We couldn’t open your progress.</string>
     <string name="try_again">Try again</string>
-    <string name="continue_title">Continue your session</string>
-    <string name="continue_detail">%1$s · %2$d of %3$d completed</string>
-    <string name="continue_action">Continue</string>
-    <string name="pick_place">Pick a place to explore</string>
-    <string name="categories_description">Categories, up to 10 signs per session</string>
-    <string name="carousel_position">%1$d of %2$d</string>
-    <string name="category_meter">%1$d of %2$d learned · %3$d ready</string>
-    <string name="category_meter_unavailable">— of %1$d learned · — ready</string>
     <string name="show_category">Show %1$s</string>
     <string name="empty_category">No signs are ready in %1$s. You can still browse all signs.</string>
     <string name="browse_this_category">Browse this category</string>
-    <string name="review_label">Review</string>
     <plurals name="review_description">
         <item quantity="one">Review %1$d sign</item>
         <item quantity="other">Review %1$d signs</item>
     </plurals>
-    <string name="unavailable_count">—</string>
-    <string name="start_label">Start</string>
-    <string name="start_description">Start %1$s</string>
-    <string name="browse_all">Browse all signs</string>
     <string name="tab_learn">Learn</string>
     <string name="tab_records">My words</string>
     <string name="tab_settings">Settings</string>
@@ -114,21 +97,12 @@
 
     <!-- SC-05 summary -->
     <string name="summary_title">Session complete</string>
-    <plurals name="summary_count">
-        <item quantity="one">%1$d sign</item>
-        <item quantity="other">%1$d signs</item>
-    </plurals>
-    <string name="ring_known">I know it</string>
-    <string name="ring_review">Review again</string>
+    <string name="stat_known">I know it</string>
+    <string name="stat_review">Review tomorrow</string>
     <string name="summary_skipped">Unavailable signs skipped: %1$d</string>
     <string name="summary_review_list">Signs to review</string>
     <string name="summary_no_review">No signs marked for review in this session.</string>
-    <string name="review_again_label">Review again</string>
-    <plurals name="review_again_description">
-        <item quantity="one">Review this %1$d sign again</item>
-        <item quantity="other">Review these %1$d signs again</item>
-    </plurals>
-    <string name="home_label">Home</string>
+    <string name="review_n_again">Review %1$d again</string>
 
     <!-- SC-02 home (confirmed design) -->
     <string name="brand_name">Sign Swipe</string>

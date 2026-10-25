@@ -22,7 +22,8 @@ import kotlinx.coroutines.withContext
  * The one local player (AUD-12): bundled clips from `assets/audio`, never the network. Each media item
  * carries its request id, so a callback of an item that was stopped or replaced is ignored by
  * [PlaybackGeneration] (AUD-08/09). Every Listen starts from the beginning. Losing audio focus or the
- * headphones stops the clip without resuming it later (AUD-11). All player work runs on the main thread.
+ * headphones stops the clip without resuming it later (AUD-11). The player exists only from a Listen until
+ * the app is left. All player work runs on the main thread.
  */
 class Media3SpeechAdapter(private val context: Context) : KoreanSpeechPort {
     private val machine = PlaybackGeneration()
@@ -74,10 +75,15 @@ class Media3SpeechAdapter(private val context: Context) : KoreanSpeechPort {
         player.prepare()
     }
 
-    override suspend fun stop(reason: StopReason) = withContext(Dispatchers.Main.immediate) { halt() }
+    /** Leaving the app also frees the player and its playback thread (AUD-12); the next Listen builds a new one. */
+    override suspend fun stop(reason: StopReason) = withContext(Dispatchers.Main.immediate) {
+        if (reason == StopReason.BACKGROUND) releasePlayer() else halt()
+    }
 
     /** Releases the player; the next Listen creates a new one. */
-    suspend fun release() = withContext(Dispatchers.Main.immediate) {
+    suspend fun release() = withContext(Dispatchers.Main.immediate) { releasePlayer() }
+
+    private fun releasePlayer() {
         halt()
         player?.release()
         player = null

@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -424,11 +424,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** 기존 기능/포트 변경 없이 `SC/DG/FR → 화면 증거 → 검증 결과`를 출력하는 인수 checklist를 만든다. 미구현 placeholder/debug fake를 production wiring에서 제거한다.
 
-- [ ] RED: `allPrototypeActionsHaveWorkingRoutes`, `repeatPhotoVoiceCyclesReleaseResources`, `questionSemanticsNeverContainMeaning`를 작성한다. GST-12·AUD-12·QLT-06/07과 기존 HTML FR-01~23을 대조한다.
-- [ ] RED 실행: 9화면·4대화상자·설정 2음성·20카드 전체의 버튼/드래그를 실제 APK에서 확인한다. 영어를 baseline으로 390dp 스크린샷과 현재 HTML을 비교한다.
-- [ ] 구현: 색상·정보 순서·여백·사진 crop·겹친 덱·버튼·pop-up 위치·전환·disabled/empty/error 차이를 수정한다. 320/430dp·짧은 화면·큰 글자·TalkBack 1차 문제도 고친다.
-- [ ] GREEN: HTML checklist 누락 0, 주요 기능 dummy 0. 기준 기기의 cold start/프레임/peak memory·100회 카드/확대/음성 반복을 기록하고 OOM/ANR/player 누수/중복 저장을 제거한다. 움직임 감소·48dp 터치·OS inset을 확인한다.
-- [ ] 커밋: `fix: HTML 전체 화면 동등성과 모바일 사용성 보완`.
+- [x] RED: `allPrototypeActionsHaveWorkingRoutes`, `repeatPhotoVoiceCyclesReleaseResources`, `questionSemanticsNeverContainMeaning`를 작성한다. GST-12·AUD-12·QLT-06/07과 기존 HTML FR-01~23을 대조한다.
+- [x] RED 실행: 9화면·4대화상자·설정 2음성·20카드 전체의 버튼/드래그를 실제 APK에서 확인한다. 영어를 baseline으로 390dp 스크린샷과 현재 HTML을 비교한다.
+- [x] 구현: 색상·정보 순서·여백·사진 crop·겹친 덱·버튼·pop-up 위치·전환·disabled/empty/error 차이를 수정한다. 320/430dp·짧은 화면·큰 글자·TalkBack 1차 문제도 고친다.
+- [x] GREEN: HTML checklist 누락 0, 주요 기능 dummy 0. 기준 기기의 cold start/프레임/peak memory·100회 카드/확대/음성 반복을 기록하고 OOM/ANR/player 누수/중복 저장을 제거한다. 움직임 감소·48dp 터치·OS inset을 확인한다.
+- [x] 커밋: `fix: HTML 전체 화면 동등성과 모바일 사용성 보완`. 실제 검증·결정·차이는 [Phase 15 보고서](../../../android/docs/phase-reports/phase-15.md)와 [HTML 동등성 체크리스트](../../../android/docs/html-parity-checklist.md)에 기록한다.
 
 **완료:** **기존 HTML의 모든 기능이 Android에서 실제 동작하는 첫 기준점**. 일본어는 후속 필수 범위이고 이를 최종 완료로 선언하지 않는다.
 

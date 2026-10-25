@@ -53,6 +53,7 @@ import com.koreansignswipe.ui.components.SceneImage
 import com.koreansignswipe.ui.components.StageChip
 import com.koreansignswipe.ui.components.stageName
 import com.koreansignswipe.ui.photo.PhotoViewer
+import com.koreansignswipe.ui.photo.underPhotoViewer
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -70,7 +71,7 @@ fun DetailScreen(cardId: CardId, viewModel: DetailViewModel = hiltViewModel()) {
     val detail = state?.takeIf { it.cardId == cardId }
     val colors = SignSwipeTheme.colors
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().underPhotoViewer(viewer && detail != null)) {
             AppBar(detail?.categoryName.orEmpty(), leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), viewModel::back) }) {
                 detail?.let { StageChip(it.stage, it.known, Modifier.padding(end = 12.dp)) }
             }

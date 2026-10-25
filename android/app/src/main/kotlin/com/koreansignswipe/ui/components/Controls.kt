@@ -1,6 +1,7 @@
 package com.koreansignswipe.ui.components
 
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -10,9 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,8 +20,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -96,21 +98,26 @@ fun RoundAction(
 fun RoundIcon(icon: ImageVector, tint: Color) =
     Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(SignSwipeSizes.roundIcon))
 
-/** Full-width 56dp button (`.primary` blue / `.secondary` grey card). */
+/** Full-width 56dp button (`.primary` blue / `.secondary` grey card / `.secondary.review` soft red). */
 @Composable
-fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: Boolean = false) {
+fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: Boolean = false,
+               review: Boolean = false) {
     val colors = SignSwipeTheme.colors
     val shape = SignSwipeTheme.shapes.notice
+    val (fill, ink) = when {
+        review -> colors.reviewSoft to colors.reviewDeep
+        secondary -> colors.surface to colors.ink
+        else -> colors.accent to colors.raised
+    }
     Box(
         modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.primaryButton).clip(shape)
-            .background(if (secondary) colors.surface else colors.accent)
+            .background(fill)
             .alpha(if (enabled) 1f else 0.4f)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = if (secondary) colors.ink else colors.raised,
-            textAlign = TextAlign.Center)
+        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = ink, textAlign = TextAlign.Center)
     }
 }
 
@@ -152,29 +159,6 @@ fun IconAction(icon: ImageVector, description: String, onClick: () -> Unit, enab
     ) { Icon(icon, contentDescription = null, tint = SignSwipeTheme.colors.ink, modifier = Modifier.size(SignSwipeSizes.icon)) }
 }
 
-/** Learned (green) and to-review (orange) shares of [total] (`.bar`). */
-@Composable
-fun ProgressBar(known: Int, review: Int, total: Int, description: String, modifier: Modifier = Modifier) {
-    val colors = SignSwipeTheme.colors
-    Row(modifier.fillMaxWidth().height(SignSwipeSizes.barHeight).clip(SignSwipeTheme.shapes.pill).background(colors.line)
-        .semantics { contentDescription = description }) {
-        if (total > 0 && known > 0) Box(Modifier.weight(known.toFloat()).fillMaxHeight().background(colors.known))
-        if (total > 0 && review > 0) Box(Modifier.weight(review.toFloat()).fillMaxHeight().background(colors.review))
-        val rest = if (total > 0) total - known - review else 1
-        if (rest > 0) Spacer(Modifier.weight(rest.toFloat()))
-    }
-}
-
-/** Category learned meter (`.meter`). */
-@Composable
-fun Meter(done: Int, total: Int, modifier: Modifier = Modifier) {
-    val colors = SignSwipeTheme.colors
-    Row(modifier.fillMaxWidth().height(SignSwipeSizes.barHeight).clip(SignSwipeTheme.shapes.pill).background(colors.lineSoft)) {
-        if (done > 0) Box(Modifier.weight(done.toFloat()).fillMaxHeight().background(colors.known))
-        if (total - done > 0) Spacer(Modifier.weight((total - done).toFloat()))
-    }
-}
-
 /** Save/read failure with optional Retry/Cancel (`.error`). */
 @Composable
 fun ErrorNotice(message: String, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
@@ -200,6 +184,8 @@ fun InfoNotice(message: String, modifier: Modifier = Modifier, action: @Composab
 /**
  * A bundled scene photo, decoded off the main thread at 1/[sampleSize] size (the full photo viewer
  * uses 1). The path follows the `scenes` entries of catalog/cards.json, which the data adapter validates.
+ * Reduced photos come from [SceneBitmaps] when they were decoded before, so a card moving to the front
+ * shows its picture at once, never an empty card or the previous sign's picture.
  */
 @Composable
 fun SceneImage(
@@ -215,18 +201,42 @@ fun SceneImage(
     onFailure: (() -> Unit)? = null,
 ) {
     val assets = LocalContext.current.assets
-    val bitmap by produceState<ImageBitmap?>(null, asset, sampleSize, attempt) {
-        value = null
-        value = withContext(Dispatchers.IO) {
+    var bitmap by remember(asset, sampleSize, attempt) { mutableStateOf(SceneBitmaps.get(asset, sampleSize)) }
+    LaunchedEffect(asset, sampleSize, attempt) {
+        if (bitmap != null) return@LaunchedEffect
+        bitmap = withContext(Dispatchers.IO) {
             runCatching {
                 assets.open("scenes/${asset.value}.jpg").use { stream ->
                     BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = sampleSize })?.asImageBitmap()
                 }
-            }.getOrNull()
+            }.getOrNull()?.also { SceneBitmaps.put(asset, sampleSize, it) }
         }
-        if (value == null) onFailure?.invoke()
+        if (bitmap == null) onFailure?.invoke()
     }
     Box(modifier.background(background).testTag("scene-${asset.value}")) {
-        bitmap?.let { Image(it, description, contentScale = contentScale, alignment = alignment, modifier = Modifier.matchParentSize().then(imageModifier)) }
+        bitmap?.let {
+            Image(it, description, contentScale = contentScale, alignment = alignment,
+                modifier = Modifier.matchParentSize().testTag("scene-image-${asset.value}").then(imageModifier))
+        }
     }
+}
+
+/**
+ * Recently decoded reduced photos, at most [MAX_BYTES] (a few deck cards). Full-size viewer photos are
+ * never kept. Only the photo pixels live here; nothing goes into saved state (GST-12).
+ */
+private object SceneBitmaps {
+    private const val MAX_BYTES = 12 * 1024 * 1024
+
+    private val cache = object : LruCache<String, ImageBitmap>(MAX_BYTES) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
+    }
+
+    fun get(asset: AssetId, sampleSize: Int): ImageBitmap? = if (sampleSize > 1) cache.get(key(asset, sampleSize)) else null
+
+    fun put(asset: AssetId, sampleSize: Int, bitmap: ImageBitmap) {
+        if (sampleSize > 1) cache.put(key(asset, sampleSize), bitmap)
+    }
+
+    private fun key(asset: AssetId, sampleSize: Int) = "${asset.value}@$sampleSize"
 }

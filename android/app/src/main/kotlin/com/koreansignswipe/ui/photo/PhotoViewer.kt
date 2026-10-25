@@ -54,6 +54,12 @@ private val ViewerLabel = Color(0xFFC8CCD2)
  * Zoom out · Reset view · Zoom in. Closing (button or Back) only closes the viewer; the screen
  * underneath keeps its card and nothing is classified (GST-10).
  */
+/**
+ * The screen under an open [PhotoViewer]: like the prototype's modal dialog, nothing there can be reached
+ * by TalkBack while the photo covers it (the viewer itself takes every touch).
+ */
+fun Modifier.underPhotoViewer(open: Boolean): Modifier = if (open) clearAndSetSemantics {} else this
+
 @Composable
 fun PhotoViewer(photo: AssetId, description: String, onClose: () -> Unit) {
     var zoom by rememberSaveable(photo, stateSaver = ZoomSaver) { mutableStateOf(ZoomState()) }

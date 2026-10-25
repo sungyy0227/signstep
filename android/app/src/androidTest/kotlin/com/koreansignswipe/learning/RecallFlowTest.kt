@@ -137,7 +137,7 @@ class RecallFlowTest {
         assertEquals(5, state.records.values.count { it.status == LearningStatus.REVIEW })
         assertEquals(SessionLifecycle.COMPLETED, state.session?.lifecycle)
         assertNull(state.pendingAnswer)
-        compose.onNodeWithContentDescription("Back to home").performScrollTo().performClick()
+        compose.onNodeWithText("Back to home").performClick()
         compose.waitForHome()
         compose.waitForText("Review 5")
     }

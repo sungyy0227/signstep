@@ -81,7 +81,7 @@ class UndoFlowTest {
         }
         compose.waitForText("Undo last swipe")
         assertEquals(SessionLifecycle.COMPLETED, state().session?.lifecycle)
-        compose.onNodeWithText("Undo last swipe").performScrollTo().performClick()
+        compose.onNodeWithText("Undo last swipe").performClick() // the summary footer is fixed
         compose.waitForText("3 / 3")
         assertEquals(SessionLifecycle.ACTIVE, state().session?.lifecycle)
         assertEquals(2, state().records.size)

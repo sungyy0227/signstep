@@ -29,10 +29,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
@@ -61,11 +65,15 @@ fun RecordsScreen(onTab: (AppTab) -> Unit, viewModel: RecordsViewModel = hiltVie
         Text(stringResource(R.string.records_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp))
         val filtersDescription = stringResource(R.string.filters_description)
-        Row(Modifier.fillMaxWidth().padding(horizontal = SignSwipeSizes.screenPadding, vertical = 6.dp).semantics { contentDescription = filtersDescription },
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Chip(stringResource(R.string.filter_all, state.counts.all), state.filter == RecordFilter.ALL) { viewModel.setFilter(RecordFilter.ALL) }
-            Chip(stringResource(R.string.filter_review, state.counts.toReview), state.filter == RecordFilter.REVIEW) { viewModel.setFilter(RecordFilter.REVIEW) }
-            Chip(stringResource(R.string.filter_known, state.counts.known), state.filter == RecordFilter.KNOWN) { viewModel.setFilter(RecordFilter.KNOWN) }
+        // `.tab-row`: underlined tabs over a hairline, the active one in ink.
+        Row(Modifier.fillMaxWidth().drawBehind {
+            val line = 1.dp.toPx()
+            drawRect(colors.line, topLeft = Offset(0f, size.height - line), size = Size(size.width, line))
+        }.padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 6.dp).semantics { contentDescription = filtersDescription },
+            horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            FilterTab(stringResource(R.string.filter_all, state.counts.all), state.filter == RecordFilter.ALL) { viewModel.setFilter(RecordFilter.ALL) }
+            FilterTab(stringResource(R.string.filter_review, state.counts.toReview), state.filter == RecordFilter.REVIEW) { viewModel.setFilter(RecordFilter.REVIEW) }
+            FilterTab(stringResource(R.string.filter_known, state.counts.known), state.filter == RecordFilter.KNOWN) { viewModel.setFilter(RecordFilter.KNOWN) }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
@@ -91,17 +99,35 @@ private fun WordList(state: RecordsUiState, viewModel: RecordsViewModel) {
     }
 }
 
-/** `.word-card`: stage chip, Korean, level dots and "category · due". */
+/** `.tab`: 44dp text tab with a 2dp underline when active. */
+@Composable
+private fun FilterTab(text: String, active: Boolean, onClick: () -> Unit) {
+    val colors = SignSwipeTheme.colors
+    Box(
+        Modifier.heightIn(min = SignSwipeSizes.minTouch).clickable(role = Role.Tab, onClick = onClick).semantics { selected = active }
+            .drawBehind { if (active) drawRect(colors.ink, topLeft = Offset(0f, size.height - 2.dp.toPx()), size = Size(size.width, 2.dp.toPx())) }
+            .padding(horizontal = 2.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+            color = if (active) colors.ink else colors.muted)
+    }
+}
+
+/** `.word-card`: Korean with the stage tag at the top right, then level dots and "category · due". */
 @Composable
 private fun WordCard(row: RecordRow, onClick: () -> Unit) {
     val colors = SignSwipeTheme.colors
     Column(
         Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface).clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(start = 18.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        StageChip(row.stage, row.known)
-        Text(row.korean, style = MaterialTheme.typography.headlineSmall.copy(localeList = LocaleList("ko")), color = colors.ink)
+        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(row.korean, style = MaterialTheme.typography.headlineSmall.copy(localeList = LocaleList("ko")), color = colors.ink,
+                modifier = Modifier.weight(1f))
+            StageChip(row.stage, row.known)
+        }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             LevelDots(row.level)
             Text(stringResource(R.string.record_row, row.categoryName, dueText(row.due)), style = MaterialTheme.typography.bodySmall, color = colors.muted)

@@ -23,7 +23,8 @@ if (-not $Scenarios) { $Scenarios = Join-Path $root '..\test-fixtures\process-de
 function Invoke-Adb { & $Adb -s $Serial @args }
 
 function Get-Nodes {
-    Invoke-Adb shell uiautomator dump /sdcard/sign-ui.xml | Out-Null
+    # While a window is still being drawn uiautomator can report "null root node"; Find-Node simply looks again.
+    try { Invoke-Adb shell uiautomator dump /sdcard/sign-ui.xml 2>$null | Out-Null } catch { return @() }
     $xml = [xml]((Invoke-Adb shell cat /sdcard/sign-ui.xml) -join "`n")
     foreach ($n in $xml.SelectNodes('//node')) {
         $b = [regex]::Matches($n.bounds, '\d+') | ForEach-Object { [int]$_.Value }
