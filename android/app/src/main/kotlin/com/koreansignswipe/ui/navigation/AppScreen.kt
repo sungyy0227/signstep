@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.koreansignswipe.ui.catalog.BrowseScreen
 import com.koreansignswipe.ui.home.HomeScreen
 import com.koreansignswipe.ui.learning.LearningScreen
 import com.koreansignswipe.ui.onboarding.OnboardingScreen
@@ -36,6 +37,7 @@ fun AppScreen(app: AppCoordinator) {
                 Route.Loading -> Unit
                 is Route.Onboarding -> OnboardingScreen(current.replay)
                 Route.Home -> HomeScreen()
+                is Route.Browse -> BrowseScreen(current.categoryId)
                 is Route.Learning -> LearningScreen()
                 Route.Settings -> SettingsScreen(onBack = app::goHome, onHowSwipingWorks = app::replayOnboarding)
             }

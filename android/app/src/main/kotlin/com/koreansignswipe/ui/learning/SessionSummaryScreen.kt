@@ -43,8 +43,7 @@ import com.koreansignswipe.ui.theme.cardShadow
 
 /**
  * SC-05. Classified count = I know it + Review again; skipped photos are counted apart.
- * "Review again" (session review) is Phase 8, so it is shown disabled. "Undo last swipe" brings the
- * last photo back (UND-03).
+ * "Review again" studies this session's REVIEW cards again; "Undo last swipe" brings the last photo back (UND-03).
  */
 @Composable
 fun SessionSummaryScreen(
@@ -53,6 +52,7 @@ fun SessionSummaryScreen(
     onUndo: () -> Unit = {},
     onRetry: () -> Unit = {},
     onCancelFailure: () -> Unit = {},
+    onReviewAgain: () -> Unit = {},
 ) {
     val colors = SignSwipeTheme.colors
     Column(Modifier.fillMaxSize()) {
@@ -99,14 +99,14 @@ fun SessionSummaryScreen(
                 if (state.review > 0) {
                     RoundAction(stringResource(R.string.review_again_label),
                         pluralStringResource(R.plurals.review_again_description, state.review, state.review),
-                        Tone.Review, enabled = false, onClick = {}) { tint -> RoundIcon(SignIcons.repeat, tint) }
+                        Tone.Review, enabled = !state.saving, onClick = onReviewAgain) { tint -> RoundIcon(SignIcons.repeat, tint) }
                 }
                 RoundAction(stringResource(R.string.home_label), stringResource(R.string.back_to_home), Tone.Ink, enabled = !state.saving, onClick = onHome) { tint ->
                     RoundIcon(SignIcons.home, tint)
                 }
             }
-            if (state.failure == LearningFailure.UNDO) {
-                ErrorNotice(stringResource(R.string.error_undo)) {
+            if (state.failure == LearningFailure.UNDO || state.failure == LearningFailure.START) {
+                ErrorNotice(stringResource(if (state.failure == LearningFailure.UNDO) R.string.error_undo else R.string.error_start)) {
                     TextAction(stringResource(R.string.retry), onRetry, enabled = !state.saving, color = colors.errorInk)
                     TextAction(stringResource(R.string.cancel), onCancelFailure, enabled = !state.saving, color = colors.errorInk)
                 }

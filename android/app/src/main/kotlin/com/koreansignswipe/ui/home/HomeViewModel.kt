@@ -2,6 +2,7 @@ package com.koreansignswipe.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.domain.application.ObserveReviewAvailability
 import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CatalogResult
@@ -15,6 +16,7 @@ import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.LocalizedLabels
 import com.koreansignswipe.domain.model.ReadLearningResult
 import com.koreansignswipe.domain.model.RejectionReason
+import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
@@ -27,7 +29,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -89,14 +93,32 @@ class HomeViewModel @Inject constructor(
 
     private val local = MutableStateFlow(Local())
     private val reads = MutableStateFlow(0)
+    /** Bumped when time alone changes the ready counts: at the next due time and on resume. */
+    private val ticks = MutableStateFlow(0)
+    private val saved = reads.flatMapLatest { store.observe() }
     private val content = flow {
         val cards = catalog.readCards() as? CatalogResult.Loaded
         val labels = catalog.readLabels(LearnerLocale(Locale.getDefault().toLanguageTag())) as? LabelsResult.Found
         emit(cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) })
     }
 
-    val uiState: StateFlow<HomeUiState> = combine(reads.flatMapLatest { store.observe() }, content, local, ::build)
+    val uiState: StateFlow<HomeUiState> = combine(saved, content, local, ticks) { read, content, local, _ -> build(read, content, local) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())
+
+    init {
+        // Waits for the earliest review time still ahead, then recounts; a new save restarts the wait.
+        viewModelScope.launch {
+            saved.collectLatest { read ->
+                val records = (read as? ReadLearningResult.Loaded)?.learning?.state?.records?.values ?: return@collectLatest
+                while (true) {
+                    val now = clock.nowMs()
+                    val next = ObserveReviewAvailability.nextDueAfter(records, now) ?: break
+                    delay(next - now)
+                    ticks.update { it + 1 }
+                }
+            }
+        }
+    }
 
     fun start(categoryId: CategoryId) {
         val state = uiState.value
@@ -153,6 +175,20 @@ class HomeViewModel @Inject constructor(
     }
 
     fun openSettings() = app.openSettings()
+    /** On resume: the device may have slept past a due time. */
+    fun refresh() = ticks.update { it + 1 }
+
+    /** Every card currently to review, before its date too (SC-02 Review). */
+    fun startReview() {
+        val state = uiState.value
+        if (state.readFailure || state.busy || state.loading || state.toReview == 0) return
+        val request = SessionRequest.Review(ReviewScope.All)
+        if (state.active != null) local.update { it.copy(prompt = request, emptyCategory = null) }
+        else run(request, replaceActive = false)
+    }
+
+    /** SC-03 on [categoryId]. */
+    fun browse(categoryId: CategoryId?) = app.openBrowse(categoryId)
 
     private fun run(request: SessionRequest, replaceActive: Boolean) {
         if (local.value.busy) return

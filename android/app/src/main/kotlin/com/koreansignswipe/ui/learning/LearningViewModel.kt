@@ -17,6 +17,7 @@ import com.koreansignswipe.domain.model.LocalizedExplanation
 import com.koreansignswipe.domain.model.LocalizedLabels
 import com.koreansignswipe.domain.model.PreferencesResult
 import com.koreansignswipe.domain.model.ReadLearningResult
+import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.Session
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
@@ -143,6 +144,22 @@ class LearningViewModel @Inject constructor(
 
     fun closePhoto() {
         local.value = local.value.copy(viewer = null)
+    }
+
+    /**
+     * SC-05 "Review again": only this session's REVIEW cards that are still to review, unlike the home
+     * Review (all of them). The finished session is replaced, so no DG-02 question is needed.
+     */
+    fun reviewAgain() {
+        val summary = uiState.value as? LearningUiState.Summary ?: return
+        if (summary.saving || summary.review == 0) return
+        val session = currentSession() ?: return
+        val ids = session.cardIds.filter { session.results[it] == LearningStatus.REVIEW }
+        submit(LearningFailure.START) {
+            learning.startSession(SessionRequest.Review(ReviewScope.Session(session.id, ids))).also { result ->
+                (result as? CommandResult.Applied)?.current?.state?.session?.let { app.openLearning(it.id) }
+            }
+        }
     }
 
     /** Re-sends the failed command's envelope unchanged. */

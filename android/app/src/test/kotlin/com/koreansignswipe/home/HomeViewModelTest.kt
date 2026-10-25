@@ -8,6 +8,7 @@ import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus.KNOWN
 import com.koreansignswipe.domain.model.LearningStatus.REVIEW
 import com.koreansignswipe.domain.model.ReadLearningResult
+import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.model.VersionedLearning
@@ -141,6 +142,40 @@ class HomeViewModelTest {
         assertEquals(FixtureCards.PLACES, home.viewModel.uiState.value.emptyCategory)
         assertNull(store.snapshot.state.session)
         assertEquals(Route.Home, home.app.route.value)
+    }
+
+    @Test fun readyUpdatesAtExactDueTime() { // QUIZ-12: the count follows the clock without a new read
+        val (_, home) = harness(LearningState(records = mapOf(record("g01", KNOWN, now + 5_000))))
+        assertEquals(9, home.viewModel.uiState.value.categories.first().ready)
+        clock.advanceBy(4_999)
+        main.advanceBy(4_999)
+        assertEquals("one millisecond early", 9, home.viewModel.uiState.value.categories.first().ready)
+        clock.advanceBy(1)
+        main.advanceBy(1)
+        assertEquals("ready at the exact due time", 10, home.viewModel.uiState.value.categories.first().ready)
+    }
+
+    @Test fun resumeRefreshesReady() {
+        val (_, home) = harness(LearningState(records = mapOf(record("g01", KNOWN, now + 5_000))))
+        clock.advanceBy(10_000) // e.g. the device slept and the timer did not fire
+        home.viewModel.refresh()
+        assertEquals(10, home.viewModel.uiState.value.categories.first().ready)
+    }
+
+    @Test fun homeReviewStartsEveryReviewCard() {
+        val (store, home) = harness(LearningState(records = mapOf(
+            record("g02", REVIEW, now + 86_400_000), record("g11", REVIEW, now + 86_400_000), record("g01", KNOWN, now))))
+        home.viewModel.startReview()
+        val session = requireNotNull(store.snapshot.state.session)
+        assertEquals(SessionRequest.Review(ReviewScope.All), session.origin)
+        assertEquals("review is allowed before the due time", listOf(CardId("g02"), CardId("g11")), session.cardIds)
+        assertEquals(Route.Learning(session.id), home.app.route.value)
+    }
+
+    @Test fun browseOpensAllSignsForTheCategory() {
+        val (_, home) = harness()
+        home.viewModel.browse(FixtureCards.SHOPS)
+        assertEquals(Route.Browse(FixtureCards.SHOPS), home.app.route.value)
     }
 
     @Test fun readFailureBlocksLearning() {

@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -280,11 +280,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `startSet(categoryId: CategoryId, setIndex: Int)`, `startReview(scope: ReviewScope)`; ReviewScope는 All/Session(sessionId), 자유 학습 request는 BROWSE다. ready 갱신은 Clock과 주입된 scheduler를 사용한다.
 
-- [ ] RED: `browseIncludesNotYetDueKnown`, `homeReviewDiffersFromSessionReview`, `readyUpdatesAtExactDueTime`, `summaryCountsExcludeSkipped`를 작성한다. SEL-10·QUIZ-12와 기존 SEL 전체를 실행한다.
-- [ ] RED 실행: 고정 시각/복습 직전·경계·직후와 10/7/3 세 묶음 UI를 실행한다.
-- [ ] 구현: SC-03 카테고리 선택·한국어 목록·Set n·Start this set, 홈 전체 REVIEW·결과 세션 REVIEW·0개 안내·홈 복귀·후보 없음 Browse this category를 연결한다. 표현 목록에 답을 미리 표시하지 않는다.
-- [ ] GREEN: 전체 복습/세션 복습/자유 학습이 서로 다른 후보를 쓰며 활성 세션 교체 확인을 공유하는지 확인한다. foreground 경계·onResume만 갱신하고 알림/서버는 추가하지 않는다.
-- [ ] 커밋: `feat: 전체 표현 탐색과 자유 학습 및 복습 구현`.
+- [x] RED: `browseIncludesNotYetDueKnown`, `homeReviewDiffersFromSessionReview`, `readyUpdatesAtExactDueTime`, `summaryCountsExcludeSkipped`를 작성한다. SEL-10·QUIZ-12와 기존 SEL 전체를 실행한다.
+- [x] RED 실행: 고정 시각/복습 직전·경계·직후와 10/7/3 세 묶음 UI를 실행한다.
+- [x] 구현: SC-03 카테고리 선택·한국어 목록·Set n·Start this set, 홈 전체 REVIEW·결과 세션 REVIEW·0개 안내·홈 복귀·후보 없음 Browse this category를 연결한다. 표현 목록에 답을 미리 표시하지 않는다.
+- [x] GREEN: 전체 복습/세션 복습/자유 학습이 서로 다른 후보를 쓰며 활성 세션 교체 확인을 공유하는지 확인한다. foreground 경계·onResume만 갱신하고 알림/서버는 추가하지 않는다.
+- [x] 커밋: `feat: 전체 표현 탐색과 자유 학습 및 복습 구현`. 실제 RED/GREEN·기기·결정은 [Phase 8 보고서](../../../android/docs/phase-reports/phase-08.md)에 기록한다. 홈의 진입점은 기존 캐러셀 홈에 연결했고 확정 디자인 홈은 P10B에서 구성한다.
 
 **완료:** 이미 아는 카드·날짜 전 카드도 원하는 묶음으로 다시 학습 가능하다.
 

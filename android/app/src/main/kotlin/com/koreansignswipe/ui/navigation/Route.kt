@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.navigation
 
+import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.SessionId
 
 /** Top-level screens. Only ids and simple flags travel with a route; learning data stays in the store. */
@@ -12,6 +13,9 @@ sealed interface Route {
 
     /** SC-02. */
     data object Home : Route
+
+    /** SC-03 All signs, opened on [categoryId] (the first category when null). */
+    data class Browse(val categoryId: CategoryId? = null) : Route
 
     /** SC-04 for the saved session. */
     data class Learning(val sessionId: SessionId) : Route

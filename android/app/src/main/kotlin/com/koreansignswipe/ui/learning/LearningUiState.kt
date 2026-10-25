@@ -12,7 +12,7 @@ data class DeckCard(val cardId: CardId, val photo: AssetId, val location: String
 /** What DG-01 reveals, only after the REVIEW choice is saved. [meaning] is null when no explanation could be read. */
 data class Answer(val korean: String, val meaning: String?, val context: String?)
 
-enum class LearningFailure { CLASSIFY, ACKNOWLEDGE, UNDO, CORRECT }
+enum class LearningFailure { CLASSIFY, ACKNOWLEDGE, UNDO, CORRECT, START }
 
 /** The meaning shown for four seconds after the "I know it" button, with a way to change the answer (FR-26). */
 data class KnownCheck(val korean: String, val meaning: String?)

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.CategoryId
@@ -55,6 +56,7 @@ import com.koreansignswipe.ui.components.InfoNotice
 import com.koreansignswipe.ui.components.Meter
 import com.koreansignswipe.ui.components.PillButton
 import com.koreansignswipe.ui.components.ProgressBar
+import com.koreansignswipe.ui.components.ReplaceSessionDialog
 import com.koreansignswipe.ui.components.RoundAction
 import com.koreansignswipe.ui.components.RoundIcon
 import com.koreansignswipe.ui.components.SceneImage
@@ -67,13 +69,17 @@ import com.koreansignswipe.ui.theme.cardShadow
 import kotlinx.coroutines.launch
 
 /**
- * SC-02. Review, Browse all signs and My signs are shown as in the prototype but stay disabled:
- * their flows belong to Phases 8 and 9.
+ * SC-02. Review starts every card to review, Browse all signs opens SC-03. My signs belongs to Phase 9.
+ * The ready counts are recounted on resume, since the device may have slept past a due time.
  */
 @Composable
 fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
+    LifecycleResumeEffect(viewModel) {
+        viewModel.refresh()
+        onPauseOrDispose {}
+    }
     Column(Modifier.fillMaxSize()) {
         AppBar(stringResource(R.string.home_title)) {
             IconAction(SignIcons.settings, stringResource(R.string.settings_description), viewModel::openSettings)
@@ -97,7 +103,8 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             state.active?.let { active -> ContinueBanner(active, enabled = !state.readFailure, onContinue = viewModel::continueSession, modifier = side) }
             Text(stringResource(R.string.pick_place), style = MaterialTheme.typography.titleMedium, color = colors.ink,
                 textAlign = TextAlign.Center, modifier = side.fillMaxWidth().padding(top = 16.dp, bottom = 14.dp))
-            CategoryPicker(state, onStart = viewModel::start, sidePadding = SignSwipeSizes.screenPadding)
+            CategoryPicker(state, onStart = viewModel::start, onReview = viewModel::startReview, onBrowse = viewModel::browse,
+                sidePadding = SignSwipeSizes.screenPadding)
             if (state.startFailed) {
                 ErrorNotice(stringResource(R.string.error_start), side) {
                     TextAction(stringResource(R.string.retry), viewModel::retryStart, color = colors.errorInk)
@@ -145,7 +152,13 @@ private fun ContinueBanner(active: ActiveSession, enabled: Boolean, onContinue: 
 }
 
 @Composable
-private fun CategoryPicker(state: HomeUiState, onStart: (CategoryId) -> Unit, sidePadding: Dp) {
+private fun CategoryPicker(
+    state: HomeUiState,
+    onStart: (CategoryId) -> Unit,
+    onReview: () -> Unit,
+    onBrowse: (CategoryId?) -> Unit,
+    sidePadding: Dp,
+) {
     val side = Modifier.padding(horizontal = sidePadding)
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
@@ -197,14 +210,14 @@ private fun CategoryPicker(state: HomeUiState, onStart: (CategoryId) -> Unit, si
     val selected = tiles[pager.currentPage.coerceIn(tiles.indices)]
     if (state.emptyCategory == selected.id) {
         InfoNotice(stringResource(R.string.empty_category, selected.name), side) {
-            TextAction(stringResource(R.string.browse_this_category), {}, enabled = false, color = colors.knownInk, underline = true)
+            TextAction(stringResource(R.string.browse_this_category), { onBrowse(selected.id) }, color = colors.knownInk, underline = true)
         }
     }
     Row(side.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(SignSwipeSizes.roundGap, Alignment.CenterHorizontally)) {
         RoundAction(
             label = stringResource(R.string.review_label),
             description = pluralStringResource(R.plurals.review_description, state.toReview, state.toReview),
-            tone = Tone.Review, enabled = false, onClick = {},
+            tone = Tone.Review, enabled = !state.readFailure && !state.busy && state.toReview > 0, onClick = onReview,
         ) { tint ->
             Text(if (state.readFailure) stringResource(R.string.unavailable_count) else state.toReview.toString(),
                 style = MaterialTheme.typography.headlineMedium, color = tint)
@@ -215,7 +228,7 @@ private fun CategoryPicker(state: HomeUiState, onStart: (CategoryId) -> Unit, si
             tone = Tone.Known, enabled = !state.readFailure && !state.busy, onClick = { onStart(selected.id) },
         ) { tint -> RoundIcon(SignIcons.play, tint) }
     }
-    TextAction(stringResource(R.string.browse_all), {}, enabled = false,
+    TextAction(stringResource(R.string.browse_all), { onBrowse(selected.id) },
         modifier = side.fillMaxWidth().padding(top = 10.dp))
 }
 
@@ -243,26 +256,5 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(text: String, active
         Text(text, style = MaterialTheme.typography.bodySmall,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
             color = if (active) colors.ink else colors.muted.copy(alpha = if (enabled) 1f else 0.6f))
-    }
-}
-
-/** DG-02: keep the active session, replace it (records stay), or cancel. */
-@Composable
-private fun ReplaceSessionDialog(onContinue: () -> Unit, onStartNew: () -> Unit, onCancel: () -> Unit, busy: Boolean) {
-    val colors = SignSwipeTheme.colors
-    Dialog(onDismissRequest = onCancel) {
-        Column(
-            Modifier.width(340.dp).clip(SignSwipeTheme.shapes.card).background(colors.bg).padding(24.dp),
-        ) {
-            Text(stringResource(R.string.replace_title), style = MaterialTheme.typography.titleLarge, color = colors.ink)
-            Spacer(Modifier.height(10.dp))
-            Text(stringResource(R.string.replace_body), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
-            Spacer(Modifier.height(20.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PillButton(stringResource(R.string.replace_continue), onContinue, enabled = !busy)
-                PillButton(stringResource(R.string.replace_new), onStartNew, enabled = !busy, secondary = true)
-                TextAction(stringResource(R.string.cancel), onCancel, enabled = !busy, modifier = Modifier.fillMaxWidth())
-            }
-        }
     }
 }

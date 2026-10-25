@@ -74,6 +74,7 @@ data class LearningActions(
     val correct: () -> Unit = {},
     val openPhoto: () -> Unit = {},
     val closePhoto: () -> Unit = {},
+    val reviewAgain: () -> Unit = {},
 )
 
 @Composable
@@ -85,6 +86,7 @@ fun LearningScreen(viewModel: LearningViewModel = hiltViewModel()) {
         peek = viewModel::peek, acknowledge = viewModel::acknowledgeAnswer, retry = viewModel::retry,
         cancelFailure = viewModel::cancelFailure, close = viewModel::close, finishSummary = viewModel::finishSummary,
         undo = viewModel::undo, correct = viewModel::correctToReview, openPhoto = viewModel::openPhoto, closePhoto = viewModel::closePhoto,
+        reviewAgain = viewModel::reviewAgain,
     ))
 }
 
@@ -101,7 +103,7 @@ fun LearningContent(state: LearningUiState, actions: LearningActions) {
         is LearningUiState.AnswerPending -> AnswerSheet(state, onNext = actions.acknowledge, onRetry = actions.retry,
             onCancelFailure = actions.cancelFailure, onUndo = actions.undo)
         is LearningUiState.Summary -> SessionSummaryScreen(state, actions.finishSummary, onUndo = actions.undo,
-            onRetry = actions.retry, onCancelFailure = actions.cancelFailure)
+            onRetry = actions.retry, onCancelFailure = actions.cancelFailure, onReviewAgain = actions.reviewAgain)
     }
 }
 
@@ -137,7 +139,7 @@ private fun Question(state: LearningUiState.Question, actions: LearningActions) 
                     LearningFailure.CLASSIFY -> R.string.error_classify
                     LearningFailure.UNDO -> R.string.error_undo
                     LearningFailure.CORRECT -> R.string.error_correct
-                    LearningFailure.ACKNOWLEDGE, null -> null
+                    LearningFailure.ACKNOWLEDGE, LearningFailure.START, null -> null
                 }
                 if (error != null) {
                     ErrorNotice(stringResource(error), Modifier.padding(top = 30.dp)) {

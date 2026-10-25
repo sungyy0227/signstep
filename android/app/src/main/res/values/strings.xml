@@ -120,6 +120,19 @@
     </plurals>
     <string name="home_label">Home</string>
 
+    <!-- SC-03 all signs -->
+    <string name="all_signs_title">All signs</string>
+    <string name="set_title">Set %1$d</string>
+    <plurals name="set_detail">
+        <item quantity="one">%1$d sign · known ones included</item>
+        <item quantity="other">%1$d signs · known ones included</item>
+    </plurals>
+    <string name="legend_known">Known</string>
+    <string name="legend_review">Review</string>
+    <string name="legend_new">New</string>
+    <string name="status_review_again">Review again</string>
+    <string name="start_set">Start this set</string>
+
     <!-- SC-08 entry (voice, language and reset arrive in Phases 10, 12 and 16) -->
     <string name="settings_title">Settings</string>
     <string name="go_back">Go back</string>

@@ -7,7 +7,10 @@ import com.koreansignswipe.domain.model.CommitLearningResult
 import com.koreansignswipe.domain.model.LearningChange
 import com.koreansignswipe.domain.model.LearningStatus.KNOWN
 import com.koreansignswipe.domain.model.LearningStatus.REVIEW
+import com.koreansignswipe.domain.model.LearningCommand
+import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.SessionLifecycle
+import com.koreansignswipe.domain.policy.SelectionPolicy
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.port.LearningStore
@@ -330,6 +333,40 @@ class LearningViewModelTest {
         assertNull(question().viewer)
         assertEquals(CardId("g01"), question().deck.first().cardId)
         assertEquals(1, question().header.index)
+    }
+
+    @Test fun homeReviewDiffersFromSessionReview() { // Review All vs this session's REVIEW cards
+        start(FixtureCards.SHOPS) // an earlier session leaves g11 to review
+        viewModel.classify(REVIEW)
+        viewModel.acknowledgeAnswer()
+        runBlocking { learning.startSession(SessionRequest.NewInCategory(FixtureCards.PLACES), replaceActive = true) }
+        viewModel.classify(REVIEW)
+        viewModel.acknowledgeAnswer()
+        viewModel.classify(KNOWN)
+        viewModel.classify(REVIEW)
+        viewModel.acknowledgeAnswer()
+        val summary = state as? LearningUiState.Summary ?: error("expected Summary, got $state")
+        assertEquals(2, summary.review)
+        viewModel.reviewAgain()
+        val session = store.inner.snapshot.state.session!!
+        assertEquals("only this session's REVIEW cards", listOf("g15", "g20"), session.cardIds.map { it.value })
+        assertTrue(session.origin is SessionRequest.Review)
+        assertEquals(Route.Learning(session.id), app.route.value)
+        assertEquals(CardId("g15"), question().deck.first().cardId)
+        val everything = SelectionPolicy.select(FixtureCards.all, store.inner.snapshot.state.records, SessionRequest.Review(ReviewScope.All), 1_000L)
+        assertEquals("the home Review also takes the older g11", listOf("g11", "g15", "g20"), everything.map { it.value }.sorted())
+    }
+
+    @Test fun summaryCountsExcludeSkipped() {
+        start(FixtureCards.PLACES)
+        val session = store.inner.snapshot.state.session!!
+        runBlocking { learning.submit(LearningCommand.SkipImage(session.id, CardId("g15"))) }
+        viewModel.classify(KNOWN)
+        viewModel.classify(REVIEW)
+        viewModel.acknowledgeAnswer()
+        val summary = state as? LearningUiState.Summary ?: error("expected Summary, got $state")
+        assertEquals("viewed = known + review", Triple(2, 1, 1), Triple(summary.viewed, summary.known, summary.review))
+        assertEquals(1, summary.skipped)
     }
 
     @Test fun summaryHomeEndsTheUndoWindow() {

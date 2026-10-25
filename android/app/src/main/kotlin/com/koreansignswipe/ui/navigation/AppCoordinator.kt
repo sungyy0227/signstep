@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.navigation
 
+import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.PreferencesResult
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.StoreFailure
@@ -48,6 +49,7 @@ class AppCoordinator(
     fun openLearning(sessionId: SessionId) { current.value = Route.Learning(sessionId) }
     fun goHome() { current.value = Route.Home }
     fun openSettings() { current.value = Route.Settings }
+    fun openBrowse(categoryId: CategoryId?) { current.value = Route.Browse(categoryId) }
     fun replayOnboarding() { current.value = Route.Onboarding(replay = true) }
     fun finishReplay() { current.value = Route.Settings }
 
