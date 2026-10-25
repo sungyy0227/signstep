@@ -1,7 +1,7 @@
 package com.koreansignswipe.data.catalog
 
+import com.koreansignswipe.data.audio.AudioManifestAdapter
 import com.koreansignswipe.domain.model.AssetId
-import com.koreansignswipe.domain.model.AudioAssetRef
 import com.koreansignswipe.domain.model.AudioAvailability
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CardId
@@ -42,6 +42,8 @@ class BundledCatalogAdapter(
     private val assets: AssetSource,
     private val ioDispatcher: CoroutineDispatcher,
 ) : CatalogPort {
+    private val audio = AudioManifestAdapter(assets)
+
     private val catalog: CatalogResult by lazy(::loadCatalog)
     private val languages: Languages? by lazy(::loadLanguages)
     private val packs = HashMap<String, Pack?>()
@@ -73,14 +75,8 @@ class BundledCatalogAdapter(
 
     /** Presence only; Phase 11 adds format/hash checks (Invalid) together with the 40 bundled clips. */
     override suspend fun availableAudio(voiceId: VoiceId, cardId: CardId): AudioAvailability = withContext(ioDispatcher) {
-        val known = (catalog as? CatalogResult.Loaded)?.catalog?.cards?.any { it.id == cardId } == true
-        val path = when (voiceId) {
-            VoiceId.TYPECAST -> "audio/typecast/${cardId.value}.mp3"
-            VoiceId.GEMINI -> "audio/gemini/${cardId.value}.wav"
-            else -> null
-        }
-        if (!known || path == null || !exists(path)) AudioAvailability.Missing
-        else AudioAvailability.Available(AudioAssetRef(voiceId, cardId, AssetId("${voiceId.value}/${cardId.value}")))
+        val card = (catalog as? CatalogResult.Loaded)?.catalog?.cards?.firstOrNull { it.id == cardId }
+        if (card == null) AudioAvailability.Missing else audio.availability(voiceId, card)
     }
 
     /** Requested language pack first (when bundled), then the fallback pack. Null when the manifest is unreadable. */

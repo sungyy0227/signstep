@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
+import com.koreansignswipe.ui.speech.ListenControl
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.ui.components.AppBar
 import com.koreansignswipe.ui.components.IconAction
@@ -108,8 +109,7 @@ private fun WordPanel(detail: DetailUiState) {
         Text(detail.meaning ?: stringResource(R.string.explanation_unavailable), style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.SemiBold, color = colors.ink)
         detail.context?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.text2) }
-        // The Listen control joins the shared player in Phase 11.
-        if (!detail.audioAvailable) Text(stringResource(R.string.audio_unavailable), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        ListenControl(detail.cardId, detail.korean, detail.audioAvailable, Modifier.padding(top = 8.dp))
     }
 }
 

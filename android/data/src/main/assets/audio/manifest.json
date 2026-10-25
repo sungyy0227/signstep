@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "typecast": "assets/audio/manifest.json",
+    "gemini": "assets/audio/gemini/manifest.json"
+  },
+  "voices": {
+    "typecast": {
+      "provider": "Typecast",
+      "voice_name": "부끄",
+      "format": "mp3",
+      "cards": {
+        "g01": {
+          "file": "typecast/g01.mp3",
+          "text": "커피",
+          "sha256": "ed314b825e793c8a7fc2a960716226e3adeb49f2e69d8c4fc4e8fa4895970e60",
+          "bytes": 53332,
+          "fingerprint": "99dc32c01407e3f64f5e864a60c37c464539ebcf163660d56e8cb20fddc0335c",
+          "generated_at": "2026-10-07T02:42:22.904Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g02": {
+          "file": "typecast/g02.mp3",
+          "text": "빵집",
+          "sha256": "f1a429ffaaf4306fce36e728b8adbfad8a871d39231b4c4ebbeeb71c4a7b7336",
+          "bytes": 44973,
+          "fingerprint": "04f379767e49eee19b248f2fe806fa838b1a3be1e9cc7f59963acd7898a497c7",
+          "generated_at": "2026-10-20T04:34:02.679Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g03": {
+          "file": "typecast/g03.mp3",
+          "text": "떡볶이",
+          "sha256": "14abd60f1e475bb7d2d81ce98e8a8be02ff5b17265e7c928a62b87905fdeffcf",
+          "bytes": 44973,
+          "fingerprint": "46ac5d264afa5919202419f842dc5c31905383b3640213d491be1d6e1eb2305e",
+          "generated_at": "2026-10-20T04:34:03.015Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g04": {
+          "file": "typecast/g04.mp3",
+          "text": "김밥",
+          "sha256": "cef7dfda0af43e7e6a6e31a2719e1eb1d6695ef9f80ae7e8e0794bfe2ae18abd",
+          "bytes": 44973,
+          "fingerprint": "870867012fff3f48894adc87c1857ca204a7660123954e6b3b047f43eb01240b",
+          "generated_at": "2026-10-20T04:34:03.389Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g05": {
+          "file": "typecast/g05.mp3",
+          "text": "국수",
+          "sha256": "d92c97472b855f4146ce6f5b9dbe716967e5f09afcd3045e378693a34411ddd2",
+          "bytes": 51243,
+          "fingerprint": "fc7b7fd29d787f5ab0273fbeef73baee114f4bbae1cf34217da0d1ac1e5e247c",
+          "generated_at": "2026-10-20T04:34:03.724Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g06": {
+          "file": "typecast/g06.mp3",
+          "text": "비빔밥",
+          "sha256": "77546523484c0ea469571ed0d48fd5bf14911eb83c500891b0a7e2c5d8570a92",
+          "bytes": 60647,
+          "fingerprint": "53084d7ae98347570845db8f5f07c230c1584c9ffb8e3532d0f898e1c60d14a2",
+          "generated_at": "2026-10-20T04:34:04.108Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g07": {
+          "file": "typecast/g07.mp3",
+          "text": "만두",
+          "sha256": "ac0bbb95a297d9bf15f7bea383ceb275581fafa60eb0d7d3b122d3a931a063c9",
+          "bytes": 53332,
+          "fingerprint": "be1751d3cb07b21bca2d6e93d909955ce7a46f7ce627d0a87be2a9e50e030423",
+          "generated_at": "2026-10-20T04:34:04.454Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g08": {
+          "file": "typecast/g08.mp3",
+          "text": "삼겹살",
+          "sha256": "39151572f928128a637041ab0f1e88c07ca979be09536d97fe1d3c0d83258fe7",
+          "bytes": 56467,
+          "fingerprint": "49f37e8fd705991245397738cbf94035deae8f7efcb76944594523d9264bf423",
+          "generated_at": "2026-10-20T04:34:04.826Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g09": {
+          "file": "typecast/g09.mp3",
+          "text": "찻집",
+          "sha256": "f503fcf3b5b27615c97f532a37be8dca38f144e3f6cfc1121d6500fd4a6830c2",
+          "bytes": 49153,
+          "fingerprint": "2d697e744cbab8eaa8a0a2cf83fd9ea12c52d9fa0f234aa430a4c3b362a04a20",
+          "generated_at": "2026-10-07T02:42:24.529Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g10": {
+          "file": "typecast/g10.mp3",
+          "text": "횟집",
+          "sha256": "16f646c06e66cad78c5a7aa626d292dd1b3b8993d1c7bac039fa1ea560aab40c",
+          "bytes": 42884,
+          "fingerprint": "a6f5a8e1bd6c1803d92ea5369a59fd9b7bd2abd380e84adbc7f28df2a80b40be",
+          "generated_at": "2026-10-20T04:34:05.125Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g11": {
+          "file": "typecast/g11.mp3",
+          "text": "서점",
+          "sha256": "decdcbda89fa0863da67deeac447a20e1873479c54747fc059e90e2a01a9c620",
+          "bytes": 49153,
+          "fingerprint": "29b3bf5c2d73f834740c0e58fe696af65190c14882d6213a4b486a15f74a8efe",
+          "generated_at": "2026-10-07T02:42:30.398Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g12": {
+          "file": "typecast/g12.mp3",
+          "text": "소품샵",
+          "sha256": "939f5fcc08cbc717e1515d69d6b97d0d7eeec32313965a22701c92711f1f8b6a",
+          "bytes": 64826,
+          "fingerprint": "9d8835432af16a4974dd13ab0d864f11f9865b0dd5270a93696c7fa4e2029e6d",
+          "generated_at": "2026-10-20T04:34:05.559Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g13": {
+          "file": "typecast/g13.mp3",
+          "text": "기념품",
+          "sha256": "2cc58bf798c4ebb5b58439e68e27e6dba0d0b06a6c71c477bec6c62f4c79aadf",
+          "bytes": 60647,
+          "fingerprint": "7ce4df41b689ddd59b41c9f5f825ddf93db1e32b68fa8b3ae16f5f0e408a51cd",
+          "generated_at": "2026-10-20T04:34:05.950Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g14": {
+          "file": "typecast/g14.mp3",
+          "text": "사진관",
+          "sha256": "2274c0776dbf4a135be4e4d9baa0d0da266be83741a405dd6143ac1c1f24458a",
+          "bytes": 44973,
+          "fingerprint": "57a7f0e1165e8c45d0b7312da399a41c3bcda0a8951dbbe98db04836e31458e1",
+          "generated_at": "2026-10-20T04:34:06.271Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g15": {
+          "file": "typecast/g15.mp3",
+          "text": "한복대여",
+          "sha256": "f7340f6d2ab9d21f54d3c66087fa549a620d706345d8390b80f4665322e47e25",
+          "bytes": 62737,
+          "fingerprint": "cb7a04e806ecc2ab81205e65d1355419d702162f38f306826f6767ffbbf86369",
+          "generated_at": "2026-10-20T04:34:06.660Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g16": {
+          "file": "typecast/g16.mp3",
+          "text": "편의점",
+          "sha256": "cbf0e360e52d93f4c7eb8bd851e4a373f61bdc9a6bb3285258b601e3d824051f",
+          "bytes": 51243,
+          "fingerprint": "ebc1199bca3da7f3424b63a4058bd8d9285afb034144d0626cbd966aea221d3b",
+          "generated_at": "2026-10-20T04:34:06.988Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g17": {
+          "file": "typecast/g17.mp3",
+          "text": "약국",
+          "sha256": "73210e6796353492824521bd6efa096caea4a5a98b6bffb3c5afcf87409c46fa",
+          "bytes": 44973,
+          "fingerprint": "0eae426a6457ffd38e08985a67079b6169851d5bd1f6d13e515b2f82a78b8647",
+          "generated_at": "2026-10-07T02:42:26.977Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g18": {
+          "file": "typecast/g18.mp3",
+          "text": "게스트하우스",
+          "sha256": "6fa3a0db5120e5c1486c9e2011a13c09867aa4dfb8fd773ceec91d1be43c0ee7",
+          "bytes": 66916,
+          "fingerprint": "8c8b612db4b015487df5ed86769894d9fb5987e5aa4d98a648238172d1b162a9",
+          "generated_at": "2026-10-20T04:34:07.402Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g19": {
+          "file": "typecast/g19.mp3",
+          "text": "꽃집",
+          "sha256": "5130832732aa8ad3de322b607778e1547e2ddcad79aa7d2c664bef7f543cfca2",
+          "bytes": 42884,
+          "fingerprint": "51553b13024f8e8d09b680abf11ff877a0c8ec463ab2ce8ddd51138a8e399ace",
+          "generated_at": "2026-10-20T04:34:07.733Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        },
+        "g20": {
+          "file": "typecast/g20.mp3",
+          "text": "공방",
+          "sha256": "9243c80c909be774ca729d92ed5cf5b8c3b8b23bee4c67a07f73ba657f7bbe17",
+          "bytes": 47063,
+          "fingerprint": "9316396e47b730e20320baadc88407503e176022cbbe0c080fab1c5b64b5637b",
+          "generated_at": "2026-10-20T04:34:08.078Z",
+          "voice_id": "tc_699d27d2f197c861791ac91b",
+          "model": "ssfm-v30"
+        }
+      }
+    },
+    "gemini": {
+      "provider": "Gemini",
+      "voice_name": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "format": "wav",
+      "cards": {
+        "g01": {
+          "file": "gemini/g01.wav",
+          "text": "커피",
+          "sha256": "45eddb4925c2032879daa2ea9616c50f3467019d39399eb0980de03c894dcd18",
+          "bytes": 86758,
+          "fingerprint": "db83c0a2aade5806bbb6c8af81f9a8acc0789749b8f88c2fc280c41de9b2766b",
+          "generated_at": "2026-10-20T05:08:18.950Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g02": {
+          "file": "gemini/g02.wav",
+          "text": "빵집",
+          "sha256": "f554765d6da9d4d14ee6c9e471b1cfa1f0dbb842bce742fd1d22dd1e2d745773",
+          "bytes": 79078,
+          "fingerprint": "b70c2e60995b45f69705772e94a5302b72e6abb73363fea6f4b8030a9fe717f8",
+          "generated_at": "2026-10-20T05:08:24.422Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g03": {
+          "file": "gemini/g03.wav",
+          "text": "떡볶이",
+          "sha256": "382f926377791d4defc33ff4332b91f9b9d8a4b101f6b9cc82cb56f7fe1189c1",
+          "bytes": 79078,
+          "fingerprint": "efd666c34ad71f3edcdb6d6368eec704f6c1579945f52c9fdba97452c1bbb997",
+          "generated_at": "2026-10-20T05:08:30.624Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g04": {
+          "file": "gemini/g04.wav",
+          "text": "김밥",
+          "sha256": "0c92c8ec06d4aebf40e8cb842309f058342085907a6d26834f5fa232ea5ad40b",
+          "bytes": 86758,
+          "fingerprint": "b544da9c2ae85d9daf51139569be3c53044d9c1ee669912e0b9659982146242b",
+          "generated_at": "2026-10-20T05:08:36.260Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g05": {
+          "file": "gemini/g05.wav",
+          "text": "국수",
+          "sha256": "4ab2361796ade0ea31fc38612eba76919fb3581aadc40dd1e29f397d73a0cc2b",
+          "bytes": 80998,
+          "fingerprint": "442034e0bf4dda33fd2a0608add672db9bdee0293b873e30f6d1f069ecc3035b",
+          "generated_at": "2026-10-20T05:08:41.202Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g06": {
+          "file": "gemini/g06.wav",
+          "text": "비빔밥",
+          "sha256": "87f4388cf3d09368f85f92aa3aab094e38259d41374ecdc75a399293920245f7",
+          "bytes": 104038,
+          "fingerprint": "6cf38a2f761c64a30cf377f7727c5675ec549d791f477bb69ca654b38cd4fd04",
+          "generated_at": "2026-10-20T05:08:46.546Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g07": {
+          "file": "gemini/g07.wav",
+          "text": "만두",
+          "sha256": "89bb0ad3f8f95e961b6e9620c4d15c31c59e9817c31f2f867fda9d0a4133aa46",
+          "bytes": 82918,
+          "fingerprint": "4bde92a74885ff53a45423e11f7626bfc6b9196364b6c564afd6794ff8402ddf",
+          "generated_at": "2026-10-20T05:09:34.609Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g08": {
+          "file": "gemini/g08.wav",
+          "text": "삼겹살",
+          "sha256": "7a5d2a8211771125b8e4c0f135e0471eff8428e095a825bd54ba9960a2ecd25d",
+          "bytes": 102118,
+          "fingerprint": "f3591142bda5512c5113bc287687f14605d879683802941c795e9e30abfa6e3c",
+          "generated_at": "2026-10-20T05:09:39.393Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g09": {
+          "file": "gemini/g09.wav",
+          "text": "찻집",
+          "sha256": "887e294f218482c16ea05bfffb7ba4ce57d6e22fc907e5b34b3bd295ba2d1920",
+          "bytes": 73318,
+          "fingerprint": "418208d402ded2480e5bbbc65bd89b3f2dac353e9d0249104c8282eda24b3170",
+          "generated_at": "2026-10-20T05:09:44.396Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g10": {
+          "file": "gemini/g10.wav",
+          "text": "횟집",
+          "sha256": "be847f19132864cd54c2e83a0369134cdb6d270945a07f9932164701e41d0c67",
+          "bytes": 79078,
+          "fingerprint": "daf5c4f6ecd8eaa151ea1257d2cf1853781ba92d71c2288721c760dcc9d3e685",
+          "generated_at": "2026-10-20T05:09:48.901Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g11": {
+          "file": "gemini/g11.wav",
+          "text": "서점",
+          "sha256": "a7166b5e973bb3ccea8d795c8d9dc084b0b3c94d4fc87164abcad0edbb43b716",
+          "bytes": 88678,
+          "fingerprint": "dc460af9f578fdb28cf2d0e390d013c0a2ac21399f3a278ce81d3bdf3324e8e4",
+          "generated_at": "2026-10-20T05:10:05.152Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g12": {
+          "file": "gemini/g12.wav",
+          "text": "소품샵",
+          "sha256": "d286c7e2b877eb01390ce258b436d4cb6817a92b069dfad7cc21a6ef3ee7c486",
+          "bytes": 127078,
+          "fingerprint": "d70061584d708ce5e656cdaeed7eedfcc9ab6f1042a3829a7ed7cd970b0c187f",
+          "generated_at": "2026-10-20T05:11:06.666Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g13": {
+          "file": "gemini/g13.wav",
+          "text": "기념품",
+          "sha256": "cc8075235acad805367ab835ad5a2a786cf745e7353c9da230157086cb0b76da",
+          "bytes": 98278,
+          "fingerprint": "7324fc07dc0abf1d41f5485dec09ea08b03c82011034376d1b7f0c1dc28fc595",
+          "generated_at": "2026-10-20T05:11:11.042Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g14": {
+          "file": "gemini/g14.wav",
+          "text": "사진관",
+          "sha256": "d3b4ef7fd85f8ad6241f7efc33030471f73e7082a82761cff27e58901c4def9c",
+          "bytes": 113638,
+          "fingerprint": "3a47f224de125129c9a7df7bcecbe35a94bc7679ad6c1da0f1e4f6fc5280efb4",
+          "generated_at": "2026-10-20T08:43:40.661Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g15": {
+          "file": "gemini/g15.wav",
+          "text": "한복대여",
+          "sha256": "bbcd6c973777d57fe70ed1b467c74b44b0d4781bb1d8f63f2d42e3d6b58538de",
+          "bytes": 127078,
+          "fingerprint": "d883fa45bef05c0a5b6824299f21d9b67a7409b1ef04520dc436e2738ece8c1b",
+          "generated_at": "2026-10-20T08:43:45.601Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g16": {
+          "file": "gemini/g16.wav",
+          "text": "편의점",
+          "sha256": "a8e984079a1e7c83196481a996e8ade45a26cdaca2d41c9c10ec1c222bcdd304",
+          "bytes": 107878,
+          "fingerprint": "ee0037d9b2d0ef80df1746eee15b0c86a899045b79a437c212bcac135f28b03f",
+          "generated_at": "2026-10-20T08:43:50.220Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g17": {
+          "file": "gemini/g17.wav",
+          "text": "약국",
+          "sha256": "7a0aa65751d3a00325742a215e85462ec7869cb0602ca6347b047c41b69cfea8",
+          "bytes": 79078,
+          "fingerprint": "d6eeee42288210f4d034bb2925064c31773e665d900f1c8802faf833994357ef",
+          "generated_at": "2026-10-20T08:43:56.391Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g18": {
+          "file": "gemini/g18.wav",
+          "text": "게스트하우스",
+          "sha256": "978b9bce1f6c3659d1c5564e974fe3b018964e162e4c26d4343f0d133fcd13e1",
+          "bytes": 186598,
+          "fingerprint": "8e026374be6842df46435056153bfe8011463591241d62e2e2df7d6f7740775e",
+          "generated_at": "2026-10-20T08:44:02.130Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g19": {
+          "file": "gemini/g19.wav",
+          "text": "꽃집",
+          "sha256": "f1818c7efc4064b960552429252e77dab9b0a1517eaac580b620fa34d5c5f857",
+          "bytes": 86758,
+          "fingerprint": "dd3857dad1bc161046397e08a071e9cde049c023de30fa723e3a235534e01617",
+          "generated_at": "2026-10-20T08:45:03.745Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        },
+        "g20": {
+          "file": "gemini/g20.wav",
+          "text": "공방",
+          "sha256": "048bfddac9b78b52164423862041fd9238df4e74e3630f22954758f6f475e73f",
+          "bytes": 94438,
+          "fingerprint": "1894783719bd30e3f2b6b0556ce9a62865714880a3f22e4527c4e2b1d457f01c",
+          "generated_at": "2026-10-20T08:45:08.593Z",
+          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        }
+      }
+    }
+  }
+}

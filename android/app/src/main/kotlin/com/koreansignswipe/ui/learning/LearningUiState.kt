@@ -22,7 +22,7 @@ data class KnownCheck(val korean: String, val meaning: String?)
 /** SC-09: the full photo of [cardId] over the screen that opened it. */
 data class PhotoView(val cardId: CardId, val photo: AssetId)
 
-/** Playback is Phase 11; until then the control shows whether the selected voice has the clip. */
+/** The Korean text the answer's Listen reads, and whether the selected voice has its clip. */
 data class SpeechSlot(val korean: String, val available: Boolean)
 
 data class ReviewItem(val korean: String, val meaning: String?)

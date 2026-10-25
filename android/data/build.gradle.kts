@@ -34,6 +34,9 @@ dependencies {
     // api: app bootstrap assembles SignSwipeDatabase (a RoomDatabase); UI imports are still checked.
     api(libs.room.runtime)
     ksp(libs.room.compiler)
+    // Local playback of the bundled Korean clips (no network, no TTS call).
+    implementation(libs.media3.exoplayer)
+    implementation(libs.kotlinx.coroutines.android)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
     testImplementation(testFixtures(project(":domain")))

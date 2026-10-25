@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -360,11 +360,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** 설계서 KoreanSpeechPort의 `state`, `play(AudioAssetRef, requestId)`, `stop(StopReason)`를 실제 구현한다. `AudioAvailability`는 Available/Missing/Invalid이며 반대 음성 대체가 없다.
 
-- [ ] RED: `missingVoiceClipDoesNotBorrowOtherVoice`, `cancelLoadingInvalidatesCallback`, `replayStartsAtZero`, `allFortyClipsDecodeOffline`를 작성한다. AUD-07/08/14 및 ER-07/08을 기대한다.
-- [ ] RED 실행: 제어 가능한 준비 callback과 실제 MP3/WAV decoder를 각각 실행한다.
-- [ ] 구현: 현재 40개 파일·manifest를 그대로 옮기고 ID/원문/hash/헤더를 검사한다. Idle/Loading/Playing/Failed·Listen/Cancel/Stop/Retry·unavailable을 연결한다. 답/상세에는 선택 언어 해설 아닌 한국어 원문만 읽는다.
-- [ ] GREEN: 부끄/Kore 각 20개 duration·시간 진행·종료·반복·실패를 실제 기기에서 확인한다. API 키·TTS 호출·자동 재생이 없어야 한다.
-- [ ] 커밋: `feat: 두 목소리의 오프라인 한국어 음원 재생 구현`.
+- [x] RED: `missingVoiceClipDoesNotBorrowOtherVoice`, `cancelLoadingInvalidatesCallback`, `replayStartsAtZero`, `allFortyClipsDecodeOffline`를 작성한다. AUD-07/08/14 및 ER-07/08을 기대한다.
+- [x] RED 실행: 제어 가능한 준비 callback과 실제 MP3/WAV decoder를 각각 실행한다.
+- [x] 구현: 현재 40개 파일·manifest를 그대로 옮기고 ID/원문/hash/헤더를 검사한다. Idle/Loading/Playing/Failed·Listen/Cancel/Stop/Retry·unavailable을 연결한다. 답/상세에는 선택 언어 해설 아닌 한국어 원문만 읽는다.
+- [x] GREEN: 부끄/Kore 각 20개 duration·시간 진행·종료·반복·실패를 실제 기기에서 확인한다. API 키·TTS 호출·자동 재생이 없어야 한다.
+- [x] 커밋: `feat: 두 목소리의 오프라인 한국어 음원 재생 구현`.
 
 **완료:** fake Audio가 아니라 실제 로컬 파일을 듣는다. 기존 설정 attribution·생성 이력도 자산 인계에 유지한다.
 

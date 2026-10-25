@@ -8,11 +8,13 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.ui.catalog.BrowseScreen
 import com.koreansignswipe.ui.catalog.DetailScreen
@@ -22,15 +24,22 @@ import com.koreansignswipe.ui.learning.LearningScreen
 import com.koreansignswipe.ui.onboarding.OnboardingScreen
 import com.koreansignswipe.ui.quiz.QuizScreen
 import com.koreansignswipe.ui.settings.SettingsScreen
+import com.koreansignswipe.ui.speech.ListenViewModel
+import com.koreansignswipe.ui.speech.LocalListen
 import com.koreansignswipe.ui.streak.StreakScreen
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
-/** Root screen: reads the saved state once per process, then shows the current route. */
+/** Root screen: reads the saved state once per process, then shows the current route. Every Listen button shares [listen]. */
 @Composable
-fun AppScreen(app: AppCoordinator) {
+fun AppScreen(app: AppCoordinator, listen: ListenViewModel = hiltViewModel()) {
     val route by app.route.collectAsStateWithLifecycle()
     LaunchedEffect(app) { if (app.route.value == Route.Loading) app.resolve() }
+    CompositionLocalProvider(LocalListen provides listen) { Routes(app, route) }
+}
+
+@Composable
+private fun Routes(app: AppCoordinator, route: Route) {
     Box(
         Modifier.fillMaxSize().background(SignSwipeTheme.colors.bg).testTag("screen-background")
             .windowInsetsPadding(WindowInsets.safeDrawing),

@@ -40,6 +40,7 @@ media3-test-utils = { module = "androidx.media3:media3-test-utils", version.ref 
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 # JVM unit tests only: Android provides org.json at runtime, android.jar only has stubs.
 org-json = { module = "org.json:json", version.ref = "orgJson" }
 android-test-runner = { module = "androidx.test:runner", version.ref = "androidTest" }

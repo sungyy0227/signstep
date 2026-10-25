@@ -113,19 +113,6 @@ class BundledCatalogAdapterTest {
             adapter.readExplanation(CardId("g99"), LearnerLocale("en")))
     }
 
-    @Test fun audioStaysMissingUntilClipsAreBundled() = runBlocking {
-        // Phase 11 bundles the 40 clips; until then nothing may claim to be playable or borrow another voice.
-        VoiceId.SUPPORTED.forEach { voice ->
-            assertEquals(AudioAvailability.Missing, adapter.availableAudio(voice, CardId("g01")))
-        }
-        val withClip = BundledCatalogAdapter(AssetSource { path ->
-            if (path == "audio/gemini/g01.wav") "RIFF".byteInputStream() else bundled.open(path)
-        }, Dispatchers.Unconfined)
-        assertTrue(withClip.availableAudio(VoiceId.GEMINI, CardId("g01")) is AudioAvailability.Available)
-        assertEquals(AudioAvailability.Missing, withClip.availableAudio(VoiceId.TYPECAST, CardId("g01")))
-        assertEquals(AudioAvailability.Missing, withClip.availableAudio(VoiceId("other"), CardId("g01")))
-    }
-
     @Test fun damagedCatalogIsUnavailableNeverEmpty() = runBlocking {
         fun overriding(path: String, text: String?) = BundledCatalogAdapter(AssetSource { requested ->
             if (requested == path) text?.byteInputStream() else bundled.open(requested)

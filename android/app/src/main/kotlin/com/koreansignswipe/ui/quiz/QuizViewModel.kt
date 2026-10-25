@@ -2,6 +2,7 @@ package com.koreansignswipe.ui.quiz
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.domain.model.AudioAvailability
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CatalogResult
@@ -26,6 +27,7 @@ import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
+import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.domain.policy.QuizGrader
 import com.koreansignswipe.domain.policy.QuizSelectionPolicy
 import com.koreansignswipe.domain.port.CatalogPort
@@ -74,7 +76,8 @@ data class QuizStartState(
 
 data class QuizOptionView(val korean: String, val look: OptionLook)
 
-data class QuizFeedback(val korean: String, val meaning: String?)
+/** The answer shown after a pick, with the Listen of its Korean word in the selected voice. */
+data class QuizFeedback(val cardId: CardId, val korean: String, val meaning: String?, val audioAvailable: Boolean = false)
 
 /** SC-12. [answered] once the answer is saved; [canCheck] when Check first has a pick to submit. */
 data class QuizQuestionState(
@@ -172,10 +175,21 @@ class QuizViewModel(
         val labels = (catalog.readLabels(locale) as? LabelsResult.Found)?.labels
         emit(Content(cards, labels, meanings, (bank.readBank(locale) as? QuizBankResult.Loaded)?.bank))
     }
-    private val grading = preferences.observe().map { (it as? PreferencesResult.Loaded)?.preferences?.quizGrading ?: QuizGrading.INSTANT }
 
-    val uiState: StateFlow<QuizUiState> = combine(store.observe(), loaded, grading, local) { read, content, grading, local ->
-        build(read, content, grading, local)
+    /** Which voice has which clip; checked apart from the content so the quiz never waits for the audio files. */
+    private val audio = flow {
+        val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty()
+        emit(VoiceId.SUPPORTED.flatMap { voice ->
+            cards.filter { catalog.availableAudio(voice, it.id) is AudioAvailability.Available }.map { voice to it.id }
+        }.toSet())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+    private val chosen = preferences.observe().map {
+        val preferences = (it as? PreferencesResult.Loaded)?.preferences
+        (preferences?.quizGrading ?: QuizGrading.INSTANT) to (preferences?.selectedVoiceId ?: VoiceId.DEFAULT)
+    }
+
+    val uiState: StateFlow<QuizUiState> = combine(store.observe(), loaded, chosen, audio, local) { read, content, (grading, voice), audio, local ->
+        build(read, content, grading, audio.filter { it.first == voice }.mapTo(HashSet()) { it.second }, local)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, QuizUiState())
 
     /** Entering SC-11 again after a finished or left quiz starts from the setup; a running quiz is kept. */
@@ -305,7 +319,7 @@ class QuizViewModel(
         app.goHome()
     }
 
-    private fun build(read: ReadLearningResult, content: Content, grading: QuizGrading, local: Local): QuizUiState {
+    private fun build(read: ReadLearningResult, content: Content, grading: QuizGrading, clips: Set<CardId>, local: Local): QuizUiState {
         this.content = content
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state
         records = state?.records.orEmpty()
@@ -341,7 +355,7 @@ class QuizViewModel(
                     })
                 },
                 answered = given != null, correct = given?.correct,
-                feedback = given?.let { QuizFeedback(korean[q.cardId].orEmpty(), content.meanings[q.cardId]) },
+                feedback = given?.let { QuizFeedback(q.cardId, korean[q.cardId].orEmpty(), content.meanings[q.cardId], q.cardId in clips) },
                 grading = grading, canCheck = given == null && r.picked != null && grading == QuizGrading.CHECK,
                 isLast = r.index + 1 == r.plan.questions.size, saving = local.saving, failed = local.failedChoice != null,
             )

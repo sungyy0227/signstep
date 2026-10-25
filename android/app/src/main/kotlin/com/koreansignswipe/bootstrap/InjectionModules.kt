@@ -1,6 +1,7 @@
 package com.koreansignswipe.bootstrap
 
 import android.content.Context
+import com.koreansignswipe.data.audio.Media3SpeechAdapter
 import com.koreansignswipe.data.catalog.AndroidAssetSource
 import com.koreansignswipe.data.catalog.BundledCatalogAdapter
 import com.koreansignswipe.data.catalog.BundledQuizBankAdapter
@@ -11,9 +12,12 @@ import com.koreansignswipe.data.time.SystemClockAdapter
 import com.koreansignswipe.data.time.SystemLocalDateAdapter
 import com.koreansignswipe.data.time.UuidGenerator
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
+import com.koreansignswipe.domain.application.PlayKorean
+import com.koreansignswipe.domain.application.StopKorean
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.IdGenerator
+import com.koreansignswipe.domain.port.KoreanSpeechPort
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.port.QuizBankPort
@@ -83,6 +87,17 @@ object LearningModule {
     @Provides
     @Singleton
     fun provideLearningCoordinator(execute: ExecuteLearningCommand) = LearningCoordinator(execute)
+
+    /** The one local player for every Listen button (AUD-12). */
+    @Provides
+    @Singleton
+    fun provideSpeech(@ApplicationContext context: Context): KoreanSpeechPort = Media3SpeechAdapter(context)
+
+    @Provides
+    fun providePlayKorean(catalog: CatalogPort, speech: KoreanSpeechPort, ids: IdGenerator) = PlayKorean(catalog, speech, ids)
+
+    @Provides
+    fun provideStopKorean(speech: KoreanSpeechPort) = StopKorean(speech)
 
     @Provides
     @Singleton

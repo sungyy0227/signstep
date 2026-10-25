@@ -49,6 +49,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
+import com.koreansignswipe.ui.speech.ListenControl
 import com.koreansignswipe.domain.model.QuizGrading
 import com.koreansignswipe.domain.model.QuizItemType
 import com.koreansignswipe.domain.model.QuizMode
@@ -187,6 +188,7 @@ private fun QuizQuestion(q: QuizQuestionState, viewModel: QuizViewModel) {
                         fontWeight = FontWeight.Bold, color = tone)
                     Text("${feedback.korean} · ${feedback.meaning ?: stringResource(R.string.explanation_unavailable)}",
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, localeList = LocaleList("ko")), color = tone)
+                    ListenControl(feedback.cardId, feedback.korean, feedback.audioAvailable, Modifier.padding(top = 4.dp))
                 }
             }
             if (q.failed) {
