@@ -82,6 +82,24 @@ class BundledCatalogAdapterTest {
         }
     }
 
+    @Test fun everySceneSaysItIsAFictionalGeneratedScene() { // SC-07 About this scene, from assets/photo-credits.json
+        val credits = JSONObject(File(repoRoot, "assets/photo-credits.json").readText())
+        val scenes = loaded().catalog.scenes
+        assertEquals(20, scenes.size)
+        loaded().catalog.cards.forEach { card ->
+            val credit = credits.getJSONObject(card.photoAssetId.value)
+            val source = scenes.getValue(card.photoAssetId)
+            assertEquals(card.id.value, credit.getBoolean("fictional"), source.fictional)
+            assertEquals(card.id.value, credit.getString("modification"), source.modification)
+        }
+        val cards = JSONObject(File(assetsDir, "catalog/cards.json").readText())
+        cards.getJSONObject("scenes").getJSONObject("g05").remove("modification")
+        val damaged = BundledCatalogAdapter(AssetSource { path ->
+            if (path == "catalog/cards.json") cards.toString().byteInputStream() else bundled.open(path)
+        }, Dispatchers.Unconfined)
+        assertEquals(CatalogResult.Unavailable(CatalogFailure.MALFORMED), runBlocking { damaged.readCards() })
+    }
+
     @Test fun unsupportedLanguageFallsBackToWholeEnglishItem() = runBlocking {
         val japanese = adapter.readExplanation(CardId("g04"), LearnerLocale("ja-JP")) as ExplanationResult.Found
         assertTrue(japanese.isFallback)

@@ -19,6 +19,7 @@ import com.koreansignswipe.domain.model.LocalizedExplanation
 import com.koreansignswipe.domain.model.LocalizedLabels
 import com.koreansignswipe.domain.model.LocationId
 import com.koreansignswipe.domain.model.ReviewMetadata
+import com.koreansignswipe.domain.model.SceneSource
 import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.domain.port.CatalogPort
 import java.io.InputStream
@@ -106,18 +107,31 @@ class BundledCatalogAdapter(
                     AssetId(it.getString("photo")), LocationId(it.getString("location")), it.getInt("meaningRevision"))
             }
             val scenePaths = cards.associate { it.photoAssetId to scenes.optJSONObject(it.photoAssetId.value)?.optString("path") }
-            Triple(categories, cards, scenePaths)
+            // Every scene says where it comes from; a missing note is a damaged catalog, not a blank "About this scene".
+            val sources = cards.associate { card ->
+                val scene = scenes.getJSONObject(card.photoAssetId.value)
+                card.photoAssetId to SceneSource(scene.getBoolean("fictional"), scene.getString("modification"))
+            }
+            Parsed(categories, cards, scenePaths, sources)
         } catch (_: JSONException) {
             return CatalogResult.Unavailable(CatalogFailure.MALFORMED)
         }
-        val (categories, cards, scenePaths) = parsed
+        val (categories, cards, scenePaths, sources) = parsed
         val valid = categories.isNotEmpty() && cards.isNotEmpty() &&
             categories.map { it.id }.toSet().size == categories.size &&
             cards.map { it.id }.toSet().size == cards.size &&
             cards.all { card -> card.koreanText.isNotBlank() && categories.any { it.id == card.categoryId } } &&
-            scenePaths.values.all { path -> !path.isNullOrBlank() && exists(path) }
-        return if (valid) CatalogResult.Loaded(Catalog(categories, cards)) else CatalogResult.Unavailable(CatalogFailure.INVALID)
+            scenePaths.values.all { path -> !path.isNullOrBlank() && exists(path) } &&
+            sources.values.all { it.modification.isNotBlank() }
+        return if (valid) CatalogResult.Loaded(Catalog(categories, cards, sources)) else CatalogResult.Unavailable(CatalogFailure.INVALID)
     }
+
+    private data class Parsed(
+        val categories: List<Category>,
+        val cards: List<Card>,
+        val scenePaths: Map<AssetId, String?>,
+        val sources: Map<AssetId, SceneSource>,
+    )
 
     private fun loadLanguages(): Languages? = readJson(LANGUAGES)?.let { root ->
         try {

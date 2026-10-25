@@ -23,6 +23,7 @@ import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -175,6 +176,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun openSettings() = app.openSettings()
+    fun openTab(tab: AppTab) = app.openTab(tab)
     /** On resume: the device may have slept past a due time. */
     fun refresh() = ticks.update { it + 1 }
 

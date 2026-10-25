@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.navigation
 
+import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.PreferencesResult
 import com.koreansignswipe.domain.model.SessionId
@@ -8,6 +9,7 @@ import com.koreansignswipe.domain.policy.ResumePolicy
 import com.koreansignswipe.domain.policy.ResumeTarget
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.PreferencesStore
+import com.koreansignswipe.ui.components.AppTab
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,6 +52,16 @@ class AppCoordinator(
     fun goHome() { current.value = Route.Home }
     fun openSettings() { current.value = Route.Settings }
     fun openBrowse(categoryId: CategoryId?) { current.value = Route.Browse(categoryId) }
+    fun openRecords() { current.value = Route.Records }
+    fun openDetail(cardId: CardId) { current.value = Route.Detail(cardId) }
+    fun backFromDetail() { current.value = Route.Records }
+
+    /** The bottom tabs of Home, My words and Settings. */
+    fun openTab(tab: AppTab) = when (tab) {
+        AppTab.LEARN -> goHome()
+        AppTab.RECORDS -> openRecords()
+        AppTab.SETTINGS -> openSettings()
+    }
     fun replayOnboarding() { current.value = Route.Onboarding(replay = true) }
     fun finishReplay() { current.value = Route.Settings }
 

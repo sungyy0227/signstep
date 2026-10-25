@@ -1,6 +1,14 @@
 package com.koreansignswipe.domain.model
 
-data class Catalog(val categories: List<Category>, val cards: List<Card>)
+data class Catalog(
+    val categories: List<Category>,
+    val cards: List<Card>,
+    /** Where each scene photo comes from (SC-07 About this scene). */
+    val scenes: Map<AssetId, SceneSource> = emptyMap(),
+)
+
+/** A scene's origin: [fictional] AI-generated storefronts are not real businesses; [modification] is what was changed. */
+data class SceneSource(val fictional: Boolean, val modification: String)
 
 enum class CatalogFailure { MISSING, MALFORMED, INVALID }
 

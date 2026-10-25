@@ -186,83 +186,123 @@
   "scenes": {
     "g01": {
       "path": "scenes/g01.jpg",
-      "sha256": "350a8523ef8f8e7a34de5dd268cd89eae71085fd65a8ff1002400db1eeda0e50"
+      "sha256": "350a8523ef8f8e7a34de5dd268cd89eae71085fd65a8ff1002400db1eeda0e50",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g02": {
       "path": "scenes/g02.jpg",
-      "sha256": "f7cfaccf1ce2c285f6b4ac2e9cbecc839e6f9bffa064f04d2b8583da5d0c9b41"
+      "sha256": "f7cfaccf1ce2c285f6b4ac2e9cbecc839e6f9bffa064f04d2b8583da5d0c9b41",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g03": {
       "path": "scenes/g03.jpg",
-      "sha256": "f37d7ef1eec3bfdb15f4b3038d566aab1ca149e69221e099c89fa05af738b437"
+      "sha256": "f37d7ef1eec3bfdb15f4b3038d566aab1ca149e69221e099c89fa05af738b437",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g04": {
       "path": "scenes/g04.jpg",
-      "sha256": "cc2a62f32b856bb048a4d20d2da15c52bbfe39d8692ae482fbcd33df57adffb2"
+      "sha256": "cc2a62f32b856bb048a4d20d2da15c52bbfe39d8692ae482fbcd33df57adffb2",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g05": {
       "path": "scenes/g05.jpg",
-      "sha256": "531bb9d060ad9a10e1b223a4486093fc28dfbaa5a5ee2a326d60beca8d8b9b1f"
+      "sha256": "531bb9d060ad9a10e1b223a4486093fc28dfbaa5a5ee2a326d60beca8d8b9b1f",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g06": {
       "path": "scenes/g06.jpg",
-      "sha256": "64dd5a20a48f8fb618eaaf9919fe343462bc9ad25e0c36b83860a042a9e80c9c"
+      "sha256": "64dd5a20a48f8fb618eaaf9919fe343462bc9ad25e0c36b83860a042a9e80c9c",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g07": {
       "path": "scenes/g07.jpg",
-      "sha256": "ab968110af57f1a8e7ae75d8639ddda57fa8bcf960302dcb27a3ed258638b580"
+      "sha256": "ab968110af57f1a8e7ae75d8639ddda57fa8bcf960302dcb27a3ed258638b580",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g08": {
       "path": "scenes/g08.jpg",
-      "sha256": "f18ef4b09a5c9271ed4f9d0993b419ad882282e8bdc6007aea2e78f8148af852"
+      "sha256": "f18ef4b09a5c9271ed4f9d0993b419ad882282e8bdc6007aea2e78f8148af852",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g09": {
       "path": "scenes/g09.jpg",
-      "sha256": "d0293126ae3bb8e75ddd1925f2822a92de7a444556dabc8136beff8a46f4f0a4"
+      "sha256": "d0293126ae3bb8e75ddd1925f2822a92de7a444556dabc8136beff8a46f4f0a4",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g10": {
       "path": "scenes/g10.jpg",
-      "sha256": "a61ab56609ae09de0d3855c9897b3a213041bf8bf41928ea5d08514d2b357616"
+      "sha256": "a61ab56609ae09de0d3855c9897b3a213041bf8bf41928ea5d08514d2b357616",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g11": {
       "path": "scenes/g11.jpg",
-      "sha256": "77fa9b7afea3e732f58f111a55cb4e5146a43e1642fe3a9c986f2d490a6de16b"
+      "sha256": "77fa9b7afea3e732f58f111a55cb4e5146a43e1642fe3a9c986f2d490a6de16b",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g12": {
       "path": "scenes/g12.jpg",
-      "sha256": "b98f43c8ca9df3f064f93a1efa39c42dabe9f0c14cdb13e4a789cd27ea800efe"
+      "sha256": "b98f43c8ca9df3f064f93a1efa39c42dabe9f0c14cdb13e4a789cd27ea800efe",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g13": {
       "path": "scenes/g13.jpg",
-      "sha256": "3197c447936ff514974f9e806c168fc972bc8811354ca4f99576c544c797fab5"
+      "sha256": "3197c447936ff514974f9e806c168fc972bc8811354ca4f99576c544c797fab5",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g14": {
       "path": "scenes/g14.jpg",
-      "sha256": "180592207f7dc3e1fcccb7ab0bf547cfdcf9571216ba227f1d2172fae2820728"
+      "sha256": "180592207f7dc3e1fcccb7ab0bf547cfdcf9571216ba227f1d2172fae2820728",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g15": {
       "path": "scenes/g15.jpg",
-      "sha256": "cc696c83874efb8b71a8f9de82cdeb508a97960f9e8984f21411729a7a539eff"
+      "sha256": "cc696c83874efb8b71a8f9de82cdeb508a97960f9e8984f21411729a7a539eff",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g16": {
       "path": "scenes/g16.jpg",
-      "sha256": "fd4fd6dadeedceae49abe0eb70241b73862f724565de86ba88c2391dc840c64e"
+      "sha256": "fd4fd6dadeedceae49abe0eb70241b73862f724565de86ba88c2391dc840c64e",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g17": {
       "path": "scenes/g17.jpg",
-      "sha256": "a73db8fe55d8fd02608ab3dea46584ab0425b501af0627e42ee357efa2d5e218"
+      "sha256": "a73db8fe55d8fd02608ab3dea46584ab0425b501af0627e42ee357efa2d5e218",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g18": {
       "path": "scenes/g18.jpg",
-      "sha256": "8df3bd5176d022a0e1cb8396861f3a751138dc4f569767ecca8730befa85837b"
+      "sha256": "8df3bd5176d022a0e1cb8396861f3a751138dc4f569767ecca8730befa85837b",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g19": {
       "path": "scenes/g19.jpg",
-      "sha256": "70bd757076c7f2d20b2de3c024143c4eb42cf112a5bf8638d7fef243d3989783"
+      "sha256": "70bd757076c7f2d20b2de3c024143c4eb42cf112a5bf8638d7fef243d3989783",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     },
     "g20": {
       "path": "scenes/g20.jpg",
-      "sha256": "474384d3643893ae66e56548d3cb21352eeec0ae3f59317c4af528d5430ca3e9"
+      "sha256": "474384d3643893ae66e56548d3cb21352eeec0ae3f59317c4af528d5430ca3e9",
+      "fictional": true,
+      "modification": "JPEG encoding only; no cropping or text retouching."
     }
   }
 }

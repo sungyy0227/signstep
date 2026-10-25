@@ -50,6 +50,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.ui.components.AppBar
+import com.koreansignswipe.ui.components.AppTab
+import com.koreansignswipe.ui.components.BottomTabs
 import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.IconAction
 import com.koreansignswipe.ui.components.InfoNotice
@@ -69,7 +71,7 @@ import com.koreansignswipe.ui.theme.cardShadow
 import kotlinx.coroutines.launch
 
 /**
- * SC-02. Review starts every card to review, Browse all signs opens SC-03. My signs belongs to Phase 9.
+ * SC-02. Review starts every card to review, Browse all signs opens SC-03; the tabs lead to My words and Settings.
  * The ready counts are recounted on resume, since the device may have slept past a due time.
  */
 @Composable
@@ -112,7 +114,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
                 }
             }
         }
-        Tabs()
+        BottomTabs(AppTab.LEARN, viewModel::openTab)
     }
     if (state.replacePrompt) {
         ReplaceSessionDialog(
@@ -230,31 +232,4 @@ private fun CategoryPicker(
     }
     TextAction(stringResource(R.string.browse_all), { onBrowse(selected.id) },
         modifier = side.fillMaxWidth().padding(top = 10.dp))
-}
-
-@Composable
-private fun Tabs() {
-    val colors = SignSwipeTheme.colors
-    val description = stringResource(R.string.tabs_description)
-    Column(Modifier.fillMaxWidth().background(colors.bg).semantics { contentDescription = description }) {
-        HorizontalDivider(color = colors.line, thickness = 1.dp)
-        Row(Modifier.fillMaxWidth().height(SignSwipeSizes.tabBar)) {
-            Tab(stringResource(R.string.tab_learn), active = true, enabled = true)
-            Tab(stringResource(R.string.tab_records), active = false, enabled = false)
-        }
-    }
-}
-
-@Composable
-private fun androidx.compose.foundation.layout.RowScope.Tab(text: String, active: Boolean, enabled: Boolean) {
-    val colors = SignSwipeTheme.colors
-    Box(
-        Modifier.weight(1f).fillMaxSize().clickable(enabled = enabled && !active, role = Role.Tab) {}
-            .semantics { selected = active },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-            color = if (active) colors.ink else colors.muted.copy(alpha = if (enabled) 1f else 0.6f))
-    }
 }

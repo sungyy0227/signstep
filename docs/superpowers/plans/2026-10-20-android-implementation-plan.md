@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -296,11 +296,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `records(filter: RecordFilter): StateFlow<RecordsUiState>`, `openDetail(cardId)`, `format(epochMs, locale, zone): String`. 목록은 lastClassifiedAt 내림차순/ID 순, 상세 조회는 read-only다.
 
-- [ ] RED: `recordsSortByLatestChoice`, `filtersDoNotMutateRecords`, `detailBackRestoresFilterAndScroll`, `sourceExplainsFictionalScene`를 작성한다. QUIZ-11·AC-10을 검증한다.
-- [ ] RED 실행: ALL/REVIEW/KNOWN·동일 시각·빈 목록 fixture와 상세 왕복을 실행한다.
-- [ ] 구현: SC-06/07의 수집 수·행·상태·빈 목록/필터·Show all·Start learning·원문·뜻·맥락·최근/다음 날짜·Ready to revisit·About this scene을 HTML대로 구현한다. AI 가상 장면과 지역 참고·변환 내역을 표시한다.
-- [ ] GREEN: DB snapshot 전후 동일·선택 필터/스크롤 복귀·원본 사진 확대·기기 시간대 표시를 확인한다. Listen은 P11의 공통 재생 제어기로 연결할 자리를 유지한다.
-- [ ] 커밋: `feat: 학습 기록 필터와 표현 상세 및 출처 구현`.
+- [x] RED: `recordsSortByLatestChoice`, `filtersDoNotMutateRecords`, `detailBackRestoresFilterAndScroll`, `sourceExplainsFictionalScene`를 작성한다. QUIZ-11·AC-10을 검증한다.
+- [x] RED 실행: ALL/REVIEW/KNOWN·동일 시각·빈 목록 fixture와 상세 왕복을 실행한다.
+- [x] 구현: SC-06/07의 수집 수·행·상태·빈 목록/필터·Show all·Start learning·원문·뜻·맥락·최근/다음 날짜·Ready to revisit·About this scene을 HTML대로 구현한다. AI 가상 장면과 지역 참고·변환 내역을 표시한다.
+- [x] GREEN: DB snapshot 전후 동일·선택 필터/스크롤 복귀·원본 사진 확대·기기 시간대 표시를 확인한다. Listen은 P11의 공통 재생 제어기로 연결할 자리를 유지한다.
+- [x] 커밋: `feat: 학습 기록 필터와 표현 상세 및 출처 구현`. 실제 RED/GREEN·기기·결정은 [Phase 9 보고서](../../../android/docs/phase-reports/phase-09.md)에 기록한다. 장면 출처는 카탈로그 `scenes`의 `fictional`·`modification`(photo-credits.json과 같은 값)으로 읽고, 하단 탭 Learn·My words·Settings를 이번에 넣었다.
 
 **완료:** 기록 목록·상세·확대·Learn 탭 왕복이 완성된다.
 

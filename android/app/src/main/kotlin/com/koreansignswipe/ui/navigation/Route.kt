@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.navigation
 
+import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.SessionId
 
@@ -16,6 +17,12 @@ sealed interface Route {
 
     /** SC-03 All signs, opened on [categoryId] (the first category when null). */
     data class Browse(val categoryId: CategoryId? = null) : Route
+
+    /** SC-06 My words. */
+    data object Records : Route
+
+    /** SC-07 for one studied card; Back returns to [Records] with its filter and scroll. */
+    data class Detail(val cardId: CardId) : Route
 
     /** SC-04 for the saved session. */
     data class Learning(val sessionId: SessionId) : Route
