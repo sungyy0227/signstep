@@ -49,6 +49,11 @@ class Media3SpeechAdapter(private val context: Context) : KoreanSpeechPort {
             }
         }
 
+        override fun onPlaybackSuppressionReasonChanged(playbackSuppressionReason: Int) {
+            // A transient focus loss only suppresses playback and Media3 would resume on regain; stop instead (AUD-11).
+            if (playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE && requestOfCurrentItem() != null) halt()
+        }
+
         override fun onPlayerError(error: PlaybackException) {
             val id = requestOfCurrentItem() ?: return
             val reason = if (error.errorCode in IO_ERRORS) PlaybackFailure.IO else PlaybackFailure.DECODE

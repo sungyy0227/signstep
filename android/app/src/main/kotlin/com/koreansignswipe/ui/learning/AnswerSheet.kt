@@ -1,6 +1,5 @@
 package com.koreansignswipe.ui.learning
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -49,7 +48,6 @@ fun AnswerSheet(
     val shapes = SignSwipeTheme.shapes
     val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
     val photoHeight = (windowHeight * SignSwipeSizes.ANSWER_PHOTO_SCREEN_SHARE).coerceIn(SignSwipeSizes.answerPhotoMin, SignSwipeSizes.answerPhotoMax)
-    BackHandler(enabled = true) {}
     Column(Modifier.fillMaxSize().background(colors.bg)) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState())

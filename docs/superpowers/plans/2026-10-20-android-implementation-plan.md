@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -392,11 +392,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `BackPolicy.resolve(AppNavigationState): BackDecision`, `AppInterruptionAdapter`가 OnStop/잠금/focus loss/noisy를 StopReason으로 전달한다. 학습 상태는 Room, 화면 상태는 ViewModel/복원 가능 UI 값, Undo는 프로세스 Coordinator다.
 
-- [ ] RED: `pendingBackDoesNotAcknowledge`, `recreateKeepsUndoAndFilter`, `processDeathRestoresPendingWithoutUndo`, `focusLossNeverAutoResumes`를 작성한다. UND-06/07·AUD-10/11·UI-02~06/10을 검증한다.
-- [ ] RED 실행: Back table 단위 테스트와 실제 Activity 재생성·중단을 실행한다. `ActivityScenario.recreate`만으로 process death를 통과 처리하지 않는다.
-- [ ] 구현: SC-01~09·DG-01~04 Back 우선순위·저장 중 잠금·미확인 답 우선·홈 Continue·필터/스크롤·Undo 수명을 연결한다. 백그라운드/잠금/포커스 상실/이어폰 분리를 stop에 연결한다.
-- [ ] GREEN: 외부 host script로 시나리오 저장→앱 종료/force-stop→재실행→새 검증을 수행한다. 저장 직후 UI 전 종료·정답 대기·일반 ACTIVE 각각 DB 결과만 복구하고 재생을 재개하지 않아야 한다.
-- [ ] 커밋: `feat: Android 뒤로가기와 프로세스 복원 및 재생 중단 구현`.
+- [x] RED: `pendingBackDoesNotAcknowledge`, `recreateKeepsUndoAndFilter`, `processDeathRestoresPendingWithoutUndo`, `focusLossNeverAutoResumes`를 작성한다. UND-06/07·AUD-10/11·UI-02~06/10을 검증한다.
+- [x] RED 실행: Back table 단위 테스트와 실제 Activity 재생성·중단을 실행한다. `ActivityScenario.recreate`만으로 process death를 통과 처리하지 않는다.
+- [x] 구현: SC-01~09·DG-01~04 Back 우선순위·저장 중 잠금·미확인 답 우선·홈 Continue·필터/스크롤·Undo 수명을 연결한다. 백그라운드/잠금/포커스 상실/이어폰 분리를 stop에 연결한다.
+- [x] GREEN: 외부 host script로 시나리오 저장→앱 종료/force-stop→재실행→새 검증을 수행한다. 저장 직후 UI 전 종료·정답 대기·일반 ACTIVE 각각 DB 결과만 복구하고 재생을 재개하지 않아야 한다.
+- [x] 커밋: `feat: Android 뒤로가기와 프로세스 복원 및 재생 중단 구현`.
 
 **완료:** 웹 Esc를 Android Back의 확인으로 옮기지 않는다. 첫 안내 종료·모달 취소·상세 목록 복귀도 검증한다.
 

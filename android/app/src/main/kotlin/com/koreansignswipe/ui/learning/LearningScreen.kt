@@ -16,6 +16,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.koreansignswipe.domain.model.SessionId
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.Overlay
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,6 +65,9 @@ import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
+/** BackPolicy reads only the kind of route; the session itself comes from the store. */
+private val LearningRoute = Route.Learning(SessionId("current"))
+
 /** Callbacks of the learning screens, so the content can be shown without a ViewModel in UI tests. */
 data class LearningActions(
     /** A swipe; [choose] is the same choice from the round buttons. */
@@ -96,6 +105,26 @@ fun LearningScreen(viewModel: LearningViewModel = hiltViewModel()) {
 
 @Composable
 fun LearningContent(state: LearningUiState, actions: LearningActions) {
+    val nav = AppNavigationState(
+        route = LearningRoute,
+        overlay = if ((state as? LearningUiState.Question)?.viewer != null) Overlay.PHOTO else Overlay.NONE,
+        answerPending = state is LearningUiState.AnswerPending,
+        saving = when (state) {
+            is LearningUiState.Question -> state.saving
+            is LearningUiState.AnswerPending -> state.saving
+            is LearningUiState.Summary -> state.saving
+            else -> false
+        },
+        summary = state is LearningUiState.Summary,
+    )
+    PolicyBackHandler(nav) { decision ->
+        when (decision) {
+            BackDecision.ClosePhoto -> actions.closePhoto()
+            BackDecision.LeaveLearning -> actions.close()
+            BackDecision.LeaveSummary -> actions.finishSummary()
+            else -> Unit // KeepAnswer, WaitForSave
+        }
+    }
     when (state) {
         LearningUiState.Loading -> Unit
         LearningUiState.ReadFailure -> Message(stringResource(R.string.read_error), actions.close)

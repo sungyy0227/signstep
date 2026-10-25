@@ -1,6 +1,5 @@
 package com.koreansignswipe.ui.settings
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +42,10 @@ import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.InfoNotice
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.navigation.ResetDialog
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import com.koreansignswipe.ui.speech.ListenControl
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
@@ -56,7 +59,9 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
-    BackHandler { viewModel.openTab(AppTab.LEARN) }
+    PolicyBackHandler(AppNavigationState(Route.Settings, saving = state.busy)) { decision ->
+        if (decision == BackDecision.Home) viewModel.openTab(AppTab.LEARN)
+    }
     Column(Modifier.fillMaxSize()) {
         Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 10.dp))

@@ -1,6 +1,9 @@
 package com.koreansignswipe.ui.streak
 
-import androidx.activity.compose.BackHandler
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,7 +44,7 @@ import java.util.Locale
 @Composable
 fun StreakScreen(viewModel: StreakViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    BackHandler(onBack = viewModel::back)
+    PolicyBackHandler(AppNavigationState(Route.Streak)) { if (it == BackDecision.Home) viewModel.back() }
     Column(Modifier.fillMaxSize()) {
         AppBar(stringResource(R.string.streak_title), leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), viewModel::back) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding).padding(bottom = 22.dp),

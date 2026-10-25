@@ -23,7 +23,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 @Composable
 fun ReplaceSessionDialog(onContinue: () -> Unit, onStartNew: () -> Unit, onCancel: () -> Unit, busy: Boolean) {
     val colors = SignSwipeTheme.colors
-    Dialog(onDismissRequest = onCancel) {
+    Dialog(onDismissRequest = { if (!busy) onCancel() }) {
         Column(
             Modifier.width(340.dp).clip(SignSwipeTheme.shapes.card).background(colors.bg).padding(24.dp),
         ) {

@@ -1,6 +1,5 @@
 package com.koreansignswipe.ui.catalog
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +39,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
 import com.koreansignswipe.ui.speech.ListenControl
+import com.koreansignswipe.ui.speech.LocalListen
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.Overlay
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.ui.components.AppBar
 import com.koreansignswipe.ui.components.IconAction
@@ -58,7 +63,10 @@ fun DetailScreen(cardId: CardId, viewModel: DetailViewModel = hiltViewModel()) {
     LaunchedEffect(cardId) { viewModel.open(cardId) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var viewer by rememberSaveable(cardId) { mutableStateOf(false) }
-    BackHandler(enabled = !viewer, onBack = viewModel::back)
+    val listen = LocalListen.current
+    PolicyBackHandler(AppNavigationState(Route.Detail(cardId), if (viewer) Overlay.PHOTO else Overlay.NONE)) { decision ->
+        if (decision == BackDecision.ClosePhoto) viewer = false else if (decision == BackDecision.Records) viewModel.back()
+    }
     val detail = state?.takeIf { it.cardId == cardId }
     val colors = SignSwipeTheme.colors
     Box(Modifier.fillMaxSize()) {
@@ -71,7 +79,10 @@ fun DetailScreen(cardId: CardId, viewModel: DetailViewModel = hiltViewModel()) {
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 8.dp, bottom = 22.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Photo(detail) { viewer = true }
+                    Photo(detail) {
+                        listen.leave(detail.cardId) // expanding the photo stops the clip (AUD-10)
+                        viewer = true
+                    }
                     WordPanel(detail)
                     LevelPanel(detail)
                     Stats(listOf(stringResource(R.string.last_studied) to detail.lastStudied,

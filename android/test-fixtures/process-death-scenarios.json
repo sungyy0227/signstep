@@ -1,0 +1,51 @@
+{
+  "package": "com.koreansignswipe",
+  "activity": "com.koreansignswipe/.bootstrap.MainActivity",
+  "scenarios": [
+    {
+      "name": "pending-answer",
+      "about": "UI-05: an unconfirmed answer comes back first; Undo does not survive the process",
+      "steps": [
+        { "tap": "Start" },
+        { "tap": "Show Food & cafés" },
+        { "tap": "Start Food & cafés" },
+        { "wait": "1 / 10" },
+        { "tap": "Don’t know — show the meaning" },
+        { "wait": "Got it, next sign" },
+        { "wait": "Undo this swipe" }
+      ],
+      "kill": "background",
+      "expect": ["Got it, next sign", "Learning · review tomorrow"],
+      "absent": ["Undo this swipe"]
+    },
+    {
+      "name": "active-session",
+      "about": "UI-05: an ACTIVE session without a pending answer opens home with Continue learning",
+      "steps": [
+        { "tap": "Start" },
+        { "tap": "Show Food & cafés" },
+        { "tap": "Start Food & cafés" },
+        { "wait": "1 / 10" },
+        { "tap": "I know it" },
+        { "wait": "2 / 10" }
+      ],
+      "kill": "background",
+      "expect": ["Continue learning", "Food & cafés · word 2 of 10", "Today 1 / 10 words"],
+      "absent": ["2 / 10"]
+    },
+    {
+      "name": "killed-right-after-tap",
+      "about": "UI-06: the process dies right after a classification, before the UI may have updated; only what was really saved comes back, once",
+      "steps": [
+        { "tap": "Start" },
+        { "tap": "Show Food & cafés" },
+        { "tap": "Start Food & cafés" },
+        { "wait": "1 / 10" },
+        { "tapThenKill": "I know it" }
+      ],
+      "kill": "force",
+      "expect": ["Continue learning"],
+      "consistent": true
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 package com.koreansignswipe.ui.catalog
 
-import androidx.activity.compose.BackHandler
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +56,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 fun RecordsScreen(onTab: (AppTab) -> Unit, viewModel: RecordsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
-    BackHandler { onTab(AppTab.LEARN) }
+    PolicyBackHandler(AppNavigationState(Route.Records)) { if (it == BackDecision.Home) onTab(AppTab.LEARN) }
     Column(Modifier.fillMaxSize()) {
         Text(stringResource(R.string.records_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp))

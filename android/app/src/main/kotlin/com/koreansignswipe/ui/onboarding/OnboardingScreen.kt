@@ -34,6 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.PillButton
@@ -53,6 +57,10 @@ private val ReservedHeight = 390.dp
 @Composable
 fun OnboardingScreen(replay: Boolean, viewModel: OnboardingViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    // The replay returns to Settings; the first guide keeps the system default and is not marked done.
+    PolicyBackHandler(AppNavigationState(Route.Onboarding(replay), saving = state.busy)) {
+        if (it == BackDecision.Settings) viewModel.done(replay = true)
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // The example takes the height left by the text, guides and button (`flex: 1; min-height: 180px`).
         val photoHeight = (maxHeight - ReservedHeight).coerceIn(SignSwipeSizes.examplePhotoMin, SignSwipeSizes.examplePhotoMax)

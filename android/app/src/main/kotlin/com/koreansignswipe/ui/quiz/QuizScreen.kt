@@ -1,6 +1,9 @@
 package com.koreansignswipe.ui.quiz
 
-import androidx.activity.compose.BackHandler
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -69,7 +72,9 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 fun QuizScreen(viewModel: QuizViewModel = hiltViewModel()) {
     LaunchedEffect(viewModel) { viewModel.open() }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    BackHandler(onBack = viewModel::leave)
+    PolicyBackHandler(AppNavigationState(Route.Quiz, saving = state.question?.saving == true)) {
+        if (it == BackDecision.LeaveQuiz) viewModel.leave()
+    }
     when (state.stage) {
         QuizStage.START -> QuizStart(state, viewModel)
         QuizStage.QUESTION -> state.question?.let { QuizQuestion(it, viewModel) }

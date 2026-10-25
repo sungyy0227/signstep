@@ -1,6 +1,9 @@
 package com.koreansignswipe.ui.catalog
 
-import androidx.activity.compose.BackHandler
+import com.koreansignswipe.ui.navigation.AppNavigationState
+import com.koreansignswipe.ui.navigation.BackDecision
+import com.koreansignswipe.ui.navigation.PolicyBackHandler
+import com.koreansignswipe.ui.navigation.Route
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -57,7 +60,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 fun BrowseScreen(categoryId: CategoryId?, viewModel: BrowseViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(categoryId) { viewModel.open(categoryId) }
-    BackHandler(onBack = viewModel::back)
+    PolicyBackHandler(AppNavigationState(Route.Browse(categoryId), saving = state.busy)) { if (it == BackDecision.Home) viewModel.back() }
     val colors = SignSwipeTheme.colors
     Column(Modifier.fillMaxSize()) {
         AppBar(stringResource(R.string.all_signs_title), leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), viewModel::back) })
