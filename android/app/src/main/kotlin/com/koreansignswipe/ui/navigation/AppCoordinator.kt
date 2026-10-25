@@ -53,6 +53,7 @@ class AppCoordinator(
     fun openSettings() { current.value = Route.Settings }
     fun openBrowse(categoryId: CategoryId?) { current.value = Route.Browse(categoryId) }
     fun openRecords() { current.value = Route.Records }
+    fun openStreak() { current.value = Route.Streak }
     fun openDetail(cardId: CardId) { current.value = Route.Detail(cardId) }
     fun backFromDetail() { current.value = Route.Records }
 

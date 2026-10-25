@@ -121,6 +121,69 @@
     </plurals>
     <string name="home_label">Home</string>
 
+    <!-- SC-02 home (confirmed design) -->
+    <string name="brand_name">Sign Swipe</string>
+    <string name="greeting_prefix">Good</string>
+    <string name="greeting_morning">morning!</string>
+    <string name="greeting_afternoon">afternoon!</string>
+    <string name="greeting_evening">evening!</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d-day streak</item>
+        <item quantity="other">%1$d-day streak</item>
+    </plurals>
+    <string name="streak_start">Start a streak today</string>
+    <string name="best_streak">Best %1$d</string>
+    <string name="streak_card_description">%1$d-day streak. Open your study calendar</string>
+    <string name="week_description">Studied %1$d of 7 days this week</string>
+    <string name="weekday_initials">MTWTFSS</string>
+    <string name="today_label">Today</string>
+    <string name="today_words">%1$d / %2$d words</string>
+    <string name="to_go">%1$d to go</string>
+    <string name="goal_met">Goal met</string>
+    <string name="continue_learning">Continue learning</string>
+    <string name="continue_word">%1$s · word %2$d of %3$d</string>
+    <string name="start_learning_detail">Up to 10 signs per session</string>
+    <string name="start_category">Start %1$s</string>
+    <string name="review_tile">Review %1$d</string>
+    <string name="review_tile_unavailable">Review —</string>
+    <string name="review_tile_detail">Words to go over</string>
+    <string name="all_signs_detail">%1$d decks · %2$d words</string>
+
+    <!-- SC-10 study streak -->
+    <string name="streak_title">Study streak</string>
+    <plurals name="streak_hero_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="streak_message_start">Study 1 sign today to start a streak.</string>
+    <string name="streak_message_keep">Study 1 sign today to keep it going.</string>
+    <string name="streak_message_tomorrow">Study 1 more sign tomorrow to make it %1$d.</string>
+    <string name="stat_best">Best streak</string>
+    <string name="stat_days_in">Days in %1$s</string>
+    <string name="stat_signs_in">Signs in %1$s</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="legend_goal">Goal met (%1$d+)</string>
+    <string name="legend_studied">Studied</string>
+    <string name="legend_today">Today</string>
+    <plurals name="calendar_day">
+        <item quantity="one">%1$d: %2$d sign</item>
+        <item quantity="other">%1$d: %2$d signs</item>
+    </plurals>
+    <string name="streak_note">A day counts when you mark a sign or answer a quiz question. Days follow your phone’s local time.</string>
+
+    <!-- SC-05 summary streak -->
+    <plurals name="summary_streak">
+        <item quantity="one">%1$d-day streak!</item>
+        <item quantity="other">%1$d-day streak!</item>
+    </plurals>
+    <string name="summary_goal_met">today’s goal met</string>
+    <string name="summary_goal_progress">%1$d of %2$d today</string>
+    <plurals name="summary_detail">
+        <item quantity="one">Session complete · %1$s · %2$d sign</item>
+        <item quantity="other">Session complete · %1$s · %2$d signs</item>
+    </plurals>
+
     <!-- SC-03 all signs -->
     <string name="all_signs_title">All signs</string>
     <string name="set_title">Set %1$d</string>

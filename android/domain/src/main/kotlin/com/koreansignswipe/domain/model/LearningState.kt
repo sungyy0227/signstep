@@ -57,6 +57,8 @@ data class LearningState(
     val pendingAnswer: CardId? = null,
     /** Append-only in normal use; Undo drops the entry of the undone choice and Reset clears it. */
     val history: List<StudyHistoryEntry> = emptyList(),
+    /** Saved choices per local day (SRS 5.4); a day exists only while its count is at least 1. */
+    val studyDays: Map<LocalDateKey, Int> = emptyMap(),
 ) {
     /** Contradictions that must be treated as a read failure, never repaired into an empty state. */
     fun invariantViolations(): List<String> = buildList {
@@ -70,6 +72,7 @@ data class LearningState(
                 add("history #$index level out of range")
             }
         }
+        studyDays.forEach { (day, count) -> if (count < 1) add("study day $day has $count choices") }
         val s = session
         if (s != null) {
             if (s.cardIds.toSet().size != s.cardIds.size) add("duplicate session card ids")

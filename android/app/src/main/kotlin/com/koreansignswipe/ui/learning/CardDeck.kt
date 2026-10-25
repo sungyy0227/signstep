@@ -110,17 +110,17 @@ fun CardDeck(
             ) {
                 if (photo.unavailable) {
                     PhotoError(photo, Modifier.matchParentSize())
-                    return@Box
+                } else {
+                    SceneImage(front.photo, stringResource(R.string.sign_photo_description), Modifier.matchParentSize(), alignment = SignFocus,
+                        attempt = photo.attempt, onFailure = { photo.onFailed(front.cardId) })
+                    if (front.isNew) {
+                        Chip(stringResource(R.string.chip_new_word), colors.knownSoft, colors.knownInk, Modifier.align(Alignment.TopStart))
+                    }
+                    Chip(front.location ?: stringResource(R.string.scene_fallback_location), colors.raised, colors.ink,
+                        Modifier.align(Alignment.BottomStart))
+                    ExpandButton(swipeEnabled, onOpenPhoto, Modifier.align(Alignment.TopEnd))
+                    visual.stamp?.let { Stamp(it, visual.stampStrong) }
                 }
-                SceneImage(front.photo, stringResource(R.string.sign_photo_description), Modifier.matchParentSize(), alignment = SignFocus,
-                    attempt = photo.attempt, onFailure = { photo.onFailed(front.cardId) })
-                if (front.isNew) {
-                    Chip(stringResource(R.string.chip_new_word), colors.knownSoft, colors.knownInk, Modifier.align(Alignment.TopStart))
-                }
-                Chip(front.location ?: stringResource(R.string.scene_fallback_location), colors.raised, colors.ink,
-                    Modifier.align(Alignment.BottomStart))
-                ExpandButton(swipeEnabled, onOpenPhoto, Modifier.align(Alignment.TopEnd))
-                visual.stamp?.let { Stamp(it, visual.stampStrong) }
             }
         }
     }

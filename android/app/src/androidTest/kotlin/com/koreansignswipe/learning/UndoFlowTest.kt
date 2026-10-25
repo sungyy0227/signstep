@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.koreansignswipe.bootstrap.MainActivity
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.LearningRecord
@@ -80,7 +81,7 @@ class UndoFlowTest {
         }
         compose.waitForText("Undo last swipe")
         assertEquals(SessionLifecycle.COMPLETED, state().session?.lifecycle)
-        compose.onNodeWithText("Undo last swipe").performClick()
+        compose.onNodeWithText("Undo last swipe").performScrollTo().performClick()
         compose.waitForText("3 / 3")
         assertEquals(SessionLifecycle.ACTIVE, state().session?.lifecycle)
         assertEquals(2, state().records.size)

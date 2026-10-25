@@ -21,6 +21,7 @@ import com.koreansignswipe.ui.home.HomeScreen
 import com.koreansignswipe.ui.learning.LearningScreen
 import com.koreansignswipe.ui.onboarding.OnboardingScreen
 import com.koreansignswipe.ui.settings.SettingsScreen
+import com.koreansignswipe.ui.streak.StreakScreen
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
@@ -41,6 +42,7 @@ fun AppScreen(app: AppCoordinator) {
                 Route.Home -> HomeScreen()
                 is Route.Browse -> BrowseScreen(current.categoryId)
                 Route.Records -> RecordsScreen(onTab = app::openTab)
+                Route.Streak -> StreakScreen()
                 is Route.Detail -> DetailScreen(current.cardId)
                 is Route.Learning -> LearningScreen()
                 Route.Settings -> SettingsScreen()

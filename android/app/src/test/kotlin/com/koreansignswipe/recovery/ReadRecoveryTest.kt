@@ -7,6 +7,7 @@ import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
+import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.fixtures.FakePreferencesStore
 import com.koreansignswipe.fixtures.FixedClock
 import com.koreansignswipe.fixtures.FixtureCards
@@ -43,7 +44,7 @@ class ReadRecoveryTest {
         store.damaged = StoreFailure.CORRUPTED
         app.resolve()
         assertEquals("a read failure opens the restricted home", Route.Home, app.route.value)
-        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app)
+        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app, LocalDateProvider.UTC)
         assertTrue(home.uiState.value.readFailure)
         home.retryRead()
         assertTrue("still damaged: still the error, nothing written", home.uiState.value.readFailure)
@@ -52,7 +53,7 @@ class ReadRecoveryTest {
         store.damaged = null // e.g. storage became readable again
         home.retryRead()
         assertEquals("the unconfirmed answer comes first", Route.Learning(session), app.route.value)
-        val screen = LearningViewModel(store, FixtureCatalog(), preferences, learning, app)
+        val screen = LearningViewModel(store, FixtureCatalog(), preferences, learning, app, clock, LocalDateProvider.UTC)
         assertEquals(CardId("g01"), (screen.uiState.value as LearningUiState.AnswerPending).card.cardId)
         screen.acknowledgeAnswer()
         assertEquals(CardId("g02"), (screen.uiState.value as LearningUiState.Question).deck.first().cardId)
@@ -60,7 +61,7 @@ class ReadRecoveryTest {
 
     @Test fun homeResetLeavesTheReadError() {
         store.damaged = StoreFailure.UNSUPPORTED_SCHEMA
-        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app.also { runBlocking { it.resolve() } })
+        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app.also { runBlocking { it.resolve() } }, LocalDateProvider.UTC)
         assertTrue(home.uiState.value.readFailure)
         home.requestReset()
         assertTrue(home.uiState.value.confirmReset)

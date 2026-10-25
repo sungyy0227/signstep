@@ -9,6 +9,7 @@ import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus
+import com.koreansignswipe.domain.model.LocalDateKey
 import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.Session
 import com.koreansignswipe.domain.model.SessionId
@@ -102,11 +103,15 @@ object LearningStateCodec {
             )
         },
         "pendingAnswer" to state.pendingAnswer?.value,
-    ) + if (withHistory) mapOf("history" to state.history.map { e ->
+    ) + studyDaysTree(state) + if (withHistory) mapOf("history" to state.history.map { e ->
         mapOf("cardId" to e.cardId.value, "method" to e.method.name, "correct" to e.correct, "atMs" to e.atMs,
             "fromLevel" to e.fromLevel, "toLevel" to e.toLevel, "previousNextReviewAtMs" to e.previousNextReviewAtMs,
             "nextReviewAtMs" to e.nextReviewAtMs)
     }) else emptyMap()
+
+    /** Left out while empty, so payloads and digests of states without study days stay as they were. */
+    private fun studyDaysTree(state: LearningState): Map<String, Any?> =
+        if (state.studyDays.isEmpty()) emptyMap() else mapOf("studyDays" to state.studyDays.entries.associate { (day, count) -> day.value to count })
 
     private fun requestTree(request: SessionRequest): Map<String, Any?> = when (request) {
         is SessionRequest.NewInCategory -> mapOf("mode" to "NEW", "category" to request.categoryId.value)
@@ -163,7 +168,17 @@ object LearningStateCodec {
             )
         }
         val pending = if (json.isNull("pendingAnswer")) null else CardId(json.getString("pendingAnswer"))
-        return LearningState(records, session, pending)
+        return LearningState(records, session, pending, studyDays = parseStudyDays(json))
+    }
+
+    /** A row saved before study days existed has none (STK-08); a malformed day or count is damage. */
+    private fun parseStudyDays(json: JSONObject): Map<LocalDateKey, Int> {
+        if (!json.has("studyDays")) return emptyMap()
+        val days = json.get("studyDays") as? JSONObject ?: throw JSONException("studyDays is not an object")
+        return days.keys().asSequence().associate { raw ->
+            require(LocalDateKey.isValid(raw)) { "bad study day $raw" }
+            LocalDateKey(raw) to days.getInt(raw)
+        }
     }
 
     private fun parseRequest(json: JSONObject): SessionRequest = when (json.getString("mode")) {

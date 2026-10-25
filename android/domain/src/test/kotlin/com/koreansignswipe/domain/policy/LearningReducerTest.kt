@@ -14,6 +14,7 @@ import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus.KNOWN
 import com.koreansignswipe.domain.model.LearningStatus.REVIEW
+import com.koreansignswipe.domain.model.LocalDateKey
 import com.koreansignswipe.domain.model.RejectionReason
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
@@ -235,6 +236,44 @@ class LearningReducerTest {
         rejected(RejectionReason.INVALID_CORRECTION, moved, CorrectKnownToReview(token, g01))
         val review = applied(before, Classify(s1, g01, REVIEW))
         rejected(RejectionReason.INVALID_CORRECTION, review.next, CorrectKnownToReview((review.undo as UndoEffect.Issue).token("r"), g01))
+    }
+
+    private val oct25 = LocalDateKey("2026-10-25")
+
+    @Test fun choicesCountTowardTheLocalStudyDay() { // STK-01: only saved choices count, confirming or skipping does not
+        val start = started(listOf(g01, g02, g03))
+        val left = LearningReducer.reduce(start, Classify(s1, g01, REVIEW), now, null, oct25) as TransitionResult.Applied
+        assertEquals(mapOf(oct25 to 1), left.next.studyDays)
+        val confirmed = applied(left.next, AcknowledgeAnswer(s1, g01)).next
+        assertEquals(mapOf(oct25 to 1), confirmed.studyDays)
+        val right = LearningReducer.reduce(confirmed, Classify(s1, g02, KNOWN), now, null, oct25) as TransitionResult.Applied
+        assertEquals(mapOf(oct25 to 2), right.next.studyDays)
+        val skipped = applied(right.next, SkipImage(s1, g03)).next
+        assertEquals(mapOf(oct25 to 2), skipped.studyDays)
+    }
+
+    @Test fun undoToZeroRemovesStudyDay() { // STK-04
+        val before = started(listOf(g01, g02))
+        val classified = LearningReducer.reduce(before, Classify(s1, g01, KNOWN), now, null, oct25) as TransitionResult.Applied
+        val undone = applied(classified.next, Undo((classified.undo as UndoEffect.Issue).token("c"))).next
+        assertEquals("no study day is left behind", emptyMap<LocalDateKey, Int>(), undone.studyDays)
+    }
+
+    @Test fun correctionKeepsDayCount() { // STK-05
+        val before = started(listOf(g01, g02))
+        val known = LearningReducer.reduce(before, Classify(s1, g01, KNOWN), now, null, oct25) as TransitionResult.Applied
+        val corrected = LearningReducer.reduce(known.next, CorrectKnownToReview((known.undo as UndoEffect.Issue).token("k"), g01), now, null, oct25)
+            as TransitionResult.Applied
+        assertEquals(mapOf(oct25 to 1), corrected.next.studyDays)
+    }
+
+    @Test fun resetClearsStudyDays() { // STK-06
+        val studied = LearningState(studyDays = mapOf(oct25 to 4, LocalDateKey("2026-10-24") to 12))
+        assertEquals(LearningState.EMPTY, applied(studied, LearningCommand.ResetLearning).next)
+    }
+
+    @Test fun nonPositiveDayCountIsAContradiction() {
+        assertTrue(LearningState(studyDays = mapOf(oct25 to 0)).invariantViolations().isNotEmpty())
     }
 
     @Test fun skipRemovesCardWithoutRecord() {

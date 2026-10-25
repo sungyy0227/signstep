@@ -13,7 +13,9 @@ import com.koreansignswipe.domain.model.VersionedLearning
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.flow.passOnboarding
 import com.koreansignswipe.flow.startVisibleCategory
+import com.koreansignswipe.flow.waitForHome
 import com.koreansignswipe.flow.waitForText
+import com.koreansignswipe.flow.waitForTextContaining
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -96,7 +98,7 @@ class KnownCorrectionTest {
         knowIt()
         compose.waitForText("3 / 3")
         knowIt()
-        compose.waitForText("Session complete")
+        compose.waitForTextContaining("Session complete")
         assertTrue("the last photo goes straight to the summary", !checkShown())
     }
 }

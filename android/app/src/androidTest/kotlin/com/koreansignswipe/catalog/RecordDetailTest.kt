@@ -13,7 +13,9 @@ import com.koreansignswipe.domain.model.VersionedLearning
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.flow.passOnboarding
 import com.koreansignswipe.flow.startVisibleCategory
+import com.koreansignswipe.flow.waitForHome
 import com.koreansignswipe.flow.waitForText
+import com.koreansignswipe.flow.waitForTextContaining
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -39,7 +41,7 @@ class RecordDetailTest {
         compose.onNodeWithText("My words").performClick()
         compose.waitForText("Your collection starts here.")
         compose.onNodeWithText("Start learning").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
     }
 
     @Test fun filterDetailAndBackWithoutWriting() {
@@ -53,7 +55,7 @@ class RecordDetailTest {
         compose.onNodeWithContentDescription("I know it").performClick()
         compose.waitForText("3 / 3")
         compose.onNodeWithContentDescription("Close learning").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
 
         compose.onNodeWithText("My words").performClick()
         compose.waitForText("All 2")

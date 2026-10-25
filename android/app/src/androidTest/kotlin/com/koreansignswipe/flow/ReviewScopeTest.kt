@@ -50,7 +50,7 @@ class ReviewScopeTest {
         dontKnow()
         compose.waitForText("See my results")
         compose.onNodeWithText("See my results").performClick()
-        compose.waitForText("Session complete")
+        compose.waitForTextContaining("Session complete")
     }
 
     @Test fun homeReviewDiffersFromSessionReview() {
@@ -62,8 +62,8 @@ class ReviewScopeTest {
         compose.waitForText("Got it, next sign")
         compose.onNodeWithText("Got it, next sign").performClick()
         compose.onNodeWithContentDescription("Close learning").performClick()
-        compose.waitForText("Pick a place to explore")
-        compose.startVisibleCategory("Culture & stays")
+        compose.waitForHome()
+        compose.startFirstSetOf("Culture & stays") // the Shops session is still active
         compose.waitForText("Start new session")
         compose.onNodeWithText("Start new session").performClick()
         compose.waitForText("1 / 3")
@@ -76,16 +76,16 @@ class ReviewScopeTest {
         dontKnow()
         compose.waitForText("See my results")
         compose.onNodeWithText("See my results").performClick()
-        compose.waitForText("Session complete")
+        compose.waitForTextContaining("Session complete")
 
-        compose.onNodeWithContentDescription("Review these 2 signs again").performClick()
+        compose.onNodeWithContentDescription("Review these 2 signs again").performScrollTo().performClick()
         compose.waitForText("1 / 2")
         val sessionReview = state().session!!
         assertTrue(sessionReview.origin is SessionRequest.Review && (sessionReview.origin as SessionRequest.Review).scope is ReviewScope.Session)
         assertEquals("only this session's cards", listOf("g15", "g20"), sessionReview.cardIds.map { it.value }.sorted())
 
         compose.onNodeWithContentDescription("Close learning").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
         compose.onNodeWithContentDescription("Review 3 signs").performScrollTo().performClick()
         compose.waitForText("Start new session")
         compose.onNodeWithText("Start new session").performClick()
@@ -98,10 +98,10 @@ class ReviewScopeTest {
     @Test fun allSignsStartsAKnownSetAgain() { // SEL-10
         compose.passOnboarding()
         finishPlacesWithTwoReviews()
-        compose.onNodeWithContentDescription("Back to home").performClick()
-        compose.waitForText("Pick a place to explore")
-        compose.onNodeWithText("Browse all signs").performScrollTo().performClick()
-        compose.waitForText("All signs")
+        compose.onNodeWithContentDescription("Back to home").performScrollTo().performClick()
+        compose.waitForHome()
+        compose.onNodeWithContentDescription("All signs").performScrollTo().performClick()
+        compose.waitForText("Set 1")
         compose.onNodeWithText("Culture & stays").performClick()
         compose.waitForText("Set 1")
         compose.onNodeWithText("3 signs · known ones included").performScrollTo()

@@ -2,6 +2,8 @@ package com.koreansignswipe.ui.learning
 
 import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.domain.model.CardId
+import com.koreansignswipe.domain.model.StreakSummary
+import com.koreansignswipe.domain.policy.StreakPolicy
 
 /** Top bar of SC-04/SC-05. [categoryName] is null for a review session. */
 data class SessionHeader(val categoryName: String?, val index: Int, val total: Int, val done: Int)
@@ -76,5 +78,7 @@ sealed interface LearningUiState {
         val canUndo: Boolean = false,
         val saving: Boolean = false,
         val failure: LearningFailure? = null,
+        /** Today's streak, goal and week after this session (AC-27). */
+        val streak: StreakSummary = StreakSummary(0, 0, 0, StreakPolicy.DAILY_GOAL, emptyList()),
     ) : LearningUiState
 }

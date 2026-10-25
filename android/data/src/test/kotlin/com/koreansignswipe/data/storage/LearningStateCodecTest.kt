@@ -10,6 +10,7 @@ import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus.KNOWN
 import com.koreansignswipe.domain.model.LearningStatus.REVIEW
+import com.koreansignswipe.domain.model.LocalDateKey
 import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.Session
 import com.koreansignswipe.domain.model.SessionId
@@ -99,6 +100,26 @@ class LearningStateCodecTest {
             change.copy(command = LearningCommand.AcknowledgeAnswer(SessionId("s1"), g01)),
         ).map(LearningStateCodec::digest).plus(digest).also { all ->
             assertEquals("every input must change the digest", all.size, all.toSet().size)
+        }
+    }
+
+    @Test fun studyDaysRoundTripAndOldRowsReadAsNone() { // STK-08
+        val studied = state.copy(studyDays = mapOf(LocalDateKey("2026-10-24") to 12, LocalDateKey("2026-10-25") to 3))
+        assertEquals(studied, decoded(LearningStateCodec.encode(studied)))
+        val withoutField = JSONObject(LearningStateCodec.encode(state)).apply { remove("studyDays") }.toString()
+        assertEquals("a row saved before study days existed has none", state, decoded(withoutField))
+        val digest = LearningStateCodec.digest(LearningChange("c", 0L, LearningCommand.ResetLearning, 1L, state))
+        assertTrue("study days are part of the digest",
+            digest != LearningStateCodec.digest(LearningChange("c", 0L, LearningCommand.ResetLearning, 1L, studied)))
+        listOf<JSONObject.() -> Unit>(
+            { put("studyDays", JSONObject().put("2026-13-40", 2)) },
+            { put("studyDays", JSONObject().put("yesterday", 2)) },
+            { put("studyDays", JSONObject().put("2026-10-25", 0)) },
+            { put("studyDays", JSONObject().put("2026-10-25", "two")) },
+            { put("studyDays", "none") },
+        ).forEach { damage ->
+            val broken = JSONObject(LearningStateCodec.encode(studied)).apply(damage).toString()
+            assertEquals(broken, DecodeResult.Failed(StoreFailure.CORRUPTED), LearningStateCodec.decode(broken, LearningStateCodec.PAYLOAD_SCHEMA_VERSION, history))
         }
     }
 

@@ -24,7 +24,10 @@ import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.UndoToken
 import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.domain.port.CatalogPort
+import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.LocalDateProvider
+import com.koreansignswipe.domain.policy.StreakPolicy
 import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
@@ -55,6 +58,8 @@ class LearningViewModel @Inject constructor(
     private val preferences: PreferencesStore,
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
+    private val clock: EpochClock,
+    private val dates: LocalDateProvider,
 ) : ViewModel() {
     /**
      * Screen-only state. [knownCheck] is the card just saved as KNOWN by the button; [viewer] the card
@@ -283,6 +288,7 @@ class LearningViewModel @Inject constructor(
                     toReview = session.cardIds.filter { session.results[it] == LearningStatus.REVIEW }
                         .map { ReviewItem(content.cards[it]?.koreanText.orEmpty(), explanation(it)?.meaning) },
                     canUndo = canUndo, saving = local.saving, failure = local.failure,
+                    streak = StreakPolicy.summarize(state.studyDays, dates.dateOf(clock.nowMs()).toLocalDate()),
                 )
             }
             else -> {

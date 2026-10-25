@@ -23,6 +23,9 @@ import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.LocalDateProvider
+import com.koreansignswipe.domain.model.StreakSummary
+import com.koreansignswipe.domain.policy.StreakPolicy
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
@@ -68,6 +71,7 @@ data class HomeUiState(
     val startFailed: Boolean = false,
     val confirmReset: Boolean = false,
     val resetFailed: Boolean = false,
+    val streak: StreakSummary = StreakSummary(0, 0, 0, StreakPolicy.DAILY_GOAL, emptyList()),
 )
 
 /**
@@ -83,6 +87,7 @@ class HomeViewModel @Inject constructor(
     private val clock: EpochClock,
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
+    private val dates: LocalDateProvider,
 ) : ViewModel() {
     private data class Local(
         val prompt: SessionRequest? = null,
@@ -180,6 +185,8 @@ class HomeViewModel @Inject constructor(
     }
 
     fun openSettings() = app.openSettings()
+    /** SC-10 from the streak card. */
+    fun openStreak() = app.openStreak()
     /** DG-04 → DG-03: while learning cannot be read, the learner may choose to reset it (ER-05). */
     fun requestReset() = local.update { it.copy(confirmReset = true, resetFailed = false) }
 
@@ -265,6 +272,7 @@ class HomeViewModel @Inject constructor(
             emptyCategory = local.emptyCategory,
             busy = local.busy,
             startFailed = local.startFailed,
+            streak = StreakPolicy.summarize(state?.studyDays.orEmpty(), dates.dateOf(now).toLocalDate()),
             confirmReset = local.confirmReset,
             resetFailed = local.resetFailed,
         )

@@ -7,12 +7,14 @@ import com.koreansignswipe.data.storage.RoomLearningStore
 import com.koreansignswipe.data.storage.RoomPreferencesStore
 import com.koreansignswipe.data.storage.SignSwipeDatabase
 import com.koreansignswipe.data.time.SystemClockAdapter
+import com.koreansignswipe.data.time.SystemLocalDateAdapter
 import com.koreansignswipe.data.time.UuidGenerator
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.IdGenerator
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
@@ -64,8 +66,12 @@ object LearningModule {
 
     @Provides
     @Singleton
-    fun provideExecuteLearningCommand(store: LearningStore, catalog: CatalogPort, clock: EpochClock, ids: IdGenerator) =
-        ExecuteLearningCommand(store, catalog, clock, ids)
+    fun provideLocalDates(): LocalDateProvider = SystemLocalDateAdapter()
+
+    @Provides
+    @Singleton
+    fun provideExecuteLearningCommand(store: LearningStore, catalog: CatalogPort, clock: EpochClock, ids: IdGenerator, dates: LocalDateProvider) =
+        ExecuteLearningCommand(store, catalog, clock, ids, dates)
 
     @Provides
     @Singleton

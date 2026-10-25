@@ -12,7 +12,9 @@ import androidx.compose.ui.unit.dp
 object SignIcons {
     val back = icon("back", "m14 6-6 6 6 6")
     val check = icon("check", "m5 12 4 4L19 6")
-    val play = icon("play", "M8 5v14l11-7z")
+    /** `.play .icon`: filled, no stroke. */
+    val play = ImageVector.Builder("play", 24.dp, 24.dp, 24f, 24f)
+        .addPath(pathData = PathParser().parsePathString("M8 5v14l11-7z").toNodes(), fill = SolidColor(Color.Black)).build()
     val arrow = icon("arrow", "M5 12h14m-5-5 5 5-5 5")
     val close = icon("close", "m6 6 12 12M18 6 6 18")
     val repeat = icon("repeat", "M4 10a8 8 0 1 1 1 8M4 4v6h6")

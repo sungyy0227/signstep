@@ -143,7 +143,7 @@ fun AppBar(title: String, leading: (@Composable () -> Unit)? = null, trailing: @
 @Composable
 fun IconAction(icon: ImageVector, description: String, onClick: () -> Unit, enabled: Boolean = true) {
     Box(
-        Modifier.size(SignSwipeSizes.minTouch).clip(SignSwipeTheme.shapes.round)
+        Modifier.size(SignSwipeSizes.minTouch).clip(SignSwipeTheme.shapes.round).alpha(if (enabled) 1f else 0.4f)
             .clickable(enabled = enabled, onClick = onClick)
             .semantics { contentDescription = description; role = Role.Button },
         contentAlignment = Alignment.Center,

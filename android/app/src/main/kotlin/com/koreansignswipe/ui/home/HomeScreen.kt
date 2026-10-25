@@ -2,20 +2,18 @@ package com.koreansignswipe.ui.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -24,12 +22,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -38,42 +39,37 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
-import com.koreansignswipe.domain.model.CategoryId
-import com.koreansignswipe.ui.components.AppBar
+import com.koreansignswipe.domain.model.StreakSummary
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.components.BottomTabs
 import com.koreansignswipe.ui.components.ErrorNotice
-import com.koreansignswipe.ui.components.IconAction
 import com.koreansignswipe.ui.components.InfoNotice
-import com.koreansignswipe.ui.components.Meter
 import com.koreansignswipe.ui.components.PillButton
-import com.koreansignswipe.ui.components.ProgressBar
 import com.koreansignswipe.ui.components.ReplaceSessionDialog
-import com.koreansignswipe.ui.components.RoundAction
-import com.koreansignswipe.ui.components.RoundIcon
-import com.koreansignswipe.ui.components.SceneImage
 import com.koreansignswipe.ui.components.TextAction
-import com.koreansignswipe.ui.components.Tone
 import com.koreansignswipe.ui.navigation.ResetDialog
+import com.koreansignswipe.ui.streak.Flame
+import com.koreansignswipe.ui.streak.WeekStrip
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
-import com.koreansignswipe.ui.theme.cardShadow
-import kotlinx.coroutines.launch
+import java.time.LocalTime
 
 /**
- * SC-02. Review starts every card to review, Browse all signs opens SC-03; the tabs lead to My words and Settings.
- * The ready counts are recounted on resume, since the device may have slept past a due time.
+ * SC-02 (confirmed design): greeting, the streak card (week and today's goal, opens SC-10), Continue
+ * learning or Start learning with category chips, then Review and All signs. The ready counts are
+ * recounted on resume, since the device may have slept past a due time.
  */
 @Composable
 fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
@@ -83,39 +79,56 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
         viewModel.refresh()
         onPauseOrDispose {}
     }
-    Column(Modifier.fillMaxSize()) {
-        AppBar(stringResource(R.string.home_title)) {
-            IconAction(SignIcons.settings, stringResource(R.string.settings_description), viewModel::openSettings)
+    Column(Modifier.fillMaxSize().testTag("home")) {
+        Row(Modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.appBar).padding(start = 20.dp, end = 20.dp, top = 12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(30.dp).clip(SignSwipeTheme.shapes.round).background(colors.knownSoft), contentAlignment = Alignment.Center) {
+                Text("간", style = MaterialTheme.typography.titleSmall.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.Bold, color = colors.knownInk)
+            }
+            Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colors.muted)
         }
-        // Side padding is per element: the carousel runs edge to edge so card shadows have room (`margin: 0 -20px`).
-        val side = Modifier.padding(horizontal = SignSwipeSizes.screenPadding)
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 22.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 8.dp, bottom = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Greeting()
             if (state.readFailure) {
-                ErrorNotice(stringResource(R.string.read_error), side) {
+                ErrorNotice(stringResource(R.string.read_error)) {
                     TextAction(stringResource(R.string.try_again), viewModel::retryRead, color = colors.errorInk)
                     TextAction(stringResource(R.string.reset_confirm), viewModel::requestReset, color = colors.errorInk)
                 }
-                Text(stringResource(R.string.read_error_body), style = MaterialTheme.typography.bodySmall, color = colors.muted, modifier = side)
-                if (state.resetFailed) ErrorNotice(stringResource(R.string.error_reset), side)
-            } else {
-                Column(side.padding(top = 4.dp)) {
-                    ProgressBar(state.learned, state.toReview, state.learned + state.toReview + state.fresh,
-                        stringResource(R.string.home_progress_description, state.learned, state.toReview, state.fresh))
-                    Text(stringResource(R.string.home_progress, state.learned, state.toReview, state.fresh),
-                        style = MaterialTheme.typography.bodySmall, color = colors.muted, textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+                Text(stringResource(R.string.read_error_body), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+                if (state.resetFailed) ErrorNotice(stringResource(R.string.error_reset))
+            } else if (!state.loading) {
+                StreakCard(state.streak, viewModel::openStreak)
+            }
+            if (!state.loading) LearnCard(state, viewModel)
+            state.emptyCategory?.let { empty ->
+                val name = state.categories.firstOrNull { it.id == empty }?.name ?: empty.value
+                InfoNotice(stringResource(R.string.empty_category, name)) {
+                    TextAction(stringResource(R.string.browse_this_category), { viewModel.browse(empty) }, color = colors.knownInk, underline = true)
                 }
             }
-            state.active?.let { active -> ContinueBanner(active, enabled = !state.readFailure, onContinue = viewModel::continueSession, modifier = side) }
-            Text(stringResource(R.string.pick_place), style = MaterialTheme.typography.titleMedium, color = colors.ink,
-                textAlign = TextAlign.Center, modifier = side.fillMaxWidth().padding(top = 16.dp, bottom = 14.dp))
-            CategoryPicker(state, onStart = viewModel::start, onReview = viewModel::startReview, onBrowse = viewModel::browse,
-                sidePadding = SignSwipeSizes.screenPadding)
             if (state.startFailed) {
-                ErrorNotice(stringResource(R.string.error_start), side) {
+                ErrorNotice(stringResource(R.string.error_start)) {
                     TextAction(stringResource(R.string.retry), viewModel::retryStart, color = colors.errorInk)
                     TextAction(stringResource(R.string.cancel), viewModel::dismissStartError, color = colors.errorInk)
                 }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val reviewEnabled = !state.readFailure && !state.busy && state.toReview > 0
+                Tile(
+                    icon = SignIcons.repeat, iconTint = colors.reviewInk, iconBackground = colors.reviewSoft,
+                    title = if (state.readFailure) stringResource(R.string.review_tile_unavailable) else stringResource(R.string.review_tile, state.toReview),
+                    detail = stringResource(R.string.review_tile_detail),
+                    description = pluralStringResource(R.plurals.review_description, state.toReview, state.toReview),
+                    enabled = reviewEnabled, onClick = viewModel::startReview,
+                )
+                Tile(
+                    icon = SignIcons.book, iconTint = Color(0xFF3D4350), iconBackground = Color(0xFFE7E9EE),
+                    title = stringResource(R.string.all_signs_title),
+                    detail = stringResource(R.string.all_signs_detail, state.categories.size, state.categories.sumOf { it.total }),
+                    description = stringResource(R.string.all_signs_title),
+                    enabled = !state.loading, onClick = { viewModel.browse(null) },
+                )
             }
         }
         BottomTabs(AppTab.LEARN, viewModel::openTab)
@@ -131,110 +144,157 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     }
 }
 
+/** `.greeting`: Good morning/afternoon/evening! with the second word in green. */
 @Composable
-private fun ContinueBanner(active: ActiveSession, enabled: Boolean, onContinue: () -> Unit, modifier: Modifier = Modifier) {
+private fun Greeting() {
     val colors = SignSwipeTheme.colors
-    val shapes = SignSwipeTheme.shapes
-    Row(
-        modifier.fillMaxWidth().padding(top = 14.dp).cardShadow(shapes.banner, colors, 8.dp).clip(shapes.banner)
-            .background(colors.surface).padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    val hour = LocalTime.now().hour
+    val part = stringResource(when {
+        hour < 12 -> R.string.greeting_morning
+        hour < 18 -> R.string.greeting_afternoon
+        else -> R.string.greeting_evening
+    })
+    val prefix = stringResource(R.string.greeting_prefix)
+    Text(buildAnnotatedString {
+        append("$prefix ")
+        withStyle(SpanStyle(color = colors.knownInk)) { append(part) }
+    }, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, letterSpacing = (-0.5).sp), fontWeight = FontWeight.ExtraBold,
+        color = colors.ink, modifier = Modifier.padding(top = 6.dp, bottom = 2.dp))
+}
+
+/** `.streak-card`: flame, N-day streak, Best, the week and today's goal with its meter. Opens SC-10. */
+@Composable
+private fun StreakCard(streak: StreakSummary, onOpen: () -> Unit) {
+    val colors = SignSwipeTheme.colors
+    val description = stringResource(R.string.streak_card_description, streak.current)
+    Column(
+        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface)
+            .clickable(role = Role.Button, onClick = onOpen).semantics { contentDescription = description }
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(R.string.continue_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = colors.ink)
-            Text(stringResource(R.string.continue_detail, active.categoryName ?: stringResource(R.string.learning_review_title), active.done, active.total),
-                style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Flame(22.dp)
+            Text(if (streak.current > 0) pluralStringResource(R.plurals.streak_days, streak.current, streak.current) else stringResource(R.string.streak_start),
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp), fontWeight = FontWeight.ExtraBold, color = colors.ink)
+            Text(stringResource(R.string.best_streak, streak.best), style = MaterialTheme.typography.bodySmall, color = colors.muted, modifier = Modifier.weight(1f))
+            Icon(SignIcons.chev, contentDescription = null, tint = colors.muted, modifier = Modifier.size(16.dp))
         }
-        Row(
-            Modifier.heightIn(min = 42.dp).clip(shapes.pill).background(colors.ink)
-                .clickable(enabled = enabled, role = Role.Button, onClick = onContinue).padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(stringResource(R.string.continue_action), style = MaterialTheme.typography.labelMedium, color = colors.bg)
-            Icon(SignIcons.arrow, contentDescription = null, tint = colors.bg, modifier = Modifier.size(16.dp))
+        WeekStrip(streak.week)
+        HorizontalDivider(color = Color(0xFFE3E6EA), thickness = 1.dp)
+        Row(Modifier.fillMaxWidth()) {
+            Text(buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(stringResource(R.string.today_label)) }
+                append(" ")
+                append(stringResource(R.string.today_words, streak.todayCount, streak.goal))
+            }, style = MaterialTheme.typography.bodySmall, color = colors.ink, modifier = Modifier.weight(1f))
+            Text(if (streak.goalMet) stringResource(R.string.goal_met) else stringResource(R.string.to_go, streak.toGo),
+                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = colors.knownInk)
+        }
+        Row(Modifier.fillMaxWidth().height(6.dp).clip(SignSwipeTheme.shapes.pill).background(colors.back)) {
+            val done = streak.todayCount.coerceAtMost(streak.goal)
+            if (done > 0) Box(Modifier.weight(done.toFloat()).height(6.dp).background(colors.known))
+            if (streak.goal - done > 0) Box(Modifier.weight((streak.goal - done).toFloat()))
         }
     }
 }
 
+/** `.learn-card`: Continue learning for the active session, or Start learning with the category chips. */
 @Composable
-private fun CategoryPicker(
-    state: HomeUiState,
-    onStart: (CategoryId) -> Unit,
-    onReview: () -> Unit,
-    onBrowse: (CategoryId?) -> Unit,
-    sidePadding: Dp,
-) {
-    val side = Modifier.padding(horizontal = sidePadding)
+private fun LearnCard(state: HomeUiState, viewModel: HomeViewModel) {
     val colors = SignSwipeTheme.colors
-    val shapes = SignSwipeTheme.shapes
-    val tiles = state.categories
-    if (tiles.isEmpty()) return
-    val pager = rememberPagerState { tiles.size }
-    val scope = rememberCoroutineScope()
-    val description = stringResource(R.string.categories_description)
-    val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val photoHeight = (windowHeight * SignSwipeSizes.CATEGORY_PHOTO_SCREEN_SHARE)
-        .coerceIn(SignSwipeSizes.categoryPhotoMin, SignSwipeSizes.categoryPhotoMax)
-    HorizontalPager(
-        pager,
-        modifier = Modifier.fillMaxWidth().semantics { contentDescription = description }.testTag("category-pager"),
-    ) { page ->
-        val tile = tiles[page]
-        Column(
-            side.fillMaxWidth().padding(top = 4.dp, bottom = 18.dp).cardShadow(shapes.card, colors).clip(shapes.card)
-                .background(colors.surface).semantics { contentDescription = tile.name },
+    val shape = SignSwipeTheme.shapes.card
+    val active = state.active
+    if (active != null) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 72.dp).clip(shape).background(colors.knownSoft)
+                .clickable(enabled = !state.readFailure, role = Role.Button, onClick = viewModel::continueSession)
+                .padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            SceneImage(tile.photo, null, Modifier.fillMaxWidth().height(photoHeight))
-            Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(tile.name, style = MaterialTheme.typography.titleLarge, color = colors.ink, modifier = Modifier.weight(1f))
-                    Text(stringResource(R.string.carousel_position, page + 1, tiles.size), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            PlayDisc()
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.continue_learning), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.ink)
+                Text(stringResource(R.string.continue_word, active.categoryName ?: stringResource(R.string.learning_review_title),
+                    (active.done + 1).coerceAtMost(active.total), active.total), style = MaterialTheme.typography.bodySmall, color = colors.text2)
+            }
+        }
+    } else if (state.categories.isNotEmpty()) {
+        StartLearning(state, viewModel)
+    }
+}
+
+@Composable
+private fun StartLearning(state: HomeUiState, viewModel: HomeViewModel) {
+    val colors = SignSwipeTheme.colors
+    val shape = SignSwipeTheme.shapes.card
+    var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
+    val chosen = state.categories[selectedIndex.coerceIn(state.categories.indices)]
+    Column(Modifier.fillMaxWidth().clip(shape).background(colors.knownSoft).padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            PlayDisc()
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.start_learning), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.ink)
+                Text(stringResource(R.string.start_learning_detail), style = MaterialTheme.typography.bodySmall, color = colors.text2)
+            }
+        }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            state.categories.forEachIndexed { index, tile ->
+                val isSelected = tile.id == chosen.id
+                val label = stringResource(R.string.show_category, tile.name)
+                Row(
+                    Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (isSelected) colors.ink else colors.raised)
+                        .clickable(role = Role.Button) { selectedIndex = index }
+                        .semantics(mergeDescendants = true) { contentDescription = label; selected = isSelected }
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    val tint = if (isSelected) colors.raised else colors.ink
+                    Text(tile.name, style = MaterialTheme.typography.labelMedium, color = tint)
+                    Text(if (state.readFailure) "—" else tile.ready.toString(), style = MaterialTheme.typography.labelMedium, color = tint.copy(alpha = 0.7f))
                 }
-                Meter(if (state.readFailure) 0 else tile.learned, tile.total)
-                Text(
-                    if (state.readFailure) stringResource(R.string.category_meter_unavailable, tile.total)
-                    else stringResource(R.string.category_meter, tile.learned, tile.total, tile.ready),
-                    style = MaterialTheme.typography.bodySmall, color = colors.muted,
-                )
             }
         }
+        val startLabel = stringResource(R.string.start_category, chosen.name)
+        PillButton(startLabel, { viewModel.start(chosen.id) }, enabled = !state.readFailure && !state.busy,
+            modifier = Modifier.padding(horizontal = 18.dp).semantics { contentDescription = startLabel })
     }
-    Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.Center) {
-        tiles.forEachIndexed { index, tile ->
-            val current = pager.currentPage == index
-            val label = stringResource(R.string.show_category, tile.name)
-            Box(
-                Modifier.size(SignSwipeSizes.minTouch).clickable(role = Role.Button) { scope.launch { pager.animateScrollToPage(index) } }
-                    .semantics { contentDescription = label; selected = current },
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.height(8.dp).width(if (current) 20.dp else 8.dp).clip(shapes.pill).background(if (current) colors.ink else colors.border))
-            }
+}
+
+@Composable
+private fun PlayDisc() {
+    val colors = SignSwipeTheme.colors
+    Box(Modifier.size(44.dp).clip(SignSwipeTheme.shapes.round).background(colors.known), contentAlignment = Alignment.Center) {
+        Icon(SignIcons.play, contentDescription = null, tint = colors.raised, modifier = Modifier.size(18.dp))
+    }
+}
+
+/** `.tile`: an icon in a rounded square, a title and a small detail line. */
+@Composable
+private fun RowScope.Tile(
+    icon: ImageVector,
+    iconTint: Color,
+    iconBackground: Color,
+    title: String,
+    detail: String,
+    description: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = SignSwipeTheme.colors
+    Column(
+        Modifier.weight(1f).heightIn(min = 100.dp).clip(SignSwipeTheme.shapes.card).background(colors.surface).alpha(if (enabled) 1f else 0.4f)
+            .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = description; role = Role.Button }
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(34.dp).clip(SignSwipeTheme.shapes.tag).background(iconBackground), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(17.dp))
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.muted)
         }
     }
-    val selected = tiles[pager.currentPage.coerceIn(tiles.indices)]
-    if (state.emptyCategory == selected.id) {
-        InfoNotice(stringResource(R.string.empty_category, selected.name), side) {
-            TextAction(stringResource(R.string.browse_this_category), { onBrowse(selected.id) }, color = colors.knownInk, underline = true)
-        }
-    }
-    Row(side.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(SignSwipeSizes.roundGap, Alignment.CenterHorizontally)) {
-        RoundAction(
-            label = stringResource(R.string.review_label),
-            description = pluralStringResource(R.plurals.review_description, state.toReview, state.toReview),
-            tone = Tone.Review, enabled = !state.readFailure && !state.busy && state.toReview > 0, onClick = onReview,
-        ) { tint ->
-            Text(if (state.readFailure) stringResource(R.string.unavailable_count) else state.toReview.toString(),
-                style = MaterialTheme.typography.headlineMedium, color = tint)
-        }
-        RoundAction(
-            label = stringResource(R.string.start_label),
-            description = stringResource(R.string.start_description, selected.name),
-            tone = Tone.Known, enabled = !state.readFailure && !state.busy, onClick = { onStart(selected.id) },
-        ) { tint -> RoundIcon(SignIcons.play, tint) }
-    }
-    TextAction(stringResource(R.string.browse_all), { onBrowse(selected.id) },
-        modifier = side.fillMaxWidth().padding(top = 10.dp))
 }

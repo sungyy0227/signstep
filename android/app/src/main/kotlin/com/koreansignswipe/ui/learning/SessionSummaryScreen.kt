@@ -36,6 +36,8 @@ import com.koreansignswipe.ui.components.RoundAction
 import com.koreansignswipe.ui.components.RoundIcon
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.components.Tone
+import com.koreansignswipe.ui.streak.Flame
+import com.koreansignswipe.ui.streak.WeekStrip
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -62,9 +64,18 @@ fun SessionSummaryScreen(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding, vertical = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.summary_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink,
-                modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
-            Text(pluralStringResource(R.plurals.summary_count, state.viewed, state.viewed), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            // `.summary-head`: the streak this session kept, today's goal and the count, then this week.
+            val streak = state.streak
+            Flame(60.dp, strokeWidth = 1.4f, modifier = Modifier.padding(top = 12.dp))
+            Text(if (streak.current > 0) pluralStringResource(R.plurals.summary_streak, streak.current, streak.current) else stringResource(R.string.summary_title),
+                style = MaterialTheme.typography.headlineMedium, color = colors.ink, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp))
+            val goal = if (streak.goalMet) stringResource(R.string.summary_goal_met) else stringResource(R.string.summary_goal_progress, streak.todayCount, streak.goal)
+            Text(pluralStringResource(R.plurals.summary_detail, state.viewed, goal, state.viewed), style = MaterialTheme.typography.bodySmall,
+                color = colors.text2, textAlign = TextAlign.Center)
+            if (streak.week.isNotEmpty()) {
+                WeekStrip(streak.week, Modifier.padding(top = 16.dp).clip(SignSwipeTheme.shapes.card).background(colors.surface)
+                    .padding(horizontal = 10.dp, vertical = 14.dp))
+            }
             Row(Modifier.padding(vertical = 22.dp), horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                 Ring(state.known, stringResource(R.string.ring_known), colors.known)
                 Ring(state.review, stringResource(R.string.ring_review), colors.reviewInk)

@@ -13,6 +13,7 @@ import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.model.VersionedLearning
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.fixtures.FakePreferencesStore
 import com.koreansignswipe.fixtures.FixedClock
 import com.koreansignswipe.fixtures.FixtureCards
@@ -41,7 +42,7 @@ class HomeViewModelTest {
     private class Harness(val store: LearningStore, clock: FixedClock) {
         val app = AppCoordinator(store, FakePreferencesStore()).also { it.goHome() }
         val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), clock, SequenceIds()))
-        val viewModel = HomeViewModel(store, FixtureCatalog(), clock, learning, app)
+        val viewModel = HomeViewModel(store, FixtureCatalog(), clock, learning, app, LocalDateProvider.UTC)
     }
 
     private fun harness(state: LearningState = LearningState.EMPTY) =
@@ -176,6 +177,31 @@ class HomeViewModelTest {
         val (_, home) = harness()
         home.viewModel.browse(FixtureCards.SHOPS)
         assertEquals(Route.Browse(FixtureCards.SHOPS), home.app.route.value)
+    }
+
+    @Test fun homeShowsWeekAndTodayGoal() { // AC-27
+        val (store, home) = harness()
+        assertEquals(0, home.viewModel.uiState.value.streak.current)
+        home.viewModel.start(FixtureCards.PLACES)
+        val session = store.snapshot.state.session!!.id
+        runBlocking {
+            home.learning.submit(LearningCommand.Classify(session, CardId("g15"), KNOWN))
+            home.learning.submit(LearningCommand.Classify(session, CardId("g18"), KNOWN))
+        }
+        val streak = home.viewModel.uiState.value.streak
+        assertEquals(1, streak.current)
+        assertEquals(2, streak.todayCount)
+        assertEquals(8, streak.toGo)
+        assertEquals(7, streak.week.size)
+        assertTrue(streak.week.single { it.isToday }.studied)
+        val active = home.viewModel.uiState.value.active!!
+        assertEquals("word 3 of 3 is next", 2 to 3, active.done to active.total)
+    }
+
+    @Test fun streakOpensTheCalendar() {
+        val (_, home) = harness()
+        home.viewModel.openStreak()
+        assertEquals(Route.Streak, home.app.route.value)
     }
 
     @Test fun readFailureBlocksLearning() {

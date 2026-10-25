@@ -15,7 +15,9 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.flow.passOnboarding
 import com.koreansignswipe.flow.startVisibleCategory
+import com.koreansignswipe.flow.waitForHome
 import com.koreansignswipe.flow.waitForText
+import com.koreansignswipe.flow.waitForTextContaining
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -49,7 +51,7 @@ class SettingsResetTest {
         compose.onNodeWithContentDescription("I know it").performClick()
         compose.waitForText("2 / 3")
         compose.onNodeWithContentDescription("Close learning").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
 
         val prefs = runBlocking { preferences.observe().first() }
         compose.onNodeWithText("Settings").performClick()

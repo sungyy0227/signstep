@@ -5,6 +5,7 @@ import com.koreansignswipe.domain.model.ExclusionReason
 import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus
+import com.koreansignswipe.domain.model.LocalDateKey
 import com.koreansignswipe.domain.model.RejectionReason
 import com.koreansignswipe.domain.model.Session
 import com.koreansignswipe.domain.model.SessionId
@@ -13,20 +14,27 @@ import com.koreansignswipe.domain.model.StudyMethod
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.UndoEffect
 import com.koreansignswipe.domain.model.UndoToken
+import com.koreansignswipe.domain.port.LocalDateProvider
 
 /**
  * Pure learning transitions (PRD 5.2/5.3, 7). Time and the new session id are inputs, so a Retry of
  * the same envelope recomputes nothing. Only StartSession needs [newSessionId]; others ignore it.
  */
 object LearningReducer {
-    fun reduce(state: LearningState, command: LearningCommand, processedAtMs: Long, newSessionId: SessionId?): TransitionResult {
+    fun reduce(
+        state: LearningState,
+        command: LearningCommand,
+        processedAtMs: Long,
+        newSessionId: SessionId?,
+        studyDate: LocalDateKey = LocalDateProvider.UTC.dateOf(processedAtMs),
+    ): TransitionResult {
         if (state.invariantViolations().isNotEmpty()) return reject(RejectionReason.INVALID_STATE)
         val result = when (command) {
             is LearningCommand.StartSession -> start(state, command, processedAtMs, newSessionId)
-            is LearningCommand.Classify -> classify(state, command, processedAtMs)
+            is LearningCommand.Classify -> classify(state, command, processedAtMs, studyDate)
             is LearningCommand.AcknowledgeAnswer -> acknowledge(state, command)
             is LearningCommand.Undo -> undo(state, command)
-            is LearningCommand.CorrectKnownToReview -> correct(state, command, processedAtMs)
+            is LearningCommand.CorrectKnownToReview -> correct(state, command, processedAtMs, studyDate)
             is LearningCommand.SkipImage -> skip(state, command)
             LearningCommand.ResetLearning -> TransitionResult.Applied(LearningState.EMPTY, UndoEffect.Expire)
         }
@@ -56,7 +64,7 @@ object LearningReducer {
         }
     }
 
-    private fun classify(state: LearningState, command: LearningCommand.Classify, at: Long): TransitionResult {
+    private fun classify(state: LearningState, command: LearningCommand.Classify, at: Long, day: LocalDateKey): TransitionResult {
         if (state.pendingAnswer != null) return reject(RejectionReason.ANSWER_PENDING)
         val session = activeSession(state, command.sessionId) ?: return sessionRejection(state, command.sessionId)
         if (session.currentCardId != command.cardId) return reject(RejectionReason.NOT_CURRENT_CARD)
@@ -73,6 +81,7 @@ object LearningReducer {
             ),
             pendingAnswer = command.cardId.takeIf { command.status == LearningStatus.REVIEW },
             history = state.history + memory.history,
+            studyDays = state.studyDays + (day to (state.studyDays[day] ?: 0) + 1),
         )
         return TransitionResult.Applied(next, UndoEffect.Issue(state, session.id, command.cardId))
     }
@@ -93,12 +102,12 @@ object LearningReducer {
      * Replays the latest KNOWN choice as REVIEW from the state before it, in one transition: the record,
      * history and session result are the left choice's, and the new Undo still points before "I know it".
      */
-    private fun correct(state: LearningState, command: LearningCommand.CorrectKnownToReview, at: Long): TransitionResult {
+    private fun correct(state: LearningState, command: LearningCommand.CorrectKnownToReview, at: Long, day: LocalDateKey): TransitionResult {
         val token = command.token
         val valid = token.classifiedCardId == command.cardId && state.pendingAnswer == null &&
             state.session?.results?.get(command.cardId) == LearningStatus.KNOWN && isLatest(state, token)
         if (!valid) return reject(RejectionReason.INVALID_CORRECTION)
-        return classify(token.previous, LearningCommand.Classify(token.sessionId, command.cardId, LearningStatus.REVIEW), at)
+        return classify(token.previous, LearningCommand.Classify(token.sessionId, command.cardId, LearningStatus.REVIEW), at, day)
             .takeIf { it is TransitionResult.Applied } ?: reject(RejectionReason.INVALID_CORRECTION)
     }
 

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.koreansignswipe.bootstrap.MainActivity
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.LearningStatus
@@ -16,7 +17,9 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.flow.containsAnywhere
 import com.koreansignswipe.flow.passOnboarding
 import com.koreansignswipe.flow.startVisibleCategory
+import com.koreansignswipe.flow.waitForHome
 import com.koreansignswipe.flow.waitForText
+import com.koreansignswipe.flow.waitForTextContaining
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -94,8 +97,8 @@ class RecallFlowTest {
         assertEquals(CardId("g20"), pending.pendingAnswer)
         assertTrue("the answer comes before the summary", !visible("Session complete"))
         compose.onNodeWithText("See my results").performClick()
-        compose.waitForText("Session complete")
-        compose.onNodeWithText("3 signs").assertIsDisplayed()
+        compose.waitForTextContaining("Session complete")
+        compose.waitForTextContaining("· 3 signs")
         compose.onNodeWithText("공방").assertIsDisplayed()
         compose.onNodeWithText("Craft workshop").assertIsDisplayed()
         assertNull(saved().state.pendingAnswer)
@@ -127,14 +130,15 @@ class RecallFlowTest {
                 knowIt()
             }
         }
-        compose.waitForText("Session complete")
-        compose.onNodeWithText("10 signs").assertIsDisplayed()
+        compose.waitForTextContaining("Session complete")
+        compose.waitForTextContaining("today’s goal met · 10 signs")
         val state = saved().state
         assertEquals(10, state.records.size)
         assertEquals(5, state.records.values.count { it.status == LearningStatus.REVIEW })
         assertEquals(SessionLifecycle.COMPLETED, state.session?.lifecycle)
         assertNull(state.pendingAnswer)
-        compose.onNodeWithContentDescription("Back to home").performClick()
-        compose.waitForText("5 learned · 5 to review · 10 new")
+        compose.onNodeWithContentDescription("Back to home").performScrollTo().performClick()
+        compose.waitForHome()
+        compose.waitForText("Review 5")
     }
 }

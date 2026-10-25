@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -328,11 +328,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `LearningState.studyDays: Map<LocalDateKey, Int>`. Classify 전이가 처리 시각의 현지 날짜 수를 1 늘리며 Undo snapshot·Reset 상태에 포함된다. `LocalDateProvider.dateOf(epochMs): LocalDateKey`(기기 시간대, 테스트 대역 교체 가능). `StreakPolicy.summarize(studyDays, today, goal = 10): StreakSummary(current, best, todayCount, goalMet, week: List<DayMark>)`, `StreakPolicy.month(studyDays, yearMonth, today): List<DayMark>`. Room은 aggregate 한 행의 codec 필드만 늘리며 테이블을 추가하지 않는다. 필드가 없는 기존 행은 빈 학습일로 읽고, 형식이 잘못된 값은 읽기 보호 오류다.
 
-- [ ] RED: STK-01~08로 `firstClassificationOfDayStartsStudyDay`, `yesterdayKeepsStreakUntilTodayEnds`, `twoDayGapResetsToZero`, `undoToZeroRemovesStudyDay`, `correctionKeepsDayCount`, `resetClearsStudyDays`, `localMidnightSplitsDays`, `bestStreakAcrossHistory`를 작성한다. UI는 `homeShowsWeekAndTodayGoal`, `summaryShowsStreakAndGoal`, `calendarMarksGoalStudiedTodayFuture`, `settingsTabKeepsBackBehavior`(AC-27/28).
-- [ ] RED 실행: 고정 시각·시간대 fixture(자정 직전/직후, 시간대 변경)와 실제 Room commit으로 실행한다.
-- [ ] 구현: 홈을 확정 디자인으로 다시 구성한다(인사·연속 카드·이번 주 7칸·오늘 x/10·Continue 또는 Start learning 카테고리 선택·Review·All signs). 결과 화면에 연속·목표·이번 주를 추가하고 SC-10 연속 학습 화면(현재·최고·이번 달 학습일/분류 수·월 달력·이전 달 이동)과 Learn / My words / Settings 3탭을 만든다. 알림·배지·자동 세션은 만들지 않는다.
-- [ ] GREEN: `U+I`, 실제 기기에서 오늘 첫 분류→연속 증가, Undo→감소, Reset→0, 시스템 날짜·시간대를 바꾼 뒤 새 분류의 날짜를 확인한다. HTML의 같은 화면과 시각을 비교한다.
-- [ ] 커밋: `feat: 연속 학습과 하루 목표 및 학습 달력 구현`.
+- [x] RED: STK-01~08로 `firstClassificationOfDayStartsStudyDay`, `yesterdayKeepsStreakUntilTodayEnds`, `twoDayGapResetsToZero`, `undoToZeroRemovesStudyDay`, `correctionKeepsDayCount`, `resetClearsStudyDays`, `localMidnightSplitsDays`, `bestStreakAcrossHistory`를 작성한다. UI는 `homeShowsWeekAndTodayGoal`, `summaryShowsStreakAndGoal`, `calendarMarksGoalStudiedTodayFuture`, `settingsTabKeepsBackBehavior`(AC-27/28).
+- [x] RED 실행: 고정 시각·시간대 fixture(자정 직전/직후, 시간대 변경)와 실제 Room commit으로 실행한다.
+- [x] 구현: 홈을 확정 디자인으로 다시 구성한다(인사·연속 카드·이번 주 7칸·오늘 x/10·Continue 또는 Start learning 카테고리 선택·Review·All signs). 결과 화면에 연속·목표·이번 주를 추가하고 SC-10 연속 학습 화면(현재·최고·이번 달 학습일/분류 수·월 달력·이전 달 이동)과 Learn / My words / Settings 3탭을 만든다. 알림·배지·자동 세션은 만들지 않는다.
+- [x] GREEN: `U+I`, 실제 기기에서 오늘 첫 분류→연속 증가, Undo→감소, Reset→0, 시스템 날짜·시간대를 바꾼 뒤 새 분류의 날짜를 확인한다. HTML의 같은 화면과 시각을 비교한다.
+- [x] 커밋: `feat: 연속 학습과 하루 목표 및 학습 달력 구현`. 실제 RED/GREEN·기기·결정은 [Phase 10B 보고서](../../../android/docs/phase-reports/phase-10b.md)에 기록한다. 확정 디자인처럼 진행 중 세션이 있으면 홈은 Continue learning만 보이고, 세션 교체(DG-02)는 Review·All signs에서 열린다.
 
 **완료:** 연속 학습이 저장 기록에서 계산되며 Undo·정정·Reset·재실행 후에도 일치한다. 홈·결과·연속 화면이 확정 디자인과 같다.
 

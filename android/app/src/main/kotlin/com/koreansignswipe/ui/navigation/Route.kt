@@ -18,6 +18,9 @@ sealed interface Route {
     /** SC-03 All signs, opened on [categoryId] (the first category when null). */
     data class Browse(val categoryId: CategoryId? = null) : Route
 
+    /** SC-10 Study streak. */
+    data object Streak : Route
+
     /** SC-06 My words. */
     data object Records : Route
 

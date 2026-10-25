@@ -18,6 +18,7 @@ import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.IdGenerator
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.LocalDateProvider
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -31,6 +32,8 @@ class ExecuteLearningCommand(
     private val catalog: CatalogPort,
     private val clock: EpochClock,
     private val ids: IdGenerator,
+    /** The local day a choice counts for, fixed with the processing time (STK-07). */
+    private val dates: LocalDateProvider = LocalDateProvider.UTC,
 ) {
     private val serial = Mutex()
 
@@ -81,7 +84,7 @@ class ExecuteLearningCommand(
     private suspend fun compute(command: LearningCommand, current: VersionedLearning, at: Long): CommandResult {
         val commandId = ids.next()
         val newSessionId = if (command is LearningCommand.StartSession) SessionId(ids.next()) else null
-        return when (val transition = LearningReducer.reduce(current.state, command, at, newSessionId)) {
+        return when (val transition = LearningReducer.reduce(current.state, command, at, newSessionId, dates.dateOf(at))) {
             is TransitionResult.Rejected -> CommandResult.Rejected(transition.reason, current)
             is TransitionResult.Applied -> commit(CommandEnvelope(
                 LearningChange(commandId, current.revision, command, at, transition.next), newSessionId, transition.undo))

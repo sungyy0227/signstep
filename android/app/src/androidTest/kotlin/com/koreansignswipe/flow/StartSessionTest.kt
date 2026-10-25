@@ -1,12 +1,15 @@
 package com.koreansignswipe.flow
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.koreansignswipe.bootstrap.MainActivity
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.PreferencesResult
@@ -41,26 +44,27 @@ class StartSessionTest {
 
     private fun closeLearning() {
         compose.onNodeWithContentDescription("Close learning").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
     }
 
     @Test fun firstLaunchRequiresOnboardingSave() { // UI-01
         compose.waitForText("Read the sign.\nSwipe your answer.")
         assertEquals(false, runBlocking { (preferences.observe().first() as PreferencesResult.Loaded).preferences.onboardingComplete })
         compose.onNodeWithText("Start").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
         assertTrue(runBlocking { (preferences.observe().first() as PreferencesResult.Loaded).preferences.onboardingComplete })
     }
 
-    @Test fun homeShowsCountsTenSevenThree() {
+    @Test fun homeShowsCountsTenSevenThree() { // the chips carry each category's ready count
         compose.passOnboarding()
-        compose.onNodeWithText("0 learned · 0 to review · 20 new").assertIsDisplayed()
-        compose.waitForText("0 of 10 learned · 10 ready")
-        compose.onNodeWithContentDescription("Show Shops & daily life").performClick()
-        compose.waitForText("0 of 7 learned · 7 ready")
-        compose.onNodeWithContentDescription("Show Culture & stays").performClick()
-        compose.waitForText("0 of 3 learned · 3 ready")
-        compose.onNodeWithText("3 of 3").assertIsDisplayed()
+        compose.waitForText("Start a streak today")
+        compose.onNodeWithText("Review 0").assertExists()
+        compose.onNodeWithText("3 decks · 20 words").assertExists()
+        listOf("Food & cafés" to "10", "Shops & daily life" to "7", "Culture & stays" to "3").forEach { (name, ready) ->
+            compose.onNode(hasContentDescription("Show $name") and hasAnyDescendant(hasText(ready)), useUnmergedTree = true).assertExists()
+        }
+        compose.onNodeWithContentDescription("Show Culture & stays").performScrollTo().performClick()
+        compose.waitForDescription("Start Culture & stays")
     }
 
     @Test fun startOpensTheSavedFirstPhoto() {
@@ -79,8 +83,8 @@ class StartSessionTest {
         compose.waitForText("1 / 10")
         val started = saved()
         closeLearning()
-        compose.waitForText("Food & cafés · 0 of 10 completed")
-        compose.onNodeWithText("Continue").performClick()
+        compose.waitForText("Food & cafés · word 1 of 10")
+        compose.onNodeWithText("Continue learning").performClick()
         compose.waitForText("1 / 10")
         assertTrue(compose.onAllNodes(hasTestTag("scene-g01")).fetchSemanticsNodes().isNotEmpty())
         assertEquals("Continue reopens the saved session without a new write", started, saved())
@@ -93,13 +97,14 @@ class StartSessionTest {
         val food = saved()
         closeLearning()
 
-        compose.startVisibleCategory("Shops & daily life")
+        // While a session is active the home shows only Continue learning; another start comes from All signs.
+        compose.startFirstSetOf("Shops & daily life")
         compose.waitForText("You have a session in progress.")
         compose.onNodeWithText("Cancel").performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("You have a session in progress.")).fetchSemanticsNodes().isEmpty() }
         assertEquals("Cancel keeps the active session", food, saved())
 
-        compose.startVisibleCategory("Shops & daily life")
+        compose.onNodeWithText("Start this set").performScrollTo().performClick() // still on All signs after Cancel
         compose.waitForText("Continue session")
         compose.onNodeWithText("Continue session").performClick()
         compose.waitForText("1 / 10")
@@ -107,13 +112,13 @@ class StartSessionTest {
         assertEquals("Continue keeps the active session", food, saved())
         closeLearning()
 
-        compose.startVisibleCategory("Shops & daily life")
+        compose.startFirstSetOf("Shops & daily life")
         compose.waitForText("Start new session")
         compose.onNodeWithText("Start new session").performClick()
         compose.waitForText("1 / 7")
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("scene-g11")).fetchSemanticsNodes().isNotEmpty() }
         val shops = saved()
-        assertEquals(SessionRequest.NewInCategory(FixtureCards.SHOPS), shops.state.session?.origin)
+        assertEquals(SessionRequest.Browse(FixtureCards.SHOPS, 0), shops.state.session?.origin)
         assertEquals(food.revision + 1, shops.revision)
         assertEquals(food.state.records, shops.state.records)
     }

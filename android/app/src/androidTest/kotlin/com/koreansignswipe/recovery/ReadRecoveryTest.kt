@@ -15,7 +15,9 @@ import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.domain.model.PreferencesResult
 import com.koreansignswipe.flow.passOnboarding
 import com.koreansignswipe.flow.startVisibleCategory
+import com.koreansignswipe.flow.waitForHome
 import com.koreansignswipe.flow.waitForText
+import com.koreansignswipe.flow.waitForTextContaining
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -64,7 +66,7 @@ class ReadRecoveryTest {
         compose.onNodeWithText("Reset progress").performClick()
         compose.waitForText("Reset learning progress?")
         compose.onNodeWithTag("confirm-reset").performClick()
-        compose.waitForText("Pick a place to explore")
+        compose.waitForHome()
         val reset = runBlocking { learning.read() } as ReadLearningResult.Loaded
         assertEquals(LearningState.EMPTY, reset.learning.state)
         assertEquals("the revision keeps rising", 41L, reset.learning.revision)

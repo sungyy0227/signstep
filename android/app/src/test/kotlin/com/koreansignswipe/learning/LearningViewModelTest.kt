@@ -11,6 +11,7 @@ import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.ReviewScope
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.policy.SelectionPolicy
+import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.port.LearningStore
@@ -55,7 +56,7 @@ class LearningViewModelTest {
     private val app = AppCoordinator(store, FakePreferencesStore())
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
     // Created on first use, after MainDispatcherRule has installed the test Main dispatcher.
-    private val viewModel by lazy { LearningViewModel(store, FixtureCatalog(), FakePreferencesStore(), learning, app) }
+    private val viewModel by lazy { LearningViewModel(store, FixtureCatalog(), FakePreferencesStore(), learning, app, FixedClock(1_000L), LocalDateProvider.UTC) }
 
     private fun start(category: CategoryId) = runBlocking { learning.startSession(SessionRequest.NewInCategory(category)) }
     private val state get() = viewModel.uiState.value
@@ -419,6 +420,19 @@ class LearningViewModelTest {
         assertEquals("the answer stays open", CardId("g01"), answer().card.cardId)
         viewModel.acknowledgeAnswer()
         assertEquals(CardId("g02"), question().deck.first().cardId)
+    }
+
+    @Test fun summaryShowsStreakAndGoal() { // AC-27
+        start(FixtureCards.PLACES)
+        viewModel.classify(KNOWN)
+        viewModel.classify(REVIEW)
+        viewModel.acknowledgeAnswer()
+        viewModel.classify(KNOWN)
+        val summary = state as? LearningUiState.Summary ?: error("expected Summary, got $state")
+        assertEquals(1, summary.streak.current)
+        assertEquals("three choices today", 3, summary.streak.todayCount)
+        assertEquals(7, summary.streak.week.size)
+        assertTrue(summary.streak.week.single { it.isToday }.studied)
     }
 
     @Test fun summaryHomeEndsTheUndoWindow() {
