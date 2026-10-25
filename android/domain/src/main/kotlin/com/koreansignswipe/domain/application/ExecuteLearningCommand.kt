@@ -7,6 +7,7 @@ import com.koreansignswipe.domain.model.CommitLearningResult
 import com.koreansignswipe.domain.model.LearningChange
 import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.ReadLearningResult
+import com.koreansignswipe.domain.model.RejectionReason
 import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.UndoEffect
@@ -82,6 +83,7 @@ class ExecuteLearningCommand(
     }
 
     private suspend fun compute(command: LearningCommand, current: VersionedLearning, at: Long): CommandResult {
+        if (isStale(command, current)) return CommandResult.Rejected(RejectionReason.INVALID_UNDO, current)
         val commandId = ids.next()
         val newSessionId = if (command is LearningCommand.StartSession) SessionId(ids.next()) else null
         return when (val transition = LearningReducer.reduce(current.state, command, at, newSessionId, dates.dateOf(at))) {
@@ -89,6 +91,16 @@ class ExecuteLearningCommand(
             is TransitionResult.Applied -> commit(CommandEnvelope(
                 LearningChange(commandId, current.revision, command, at, transition.next), newSessionId, transition.undo))
         }
+    }
+
+    /** Undo and "I didn't know" restore a snapshot; one taken before a later saved change would erase it. */
+    private fun isStale(command: LearningCommand, current: VersionedLearning): Boolean {
+        val token = when (command) {
+            is LearningCommand.Undo -> command.token
+            is LearningCommand.CorrectKnownToReview -> command.token
+            else -> return false
+        }
+        return token.savedRevision != null && token.savedRevision != current.revision
     }
 
     private suspend fun commit(envelope: CommandEnvelope): CommandResult = when (val result = store.commit(envelope.change)) {

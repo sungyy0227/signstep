@@ -29,6 +29,10 @@ class LaunchTest {
     @Test fun launchShowsPrototypeThemeAndFirstScene() {
         compose.waitForText("Read the sign.\nSwipe your answer.")
         compose.onNodeWithText("Read the sign.\nSwipe your answer.").assertIsDisplayed()
+        // On the first launch after a cold emulator boot the photo is laid out a moment after the text (seen on API 26).
+        compose.waitUntil(10_000) {
+            runCatching { compose.onNodeWithContentDescription("Example street scene with a Korean sign").assertIsDisplayed() }.isSuccess
+        }
         compose.onNodeWithContentDescription("Example street scene with a Korean sign").assertIsDisplayed()
         compose.onNodeWithText("You know it. Hold to check the meaning.").assertIsDisplayed()
         val background = compose.onNodeWithTag("screen-background").captureToImage().toPixelMap()[2, 2]

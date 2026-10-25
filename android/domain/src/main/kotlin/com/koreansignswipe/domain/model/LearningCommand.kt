@@ -37,11 +37,14 @@ sealed interface LearningCommand {
 
 /**
  * Process-memory only: never saved to the database or SavedStateHandle.
- * [previous] is the learning payload before [classifiedCardId] was classified.
+ * [previous] is the learning payload before [classifiedCardId] was classified. [savedRevision] is the
+ * saved revision the token is valid against; any other commit after it makes the token stale, so restoring
+ * [previous] can never overwrite newer learning (UND-12). Null only for pure reducer use without a store.
  */
 data class UndoToken(
     val previous: LearningState,
     val sessionId: SessionId,
     val classifiedCardId: CardId,
     val classificationCommandId: String,
+    val savedRevision: Long? = null,
 )

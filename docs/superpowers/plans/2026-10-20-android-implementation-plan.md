@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -408,11 +408,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** LearningStore와 CommandEnvelope는 유지한다. 테스트 전용 FaultPoint는 BeforeWrite/AfterStateWrite/AfterCommitBeforeResponse이며 production에서 외부 조작할 수 없게 한다.
 
-- [ ] RED: `resetThenOldRetryNeverResurrects`, `staleUndoCannotOverwriteNewState`, `cancelAfterCommitReadsPersistedResult`, `corruptOpenPreservesOriginalFile`를 작성한다. UND-11/12·DB-13~16·QLT-05를 포함한다.
-- [ ] RED 실행: 실제 DB의 동시 coroutine·응답 소실·파일 손상·고정 seed 명령열을 실행한다. fake와 실제 어댑터 계약도 재실행한다.
-- [ ] 구현: 원자성·receipt 정리·오래된 Undo·취소·재조회·손상 보호의 결함을 회귀 테스트로 수정한다. Room/SQLite의 자동 손상 삭제까지 막고 원본 파일이 보존되는지 검사한다.
-- [ ] GREEN: `U+I`, 수천 단계 seed에서 cursor/results/pending/ID/revision 불변식. 최초 DB v1의 schema export·동일 schema 앱 업그레이드 보존을 검사한다. 실제 과거 schema가 생긴 경우에만 모든 migration 경로를 추가하며 가짜 v2를 제품에 만들지 않는다. 미지원 버전은 보호 오류다.
-- [ ] 커밋: `test: 저장 경쟁과 손상 및 복원 회귀 검증 강화`.
+- [x] RED: `resetThenOldRetryNeverResurrects`, `staleUndoCannotOverwriteNewState`, `cancelAfterCommitReadsPersistedResult`, `corruptOpenPreservesOriginalFile`를 작성한다. UND-11/12·DB-13~16·QLT-05를 포함한다.
+- [x] RED 실행: 실제 DB의 동시 coroutine·응답 소실·파일 손상·고정 seed 명령열을 실행한다. fake와 실제 어댑터 계약도 재실행한다.
+- [x] 구현: 원자성·receipt 정리·오래된 Undo·취소·재조회·손상 보호의 결함을 회귀 테스트로 수정한다. Room/SQLite의 자동 손상 삭제까지 막고 원본 파일이 보존되는지 검사한다.
+- [x] GREEN: `U+I`, 수천 단계 seed에서 cursor/results/pending/ID/revision 불변식. 최초 DB v1의 schema export·동일 schema 앱 업그레이드 보존을 검사한다. 실제 과거 schema가 생긴 경우에만 모든 migration 경로를 추가하며 가짜 v2를 제품에 만들지 않는다. 미지원 버전은 보호 오류다.
+- [x] 커밋: `test: 저장 경쟁과 손상 및 복원 회귀 검증 강화`.
 
 **완료:** 읽기 실패를 빈 학습으로 덮지 않으며 unresolved 중요 결함을 최종 QA로 떠넘기지 않는다.
 

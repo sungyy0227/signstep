@@ -1,0 +1,11 @@
+{
+  "about": "Seeds of GeneratedCommandSequenceTest that once broke an invariant. Each stays here and is re-run for 3000 steps by keptFailingSeedsStayFixed after its fix.",
+  "seeds": [
+    {
+      "seed": 1,
+      "found": "2026-10-25",
+      "broke": "step 28: a stale Undo restored the snapshot of revision 8 over revision 9 (UND-12)",
+      "fixedBy": "UndoToken.savedRevision checked in ExecuteLearningCommand before Undo / CorrectKnownToReview"
+    }
+  ]
+}

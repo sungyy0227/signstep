@@ -10,7 +10,8 @@ sealed interface TransitionResult {
 sealed interface UndoEffect {
     /** A successful classification replaces the token; the command id is attached by the caller. */
     data class Issue(val previous: LearningState, val sessionId: SessionId, val classifiedCardId: CardId) : UndoEffect {
-        fun token(classificationCommandId: String) = UndoToken(previous, sessionId, classifiedCardId, classificationCommandId)
+        fun token(classificationCommandId: String, savedRevision: Long? = null) =
+            UndoToken(previous, sessionId, classifiedCardId, classificationCommandId, savedRevision)
     }
 
     /** Answer confirmation keeps the token. */

@@ -44,7 +44,9 @@ class LearningCoordinatorTest {
         assertEquals(before, token.previous)
         assertEquals(g01, token.classifiedCardId)
         coordinator.submit(LearningCommand.AcknowledgeAnswer(session, g01))
-        assertEquals(token, coordinator.undoToken.value)
+        val kept = requireNotNull(coordinator.undoToken.value)
+        assertEquals("the same choice stays undoable", token.copy(savedRevision = kept.savedRevision), kept)
+        assertEquals("and follows the confirmation's saved revision", store.snapshot.revision, kept.savedRevision)
     }
 
     @Test fun undoRestoresOnceAndKeepsRevisionGrowing() = runBlocking {

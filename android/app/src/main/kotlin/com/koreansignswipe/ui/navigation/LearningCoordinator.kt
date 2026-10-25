@@ -64,8 +64,8 @@ class LearningCoordinator(private val executor: ExecuteLearningCommand) {
 
     private fun track(result: CommandResult): CommandResult {
         when (result) {
-            is CommandResult.Applied -> settle(result.envelope)
-            is CommandResult.AlreadyApplied -> settle(result.envelope)
+            is CommandResult.Applied -> settle(result.envelope, result.current.revision)
+            is CommandResult.AlreadyApplied -> settle(result.envelope, result.current.revision)
             is CommandResult.Conflict -> {
                 failed.value = null
                 token.value = null // a newer state exists; an old snapshot must not overwrite it
@@ -77,11 +77,12 @@ class LearningCoordinator(private val executor: ExecuteLearningCommand) {
         return result
     }
 
-    private fun settle(envelope: CommandEnvelope) {
+    /** The token follows the saved [revision]: a commit from anywhere else makes it stale (UND-12). */
+    private fun settle(envelope: CommandEnvelope, revision: Long) {
         failed.value = null
         when (val effect = envelope.undoEffect) {
-            is UndoEffect.Issue -> token.value = effect.token(envelope.commandId)
-            UndoEffect.Keep -> Unit
+            is UndoEffect.Issue -> token.value = effect.token(envelope.commandId, revision)
+            UndoEffect.Keep -> token.value = token.value?.copy(savedRevision = revision)
             UndoEffect.Expire -> token.value = null
         }
     }

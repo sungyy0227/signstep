@@ -11,6 +11,11 @@ dependencies {
     // The shared LearningStore contract suite runs against the fake (JVM) and Room (device).
     testFixturesImplementation(libs.junit)
 }
+tasks.test {
+    // GeneratedCommandSequenceTest re-runs the kept failing seeds; re-run when that list changes.
+    inputs.file(rootProject.file("test-fixtures/failing-seeds.json"))
+        .withPropertyName("failingSeeds").withPathSensitivity(PathSensitivity.RELATIVE)
+}
 
 val reportRuntimeDependencies by tasks.registering {
     val runtime = configurations.named("runtimeClasspath")
