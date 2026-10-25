@@ -50,13 +50,13 @@ fun BottomTabs(active: AppTab, onSelect: (AppTab) -> Unit) {
 @Composable
 private fun RowScope.Tab(icon: ImageVector, text: String, active: Boolean, onClick: () -> Unit) {
     val colors = SignSwipeTheme.colors
-    val tint = if (active) colors.ink else colors.faint
+    val tint = if (active) colors.accentTab else colors.faint
     Column(
         Modifier.weight(1f).fillMaxSize().clickable(enabled = !active, role = Role.Tab, onClick = onClick).semantics { selected = active },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-        Text(text, style = MaterialTheme.typography.labelSmall, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, color = tint)
+        Text(text, style = MaterialTheme.typography.labelSmall, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium, color = tint)
     }
 }

@@ -132,7 +132,7 @@ private fun ModeOption(mode: ModeCount, active: Boolean, onClick: () -> Unit) {
     }
     Row(
         Modifier.fillMaxWidth().heightIn(min = 68.dp).clip(shape).background(if (active) colors.raised else colors.surface)
-            .border(2.dp, if (active) colors.ink else Color.Transparent, shape)
+            .border(2.dp, if (active) colors.accent else Color.Transparent, shape)
             .clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) { selected = active }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -141,7 +141,7 @@ private fun ModeOption(mode: ModeCount, active: Boolean, onClick: () -> Unit) {
             Text(stringResource(name), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
             Text(stringResource(hint), style = MaterialTheme.typography.bodySmall, color = colors.muted)
         }
-        Box(Modifier.widthIn(min = 32.dp).height(32.dp).clip(SignSwipeTheme.shapes.pill).background(if (active) colors.ink else Color(0xFFE7E9EE))
+        Box(Modifier.widthIn(min = 32.dp).height(32.dp).clip(SignSwipeTheme.shapes.pill).background(if (active) colors.accent else colors.tileIcon)
             .padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
             Text(mode.count.toString(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
                 color = if (active) colors.raised else colors.ink)
@@ -164,14 +164,14 @@ private fun QuizQuestion(q: QuizQuestionState, viewModel: QuizViewModel) {
         val progress = stringResource(R.string.quiz_progress_description)
         Row(Modifier.padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 6.dp).fillMaxWidth().height(4.dp)
             .clip(SignSwipeTheme.shapes.pill).background(colors.line).semantics { contentDescription = progress }) {
-            if (q.answeredCount > 0) Box(Modifier.weight(q.answeredCount.toFloat()).fillMaxHeight().background(colors.known))
+            if (q.answeredCount > 0) Box(Modifier.weight(q.answeredCount.toFloat()).fillMaxHeight().background(colors.accentMid))
             if (q.total - q.answeredCount > 0) Spacer(Modifier.weight((q.total - q.answeredCount).toFloat()))
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding)) {
             Text(stringResource(if (q.type == QuizItemType.SITUATION) R.string.quiz_type_situation else R.string.quiz_type_definition).uppercase(),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.7.sp), fontWeight = FontWeight.Bold, color = colors.muted,
                 modifier = Modifier.padding(top = 14.dp, bottom = 6.dp))
-            Text(q.prompt, style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 29.sp), fontWeight = FontWeight.Bold,
+            Text(q.prompt, style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 29.sp), fontWeight = FontWeight.SemiBold,
                 color = colors.ink, modifier = Modifier.padding(bottom = 20.dp))
             val choices = stringResource(R.string.quiz_choices)
             Column(Modifier.semantics { contentDescription = choices }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -180,12 +180,12 @@ private fun QuizQuestion(q: QuizQuestionState, viewModel: QuizViewModel) {
             q.feedback?.let { feedback ->
                 val right = q.correct == true
                 Column(Modifier.fillMaxWidth().padding(top = 16.dp).clip(SignSwipeTheme.shapes.notice)
-                    .background(if (right) colors.knownSoft else colors.reviewSoft).padding(horizontal = 16.dp, vertical = 14.dp)
+                    .background(if (right) colors.knownFeedback else colors.reviewFeedback).padding(horizontal = 16.dp, vertical = 14.dp)
                     .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    val tone = if (right) Color(0xFF1F5E41) else Color(0xFF8F2620)
+                    val tone = if (right) colors.knownDeep else colors.reviewFeedbackInk
                     Text(stringResource(if (right) R.string.quiz_correct else R.string.quiz_not_quite), style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold, color = tone)
+                        fontWeight = FontWeight.SemiBold, color = tone)
                     Text("${feedback.korean} · ${feedback.meaning ?: stringResource(R.string.explanation_unavailable)}",
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, localeList = LocaleList("ko")), color = tone)
                     ListenControl(feedback.cardId, feedback.korean, feedback.audioAvailable, Modifier.padding(top = 4.dp))
@@ -214,7 +214,7 @@ private fun Option(option: QuizOptionView, index: Int, enabled: Boolean, onClick
     val shape = SignSwipeTheme.shapes.notice
     val (background, border, text) = when (option.look) {
         OptionLook.PLAIN -> Triple(colors.surface, Color.Transparent, colors.ink)
-        OptionLook.PICKED -> Triple(colors.raised, colors.ink, colors.ink)
+        OptionLook.PICKED -> Triple(colors.raised, colors.accent, colors.ink)
         OptionLook.CORRECT -> Triple(colors.knownSoft, colors.known, colors.knownInk)
         OptionLook.WRONG -> Triple(colors.reviewSoft, colors.review, colors.reviewInk)
         OptionLook.DIM -> Triple(colors.surface, Color.Transparent, colors.faint)
@@ -228,7 +228,7 @@ private fun Option(option: QuizOptionView, index: Int, enabled: Boolean, onClick
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(option.korean, style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, localeList = LocaleList("ko")),
-            fontWeight = FontWeight.SemiBold, color = text, modifier = Modifier.weight(1f))
+            fontWeight = FontWeight.Medium, color = text, modifier = Modifier.weight(1f))
         when (option.look) {
             OptionLook.CORRECT -> Icon(SignIcons.check, contentDescription = null, tint = colors.knownInk, modifier = Modifier.size(20.dp))
             OptionLook.WRONG -> Icon(SignIcons.close, contentDescription = null, tint = colors.reviewInk, modifier = Modifier.size(20.dp))
@@ -247,8 +247,8 @@ private fun QuizResult(result: QuizResultState, state: QuizUiState, viewModel: Q
             Text(stringResource(R.string.quiz_complete), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, color = colors.ink)
             Text(stringResource(R.string.quiz_score, result.correct, result.total), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Stat("${result.rate}%", stringResource(R.string.quiz_accuracy), colors.knownSoft, colors.knownInk, Modifier.weight(1f))
-                Stat(result.wrong.size.toString(), stringResource(R.string.quiz_to_review), colors.reviewSoft, colors.reviewInk, Modifier.weight(1f))
+                Stat("${result.rate}%", stringResource(R.string.quiz_accuracy), colors.knownSoft, colors.knownDeep, Modifier.weight(1f))
+                Stat(result.wrong.size.toString(), stringResource(R.string.quiz_to_review), colors.reviewSoft, colors.reviewDeep, Modifier.weight(1f))
             }
             if (result.wrong.isNotEmpty()) {
                 val description = stringResource(R.string.quiz_missed_list)

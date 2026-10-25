@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.koreansignswipe.domain.application.ObserveReviewAvailability
 import com.koreansignswipe.domain.model.AssetId
+import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CatalogResult
 import com.koreansignswipe.domain.model.Category
@@ -55,7 +56,8 @@ data class CategoryTile(
 )
 
 /** [categoryName] is null for a review session. */
-data class ActiveSession(val sessionId: SessionId, val categoryName: String?, val done: Int, val total: Int)
+/** The session Continue learning resumes; [nextPhoto] is the sign it opens on. */
+data class ActiveSession(val sessionId: SessionId, val categoryName: String?, val done: Int, val total: Int, val nextPhoto: AssetId? = null)
 
 data class HomeUiState(
     val loading: Boolean = true,
@@ -270,7 +272,7 @@ class HomeViewModel @Inject constructor(
             toReview = review,
             fresh = content.cards.size - known - review,
             categories = tiles,
-            active = state?.let { active(it, name) },
+            active = state?.let { active(it, name) { id -> content.cards.firstOrNull { it.id == id }?.photoAssetId } },
             replacePrompt = local.prompt != null,
             emptyCategory = local.emptyCategory,
             busy = local.busy,
@@ -281,13 +283,13 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    private fun active(state: LearningState, name: (CategoryId) -> String): ActiveSession? {
+    private fun active(state: LearningState, name: (CategoryId) -> String, photo: (CardId) -> AssetId?): ActiveSession? {
         val session = state.session?.takeIf { it.lifecycle == SessionLifecycle.ACTIVE } ?: return null
         val category = when (val origin = session.origin) {
             is SessionRequest.NewInCategory -> origin.categoryId
             is SessionRequest.Browse -> origin.categoryId
             is SessionRequest.Review -> null
         }
-        return ActiveSession(session.id, category?.let(name), session.cursor, session.cardIds.size)
+        return ActiveSession(session.id, category?.let(name), session.cursor, session.cardIds.size, session.cardIds.getOrNull(session.cursor)?.let(photo))
     }
 }

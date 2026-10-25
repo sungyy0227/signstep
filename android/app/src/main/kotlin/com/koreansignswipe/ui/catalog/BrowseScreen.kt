@@ -87,7 +87,7 @@ fun BrowseScreen(categoryId: CategoryId?, viewModel: BrowseViewModel = hiltViewM
 fun Chip(text: String, active: Boolean, onClick: () -> Unit) {
     val colors = SignSwipeTheme.colors
     Box(
-        Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (active) colors.ink else colors.surface)
+        Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (active) colors.accent else colors.surface)
             .clickable(role = Role.Button, onClick = onClick).semantics { selected = active }.padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {

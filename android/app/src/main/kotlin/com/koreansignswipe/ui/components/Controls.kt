@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,7 +68,7 @@ fun RoundAction(
 ) {
     val colors = SignSwipeTheme.colors
     val (disc, glyphTint, labelColor) = when (tone) {
-        Tone.Review -> Triple(colors.reviewSoft, colors.review, colors.reviewInk)
+        Tone.Review -> Triple(colors.reviewSoft, colors.review, colors.reviewDeep)
         Tone.Known -> Triple(colors.known, colors.raised, colors.knownInk)
         Tone.Ink -> Triple(colors.ink, colors.raised, colors.ink)
     }
@@ -95,20 +96,21 @@ fun RoundAction(
 fun RoundIcon(icon: ImageVector, tint: Color) =
     Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(SignSwipeSizes.roundIcon))
 
-/** Full-width 56dp button (`.primary` near-black / `.secondary` grey card). */
+/** Full-width 56dp button (`.primary` blue / `.secondary` grey card). */
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: Boolean = false) {
     val colors = SignSwipeTheme.colors
     val shape = SignSwipeTheme.shapes.notice
     Box(
         modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.primaryButton).clip(shape)
-            .background(if (secondary) colors.surface else colors.ink)
+            .background(if (secondary) colors.surface else colors.accent)
             .alpha(if (enabled) 1f else 0.4f)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = if (secondary) colors.ink else colors.raised, textAlign = TextAlign.Center)
+        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = if (secondary) colors.ink else colors.raised,
+            textAlign = TextAlign.Center)
     }
 }
 
@@ -134,7 +136,7 @@ fun AppBar(title: String, leading: (@Composable () -> Unit)? = null, trailing: @
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) leading() else Spacer(Modifier.size(12.dp))
-        Text(title, style = MaterialTheme.typography.titleSmall, color = SignSwipeTheme.colors.ink,
+        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = SignSwipeTheme.colors.ink,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 4.dp))
         trailing()
     }
@@ -190,7 +192,7 @@ fun InfoNotice(message: String, modifier: Modifier = Modifier, action: @Composab
     val colors = SignSwipeTheme.colors
     Column(modifier.fillMaxWidth().padding(vertical = 12.dp).clip(SignSwipeTheme.shapes.notice).background(colors.knownSoft)
         .padding(horizontal = 14.dp, vertical = 12.dp)) {
-        Text(message, style = MaterialTheme.typography.labelMedium, color = colors.knownInk)
+        Text(message, style = MaterialTheme.typography.labelMedium, color = colors.knownDeep)
         action()
     }
 }

@@ -1,11 +1,13 @@
 package com.koreansignswipe.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -29,12 +32,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -50,6 +57,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
+import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.domain.model.StreakSummary
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.components.BottomTabs
@@ -57,6 +65,7 @@ import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.InfoNotice
 import com.koreansignswipe.ui.components.PillButton
 import com.koreansignswipe.ui.components.ReplaceSessionDialog
+import com.koreansignswipe.ui.components.SceneImage
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.navigation.ResetDialog
 import com.koreansignswipe.ui.streak.Flame
@@ -82,13 +91,13 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     Column(Modifier.fillMaxSize().testTag("home")) {
         Row(Modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.appBar).padding(start = 20.dp, end = 20.dp, top = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(30.dp).clip(SignSwipeTheme.shapes.round).background(colors.knownSoft), contentAlignment = Alignment.Center) {
-                Text("간", style = MaterialTheme.typography.titleSmall.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.Bold, color = colors.knownInk)
+            Box(Modifier.size(30.dp).clip(SignSwipeTheme.shapes.round).background(colors.accentSoft), contentAlignment = Alignment.Center) {
+                Text("간", style = MaterialTheme.typography.titleSmall.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.SemiBold, color = colors.accentInk)
             }
-            Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colors.muted)
+            Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = colors.muted)
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 8.dp, bottom = 22.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Greeting()
             if (state.readFailure) {
                 ErrorNotice(stringResource(R.string.read_error)) {
@@ -104,7 +113,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             state.emptyCategory?.let { empty ->
                 val name = state.categories.firstOrNull { it.id == empty }?.name ?: empty.value
                 InfoNotice(stringResource(R.string.empty_category, name)) {
-                    TextAction(stringResource(R.string.browse_this_category), { viewModel.browse(empty) }, color = colors.knownInk, underline = true)
+                    TextAction(stringResource(R.string.browse_this_category), { viewModel.browse(empty) }, color = colors.accentInk, underline = true)
                 }
             }
             if (state.startFailed) {
@@ -116,14 +125,14 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val reviewEnabled = !state.readFailure && !state.busy && state.toReview > 0
                 Tile(
-                    icon = SignIcons.repeat, iconTint = colors.reviewInk, iconBackground = colors.reviewSoft,
+                    icon = SignIcons.repeat, iconTint = colors.tileIconInk, iconBackground = colors.tileIcon,
                     title = if (state.readFailure) stringResource(R.string.review_tile_unavailable) else stringResource(R.string.review_tile, state.toReview),
                     detail = stringResource(R.string.review_tile_detail),
                     description = pluralStringResource(R.plurals.review_description, state.toReview, state.toReview),
                     enabled = reviewEnabled, onClick = viewModel::startReview,
                 )
                 Tile(
-                    icon = SignIcons.book, iconTint = Color(0xFF3D4350), iconBackground = Color(0xFFE7E9EE),
+                    icon = SignIcons.book, iconTint = colors.tileIconInk, iconBackground = colors.tileIcon,
                     title = stringResource(R.string.all_signs_title),
                     detail = stringResource(R.string.all_signs_detail, state.categories.size, state.categories.sumOf { it.total }),
                     description = stringResource(R.string.all_signs_title),
@@ -145,7 +154,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     }
 }
 
-/** `.greeting`: Good morning/afternoon/evening! with the second word in green. */
+/** `.greeting`: Good morning/afternoon/evening! with the second word in light blue. */
 @Composable
 private fun Greeting() {
     val colors = SignSwipeTheme.colors
@@ -158,9 +167,9 @@ private fun Greeting() {
     val prefix = stringResource(R.string.greeting_prefix)
     Text(buildAnnotatedString {
         append("$prefix ")
-        withStyle(SpanStyle(color = colors.knownInk)) { append(part) }
-    }, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, letterSpacing = (-0.5).sp), fontWeight = FontWeight.ExtraBold,
-        color = colors.ink, modifier = Modifier.padding(top = 6.dp, bottom = 2.dp))
+        withStyle(SpanStyle(color = colors.accentText)) { append(part) }
+    }, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, letterSpacing = (-0.3).sp), fontWeight = FontWeight.SemiBold,
+        color = colors.ink, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
 }
 
 /** `.streak-card`: flame, N-day streak, Best, the week and today's goal with its meter. Opens SC-10. */
@@ -171,13 +180,13 @@ private fun StreakCard(streak: StreakSummary, onOpen: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface)
             .clickable(role = Role.Button, onClick = onOpen).semantics { contentDescription = description }
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Flame(22.dp)
             Text(if (streak.current > 0) pluralStringResource(R.plurals.streak_days, streak.current, streak.current) else stringResource(R.string.streak_start),
-                style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp), fontWeight = FontWeight.ExtraBold, color = colors.ink)
+                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.ink)
             Text(stringResource(R.string.best_streak, streak.best), style = MaterialTheme.typography.bodySmall, color = colors.muted, modifier = Modifier.weight(1f))
             Icon(SignIcons.chev, contentDescription = null, tint = colors.muted, modifier = Modifier.size(16.dp))
         }
@@ -185,16 +194,16 @@ private fun StreakCard(streak: StreakSummary, onOpen: () -> Unit) {
         HorizontalDivider(color = Color(0xFFE3E6EA), thickness = 1.dp)
         Row(Modifier.fillMaxWidth()) {
             Text(buildAnnotatedString {
-                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(stringResource(R.string.today_label)) }
+                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(stringResource(R.string.today_label)) }
                 append(" ")
                 append(stringResource(R.string.today_words, streak.todayCount, streak.goal))
             }, style = MaterialTheme.typography.bodySmall, color = colors.ink, modifier = Modifier.weight(1f))
             Text(if (streak.goalMet) stringResource(R.string.goal_met) else stringResource(R.string.to_go, streak.toGo),
-                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = colors.knownInk)
+                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = colors.accentInk)
         }
-        Row(Modifier.fillMaxWidth().height(6.dp).clip(SignSwipeTheme.shapes.pill).background(colors.back)) {
+        Row(Modifier.fillMaxWidth().height(7.dp).clip(SignSwipeTheme.shapes.pill).background(Color(0xFFE2E6EB))) {
             val done = streak.todayCount.coerceAtMost(streak.goal)
-            if (done > 0) Box(Modifier.weight(done.toFloat()).height(6.dp).background(colors.known))
+            if (done > 0) Box(Modifier.weight(done.toFloat()).height(7.dp).clip(SignSwipeTheme.shapes.pill).background(colors.accentMid))
             if (streak.goal - done > 0) Box(Modifier.weight((streak.goal - done).toFloat()))
         }
     }
@@ -208,17 +217,19 @@ private fun LearnCard(state: HomeUiState, viewModel: HomeViewModel) {
     val active = state.active
     if (active != null) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 72.dp).clip(shape).background(colors.knownSoft)
+            Modifier.fillMaxWidth().heightIn(min = 88.dp).learnCardShadow(shape).clip(shape).background(colors.accentCard)
                 .clickable(enabled = !state.readFailure, role = Role.Button, onClick = viewModel::continueSession)
-                .padding(horizontal = 18.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                .padding(start = 18.dp, end = 14.dp, top = 14.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             PlayDisc()
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.continue_learning), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.ink)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.continue_learning), style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp),
+                    fontWeight = FontWeight.SemiBold, color = colors.accentCardInk)
                 Text(stringResource(R.string.continue_word, active.categoryName ?: stringResource(R.string.learning_review_title),
-                    (active.done + 1).coerceAtMost(active.total), active.total), style = MaterialTheme.typography.bodySmall, color = colors.text2)
+                    (active.done + 1).coerceAtMost(active.total), active.total), style = MaterialTheme.typography.bodySmall, color = colors.accentCardText)
             }
+            active.nextPhoto?.let { NextSignThumb(it) }
         }
     } else if (state.categories.isNotEmpty()) {
         StartLearning(state, viewModel)
@@ -231,12 +242,14 @@ private fun StartLearning(state: HomeUiState, viewModel: HomeViewModel) {
     val shape = SignSwipeTheme.shapes.card
     var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
     val chosen = state.categories[selectedIndex.coerceIn(state.categories.indices)]
-    Column(Modifier.fillMaxWidth().clip(shape).background(colors.knownSoft).padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().learnCardShadow(shape).clip(shape).background(colors.accentCard).padding(vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             PlayDisc()
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.start_learning), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.ink)
-                Text(stringResource(R.string.start_learning_detail), style = MaterialTheme.typography.bodySmall, color = colors.text2)
+                Text(stringResource(R.string.start_learning), style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp),
+                    fontWeight = FontWeight.SemiBold, color = colors.accentCardInk)
+                Text(stringResource(R.string.start_learning_detail), style = MaterialTheme.typography.bodySmall, color = colors.accentCardText)
             }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 18.dp),
@@ -245,7 +258,7 @@ private fun StartLearning(state: HomeUiState, viewModel: HomeViewModel) {
                 val isSelected = tile.id == chosen.id
                 val label = stringResource(R.string.show_category, tile.name)
                 Row(
-                    Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (isSelected) colors.ink else colors.raised)
+                    Modifier.heightIn(min = 40.dp).clip(SignSwipeTheme.shapes.pill).background(if (isSelected) colors.navy else colors.raised)
                         .clickable(role = Role.Button) { selectedIndex = index }
                         .semantics(mergeDescendants = true) { contentDescription = label; selected = isSelected }
                         .padding(horizontal = 14.dp),
@@ -263,12 +276,34 @@ private fun StartLearning(state: HomeUiState, viewModel: HomeViewModel) {
     }
 }
 
+/** Navy is used only here, so Continue learning is the one thing that stands out on home. */
 @Composable
 private fun PlayDisc() {
     val colors = SignSwipeTheme.colors
-    Box(Modifier.size(44.dp).clip(SignSwipeTheme.shapes.round).background(colors.known), contentAlignment = Alignment.Center) {
-        Icon(SignIcons.play, contentDescription = null, tint = colors.raised, modifier = Modifier.size(18.dp))
+    val round = SignSwipeTheme.shapes.round
+    Box(Modifier.size(52.dp).shadow(8.dp, round, clip = false, ambientColor = colors.navy.copy(alpha = 0.30f), spotColor = colors.navy.copy(alpha = 0.30f))
+        .clip(round).background(colors.navy), contentAlignment = Alignment.Center) {
+        Icon(SignIcons.play, contentDescription = null, tint = colors.raised, modifier = Modifier.size(20.dp))
     }
+}
+
+/** `.learn-thumb`: the sign Continue learning opens on, with a white ring and a soft shade at the bottom. */
+@Composable
+private fun NextSignThumb(photo: AssetId) {
+    val colors = SignSwipeTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Box(Modifier.size(68.dp).shadow(6.dp, shape, clip = false, ambientColor = colors.navy.copy(alpha = 0.18f), spotColor = colors.navy.copy(alpha = 0.18f))
+        .border(2.dp, colors.raised, shape).padding(2.dp).clip(RoundedCornerShape(14.dp)).clearAndSetSemantics {}) {
+        SceneImage(photo, description = null, modifier = Modifier.fillMaxSize())
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color(0x47141E30))))
+    }
+}
+
+/** The blue lift under the learn card (`0 8px 20px rgba(79,118,166,.14)`). */
+@Composable
+private fun Modifier.learnCardShadow(shape: Shape): Modifier {
+    val tint = SignSwipeTheme.colors.accent.copy(alpha = 0.22f)
+    return shadow(10.dp, shape, clip = false, ambientColor = tint, spotColor = tint)
 }
 
 /** `.tile.wide`: the quiz entry spans the row, its icon on the left. */
@@ -277,20 +312,25 @@ private fun QuizTile(enabled: Boolean, onClick: () -> Unit) {
     val colors = SignSwipeTheme.colors
     val title = stringResource(R.string.quiz_title)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 72.dp).clip(SignSwipeTheme.shapes.card).background(colors.surface).alpha(if (enabled) 1f else 0.4f)
+        Modifier.fillMaxWidth().heightIn(min = 66.dp).clip(WideTile).background(colors.raised).border(1.dp, Color(0xFFDFE4EA), WideTile)
+            .alpha(if (enabled) 1f else 0.4f)
             .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = title; role = Role.Button }
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(34.dp).clip(SignSwipeTheme.shapes.tag).background(colors.streakBg), contentAlignment = Alignment.Center) {
-            Icon(SignIcons.spark, contentDescription = null, tint = colors.streakInk, modifier = Modifier.size(17.dp))
+        Box(Modifier.size(36.dp).clip(SignSwipeTheme.shapes.tag).background(Color(0xFFE9F0F8)), contentAlignment = Alignment.Center) {
+            Icon(SignIcons.spark, contentDescription = null, tint = colors.accentInk, modifier = Modifier.size(18.dp))
         }
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
-            Text(stringResource(R.string.quiz_tile_detail), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink,
+                modifier = Modifier.alignByBaseline())
+            Text(stringResource(R.string.quiz_tile_detail), style = MaterialTheme.typography.bodySmall, color = Color(0xFF5C636D),
+                modifier = Modifier.alignByBaseline())
         }
     }
 }
+
+private val WideTile = RoundedCornerShape(20.dp)
 
 /** `.tile`: an icon in a rounded square, a title and a small detail line. */
 @Composable
@@ -306,7 +346,7 @@ private fun RowScope.Tile(
 ) {
     val colors = SignSwipeTheme.colors
     Column(
-        Modifier.weight(1f).heightIn(min = 100.dp).clip(SignSwipeTheme.shapes.card).background(colors.surface).alpha(if (enabled) 1f else 0.4f)
+        Modifier.weight(1f).heightIn(min = 92.dp).clip(SignSwipeTheme.shapes.card).background(colors.tile).alpha(if (enabled) 1f else 0.4f)
             .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = description; role = Role.Button }
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -315,7 +355,7 @@ private fun RowScope.Tile(
             Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(17.dp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.muted)
         }
     }

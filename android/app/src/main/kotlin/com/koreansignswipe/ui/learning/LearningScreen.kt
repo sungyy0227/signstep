@@ -227,7 +227,7 @@ private fun SessionTrack(done: Int, total: Int) {
     val description = stringResource(R.string.session_progress_description)
     Row(Modifier.padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 6.dp).fillMaxWidth().height(4.dp)
         .clip(SignSwipeTheme.shapes.pill).background(colors.line).semantics { contentDescription = description }) {
-        if (done > 0) Box(Modifier.weight(done.toFloat()).fillMaxHeight().background(colors.known))
+        if (done > 0) Box(Modifier.weight(done.toFloat()).fillMaxHeight().background(colors.accentMid))
         if (total - done > 0) Spacer(Modifier.weight((total - done).toFloat()))
     }
 }

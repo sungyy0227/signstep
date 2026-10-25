@@ -21,9 +21,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Confirmed design tokens (`:root` in src/styles.css, commit bf01385): white ground, light-grey cards,
- * near-black text. Screens read colors, shapes and sizes only from here: left/REVIEW is always red,
- * right/KNOWN always green, orange is reserved for the study streak.
+ * Design tokens: the white/light-grey ground of `bf01385` with the blue accent chosen on 2026-10-25.
+ * Screens read colors, shapes and sizes only from here. Blue has three steps (buttons darkest, progress
+ * and the active tab in the middle, accent text lightest) and navy only on Continue learning. Left/REVIEW
+ * is always rose, right/KNOWN always sage, orange is reserved for the study streak.
  */
 @Immutable
 data class SignSwipeColors(
@@ -38,31 +39,59 @@ data class SignSwipeColors(
     val border: Color = Color(0xFFDFE2E6),
     /** White chips and buttons that sit on a photo or a grey card. */
     val raised: Color = Color(0xFFFFFFFF),
-    val ink: Color = Color(0xFF191B1F),
+    val ink: Color = Color(0xFF22262D),
     val text2: Color = Color(0xFF4A5059),
     val muted: Color = Color(0xFF6B7079),
     val faint: Color = Color(0xFF7D838C),
-    val known: Color = Color(0xFF3A9468),
-    val knownInk: Color = Color(0xFF2A7853),
-    val knownSoft: Color = Color(0xFFE3F2EA),
-    val review: Color = Color(0xFFC9342C),
-    val reviewInk: Color = Color(0xFFB83229),
-    val reviewSoft: Color = Color(0xFFF6DCDA),
-    val streak: Color = Color(0xFFC4561F),
-    val streakStrong: Color = Color(0xFFAD4716),
+    /** `.primary` and every main action. */
+    val accent: Color = Color(0xFF4F76A6),
+    /** Session/quiz progress and today's meter. */
+    val accentMid: Color = Color(0xFF6A90BD),
+    /** The active bottom tab. */
+    val accentTab: Color = Color(0xFF6F8FB8),
+    /** Accent text and icons on white or light blue (links, "N to go", the brand mark). */
+    val accentInk: Color = Color(0xFF5F7EA6),
+    /** The coloured word of the greeting. */
+    val accentText: Color = Color(0xFF7B97B8),
+    val accentSoft: Color = Color(0xFFEDF3F8),
+    /** The Continue/Start learning card. */
+    val accentCard: Color = Color(0xFFE6EEF7),
+    val accentCardInk: Color = Color(0xFF2E3D52),
+    val accentCardText: Color = Color(0xFF66758A),
+    /** Only the Continue learning play disc and the chosen category chip. */
+    val navy: Color = Color(0xFF2F4E7A),
+    /** Review / All signs tiles: neutral grey, so the learn card leads. */
+    val tile: Color = Color(0xFFF6F7F9),
+    val tileIcon: Color = Color(0xFFE9EBEF),
+    val tileIconInk: Color = Color(0xFF5A606B),
+    val known: Color = Color(0xFF6A9E84),
+    val knownInk: Color = Color(0xFF3F7360),
+    val knownSoft: Color = Color(0xFFE6F1EB),
+    /** Text on [knownSoft] notices and quiz feedback (4.5:1). */
+    val knownDeep: Color = Color(0xFF36624F),
+    val knownFeedback: Color = Color(0xFFEEF5F1),
+    val review: Color = Color(0xFFC26F78),
+    val reviewInk: Color = Color(0xFF9E4F59),
+    val reviewSoft: Color = Color(0xFFF7E7E9),
+    /** Text on [reviewSoft] (stats, the review answer button). */
+    val reviewDeep: Color = Color(0xFF8A4552),
+    val reviewFeedback: Color = Color(0xFFF6F2F2),
+    val reviewFeedbackInk: Color = Color(0xFF6B4A4F),
+    val streak: Color = Color(0xFFC66A3D),
+    val streakStrong: Color = Color(0xFFB65B36),
     val streakSoft: Color = Color(0xFFF3CDB4),
     val streakBg: Color = Color(0xFFFBEFE7),
     val streakInk: Color = Color(0xFF8A3A14),
-    val errorInk: Color = Color(0xFF7D2018),
-    val scrim: Color = Color(0x66191B1F),
+    val errorInk: Color = Color(0xFF7A4650),
+    val scrim: Color = Color(0x6622262D),
     /** `.check-toast .text-btn`: "I didn't know" on the dark check. */
-    val checkAction: Color = Color(0xFFFFB4AB),
+    val checkAction: Color = Color(0xFFF2BFC6),
 )
 
 @Immutable
 data class SignSwipeShapes(
-    /** `--radius` 20px. */
-    val card: Shape = RoundedCornerShape(20.dp),
+    /** `--radius` 22px. */
+    val card: Shape = RoundedCornerShape(22.dp),
     /** The learning photo card and its back cards (24px). */
     val deck: Shape = RoundedCornerShape(24.dp),
     val banner: Shape = RoundedCornerShape(18.dp),
@@ -140,7 +169,7 @@ fun Modifier.cardShadow(shape: Shape, colors: SignSwipeColors, elevation: Dp = 1
 fun SignSwipeTheme(content: @Composable () -> Unit) {
     val colors = SignSwipeColors()
     val scheme = lightColorScheme(
-        primary = colors.ink, onPrimary = colors.raised,
+        primary = colors.accent, onPrimary = colors.raised,
         secondary = colors.known, onSecondary = colors.bg,
         error = colors.review, onError = colors.surface,
         background = colors.bg, onBackground = colors.ink,
