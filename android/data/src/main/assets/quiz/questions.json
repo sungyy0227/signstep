@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "en",
+  "source": {
+    "file": "src/quiz-bank.js",
+    "sha256": "6e1d5637dac3fb629d2f6e43b2f1e9f481d0270f2d85d402945217217bc5bf71"
+  },
+  "items": [
+    {
+      "id": "g01-def",
+      "cardId": "g01",
+      "type": "DEFINITION",
+      "prompt": "A drink made from roasted beans, served at cafés.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g01-sit",
+      "cardId": "g01",
+      "type": "SITUATION",
+      "prompt": "You need a caffeine boost before a long day of sightseeing.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g02-def",
+      "cardId": "g02",
+      "type": "DEFINITION",
+      "prompt": "A shop that bakes and sells bread.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g02-sit",
+      "cardId": "g02",
+      "type": "SITUATION",
+      "prompt": "You want a fresh croissant for breakfast.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g03-def",
+      "cardId": "g03",
+      "type": "DEFINITION",
+      "prompt": "Chewy rice cakes cooked in a spicy red sauce.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g03-sit",
+      "cardId": "g03",
+      "type": "SITUATION",
+      "prompt": "A friend wants to try a spicy street snack made with rice cakes.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g04-def",
+      "cardId": "g04",
+      "type": "DEFINITION",
+      "prompt": "Rice and fillings rolled in seaweed and cut into slices.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g04-sit",
+      "cardId": "g04",
+      "type": "SITUATION",
+      "prompt": "You want a cheap rolled lunch you can eat on the train.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g05-def",
+      "cardId": "g05",
+      "type": "DEFINITION",
+      "prompt": "Long strands made from flour, served in soup or cold.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g05-sit",
+      "cardId": "g05",
+      "type": "SITUATION",
+      "prompt": "You are craving a warm bowl of noodle soup.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g06-def",
+      "cardId": "g06",
+      "type": "DEFINITION",
+      "prompt": "A bowl of rice topped with vegetables that you stir together before eating.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g06-sit",
+      "cardId": "g06",
+      "type": "SITUATION",
+      "prompt": "In Jeonju you want to try the city’s famous mixed rice bowl.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g07-def",
+      "cardId": "g07",
+      "type": "DEFINITION",
+      "prompt": "Small parcels of dough filled with meat or vegetables.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g07-sit",
+      "cardId": "g07",
+      "type": "SITUATION",
+      "prompt": "You want some steamed dumplings as a quick snack.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g08-def",
+      "cardId": "g08",
+      "type": "DEFINITION",
+      "prompt": "A thick cut of pork you grill at the table.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g08-sit",
+      "cardId": "g08",
+      "type": "SITUATION",
+      "prompt": "Your group wants Korean barbecue with grilled pork belly.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g09-def",
+      "cardId": "g09",
+      "type": "DEFINITION",
+      "prompt": "A quiet place to sit and drink tea.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g09-sit",
+      "cardId": "g09",
+      "type": "SITUATION",
+      "prompt": "You want to try traditional Korean tea in Insadong.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g10-def",
+      "cardId": "g10",
+      "type": "DEFINITION",
+      "prompt": "A restaurant serving sliced raw fish.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g10-sit",
+      "cardId": "g10",
+      "type": "SITUATION",
+      "prompt": "At a seaside market you want to eat fresh raw fish.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-def",
+      "cardId": "g11",
+      "type": "DEFINITION",
+      "prompt": "A shop that sells books.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-sit",
+      "cardId": "g11",
+      "type": "SITUATION",
+      "prompt": "You are looking for a travel guide or a novel to read.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g12-def",
+      "cardId": "g12",
+      "type": "DEFINITION",
+      "prompt": "A small shop with decorative items, stationery and cute goods.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g12-sit",
+      "cardId": "g12",
+      "type": "SITUATION",
+      "prompt": "You want to browse cute stationery and small home decor.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g13-def",
+      "cardId": "g13",
+      "type": "DEFINITION",
+      "prompt": "Keepsakes you buy to remember a trip.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g13-sit",
+      "cardId": "g13",
+      "type": "SITUATION",
+      "prompt": "Before flying home, you want keychains and magnets from Jeju.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g14-def",
+      "cardId": "g14",
+      "type": "DEFINITION",
+      "prompt": "A studio where your portrait is taken.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g14-sit",
+      "cardId": "g14",
+      "type": "SITUATION",
+      "prompt": "You need a passport photo taken.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g15-def",
+      "cardId": "g15",
+      "type": "DEFINITION",
+      "prompt": "A shop that lends traditional Korean clothing for the day.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g15-sit",
+      "cardId": "g15",
+      "type": "SITUATION",
+      "prompt": "You want to wear traditional clothing while visiting a palace.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g16-def",
+      "cardId": "g16",
+      "type": "DEFINITION",
+      "prompt": "A small 24-hour shop for snacks, drinks and essentials.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g16-sit",
+      "cardId": "g16",
+      "type": "SITUATION",
+      "prompt": "It is midnight and you need a bottle of water and a snack.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g17-def",
+      "cardId": "g17",
+      "type": "DEFINITION",
+      "prompt": "A place where a pharmacist sells medicine.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g17-sit",
+      "cardId": "g17",
+      "type": "SITUATION",
+      "prompt": "You have a headache and want to ask a pharmacist for advice.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-def",
+      "cardId": "g18",
+      "type": "DEFINITION",
+      "prompt": "Small, budget-friendly lodging for travelers.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-sit",
+      "cardId": "g18",
+      "type": "SITUATION",
+      "prompt": "You need a cheap place to sleep and meet other travelers.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g19-def",
+      "cardId": "g19",
+      "type": "DEFINITION",
+      "prompt": "A shop selling flowers and bouquets.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g19-sit",
+      "cardId": "g19",
+      "type": "SITUATION",
+      "prompt": "You want to buy a bouquet for a friend’s birthday.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g20-def",
+      "cardId": "g20",
+      "type": "DEFINITION",
+      "prompt": "A studio where people make handmade items.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g20-sit",
+      "cardId": "g20",
+      "type": "SITUATION",
+      "prompt": "You want to join a class and make your own pottery.",
+      "review": {
+        "status": "draft"
+      }
+    }
+  ],
+  "confusable": [
+    [
+      "g01",
+      "g09"
+    ],
+    [
+      "g12",
+      "g13"
+    ],
+    [
+      "g12",
+      "g20"
+    ]
+  ]
+}

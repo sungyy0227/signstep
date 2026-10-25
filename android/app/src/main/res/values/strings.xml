@@ -184,6 +184,63 @@
         <item quantity="other">Session complete · %1$s · %2$d signs</item>
     </plurals>
 
+    <!-- SC-11..13 quiz -->
+    <string name="quiz_title">Quiz</string>
+    <string name="quiz_tile_detail">Pick the word that fits · 4 choices</string>
+    <string name="quiz_lead">Read the English clue and pick the Korean word that fits.</string>
+    <string name="quiz_mode_random">Random</string>
+    <string name="quiz_mode_random_hint">Any word, new ones included</string>
+    <string name="quiz_mode_mistake">Mistakes</string>
+    <string name="quiz_mode_mistake_hint">Words you missed and are still learning</string>
+    <string name="quiz_mode_category">Category</string>
+    <string name="quiz_mode_category_hint">Words from one deck</string>
+    <string name="quiz_mode_group">Quiz mode</string>
+    <string name="quiz_category_group">Quiz category</string>
+    <string name="quiz_no_mistakes">No mistakes to practise right now. Words you miss in a swipe or a quiz show up here while you are still learning them.</string>
+    <string name="quiz_none">No questions are available here yet.</string>
+    <plurals name="quiz_short">
+        <item quantity="one">Only %1$d word available, so this quiz has %1$d question.</item>
+        <item quantity="other">Only %1$d words available, so this quiz has %1$d questions.</item>
+    </plurals>
+    <string name="quiz_full">%1$d questions · one per word</string>
+    <string name="quiz_grading_note_instant">Grading: Instant · change it in Settings.</string>
+    <string name="quiz_grading_note_check">Grading: Check first · change it in Settings.</string>
+    <string name="quiz_unavailable">The quiz questions couldn’t be loaded.</string>
+    <string name="quiz_start">Start quiz</string>
+    <string name="leave_quiz">Leave quiz</string>
+    <string name="question_count_description">Question %1$d of %2$d</string>
+    <string name="quiz_progress_description">Quiz progress</string>
+    <string name="quiz_type_definition">Definition</string>
+    <string name="quiz_type_situation">Situation</string>
+    <string name="quiz_choices">Choices</string>
+    <string name="quiz_correct">Correct</string>
+    <string name="quiz_not_quite">Not quite</string>
+    <string name="quiz_next">Next question</string>
+    <string name="quiz_see_results">See results</string>
+    <string name="quiz_check">Check answer</string>
+    <string name="error_quiz_answer">Couldn’t save your answer.</string>
+    <string name="leave_quiz_title">Leave this quiz?</string>
+    <plurals name="leave_quiz_body">
+        <item quantity="one">Your %1$d answer is saved. The remaining questions will be dropped.</item>
+        <item quantity="other">Your %1$d answers are saved. The remaining questions will be dropped.</item>
+    </plurals>
+    <string name="keep_going">Keep going</string>
+    <string name="close_results">Close results</string>
+    <string name="quiz_complete">Quiz complete</string>
+    <string name="quiz_score">%1$d of %2$d correct</string>
+    <string name="quiz_accuracy">Accuracy</string>
+    <string name="quiz_to_review">To review</string>
+    <string name="quiz_missed_list">Words you missed</string>
+    <string name="quiz_no_wrong">No wrong answers this time.</string>
+    <string name="quiz_review_wrong">Review wrong words</string>
+    <string name="quiz_play_again">Play again</string>
+    <string name="quiz_option_description">%1$s, option %2$d</string>
+    <string name="settings_quiz_grading">Quiz grading</string>
+    <string name="grading_instant">Instant</string>
+    <string name="grading_check">Check first</string>
+    <string name="grading_instant_detail">Tapping a choice submits it right away.</string>
+    <string name="grading_check_detail">Tap a choice, then press Check answer. You can change your choice before checking.</string>
+
     <!-- SC-03 all signs -->
     <string name="all_signs_title">All signs</string>
     <string name="set_title">Set %1$d</string>

@@ -20,6 +20,7 @@ import com.koreansignswipe.domain.model.SessionId
 import com.koreansignswipe.domain.model.SessionLifecycle
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StudyHistoryEntry
+import com.koreansignswipe.domain.model.StudyMethod
 import com.koreansignswipe.domain.model.StudyMethod.SWIPE
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.UndoEffect
@@ -274,6 +275,25 @@ class LearningReducerTest {
 
     @Test fun nonPositiveDayCountIsAContradiction() {
         assertTrue(LearningState(studyDays = mapOf(oct25 to 0)).invariantViolations().isNotEmpty())
+    }
+
+    @Test fun quizAnswerUsesQuizLevelsAndCountsTowardStudyDay() { // MCQ-11, AC-32
+        val right = LearningReducer.reduce(LearningState.EMPTY, LearningCommand.AnswerQuiz(g01, g01, "g01-def"), now, null, oct25)
+            as TransitionResult.Applied
+        assertEquals("a first right quiz answer starts at level 2", LearningRecord(g01, 2, 259_201_000L, 1_000L, 1, 0, false), right.next.records[g01])
+        assertEquals(listOf(StudyHistoryEntry(g01, StudyMethod.QUIZ, true, 1_000L, 0, 2, null, 259_201_000L)), right.next.history)
+        assertEquals(mapOf(oct25 to 1), right.next.studyDays)
+        assertEquals("a quiz answer ends the swipe Undo", UndoEffect.Expire, right.undo)
+        val wrong = LearningReducer.reduce(right.next, LearningCommand.AnswerQuiz(g02, g03, "g02-sit"), now, null, oct25) as TransitionResult.Applied
+        assertEquals(LearningRecord(g02, 1, 86_401_000L, 1_000L, 0, 1, true), wrong.next.records[g02])
+        assertEquals(mapOf(oct25 to 2), wrong.next.studyDays)
+    }
+
+    @Test fun quizAnswerLeavesTheSwipeSessionAlone() {
+        val active = applied(started(listOf(g01, g02)), Classify(s1, g01, KNOWN)).next
+        val answered = applied(active, LearningCommand.AnswerQuiz(g02, g01, "g02-def")).next
+        assertEquals(active.session, answered.session)
+        assertEquals(active.pendingAnswer, answered.pendingAnswer)
     }
 
     @Test fun skipRemovesCardWithoutRecord() {

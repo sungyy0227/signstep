@@ -4,7 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.koreansignswipe.domain.model.CommandResult
 import com.koreansignswipe.domain.model.ReadLearningResult
+import com.koreansignswipe.domain.model.PreferencesResult
+import com.koreansignswipe.domain.model.QuizGrading
 import com.koreansignswipe.domain.port.LearningStore
+import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -27,6 +31,7 @@ data class SettingsUiState(
     val busy: Boolean = false,
     val resetFailed: Boolean = false,
     val resetDone: Boolean = false,
+    val grading: QuizGrading = QuizGrading.INSTANT,
 )
 
 /**
@@ -38,12 +43,15 @@ class SettingsViewModel @Inject constructor(
     store: LearningStore,
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
+    private val preferences: PreferencesStore,
 ) : ViewModel() {
     private data class Local(val confirm: Boolean = false, val busy: Boolean = false, val failed: Boolean = false, val done: Boolean = false)
 
     private val local = MutableStateFlow(Local())
 
-    val uiState: StateFlow<SettingsUiState> = combine(store.observe(), local) { read, local ->
+    private val grading = preferences.observe().map { (it as? PreferencesResult.Loaded)?.preferences?.quizGrading ?: QuizGrading.INSTANT }
+
+    val uiState: StateFlow<SettingsUiState> = combine(store.observe(), local, grading) { read, local, grading ->
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state
         SettingsUiState(
             loading = false,
@@ -53,6 +61,7 @@ class SettingsViewModel @Inject constructor(
             busy = local.busy,
             resetFailed = local.failed,
             resetDone = local.done,
+            grading = grading,
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, SettingsUiState())
 
@@ -73,6 +82,11 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun howSwipingWorks() = app.replayOnboarding()
+
+    /** MCQ-12: a preference, so Reset keeps it. A failed write keeps the current choice. */
+    fun chooseGrading(grading: QuizGrading) {
+        viewModelScope.launch { preferences.chooseQuizGrading(grading) }
+    }
 
     fun openTab(tab: AppTab) = app.openTab(tab)
 

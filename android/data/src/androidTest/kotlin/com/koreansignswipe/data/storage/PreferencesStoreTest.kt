@@ -7,6 +7,7 @@ import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.PreferenceWriteResult
 import com.koreansignswipe.domain.model.PreferencesResult
+import com.koreansignswipe.domain.model.QuizGrading
 import com.koreansignswipe.domain.model.VoiceId
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -36,8 +37,10 @@ class PreferencesStoreTest {
         val preferences = RoomPreferencesStore(db)
         preferences.completeOnboarding()
         preferences.chooseVoice(VoiceId.GEMINI)
+        preferences.chooseQuizGrading(QuizGrading.CHECK)
         RoomLearningStore(db).commit(LearningChange("reset", 0L, LearningCommand.ResetLearning, 1L, LearningState.EMPTY))
-        assertEquals(PreferencesResult.Loaded(AppPreferences(true, VoiceId.GEMINI)), preferences.observe().first())
+        assertEquals("Reset keeps the guide, the voice and the quiz grading (MCQ-12)",
+            PreferencesResult.Loaded(AppPreferences(true, VoiceId.GEMINI, QuizGrading.CHECK)), preferences.observe().first())
     }
 
     @Test fun unknownStoredVoiceStartsWithTheDefault() = runBlocking { // AUD-01

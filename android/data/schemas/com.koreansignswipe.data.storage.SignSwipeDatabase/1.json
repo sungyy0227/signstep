@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "8f0bb5b03e3f8864f110ceb1a0e74437",
+    "identityHash": "08b32d1f946c406eac0d81167c477115",
     "entities": [
       {
         "tableName": "learning_state",
@@ -42,7 +42,7 @@
       },
       {
         "tableName": "app_preferences",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`singletonId` INTEGER NOT NULL, `onboardingComplete` INTEGER NOT NULL, `selectedVoiceId` TEXT NOT NULL, `preferencesRevision` INTEGER NOT NULL, PRIMARY KEY(`singletonId`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`singletonId` INTEGER NOT NULL, `onboardingComplete` INTEGER NOT NULL, `selectedVoiceId` TEXT NOT NULL, `preferencesRevision` INTEGER NOT NULL, `quizGrading` TEXT NOT NULL DEFAULT 'INSTANT', PRIMARY KEY(`singletonId`))",
         "fields": [
           {
             "fieldPath": "singletonId",
@@ -67,6 +67,13 @@
             "columnName": "preferencesRevision",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "quizGrading",
+            "columnName": "quizGrading",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'INSTANT'"
           }
         ],
         "primaryKey": {
@@ -196,7 +203,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8f0bb5b03e3f8864f110ceb1a0e74437')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '08b32d1f946c406eac0d81167c477115')"
     ]
   }
 }

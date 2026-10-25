@@ -24,6 +24,12 @@ sealed interface LearningCommand {
      */
     data class CorrectKnownToReview(val token: UndoToken, val cardId: CardId) : LearningCommand
 
+    /**
+     * One submitted four-choice answer (SRS 5.6): the card's level, counts, history and study day follow the
+     * QUIZ rules of the memory policy. It does not touch the swipe session and has no Undo.
+     */
+    data class AnswerQuiz(val cardId: CardId, val chosenId: CardId, val itemId: String) : LearningCommand
+
     data class SkipImage(val sessionId: SessionId, val cardId: CardId) : LearningCommand
 
     data object ResetLearning : LearningCommand

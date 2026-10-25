@@ -3,6 +3,7 @@ package com.koreansignswipe.settings
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
 import com.koreansignswipe.domain.model.AppPreferences
 import com.koreansignswipe.domain.model.LearningState
+import com.koreansignswipe.domain.model.QuizGrading
 import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.model.VoiceId
@@ -33,7 +34,7 @@ class SettingsViewModelTest {
     private val preferences = FakePreferencesStore(AppPreferences(onboardingComplete = true, selectedVoiceId = VoiceId.GEMINI))
     private val app = AppCoordinator(store, preferences).also { it.openSettings() }
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
-    private val viewModel by lazy { SettingsViewModel(store, learning, app) }
+    private val viewModel by lazy { SettingsViewModel(store, learning, app, preferences) }
     private val ui get() = viewModel.uiState.value
 
     private fun studySomething() = runBlocking { learning.startSession(SessionRequest.NewInCategory(FixtureCards.FOOD)) }
@@ -89,6 +90,15 @@ class SettingsViewModelTest {
         assertNull(store.damaged)
         assertFalse(ui.readFailure)
         assertEquals(LearningState.EMPTY, store.snapshot.state)
+    }
+
+    @Test fun gradingIsAPreferenceResetKeeps() { // MCQ-12
+        viewModel.chooseGrading(QuizGrading.CHECK)
+        assertEquals(QuizGrading.CHECK, ui.grading)
+        studySomething()
+        viewModel.requestReset()
+        viewModel.confirmReset()
+        assertEquals(QuizGrading.CHECK, preferences.snapshot.quizGrading)
     }
 
     @Test fun howSwipingWorksReplaysTheGuide() {

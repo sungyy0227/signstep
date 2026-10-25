@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import com.koreansignswipe.domain.model.AppPreferences
 import com.koreansignswipe.domain.model.PreferenceWriteResult
 import com.koreansignswipe.domain.model.PreferencesResult
+import com.koreansignswipe.domain.model.QuizGrading
 import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.domain.port.PreferencesStore
 import kotlinx.coroutines.flow.Flow
@@ -25,6 +26,8 @@ class RoomPreferencesStore(
 
     override suspend fun chooseVoice(id: VoiceId): PreferenceWriteResult = write { dao.chooseVoice(id.value) }
 
+    override suspend fun chooseQuizGrading(grading: QuizGrading): PreferenceWriteResult = write { dao.chooseQuizGrading(grading.name) }
+
     private suspend fun write(update: suspend () -> Unit): PreferenceWriteResult = protect(PreferenceWriteResult::Failed) {
         database.withTransaction {
             dao.ensureRow(VoiceId.DEFAULT.value)
@@ -34,5 +37,7 @@ class RoomPreferencesStore(
     }
 
     private fun PreferencesEntity?.toPreferences(): AppPreferences =
-        if (this == null) AppPreferences.DEFAULT else AppPreferences(onboardingComplete, VoiceId.orDefault(selectedVoiceId))
+        if (this == null) AppPreferences.DEFAULT
+        else AppPreferences(onboardingComplete, VoiceId.orDefault(selectedVoiceId),
+            QuizGrading.entries.firstOrNull { it.name == quizGrading } ?: QuizGrading.INSTANT)
 }

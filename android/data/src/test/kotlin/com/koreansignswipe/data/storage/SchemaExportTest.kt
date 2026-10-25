@@ -26,7 +26,7 @@ class SchemaExportTest {
         }
         assertEquals(setOf("learning_state", "app_preferences", "command_receipts", "study_history"), columns.keys)
         assertEquals(setOf("singletonId", "revision", "schemaVersion", "payloadJson"), columns["learning_state"])
-        assertEquals(setOf("singletonId", "onboardingComplete", "selectedVoiceId", "preferencesRevision"), columns["app_preferences"])
+        assertEquals(setOf("singletonId", "onboardingComplete", "selectedVoiceId", "preferencesRevision", "quizGrading"), columns["app_preferences"])
         assertEquals(setOf("commandId", "requestDigest", "committedRevision"), columns["command_receipts"])
         assertEquals(setOf("position", "cardId", "method", "correct", "atMs", "fromLevel", "toLevel", "previousNextReviewAtMs",
             "nextReviewAtMs"), columns["study_history"])

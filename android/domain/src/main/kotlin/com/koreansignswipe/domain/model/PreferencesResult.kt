@@ -4,6 +4,7 @@ package com.koreansignswipe.domain.model
 data class AppPreferences(
     val onboardingComplete: Boolean = false,
     val selectedVoiceId: VoiceId = VoiceId.DEFAULT,
+    val quizGrading: QuizGrading = QuizGrading.INSTANT,
 ) {
     companion object {
         val DEFAULT = AppPreferences()

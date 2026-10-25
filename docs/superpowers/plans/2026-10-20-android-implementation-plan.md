@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -344,11 +344,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `QuizSelectionPolicy.candidates(mode, cards, records, category): List<CardId>`(Random=문제 있는 전체, Mistake=1~2단계∧everMissed, Category=카테고리), `DistractorPolicy.pick(answer, cards, confusablePairs, random): List<CardId>?`(같은 카테고리 우선, 부족하면 다른 카테고리, 4개 불가 시 null), `QuizGrader`는 채점만 하고 단계 변경은 `LearningCommand.AnswerQuiz(cardId, chosenId, itemId)`가 P6B MemoryPolicy(QUIZ)로 처리한다. 같은 itemId는 receipt로 한 번만 반영한다. 채점 방식은 PreferencesStore의 `quizGrading = INSTANT|CHECK`이며 Reset에서 유지한다. 문제 은행은 영어 en 문장과 검수 상태를 가지며 ja는 P17에서 추가한다.
 
-- [ ] RED: MCQ-01~12로 `randomIncludesUnlearned`, `mistakeNeedsLevelOneTwoAndMissedBefore`, `categoryCountsPerCategory`, `optionsAreFourDistinctWithOneAnswer`, `confusablePairsNeverShareOptions`, `oneQuestionPerCardPerQuiz`, `shortPoolReportsAvailableCount`, `noValidOptionsSkipsQuestion`, `answerCommitsOnceEvenOnDoubleTap`, `leavingMidQuizKeepsAnswered`, `quizAnswerCountsTowardStudyDay`, `checkModeSubmitsOnlyOnConfirm`, 문제 은행 검증(정답 한국어 미노출·ID 연결·유형)을 작성한다(AC-31/32).
-- [ ] RED 실행: 고정 seed 난수와 실제 Room commit으로 실행한다.
-- [ ] 구현: 홈 Quiz 카드→SC-11 시작(모드·카테고리·가능 수)→SC-12 문제(진행률·유형·영어 문제·보기 4개·즉시/확인 후 채점·정답 단어와 뜻·다음)→SC-13 결과(정답 수·정답률·틀린 단어·Review wrong words·Play again). 퀴즈 답은 스와이프 Undo를 만료시킨다. 퀴즈에는 Undo가 없다.
-- [ ] GREEN: `U+I`, 기기에서 세 모드·두 채점 방식·중도 이탈·학습일 반영을 확인하고 HTML의 같은 화면과 비교한다.
-- [ ] 커밋: `feat: 기억 단계와 연동된 4지선다 어휘 퀴즈 구현`.
+- [x] RED: MCQ-01~12로 `randomIncludesUnlearned`, `mistakeNeedsLevelOneTwoAndMissedBefore`, `categoryCountsPerCategory`, `optionsAreFourDistinctWithOneAnswer`, `confusablePairsNeverShareOptions`, `oneQuestionPerCardPerQuiz`, `shortPoolReportsAvailableCount`, `noValidOptionsSkipsQuestion`, `answerCommitsOnceEvenOnDoubleTap`, `leavingMidQuizKeepsAnswered`, `quizAnswerCountsTowardStudyDay`, `checkModeSubmitsOnlyOnConfirm`, 문제 은행 검증(정답 한국어 미노출·ID 연결·유형)을 작성한다(AC-31/32).
+- [x] RED 실행: 고정 seed 난수와 실제 Room commit으로 실행한다.
+- [x] 구현: 홈 Quiz 카드→SC-11 시작(모드·카테고리·가능 수)→SC-12 문제(진행률·유형·영어 문제·보기 4개·즉시/확인 후 채점·정답 단어와 뜻·다음)→SC-13 결과(정답 수·정답률·틀린 단어·Review wrong words·Play again). 퀴즈 답은 스와이프 Undo를 만료시킨다. 퀴즈에는 Undo가 없다.
+- [x] GREEN: `U+I`, 기기에서 세 모드·두 채점 방식·중도 이탈·학습일 반영을 확인하고 HTML의 같은 화면과 비교한다.
+- [x] 커밋: `feat: 기억 단계와 연동된 4지선다 어휘 퀴즈 구현`. 실제 RED/GREEN·기기·결정은 [Phase 10C 보고서](../../../android/docs/phase-reports/phase-10c.md)에 기록한다. Review wrong words는 세션 복습 범위를 "quiz" 이름으로 재사용하고, 채점 방식 열은 schema v1에 추가했다.
 
 **완료:** 퀴즈와 스와이프가 같은 기억 단계를 쓰며 퀴즈 결과가 Review·Mistake·학습일에 일관되게 반영된다.
 

@@ -3,6 +3,7 @@ package com.koreansignswipe.bootstrap
 import android.content.Context
 import com.koreansignswipe.data.catalog.AndroidAssetSource
 import com.koreansignswipe.data.catalog.BundledCatalogAdapter
+import com.koreansignswipe.data.catalog.BundledQuizBankAdapter
 import com.koreansignswipe.data.storage.RoomLearningStore
 import com.koreansignswipe.data.storage.RoomPreferencesStore
 import com.koreansignswipe.data.storage.SignSwipeDatabase
@@ -15,6 +16,7 @@ import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.IdGenerator
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.LocalDateProvider
+import com.koreansignswipe.domain.port.QuizBankPort
 import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
@@ -59,6 +61,11 @@ object LearningModule {
     @Singleton
     fun provideCatalog(@ApplicationContext context: Context): CatalogPort =
         BundledCatalogAdapter(AndroidAssetSource(context.assets), Dispatchers.IO)
+
+    @Provides
+    @Singleton
+    fun provideQuizBank(@ApplicationContext context: Context, catalog: CatalogPort): QuizBankPort =
+        BundledQuizBankAdapter(AndroidAssetSource(context.assets), catalog, Dispatchers.IO)
 
     @Provides
     @Singleton

@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
+import com.koreansignswipe.domain.model.QuizGrading
+import com.koreansignswipe.ui.catalog.Chip
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.components.BottomTabs
 import com.koreansignswipe.ui.components.ErrorNotice
@@ -45,7 +47,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /**
  * SC-08 (learning part): How swiping works, Reset learning progress (DG-03) and the on-device note.
- * The voice choice joins in Phase 12, quiz grading in 10C, the app language in Phase 16.
+ * Quiz grading (Instant / Check first) is a preference Reset keeps. The voice joins in Phase 12, the app language in Phase 16.
  */
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
@@ -57,6 +59,13 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 10.dp))
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.settings_quiz_grading), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Chip(stringResource(R.string.grading_instant), state.grading == QuizGrading.INSTANT) { viewModel.chooseGrading(QuizGrading.INSTANT) }
+                Chip(stringResource(R.string.grading_check), state.grading == QuizGrading.CHECK) { viewModel.chooseGrading(QuizGrading.CHECK) }
+            }
+            Text(stringResource(if (state.grading == QuizGrading.CHECK) R.string.grading_check_detail else R.string.grading_instant_detail),
+                style = MaterialTheme.typography.bodySmall, color = colors.muted)
             Column(Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface).padding(horizontal = 18.dp)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = viewModel::howSwipingWorks),
                     verticalAlignment = Alignment.CenterVertically) {

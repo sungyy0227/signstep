@@ -18,6 +18,9 @@ sealed interface Route {
     /** SC-03 All signs, opened on [categoryId] (the first category when null). */
     data class Browse(val categoryId: CategoryId? = null) : Route
 
+    /** SC-11..13 four-choice quiz (start, questions, result live in its ViewModel). */
+    data object Quiz : Route
+
     /** SC-10 Study streak. */
     data object Streak : Route
 

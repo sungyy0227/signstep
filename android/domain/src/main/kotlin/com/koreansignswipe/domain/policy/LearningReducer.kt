@@ -36,6 +36,7 @@ object LearningReducer {
             is LearningCommand.Undo -> undo(state, command)
             is LearningCommand.CorrectKnownToReview -> correct(state, command, processedAtMs, studyDate)
             is LearningCommand.SkipImage -> skip(state, command)
+            is LearningCommand.AnswerQuiz -> answerQuiz(state, command, processedAtMs, studyDate)
             LearningCommand.ResetLearning -> TransitionResult.Applied(LearningState.EMPTY, UndoEffect.Expire)
         }
         // Defensive: a computed state that breaks an invariant is never handed to the store.
@@ -120,6 +121,19 @@ object LearningReducer {
             previous.currentCardId == token.classifiedCardId &&
             previous.cursor == session.cursor - 1 && previous.cardIds == session.cardIds &&
             token.previous.invariantViolations().isEmpty()
+    }
+
+    /** A quiz answer moves the card's memory level by the QUIZ rules; the swipe session is untouched and Undo ends. */
+    private fun answerQuiz(state: LearningState, command: LearningCommand.AnswerQuiz, at: Long, day: LocalDateKey): TransitionResult {
+        val memory = MemoryPolicy.apply(command.cardId, state.records[command.cardId], command.chosenId == command.cardId, StudyMethod.QUIZ, at)
+        return TransitionResult.Applied(
+            state.copy(
+                records = state.records + (command.cardId to memory.record),
+                history = state.history + memory.history,
+                studyDays = state.studyDays + (day to (state.studyDays[day] ?: 0) + 1),
+            ),
+            UndoEffect.Expire,
+        )
     }
 
     /** Removes the current card from the session; records are neither created nor deleted. */

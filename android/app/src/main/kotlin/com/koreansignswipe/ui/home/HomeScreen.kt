@@ -68,7 +68,7 @@ import java.time.LocalTime
 
 /**
  * SC-02 (confirmed design): greeting, the streak card (week and today's goal, opens SC-10), Continue
- * learning or Start learning with category chips, then Review and All signs. The ready counts are
+ * learning or Start learning with category chips, then Review, All signs and Quiz. The ready counts are
  * recounted on resume, since the device may have slept past a due time.
  */
 @Composable
@@ -130,6 +130,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
                     enabled = !state.loading, onClick = { viewModel.browse(null) },
                 )
             }
+            QuizTile(enabled = !state.loading && !state.readFailure, onClick = viewModel::openQuiz)
         }
         BottomTabs(AppTab.LEARN, viewModel::openTab)
     }
@@ -267,6 +268,27 @@ private fun PlayDisc() {
     val colors = SignSwipeTheme.colors
     Box(Modifier.size(44.dp).clip(SignSwipeTheme.shapes.round).background(colors.known), contentAlignment = Alignment.Center) {
         Icon(SignIcons.play, contentDescription = null, tint = colors.raised, modifier = Modifier.size(18.dp))
+    }
+}
+
+/** `.tile.wide`: the quiz entry spans the row, its icon on the left. */
+@Composable
+private fun QuizTile(enabled: Boolean, onClick: () -> Unit) {
+    val colors = SignSwipeTheme.colors
+    val title = stringResource(R.string.quiz_title)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 72.dp).clip(SignSwipeTheme.shapes.card).background(colors.surface).alpha(if (enabled) 1f else 0.4f)
+            .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = title; role = Role.Button }
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(34.dp).clip(SignSwipeTheme.shapes.tag).background(colors.streakBg), contentAlignment = Alignment.Center) {
+            Icon(SignIcons.spark, contentDescription = null, tint = colors.streakInk, modifier = Modifier.size(17.dp))
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
+            Text(stringResource(R.string.quiz_tile_detail), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        }
     }
 }
 

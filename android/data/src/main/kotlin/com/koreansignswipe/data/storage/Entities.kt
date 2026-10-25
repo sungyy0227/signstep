@@ -1,5 +1,6 @@
 package com.koreansignswipe.data.storage
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -21,6 +22,8 @@ data class PreferencesEntity(
     val onboardingComplete: Boolean,
     val selectedVoiceId: String,
     val preferencesRevision: Long,
+    /** QuizGrading name; an unknown value reads as INSTANT. */
+    @ColumnInfo(defaultValue = "INSTANT") val quizGrading: String = "INSTANT",
 )
 
 /** Idempotency receipt. No historical snapshot is stored, so a replay can only return the latest state. */
