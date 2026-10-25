@@ -2,8 +2,8 @@ package com.koreansignswipe.bootstrap
 
 import com.koreansignswipe.data.catalog.BundledCatalogAdapter
 import com.koreansignswipe.data.storage.RoomLearningStore
-import com.koreansignswipe.data.storage.RoomPreferencesStore
 import com.koreansignswipe.data.time.UuidGenerator
+import com.koreansignswipe.domain.application.PreferencesCoordinator
 import com.koreansignswipe.domain.model.CatalogResult
 import com.koreansignswipe.domain.model.PreferencesResult
 import com.koreansignswipe.domain.model.ReadLearningResult
@@ -37,7 +37,7 @@ class StorageWiringTest {
     @Test fun productionGraphUsesRoomAndBundledAssets() = runBlocking {
         hilt.inject()
         assertTrue(learning is RoomLearningStore)
-        assertTrue(preferences is RoomPreferencesStore)
+        assertTrue("preferences go through the one coordinator (AUD-06)", preferences is PreferencesCoordinator)
         assertTrue(catalog is BundledCatalogAdapter)
         assertTrue(ids is UuidGenerator)
         assertSame("Undo lives in one process-wide coordinator", coordinator, sameCoordinator)

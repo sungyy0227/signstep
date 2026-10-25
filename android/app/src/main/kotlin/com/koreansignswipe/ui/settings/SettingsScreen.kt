@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -34,6 +35,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.QuizGrading
+import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.ui.catalog.Chip
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.components.BottomTabs
@@ -41,13 +43,14 @@ import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.InfoNotice
 import com.koreansignswipe.ui.components.TextAction
 import com.koreansignswipe.ui.navigation.ResetDialog
+import com.koreansignswipe.ui.speech.ListenControl
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /**
- * SC-08 (learning part): How swiping works, Reset learning progress (DG-03) and the on-device note.
- * Quiz grading (Instant / Check first) is a preference Reset keeps. The voice joins in Phase 12, the app language in Phase 16.
+ * SC-08: Korean voice with its sample, Quiz grading (Instant / Check first), How swiping works, Reset learning
+ * progress (DG-03) and the on-device note. Voice and grading are preferences Reset keeps. The app language joins in Phase 16.
  */
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
@@ -59,6 +62,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 10.dp))
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            VoiceSection(state, viewModel)
             Text(stringResource(R.string.settings_quiz_grading), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip(stringResource(R.string.grading_instant), state.grading == QuizGrading.INSTANT) { viewModel.chooseGrading(QuizGrading.INSTANT) }
@@ -99,4 +103,25 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
         BottomTabs(AppTab.SETTINGS, viewModel::openTab)
     }
     if (state.confirmReset) ResetDialog(busy = state.busy, onConfirm = viewModel::confirmReset, onCancel = viewModel::cancelReset)
+}
+
+/** `.settings-section` Korean voice: the two voices, the coverage note when a voice lacks clips, and Listen to the sample. */
+@Composable
+private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
+    val colors = SignSwipeTheme.colors
+    val title = stringResource(R.string.settings_voice)
+    Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
+    Row(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Chip(stringResource(R.string.voice_typecast), state.voice == VoiceId.TYPECAST) { viewModel.chooseVoice(VoiceId.TYPECAST) }
+        Chip(stringResource(R.string.voice_gemini), state.voice == VoiceId.GEMINI) { viewModel.chooseVoice(VoiceId.GEMINI) }
+    }
+    val detail = stringResource(R.string.voice_detail) +
+        if (state.covered < state.total) " " + stringResource(R.string.voice_partial, state.covered, state.total) else ""
+    Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.muted)
+    state.sample?.let { ListenControl(it.cardId, it.korean, it.available) }
+    if (state.voiceSaveFailed) {
+        ErrorNotice(stringResource(R.string.error_voice_save)) {
+            TextAction(stringResource(R.string.retry), viewModel::retryVoice, color = colors.errorInk)
+        }
+    }
 }

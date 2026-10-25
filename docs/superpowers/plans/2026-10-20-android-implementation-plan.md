@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11 완료.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12 완료.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -376,11 +376,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `ChangeVoice.execute(VoiceId): VoiceChangeResult`, `retryVoicePreference(generation: Long)`; PreferencesCoordinator는 선호 쓰기를 직렬화하고 current voice generation을 확인한다.
 
-- [ ] RED: `defaultIsBooqoo`, `voiceSwitchStopsWithoutAutoplay`, `sampleUsesCoffeeInSelectedVoice`, `oldVoiceRetryCannotOverwriteNewChoice`, `onboardingWriteDoesNotOverwriteVoice`를 작성한다. AUD-01~06/09를 검증한다.
-- [ ] RED 실행: 부끄→Kore→부끄 빠른 선택·쓰기 실패·callback 역전·cold restart fixture를 실행한다.
-- [ ] 구현: SC-08 Korean voice 두 선택·선택 표시·현재 음성 샘플 커피·provider/voice 라벨·부분 가용 안내를 완성한다. 답/상세/설정이 같은 선택을 쓰고 새 선택은 자동 재생하지 않는다. 선호 실패는 실행 선택 유지·비차단 재시도다.
-- [ ] GREEN: 실제 Kore 선택→샘플→학습 답→상세→프로세스 재실행에서 같은 목소리를 확인한다. 같은 음성 재선택은 재생/저장을 새로 하지 않는다.
-- [ ] 커밋: `feat: 목소리 선택과 미리듣기 및 선호 유지 구현`.
+- [x] RED: `defaultIsBooqoo`, `voiceSwitchStopsWithoutAutoplay`, `sampleUsesCoffeeInSelectedVoice`, `oldVoiceRetryCannotOverwriteNewChoice`, `onboardingWriteDoesNotOverwriteVoice`를 작성한다. AUD-01~06/09를 검증한다.
+- [x] RED 실행: 부끄→Kore→부끄 빠른 선택·쓰기 실패·callback 역전·cold restart fixture를 실행한다.
+- [x] 구현: SC-08 Korean voice 두 선택·선택 표시·현재 음성 샘플 커피·provider/voice 라벨·부분 가용 안내를 완성한다. 답/상세/설정이 같은 선택을 쓰고 새 선택은 자동 재생하지 않는다. 선호 실패는 실행 선택 유지·비차단 재시도다.
+- [x] GREEN: 실제 Kore 선택→샘플→학습 답→상세→프로세스 재실행에서 같은 목소리를 확인한다. 같은 음성 재선택은 재생/저장을 새로 하지 않는다.
+- [x] 커밋: `feat: 목소리 선택과 미리듣기 및 선호 유지 구현`.
 
 **완료:** HTML의 Settings 두 목소리 선택이 모두 실제로 동작하며 ER-10도 보완한다.
 

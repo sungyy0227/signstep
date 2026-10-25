@@ -1,6 +1,8 @@
 package com.koreansignswipe.settings
 
+import com.koreansignswipe.domain.application.ChangeVoice
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
+import com.koreansignswipe.domain.application.PreferencesCoordinator
 import com.koreansignswipe.domain.model.AppPreferences
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.QuizGrading
@@ -8,6 +10,7 @@ import com.koreansignswipe.domain.model.SessionRequest
 import com.koreansignswipe.domain.model.StoreFailure
 import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.fixtures.FakePreferencesStore
+import com.koreansignswipe.fixtures.FakeSpeech
 import com.koreansignswipe.fixtures.FixedClock
 import com.koreansignswipe.fixtures.FixtureCards
 import com.koreansignswipe.fixtures.FixtureCatalog
@@ -34,7 +37,10 @@ class SettingsViewModelTest {
     private val preferences = FakePreferencesStore(AppPreferences(onboardingComplete = true, selectedVoiceId = VoiceId.GEMINI))
     private val app = AppCoordinator(store, preferences).also { it.openSettings() }
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
-    private val viewModel by lazy { SettingsViewModel(store, learning, app, preferences) }
+    private val coordinator = PreferencesCoordinator(preferences)
+    private val viewModel by lazy {
+        SettingsViewModel(store, learning, app, coordinator, FixtureCatalog(), ChangeVoice(coordinator, FakeSpeech()))
+    }
     private val ui get() = viewModel.uiState.value
 
     private fun studySomething() = runBlocking { learning.startSession(SessionRequest.NewInCategory(FixtureCards.FOOD)) }

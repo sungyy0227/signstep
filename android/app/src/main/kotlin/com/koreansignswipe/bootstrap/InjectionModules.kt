@@ -11,8 +11,10 @@ import com.koreansignswipe.data.storage.SignSwipeDatabase
 import com.koreansignswipe.data.time.SystemClockAdapter
 import com.koreansignswipe.data.time.SystemLocalDateAdapter
 import com.koreansignswipe.data.time.UuidGenerator
+import com.koreansignswipe.domain.application.ChangeVoice
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
 import com.koreansignswipe.domain.application.PlayKorean
+import com.koreansignswipe.domain.application.PreferencesCoordinator
 import com.koreansignswipe.domain.application.StopKorean
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
@@ -57,9 +59,13 @@ object LearningModule {
     @Singleton
     fun provideLearningStore(database: SignSwipeDatabase): LearningStore = RoomLearningStore(database)
 
+    /** Every preference read and write goes through the one coordinator (AUD-06). */
     @Provides
     @Singleton
-    fun providePreferencesStore(database: SignSwipeDatabase): PreferencesStore = RoomPreferencesStore(database)
+    fun providePreferencesCoordinator(database: SignSwipeDatabase) = PreferencesCoordinator(RoomPreferencesStore(database))
+
+    @Provides
+    fun providePreferencesStore(coordinator: PreferencesCoordinator): PreferencesStore = coordinator
 
     @Provides
     @Singleton
@@ -98,6 +104,9 @@ object LearningModule {
 
     @Provides
     fun provideStopKorean(speech: KoreanSpeechPort) = StopKorean(speech)
+
+    @Provides
+    fun provideChangeVoice(preferences: PreferencesCoordinator, speech: KoreanSpeechPort) = ChangeVoice(preferences, speech)
 
     @Provides
     @Singleton

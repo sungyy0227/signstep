@@ -244,6 +244,10 @@
     <string name="quiz_review_wrong">Review wrong words</string>
     <string name="quiz_play_again">Play again</string>
     <string name="quiz_option_description">%1$s, option %2$d</string>
+    <string name="settings_voice">Korean voice</string>
+    <string name="voice_detail">Choose who reads the Korean words aloud.</string>
+    <string name="voice_partial">%1$d of %2$d signs have audio in this voice.</string>
+    <string name="error_voice_save">Couldn’t save your voice choice. It is used until the app closes.</string>
     <string name="settings_quiz_grading">Quiz grading</string>
     <string name="grading_instant">Instant</string>
     <string name="grading_check">Check first</string>
