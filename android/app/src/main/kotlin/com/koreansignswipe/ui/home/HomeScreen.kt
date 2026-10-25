@@ -1,5 +1,7 @@
 package com.koreansignswipe.ui.home
 
+import android.text.Annotation
+import android.text.Spanned
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -39,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -157,20 +160,25 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     }
 }
 
-/** `.greeting`: Good morning/afternoon/evening! with the second word in light blue. */
+/**
+ * `.greeting`: one whole sentence per time of day (no pieces glued together, AP-05); the part marked
+ * `<annotation type="accent">` in the resource is drawn in light blue.
+ */
 @Composable
 private fun Greeting() {
     val colors = SignSwipeTheme.colors
     val hour = LocalTime.now().hour
-    val part = stringResource(when {
+    val id = when {
         hour < 12 -> R.string.greeting_morning
         hour < 18 -> R.string.greeting_afternoon
         else -> R.string.greeting_evening
-    })
-    val prefix = stringResource(R.string.greeting_prefix)
+    }
+    val text = LocalContext.current.resources.getText(id)
     Text(buildAnnotatedString {
-        append("$prefix ")
-        withStyle(SpanStyle(color = colors.accentText)) { append(part) }
+        append(text.toString())
+        (text as? Spanned)?.getSpans(0, text.length, Annotation::class.java)?.filter { it.key == "type" && it.value == "accent" }?.forEach {
+            addStyle(SpanStyle(color = colors.accentText), text.getSpanStart(it), text.getSpanEnd(it))
+        }
     }, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, letterSpacing = (-0.3).sp), fontWeight = FontWeight.SemiBold,
         color = colors.ink, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
 }

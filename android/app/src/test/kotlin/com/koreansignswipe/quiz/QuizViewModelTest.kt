@@ -1,5 +1,6 @@
 package com.koreansignswipe.quiz
 
+import com.koreansignswipe.locale.FakeAppLanguagePort
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CommitLearningResult
@@ -54,7 +55,7 @@ class QuizViewModelTest {
     private val preferences = FakePreferencesStore()
     private val app = AppCoordinator(store, preferences).also { it.openQuiz() }
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
-    private val viewModel by lazy { QuizViewModel(store, FixtureCatalog(), FixtureQuizBank(), preferences, learning, app, Random(seed)) }
+    private val viewModel by lazy { QuizViewModel(store, FixtureCatalog(), FixtureQuizBank(), preferences, learning, app, Random(seed), FakeAppLanguagePort()) }
     private val ui get() = viewModel.uiState.value
 
     /** The same quiz the screen builds from a fresh store with this seed. */
@@ -184,7 +185,7 @@ class QuizViewModelTest {
 
     @Test fun unreadableBankCannotStart() {
         val broken = QuizViewModel(store, FixtureCatalog(), FixtureQuizBank(failure = com.koreansignswipe.domain.model.CatalogFailure.MISSING),
-            preferences, learning, app, Random(seed))
+            preferences, learning, app, Random(seed), FakeAppLanguagePort())
         broken.open()
         assertTrue(broken.uiState.value.unavailable)
         assertFalse(broken.uiState.value.start.canStart)

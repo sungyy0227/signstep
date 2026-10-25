@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -38,7 +39,6 @@ import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 import java.time.format.TextStyle
-import java.util.Locale
 
 /** SC-10: hero, best streak and this month's days/choices, the month calendar with month steps, and how a day counts. */
 @Composable
@@ -71,13 +71,15 @@ private fun StreakContent(state: StreakUiState, viewModel: StreakViewModel) {
             }, style = MaterialTheme.typography.bodySmall, color = colors.streakInk)
         }
     }
-    val shortMonth = state.month.month.getDisplayName(TextStyle.SHORT, Locale.getDefault())
+    // The screen's own configuration follows the app language on every Android version.
+    val locale = LocalConfiguration.current.locales[0]
+    val shortMonth = state.month.month.getDisplayName(TextStyle.SHORT, locale)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Stat(summary.best.toString(), stringResource(R.string.stat_best), Modifier.weight(1f))
         Stat(state.studiedDays.toString(), stringResource(R.string.stat_days_in, shortMonth), Modifier.weight(1f))
         Stat(state.signs.toString(), stringResource(R.string.stat_signs_in, shortMonth), Modifier.weight(1f))
     }
-    val monthName = "${state.month.month.getDisplayName(TextStyle.FULL, Locale.getDefault())} ${state.month.year}"
+    val monthName = stringResource(R.string.calendar_month, state.month.month.getDisplayName(TextStyle.FULL, locale), state.month.year)
     Column(Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp)
         .semantics { contentDescription = monthName }) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

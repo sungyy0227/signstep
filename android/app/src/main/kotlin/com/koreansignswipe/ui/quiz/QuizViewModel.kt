@@ -2,6 +2,8 @@ package com.koreansignswipe.ui.quiz
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.platform.locale.learnerLocales
+import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.domain.model.AudioAvailability
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CardId
@@ -10,7 +12,6 @@ import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.CommandResult
 import com.koreansignswipe.domain.model.ExplanationResult
 import com.koreansignswipe.domain.model.LabelsResult
-import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.LocalizedLabels
@@ -38,16 +39,17 @@ import com.koreansignswipe.ui.learning.ReviewItem
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import kotlin.random.Random
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -119,6 +121,7 @@ data class QuizUiState(
  * submitted (on the tap, or on Check answer) as one AnswerQuiz command, which ends the swipe Undo. There
  * is no Undo in a quiz, and leaving keeps the answers already given (MCQ-10).
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class QuizViewModel(
     store: LearningStore,
@@ -128,6 +131,7 @@ class QuizViewModel(
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
     private val random: Random,
+    languages: AppLanguagePort,
 ) : ViewModel() {
     @Inject constructor(
         store: LearningStore,
@@ -136,7 +140,8 @@ class QuizViewModel(
         preferences: PreferencesStore,
         learning: LearningCoordinator,
         app: AppCoordinator,
-    ) : this(store, catalog, bank, preferences, learning, app, Random.Default)
+        languages: AppLanguagePort,
+    ) : this(store, catalog, bank, preferences, learning, app, Random.Default, languages)
 
     private class Content(val cards: List<Card>, val labels: LocalizedLabels?, val meanings: Map<CardId, String>, val bank: QuizBank?)
 
@@ -161,19 +166,18 @@ class QuizViewModel(
         val startFailed: Boolean = false,
     )
 
-    private val locale = LearnerLocale(Locale.getDefault().toLanguageTag())
     private val local = MutableStateFlow(Local())
     private var content: Content? = null
     private var records: Map<CardId, LearningRecord> = emptyMap()
     private var activeSession: SessionId? = null
 
-    private val loaded = flow {
+    private val loaded = languages.learnerLocales().mapLatest { locale ->
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty()
         val meanings = cards.mapNotNull { card ->
             (catalog.readExplanation(card.id, locale) as? ExplanationResult.Found)?.explanation?.meaning?.let { card.id to it }
         }.toMap()
         val labels = (catalog.readLabels(locale) as? LabelsResult.Found)?.labels
-        emit(Content(cards, labels, meanings, (bank.readBank(locale) as? QuizBankResult.Loaded)?.bank))
+        Content(cards, labels, meanings, (bank.readBank(locale) as? QuizBankResult.Loaded)?.bank)
     }
 
     /** Which voice has which clip; checked apart from the content so the quiz never waits for the audio files. */

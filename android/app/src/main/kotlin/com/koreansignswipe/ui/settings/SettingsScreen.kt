@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
+import com.koreansignswipe.platform.locale.LanguageChoice
 import com.koreansignswipe.domain.model.QuizGrading
 import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.ui.catalog.Chip
@@ -53,11 +55,12 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /**
  * SC-08: Korean voice with its sample, Quiz grading (Instant / Check first), How swiping works, Reset learning
- * progress (DG-03) and the on-device note. Voice and grading are preferences Reset keeps. The app language joins in Phase 16.
+ * progress (DG-03) and the on-device note. Voice, grading and the app language are kept by Reset.
  */
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val language by viewModel.language.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
     PolicyBackHandler(AppNavigationState(Route.Settings, saving = state.busy)) { decision ->
         if (decision == BackDecision.Home) viewModel.openTab(AppTab.LEARN)
@@ -75,6 +78,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             }
             Text(stringResource(if (state.grading == QuizGrading.CHECK) R.string.grading_check_detail else R.string.grading_instant_detail),
                 style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            LanguageSection(language.choice, viewModel::chooseLanguage)
             Column(Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface).padding(horizontal = 18.dp)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = viewModel::howSwipingWorks),
                     verticalAlignment = Alignment.CenterVertically) {
@@ -128,5 +132,19 @@ private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
         ErrorNotice(stringResource(R.string.error_voice_save)) {
             TextAction(stringResource(R.string.retry), viewModel::retryVoice, color = colors.errorInk)
         }
+    }
+}
+
+/** Settings › Language (FR-24): System default, English, 日本語. Applied at once; the platform keeps it. */
+@Composable
+private fun LanguageSection(choice: LanguageChoice, onChoose: (LanguageChoice) -> Unit) {
+    val colors = SignSwipeTheme.colors
+    val title = stringResource(R.string.settings_language)
+    Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
+    FlowRow(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Chip(stringResource(R.string.language_system), choice == LanguageChoice.System) { onChoose(LanguageChoice.System) }
+        Chip(stringResource(R.string.language_english), choice == LanguageChoice.Explicit("en")) { onChoose(LanguageChoice.Explicit("en")) }
+        Chip(stringResource(R.string.language_japanese), choice == LanguageChoice.Explicit("ja")) { onChoose(LanguageChoice.Explicit("ja")) }
     }
 }

@@ -15,6 +15,9 @@ import com.koreansignswipe.domain.model.VoiceId
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.ui.components.AppTab
+import com.koreansignswipe.platform.locale.AppLanguagePort
+import com.koreansignswipe.platform.locale.AppLanguageState
+import com.koreansignswipe.platform.locale.LanguageChoice
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -62,6 +65,7 @@ class SettingsViewModel @Inject constructor(
     private val preferences: PreferencesCoordinator,
     catalog: CatalogPort,
     private val changeVoice: ChangeVoice,
+    private val languages: AppLanguagePort,
 ) : ViewModel() {
     private data class Local(val confirm: Boolean = false, val busy: Boolean = false, val failed: Boolean = false, val done: Boolean = false)
 
@@ -100,6 +104,13 @@ class SettingsViewModel @Inject constructor(
             voiceSaveFailed = saveFailure != null,
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, SettingsUiState())
+
+    /** Settings › Language: the platform keeps the choice; learning, voice and grading are untouched (FR-24). */
+    val language: StateFlow<AppLanguageState> = languages.state
+
+    fun chooseLanguage(choice: LanguageChoice) {
+        languages.choose(choice)
+    }
 
     fun requestReset() {
         if (uiState.value.canReset && !local.value.busy) local.update { it.copy(confirm = true, done = false) }

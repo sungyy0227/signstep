@@ -24,6 +24,8 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.port.QuizBankPort
 import com.koreansignswipe.domain.port.PreferencesStore
+import com.koreansignswipe.platform.locale.AppCompatLanguageAdapter
+import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.Module
@@ -107,6 +109,11 @@ object LearningModule {
 
     @Provides
     fun provideChangeVoice(preferences: PreferencesCoordinator, speech: KoreanSpeechPort) = ChangeVoice(preferences, speech)
+
+    /** The app language lives in the platform, not in the learning database (design 8.2). */
+    @Provides
+    @Singleton
+    fun provideAppLanguage(@ApplicationContext context: Context): AppLanguagePort = AppCompatLanguageAdapter(context)
 
     @Provides
     @Singleton

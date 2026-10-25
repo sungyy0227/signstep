@@ -1,5 +1,6 @@
 package com.koreansignswipe.home
 
+import com.koreansignswipe.locale.FakeAppLanguagePort
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.LearningCommand
@@ -42,7 +43,7 @@ class HomeViewModelTest {
     private class Harness(val store: LearningStore, clock: FixedClock) {
         val app = AppCoordinator(store, FakePreferencesStore()).also { it.goHome() }
         val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), clock, SequenceIds()))
-        val viewModel = HomeViewModel(store, FixtureCatalog(), clock, learning, app, LocalDateProvider.UTC)
+        val viewModel = HomeViewModel(store, FixtureCatalog(), clock, learning, app, LocalDateProvider.UTC, FakeAppLanguagePort())
     }
 
     private fun harness(state: LearningState = LearningState.EMPTY) =

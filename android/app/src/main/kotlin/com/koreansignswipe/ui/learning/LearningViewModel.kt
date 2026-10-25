@@ -2,6 +2,7 @@ package com.koreansignswipe.ui.learning
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.platform.locale.learnerLocales
 import com.koreansignswipe.domain.model.AudioAvailability
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CardId
@@ -9,7 +10,6 @@ import com.koreansignswipe.domain.model.CatalogResult
 import com.koreansignswipe.domain.model.CommandResult
 import com.koreansignswipe.domain.model.ExplanationResult
 import com.koreansignswipe.domain.model.LabelsResult
-import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.LearningCommand
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus
@@ -29,19 +29,20 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.policy.StreakPolicy
 import com.koreansignswipe.domain.port.PreferencesStore
+import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -51,6 +52,7 @@ import kotlinx.coroutines.launch
  * (or opens the answer) only after its commit, and a failed commit keeps the question with the
  * answer hidden. Commands go through the process-wide [LearningCoordinator] (Undo token, Retry).
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class LearningViewModel @Inject constructor(
     private val store: LearningStore,
@@ -60,6 +62,7 @@ class LearningViewModel @Inject constructor(
     private val app: AppCoordinator,
     private val clock: EpochClock,
     private val dates: LocalDateProvider,
+    private val languages: AppLanguagePort,
 ) : ViewModel() {
     /**
      * Screen-only state. [knownCheck] is the card just saved as KNOWN by the button; [viewer] the card
@@ -81,7 +84,6 @@ class LearningViewModel @Inject constructor(
         val audio: Set<Pair<VoiceId, CardId>>,
     )
 
-    private val locale = LearnerLocale(Locale.getDefault().toLanguageTag())
     private val local = MutableStateFlow(Local())
 
     /** Photos that failed to load (ER-06) and a counter that makes Try again decode them anew. Not saved. */
@@ -89,7 +91,8 @@ class LearningViewModel @Inject constructor(
 
     private val photos = MutableStateFlow(Photos())
     private var checkTimer: Job? = null
-    private val content = flow {
+    /** Read again in the new language when it changes; a slower read in the old language is dropped (LOC-07). */
+    private val content = languages.learnerLocales().mapLatest { locale ->
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty().associateBy { it.id }
         val explanations = cards.keys.mapNotNull { id ->
             (catalog.readExplanation(id, locale) as? ExplanationResult.Found)?.explanation?.let { id to it }
@@ -97,7 +100,7 @@ class LearningViewModel @Inject constructor(
         val audio = VoiceId.SUPPORTED.flatMap { voice ->
             cards.keys.filter { catalog.availableAudio(voice, it) is AudioAvailability.Available }.map { voice to it }
         }.toSet()
-        emit(Content(cards, (catalog.readLabels(locale) as? LabelsResult.Found)?.labels, explanations, audio))
+        Content(cards, (catalog.readLabels(locale) as? LabelsResult.Found)?.labels, explanations, audio)
     }
     private val voice = preferences.observe().map { (it as? PreferencesResult.Loaded)?.preferences?.selectedVoiceId ?: VoiceId.DEFAULT }
 

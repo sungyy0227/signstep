@@ -2,6 +2,8 @@ package com.koreansignswipe.ui.catalog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.platform.locale.learnerLocales
+import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.domain.model.Card
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CatalogResult
@@ -9,7 +11,6 @@ import com.koreansignswipe.domain.model.Category
 import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.CommandResult
 import com.koreansignswipe.domain.model.LabelsResult
-import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.LocalizedLabels
 import com.koreansignswipe.domain.model.ReadLearningResult
@@ -23,13 +24,13 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -59,12 +60,14 @@ data class BrowseUiState(
  * [SelectionPolicy]); any set can be studied freely, known cards and cards before their date
  * included (SEL-10). Starting goes through the same DG-02 question as home when a session is active.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class BrowseViewModel @Inject constructor(
     private val store: LearningStore,
     private val catalog: CatalogPort,
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
+    languages: AppLanguagePort,
 ) : ViewModel() {
     private data class Local(
         val selected: CategoryId? = null,
@@ -76,10 +79,10 @@ class BrowseViewModel @Inject constructor(
     private class Content(val categories: List<Category>, val cards: List<Card>, val labels: LocalizedLabels?)
 
     private val local = MutableStateFlow(Local())
-    private val content = flow {
+    private val content = languages.learnerLocales().mapLatest { locale ->
         val cards = catalog.readCards() as? CatalogResult.Loaded
-        val labels = catalog.readLabels(LearnerLocale(Locale.getDefault().toLanguageTag())) as? LabelsResult.Found
-        emit(cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) })
+        val labels = catalog.readLabels(locale) as? LabelsResult.Found
+        cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) }
     }
 
     val uiState: StateFlow<BrowseUiState> = combine(store.observe(), content, local, ::build)

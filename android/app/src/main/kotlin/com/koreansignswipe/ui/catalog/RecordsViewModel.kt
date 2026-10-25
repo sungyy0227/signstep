@@ -2,10 +2,11 @@ package com.koreansignswipe.ui.catalog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.platform.locale.learnerLocales
+import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.CatalogResult
 import com.koreansignswipe.domain.model.LabelsResult
-import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.MemoryStage
 import com.koreansignswipe.domain.model.ReadLearningResult
@@ -14,15 +15,15 @@ import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.ceil
 import kotlin.math.roundToInt
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
@@ -82,20 +83,21 @@ data class RecordsUiState(
  * by id. The filter and the scroll position live here, in the Activity-scoped ViewModel, so a trip to
  * a detail comes back to the same place. Nothing here ever writes (AC-10).
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class RecordsViewModel @Inject constructor(
     store: LearningStore,
     catalog: CatalogPort,
     private val clock: EpochClock,
     private val app: AppCoordinator,
+    languages: AppLanguagePort,
 ) : ViewModel() {
     private data class Local(val filter: RecordFilter = RecordFilter.ALL, val scroll: Pair<Int, Int> = 0 to 0)
 
     private val local = MutableStateFlow(Local())
-    private val content = flow {
+    private val content = languages.learnerLocales().mapLatest { locale ->
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty()
-        val labels = (catalog.readLabels(LearnerLocale(Locale.getDefault().toLanguageTag())) as? LabelsResult.Found)?.labels
-        emit(cards to labels)
+        cards to (catalog.readLabels(locale) as? LabelsResult.Found)?.labels
     }
 
     val uiState: StateFlow<RecordsUiState> = combine(store.observe(), content, local) { read, (cards, labels), local ->

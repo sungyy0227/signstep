@@ -22,6 +22,7 @@ import com.koreansignswipe.fixtures.FixtureCatalog
 import com.koreansignswipe.fixtures.InMemoryLearningStore
 import com.koreansignswipe.fixtures.SequenceIds
 import com.koreansignswipe.home.MainDispatcherRule
+import com.koreansignswipe.locale.FakeAppLanguagePort
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import com.koreansignswipe.ui.settings.SettingsViewModel
@@ -52,7 +53,7 @@ class VoiceSelectionTest {
     private val speech = FakeSpeech()
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, catalog, FixedClock(1_000L), SequenceIds()))
     private val settings by lazy {
-        SettingsViewModel(store, learning, AppCoordinator(store, preferences), preferences, catalog, ChangeVoice(preferences, speech))
+        SettingsViewModel(store, learning, AppCoordinator(store, preferences), preferences, catalog, ChangeVoice(preferences, speech), FakeAppLanguagePort())
     }
     private val listen by lazy { ListenViewModel(speech, preferences, PlayKorean(catalog, speech, SequenceIds("play")), StopKorean(speech)) }
     private val ui get() = settings.uiState.value

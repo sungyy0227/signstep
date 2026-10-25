@@ -18,6 +18,8 @@ import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.ui.format.DateTimeFormatter
+import com.koreansignswipe.platform.locale.AppLanguagePort
+import com.koreansignswipe.platform.locale.learnerLocales
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.ZoneId
@@ -27,10 +29,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 /** SC-07 About this scene: an AI-generated fictional storefront, the place that inspired it and what was changed. */
@@ -68,16 +70,17 @@ class DetailViewModel(
     private val clock: EpochClock,
     private val app: AppCoordinator,
     private val zone: ZoneId,
-    private val locale: Locale,
+    private val languages: AppLanguagePort,
     private val preferences: PreferencesStore? = null,
 ) : ViewModel() {
-    @Inject constructor(store: LearningStore, catalog: CatalogPort, clock: EpochClock, app: AppCoordinator, preferences: PreferencesStore) :
-        this(store, catalog, clock, app, ZoneId.systemDefault(), Locale.getDefault(), preferences)
+    @Inject constructor(store: LearningStore, catalog: CatalogPort, clock: EpochClock, app: AppCoordinator, preferences: PreferencesStore,
+                        languages: AppLanguagePort) :
+        this(store, catalog, clock, app, ZoneId.systemDefault(), languages, preferences)
 
     private val opened = MutableStateFlow<CardId?>(null)
 
     val uiState: StateFlow<DetailUiState?> = opened.flatMapLatest { id ->
-        if (id == null) flowOf(null) else store.observe().map { read -> build(id, read) }
+        if (id == null) flowOf(null) else combine(store.observe(), languages.learnerLocales()) { read, locale -> build(id, read, locale) }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun open(cardId: CardId) {
@@ -86,11 +89,11 @@ class DetailViewModel(
 
     fun back() = app.backFromDetail()
 
-    private suspend fun build(id: CardId, read: ReadLearningResult): DetailUiState? {
+    private suspend fun build(id: CardId, read: ReadLearningResult, learner: LearnerLocale): DetailUiState? {
         val record = (read as? ReadLearningResult.Loaded)?.learning?.state?.records?.get(id) ?: return null
         val catalog = (catalog.readCards() as? CatalogResult.Loaded)?.catalog ?: return null
         val card = catalog.cards.firstOrNull { it.id == id } ?: return null
-        val learner = LearnerLocale(locale.toLanguageTag())
+        val locale = Locale.forLanguageTag(learner.tag)
         val labels = (this.catalog.readLabels(learner) as? LabelsResult.Found)?.labels
         val explanation = (this.catalog.readExplanation(id, learner) as? ExplanationResult.Found)?.explanation
         val location = labels?.locations?.get(card.locationId)

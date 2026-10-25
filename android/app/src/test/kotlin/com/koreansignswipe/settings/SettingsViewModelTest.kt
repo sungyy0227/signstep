@@ -17,6 +17,9 @@ import com.koreansignswipe.fixtures.FixtureCatalog
 import com.koreansignswipe.fixtures.InMemoryLearningStore
 import com.koreansignswipe.fixtures.SequenceIds
 import com.koreansignswipe.home.MainDispatcherRule
+import com.koreansignswipe.locale.FakeAppLanguagePort
+import com.koreansignswipe.platform.locale.AppLanguageState
+import com.koreansignswipe.platform.locale.LanguageChoice
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import com.koreansignswipe.ui.navigation.Route
@@ -38,12 +41,37 @@ class SettingsViewModelTest {
     private val app = AppCoordinator(store, preferences).also { it.openSettings() }
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
     private val coordinator = PreferencesCoordinator(preferences)
+    private val languages = FakeAppLanguagePort(device = listOf("en-US"))
     private val viewModel by lazy {
-        SettingsViewModel(store, learning, app, coordinator, FixtureCatalog(), ChangeVoice(coordinator, FakeSpeech()))
+        SettingsViewModel(store, learning, app, coordinator, FixtureCatalog(), ChangeVoice(coordinator, FakeSpeech()), languages)
     }
     private val ui get() = viewModel.uiState.value
 
     private fun studySomething() = runBlocking { learning.startSession(SessionRequest.NewInCategory(FixtureCards.FOOD)) }
+
+    @Test fun languageChoiceGoesToThePlatformOnly() { // FR-24, LOC-03/04, AP-07
+        studySomething()
+        val learningBefore = store.snapshot
+        val commits = store.commits
+        assertEquals(AppLanguageState(LanguageChoice.System, "en"), viewModel.language.value)
+        viewModel.chooseLanguage(LanguageChoice.Explicit("ja"))
+        assertEquals(AppLanguageState(LanguageChoice.Explicit("ja"), "ja"), viewModel.language.value)
+        viewModel.chooseLanguage(LanguageChoice.System)
+        assertEquals(AppLanguageState(LanguageChoice.System, "en"), viewModel.language.value)
+        assertEquals("nothing goes into the learning database", learningBefore, store.snapshot)
+        assertEquals(commits, store.commits)
+        assertEquals("nor into the preferences", 0, preferences.writes)
+    }
+
+    @Test fun resetKeepsTheLanguage() { // UI-12, AC-14
+        studySomething()
+        viewModel.chooseLanguage(LanguageChoice.Explicit("ja"))
+        viewModel.requestReset()
+        viewModel.confirmReset()
+        assertEquals(LearningState.EMPTY, store.snapshot.state)
+        assertEquals(listOf<LanguageChoice>(LanguageChoice.Explicit("ja")), languages.choices)
+        assertEquals("ja", viewModel.language.value.shown)
+    }
 
     @Test fun resetNeedsSomethingToReset() { // UI-07
         assertFalse("nothing to reset on a fresh install", ui.canReset)

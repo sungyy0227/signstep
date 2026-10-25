@@ -2,6 +2,8 @@ package com.koreansignswipe.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.koreansignswipe.platform.locale.learnerLocales
+import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.domain.application.ObserveReviewAvailability
 import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.domain.model.CardId
@@ -11,7 +13,6 @@ import com.koreansignswipe.domain.model.Category
 import com.koreansignswipe.domain.model.CategoryId
 import com.koreansignswipe.domain.model.CommandResult
 import com.koreansignswipe.domain.model.LabelsResult
-import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.LearningState
 import com.koreansignswipe.domain.model.LearningStatus
 import com.koreansignswipe.domain.model.LocalizedLabels
@@ -31,7 +32,6 @@ import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -39,9 +39,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -90,6 +90,7 @@ class HomeViewModel @Inject constructor(
     private val learning: LearningCoordinator,
     private val app: AppCoordinator,
     private val dates: LocalDateProvider,
+    languages: AppLanguagePort,
 ) : ViewModel() {
     private data class Local(
         val prompt: SessionRequest? = null,
@@ -108,10 +109,10 @@ class HomeViewModel @Inject constructor(
     /** Bumped when time alone changes the ready counts: at the next due time and on resume. */
     private val ticks = MutableStateFlow(0)
     private val saved = reads.flatMapLatest { store.observe() }
-    private val content = flow {
+    private val content = languages.learnerLocales().mapLatest { locale ->
         val cards = catalog.readCards() as? CatalogResult.Loaded
-        val labels = catalog.readLabels(LearnerLocale(Locale.getDefault().toLanguageTag())) as? LabelsResult.Found
-        emit(cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) })
+        val labels = catalog.readLabels(locale) as? LabelsResult.Found
+        cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) }
     }
 
     val uiState: StateFlow<HomeUiState> = combine(saved, content, local, ticks) { read, content, local, _ -> build(read, content, local) }

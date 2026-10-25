@@ -41,6 +41,7 @@ android {
             it.inputs.file(rootProject.file("../src/app.js"))
             it.inputs.dir(rootProject.file("app/src/androidTest"))
             it.inputs.dir(rootProject.file("data/src/androidTest"))
+            it.inputs.dir(rootProject.file("app/src/main/res")) // JapaneseResourcesTest
         }
     }
 }

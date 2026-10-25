@@ -22,6 +22,9 @@ import com.koreansignswipe.fixtures.FixtureCatalog
 import com.koreansignswipe.fixtures.InMemoryLearningStore
 import com.koreansignswipe.fixtures.SequenceIds
 import com.koreansignswipe.home.MainDispatcherRule
+import com.koreansignswipe.locale.FakeAppLanguagePort
+import com.koreansignswipe.locale.LanguageAwareCatalog
+import com.koreansignswipe.platform.locale.LanguageChoice
 import com.koreansignswipe.ui.learning.Answer
 import com.koreansignswipe.ui.learning.KnownCheck
 import com.koreansignswipe.ui.learning.LearningFailure
@@ -56,12 +59,48 @@ class LearningViewModelTest {
     private val app = AppCoordinator(store, FakePreferencesStore())
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
     // Created on first use, after MainDispatcherRule has installed the test Main dispatcher.
-    private val viewModel by lazy { LearningViewModel(store, FixtureCatalog(), FakePreferencesStore(), learning, app, FixedClock(1_000L), LocalDateProvider.UTC) }
+    private val languages = FakeAppLanguagePort(device = listOf("en-US"))
+    private val catalog = LanguageAwareCatalog()
+    private val viewModel by lazy { LearningViewModel(store, catalog, FakePreferencesStore(), learning, app, FixedClock(1_000L), LocalDateProvider.UTC, languages) }
 
     private fun start(category: CategoryId) = runBlocking { learning.startSession(SessionRequest.NewInCategory(category)) }
     private val state get() = viewModel.uiState.value
     private fun question() = state as? LearningUiState.Question ?: error("expected Question, got $state")
     private fun answer() = state as? LearningUiState.AnswerPending ?: error("expected AnswerPending, got $state")
+
+    @Test fun languageChangeKeepsTheAnswerAndRereadsItsMeaning() { // LOC-07, FR-24
+        start(FixtureCards.FOOD)
+        question()
+        viewModel.classify(REVIEW)
+        assertEquals("Meaning of 커피", answer().answer.meaning)
+        val saved = store.inner.snapshot
+        languages.choose(LanguageChoice.Explicit("ja"))
+        assertEquals("the same card stays open", CardId("g01"), answer().card.cardId)
+        assertEquals("意味 Meaning of 커피", answer().answer.meaning)
+        assertEquals("a language change writes nothing", saved, store.inner.snapshot)
+    }
+
+    @Test fun undoDoesNotResetLocaleOrVoice() { // UND-08
+        start(FixtureCards.FOOD)
+        languages.choose(LanguageChoice.Explicit("ja"))
+        question()
+        viewModel.classify(KNOWN)
+        viewModel.undo()
+        assertEquals("the photo is back", CardId("g01"), question().deck.first().cardId)
+        assertEquals("Undo leaves the app language alone", LanguageChoice.Explicit("ja"), languages.current().choice)
+        assertEquals("and never chose a language itself", listOf<LanguageChoice>(LanguageChoice.Explicit("ja")), languages.choices)
+    }
+
+    @Test fun slowJapaneseResponseCannotReplaceEnglish() { // LOC-07 response order
+        start(FixtureCards.FOOD)
+        question()
+        viewModel.classify(REVIEW)
+        catalog.japaneseGate = CompletableDeferred()
+        languages.choose(LanguageChoice.Explicit("ja"))
+        languages.choose(LanguageChoice.System)
+        catalog.japaneseGate!!.complete(Unit)
+        assertEquals("the late Japanese read is dropped", "Meaning of 커피", answer().answer.meaning)
+    }
 
     @Test fun leftRevealsOnlyAfterSave() { // QUIZ-03
         start(FixtureCards.FOOD)

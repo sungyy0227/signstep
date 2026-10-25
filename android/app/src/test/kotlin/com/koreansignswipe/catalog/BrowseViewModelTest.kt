@@ -1,5 +1,6 @@
 package com.koreansignswipe.catalog
 
+import com.koreansignswipe.locale.FakeAppLanguagePort
 import com.koreansignswipe.domain.application.ExecuteLearningCommand
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.LearningRecord
@@ -41,7 +42,7 @@ class BrowseViewModelTest {
         val store = InMemoryLearningStore(VersionedLearning(0L, state))
         val app = AppCoordinator(store, FakePreferencesStore()).also { it.goHome() }
         val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(now), SequenceIds()))
-        val viewModel = BrowseViewModel(store, FixtureCatalog(), learning, app)
+        val viewModel = BrowseViewModel(store, FixtureCatalog(), learning, app, FakeAppLanguagePort())
         val ui get() = viewModel.uiState.value
     }
 

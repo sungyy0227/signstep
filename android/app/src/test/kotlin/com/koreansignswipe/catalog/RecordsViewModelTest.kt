@@ -1,5 +1,6 @@
 package com.koreansignswipe.catalog
 
+import com.koreansignswipe.locale.FakeAppLanguagePort
 import com.koreansignswipe.domain.model.CardId
 import com.koreansignswipe.domain.model.LearningRecord
 import com.koreansignswipe.domain.model.LearningState
@@ -48,7 +49,7 @@ class RecordsViewModelTest {
 
     private val store = InMemoryLearningStore(VersionedLearning(7L, LearningState(records = records)))
     private val app = AppCoordinator(store, FakePreferencesStore()).also { it.goHome() }
-    private val viewModel by lazy { RecordsViewModel(store, FixtureCatalog(), clock, app) }
+    private val viewModel by lazy { RecordsViewModel(store, FixtureCatalog(), clock, app, FakeAppLanguagePort()) }
     private val ui get() = viewModel.uiState.value
 
     @Test fun recordsSortByLatestChoice() { // QUIZ-11: newest choice first, same time by id
@@ -81,10 +82,10 @@ class RecordsViewModelTest {
     }
 
     @Test fun emptyListsSayWhy() {
-        val fresh = RecordsViewModel(InMemoryLearningStore(), FixtureCatalog(), clock, app)
+        val fresh = RecordsViewModel(InMemoryLearningStore(), FixtureCatalog(), clock, app, FakeAppLanguagePort())
         assertEquals(RecordsEmpty.NOTHING_YET, fresh.uiState.value.empty)
         val onlyKnown = InMemoryLearningStore(VersionedLearning(0L, LearningState(records = mapOf(rec("g01", 3, now, now + day)))))
-        val filtered = RecordsViewModel(onlyKnown, FixtureCatalog(), clock, app)
+        val filtered = RecordsViewModel(onlyKnown, FixtureCatalog(), clock, app, FakeAppLanguagePort())
         filtered.setFilter(RecordFilter.REVIEW)
         assertEquals(RecordsEmpty.FILTER, filtered.uiState.value.empty)
         filtered.showAll()
@@ -103,7 +104,7 @@ class RecordsViewModelTest {
     }
 
     @Test fun sourceExplainsFictionalScene() {
-        val detail = DetailViewModel(store, FixtureCatalog(), clock, app, ZoneId.of("Asia/Seoul"), Locale.UK)
+        val detail = DetailViewModel(store, FixtureCatalog(), clock, app, ZoneId.of("Asia/Seoul"), FakeAppLanguagePort(device = listOf("en-GB")))
         detail.open(CardId("g01"))
         val state = detail.uiState.value ?: error("no detail")
         assertEquals("커피", state.korean)

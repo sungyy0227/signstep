@@ -106,10 +106,10 @@
 
     <!-- SC-02 home (confirmed design) -->
     <string name="brand_name">Sign Swipe</string>
-    <string name="greeting_prefix">Good</string>
-    <string name="greeting_morning">morning!</string>
-    <string name="greeting_afternoon">afternoon!</string>
-    <string name="greeting_evening">evening!</string>
+    <!-- The annotated part of the greeting is drawn in the accent colour. -->
+    <string name="greeting_morning">Good <annotation type="accent">morning!</annotation></string>
+    <string name="greeting_afternoon">Good <annotation type="accent">afternoon!</annotation></string>
+    <string name="greeting_evening">Good <annotation type="accent">evening!</annotation></string>
     <plurals name="streak_days">
         <item quantity="one">%1$d-day streak</item>
         <item quantity="other">%1$d-day streak</item>
@@ -144,6 +144,7 @@
     <string name="stat_best">Best streak</string>
     <string name="stat_days_in">Days in %1$s</string>
     <string name="stat_signs_in">Signs in %1$s</string>
+    <string name="calendar_month">%1$s %2$d</string>
     <string name="previous_month">Previous month</string>
     <string name="next_month">Next month</string>
     <string name="legend_goal">Goal met (%1$d+)</string>
@@ -226,6 +227,11 @@
     <string name="grading_instant">Instant</string>
     <string name="grading_check">Check first</string>
     <string name="grading_instant_detail">Tapping a choice submits it right away.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <!-- Language names stay in their own language (autonyms). -->
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_japanese" translatable="false">日本語</string>
     <string name="grading_check_detail">Tap a choice, then press Check answer. You can change your choice before checking.</string>
 
     <!-- SC-03 all signs -->

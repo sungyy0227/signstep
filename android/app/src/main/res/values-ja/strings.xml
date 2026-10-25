@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Japanese UI, Phase 16 draft (未監修の初稿). Written for natural Japanese, not word for word; the independent
+  review and approval belong to Phase 17. Korean words, voice names and the photo signs stay in Korean.
+-->
+<resources>
+    <string name="app_name">Korean Sign Swipe</string>
+
+    <!-- SC-01 -->
+    <string name="intro_title">看板を読んで、\nスワイプで答えよう。</string>
+    <string name="intro_subtitle">AIで作った韓国の街並み20景</string>
+    <string name="intro_example">例</string>
+    <string name="intro_photo_description">韓国語の看板がある街並みの例</string>
+    <string name="guide_review_title">左にスワイプ</string>
+    <string name="guide_review_body">わからない。意味を見る。</string>
+    <string name="guide_known_title">右にスワイプ</string>
+    <string name="guide_known_body">わかる。押したままで意味を確認。</string>
+    <string name="intro_start">はじめる</string>
+    <string name="intro_done">完了</string>
+    <string name="error_onboarding_save">設定を保存できませんでした。</string>
+
+    <!-- SC-02 -->
+    <string name="read_error">学習記録を開けませんでした。</string>
+    <string name="try_again">もう一度</string>
+    <string name="show_category">%1$sを表示</string>
+    <string name="empty_category">%1$sには今すぐ学べる看板がありません。すべての看板は引き続き見られます。</string>
+    <string name="browse_this_category">このカテゴリを見る</string>
+    <plurals name="review_description">
+        <item quantity="other">%1$d件の看板を復習</item>
+    </plurals>
+    <string name="tab_learn">学習</string>
+    <string name="tab_records">単語帳</string>
+    <string name="tab_settings">設定</string>
+    <string name="tabs_description">メインメニュー</string>
+
+    <!-- DG-02 -->
+    <string name="replace_title">進行中のセッションがあります。</string>
+    <string name="replace_body">続けますか、それとも新しいセッションを始めますか？これまでの記録は残ります。</string>
+    <string name="replace_continue">セッションを続ける</string>
+    <string name="replace_new">新しく始める</string>
+    <string name="cancel">キャンセル</string>
+    <string name="retry">再試行</string>
+    <string name="error_start">新しいセッションを始められませんでした。</string>
+
+    <!-- SC-04 -->
+    <string name="learning_review_title">復習</string>
+    <string name="close_learning">学習を閉じる</string>
+    <string name="sign_count">%1$d / %2$d</string>
+    <string name="sign_count_description">%2$d件中%1$d件目の看板</string>
+    <string name="session_progress_description">セッションの進み具合</string>
+    <string name="question">この看板の意味は？</string>
+    <string name="sign_photo_description">韓国の店の看板</string>
+    <string name="scene_fallback_location">韓国の街並み</string>
+    <string name="undo">元に戻す</string>
+    <string name="classify_review_label">わからない</string>
+    <string name="classify_review_description">わからない — 意味を見る</string>
+    <string name="classify_known_label">わかる</string>
+    <string name="quiz_hint">迷ったら右にスワイプして押したまま確認</string>
+    <string name="chip_new_word">新しい単語</string>
+    <string name="stamp_known">わかる</string>
+    <string name="stamp_review">わからない</string>
+    <string name="peek_hint">離す：わかる · 戻す：取り消し · 左端まで：わからない</string>
+    <string name="error_classify">選択を保存できませんでした。</string>
+    <string name="error_acknowledge">答えの確認を保存できませんでした。</string>
+    <string name="error_undo">直前の選択を元に戻せませんでした。</string>
+    <string name="error_correct">答えを変更できませんでした。</string>
+    <string name="not_known">わからなかった</string>
+    <string name="expand_photo">写真を拡大</string>
+    <string name="empty_session">このセッションで表示できる看板がありません。</string>
+    <string name="back_to_home">ホームに戻る</string>
+
+    <!-- DG-01 and Listen -->
+    <string name="answer_review_tomorrow">学習中 · 明日もう一度</string>
+    <string name="answer_next">わかった、次へ</string>
+    <string name="answer_results">結果を見る</string>
+    <string name="explanation_unavailable">意味を読み込めませんでした。</string>
+    <string name="listen">聞く</string>
+    <string name="listen_description">%1$sを聞く</string>
+    <string name="audio_unavailable">音声がありません</string>
+    <string name="audio_loading">音声を読み込み中…</string>
+    <string name="audio_playing">韓国語を再生中</string>
+    <string name="audio_failed">再生できませんでした。タップして再試行。</string>
+    <string name="listen_cancel">キャンセル</string>
+    <string name="listen_stop">停止</string>
+    <string name="listen_retry">もう一度再生</string>
+    <string name="listen_stop_description">韓国語の音声を停止</string>
+    <string name="voice_typecast">부끄 · Typecast</string>
+    <string name="voice_gemini">Kore · Gemini</string>
+    <string name="undo_this_swipe">このスワイプを元に戻す</string>
+    <string name="undo_last_swipe">最後のスワイプを元に戻す</string>
+
+    <!-- SC-09 -->
+    <string name="photo_title">写真</string>
+    <string name="close_photo">写真を閉じる</string>
+    <string name="zoom_in">拡大</string>
+    <string name="zoom_out">縮小</string>
+    <string name="zoom_reset">元の表示</string>
+    <string name="zoom_percent">%1$d%%</string>
+    <string name="zoom_percent_description">拡大率%1$dパーセント</string>
+
+    <!-- SC-05 -->
+    <string name="summary_title">セッション完了</string>
+    <string name="stat_known">わかる</string>
+    <string name="stat_review">明日復習</string>
+    <string name="summary_skipped">表示できずにスキップした看板：%1$d件</string>
+    <string name="summary_review_list">復習する看板</string>
+    <string name="summary_no_review">このセッションで復習に回した看板はありません。</string>
+    <string name="review_n_again">%1$d件をもう一度</string>
+
+    <!-- SC-02 home -->
+    <string name="brand_name">Sign Swipe</string>
+    <string name="greeting_morning"><annotation type="accent">おはようございます！</annotation></string>
+    <string name="greeting_afternoon"><annotation type="accent">こんにちは！</annotation></string>
+    <string name="greeting_evening"><annotation type="accent">こんばんは！</annotation></string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d日連続</item>
+    </plurals>
+    <string name="streak_start">今日から連続学習を始めよう</string>
+    <string name="best_streak">最高 %1$d日</string>
+    <string name="streak_card_description">%1$d日連続。学習カレンダーを開く</string>
+    <string name="week_description">今週は7日中%1$d日学習</string>
+    <string name="weekday_initials">月火水木金土日</string>
+    <string name="today_label">今日</string>
+    <string name="today_words">%1$d / %2$d語</string>
+    <string name="to_go">あと%1$d語</string>
+    <string name="goal_met">目標達成</string>
+    <string name="continue_learning">学習を続ける</string>
+    <string name="continue_word">%1$s · %3$d語中%2$d語目</string>
+    <string name="start_learning_detail">1回につき最大10枚</string>
+    <string name="start_category">%1$sを始める</string>
+    <string name="review_tile">復習 %1$d</string>
+    <string name="review_tile_unavailable">復習 —</string>
+    <string name="review_tile_detail">見直す単語</string>
+    <string name="all_signs_detail">%1$dデッキ · %2$d語</string>
+
+    <!-- SC-10 -->
+    <string name="streak_title">連続学習</string>
+    <plurals name="streak_hero_days">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <string name="streak_message_start">今日1枚学習すると連続学習が始まります。</string>
+    <string name="streak_message_keep">今日1枚学習すると連続が続きます。</string>
+    <string name="streak_message_tomorrow">明日もう1枚学習すると%1$d日連続になります。</string>
+    <string name="stat_best">最高連続</string>
+    <string name="stat_days_in">%1$sの学習日数</string>
+    <string name="stat_signs_in">%1$sの看板数</string>
+    <string name="calendar_month">%2$d年%1$s</string>
+    <string name="previous_month">前の月</string>
+    <string name="next_month">次の月</string>
+    <string name="legend_goal">目標達成（%1$d枚以上）</string>
+    <string name="legend_studied">学習した日</string>
+    <string name="legend_today">今日</string>
+    <plurals name="calendar_day">
+        <item quantity="other">%1$d日：%2$d枚</item>
+    </plurals>
+    <string name="streak_note">看板に答えるか、クイズに答えると、その日が学習日になります。日付はこの端末の時刻に従います。</string>
+
+    <plurals name="summary_streak">
+        <item quantity="other">%1$d日連続！</item>
+    </plurals>
+    <string name="summary_goal_met">今日の目標達成</string>
+    <string name="summary_goal_progress">今日 %1$d / %2$d</string>
+    <plurals name="summary_detail">
+        <item quantity="other">セッション完了 · %1$s · %2$d枚</item>
+    </plurals>
+
+    <!-- SC-11..13 -->
+    <string name="quiz_title">クイズ</string>
+    <string name="quiz_tile_detail">合う単語を選ぶ · 4択</string>
+    <string name="quiz_lead">ヒントを読んで、合う韓国語の単語を選びましょう。</string>
+    <string name="quiz_mode_random">ランダム</string>
+    <string name="quiz_mode_random_hint">新しい単語も含めてすべて</string>
+    <string name="quiz_mode_mistake">間違えた単語</string>
+    <string name="quiz_mode_mistake_hint">間違えて、まだ学習中の単語</string>
+    <string name="quiz_mode_category">カテゴリ</string>
+    <string name="quiz_mode_category_hint">ひとつのデッキの単語</string>
+    <string name="quiz_mode_group">クイズの種類</string>
+    <string name="quiz_category_group">クイズのカテゴリ</string>
+    <string name="quiz_no_mistakes">今は練習する間違いがありません。スワイプやクイズで間違えた単語は、学習中のあいだここに出ます。</string>
+    <string name="quiz_none">ここにはまだ問題がありません。</string>
+    <plurals name="quiz_short">
+        <item quantity="other">出題できる単語が%1$d語なので、このクイズは%1$d問です。</item>
+    </plurals>
+    <string name="quiz_full">%1$d問 · 1語1問</string>
+    <string name="quiz_grading_note_instant">採点：すぐに採点 · 設定で変更できます。</string>
+    <string name="quiz_grading_note_check">採点：確認してから · 設定で変更できます。</string>
+    <string name="quiz_unavailable">クイズの問題を読み込めませんでした。</string>
+    <string name="quiz_start">クイズを始める</string>
+    <string name="leave_quiz">クイズをやめる</string>
+    <string name="question_count_description">%2$d問中%1$d問目</string>
+    <string name="quiz_progress_description">クイズの進み具合</string>
+    <string name="quiz_type_definition">意味</string>
+    <string name="quiz_type_situation">場面</string>
+    <string name="quiz_choices">選択肢</string>
+    <string name="quiz_correct">正解</string>
+    <string name="quiz_not_quite">おしい</string>
+    <string name="quiz_next">次の問題</string>
+    <string name="quiz_see_results">結果を見る</string>
+    <string name="quiz_check">答え合わせ</string>
+    <string name="error_quiz_answer">答えを保存できませんでした。</string>
+    <string name="leave_quiz_title">クイズをやめますか？</string>
+    <plurals name="leave_quiz_body">
+        <item quantity="other">答えた%1$d問は保存されています。残りの問題はなくなります。</item>
+    </plurals>
+    <string name="keep_going">続ける</string>
+    <string name="close_results">結果を閉じる</string>
+    <string name="quiz_complete">クイズ完了</string>
+    <string name="quiz_score">%2$d問中%1$d問正解</string>
+    <string name="quiz_accuracy">正答率</string>
+    <string name="quiz_to_review">復習</string>
+    <string name="quiz_missed_list">間違えた単語</string>
+    <string name="quiz_no_wrong">今回は間違いがありませんでした。</string>
+    <string name="quiz_review_wrong">間違えた単語を復習</string>
+    <string name="quiz_play_again">もう一度</string>
+    <string name="quiz_option_description">%1$s、選択肢%2$d</string>
+    <string name="settings_voice">韓国語の音声</string>
+    <string name="voice_detail">韓国語の単語を読み上げる声を選びます。</string>
+    <string name="voice_partial">この声で音声がある看板は%2$d件中%1$d件です。</string>
+    <string name="error_voice_save">声の選択を保存できませんでした。アプリを閉じるまではこの声を使います。</string>
+    <string name="settings_quiz_grading">クイズの採点</string>
+    <string name="grading_instant">すぐに採点</string>
+    <string name="grading_check">確認してから</string>
+    <string name="grading_instant_detail">選択肢をタップするとすぐに答えが送られます。</string>
+    <string name="settings_language">言語</string>
+    <string name="language_system">端末の設定に合わせる</string>
+    <string name="grading_check_detail">選択肢をタップしてから「答え合わせ」を押します。答え合わせの前なら選び直せます。</string>
+
+    <!-- SC-03 -->
+    <string name="all_signs_title">すべての看板</string>
+    <string name="set_title">セット%1$d</string>
+    <plurals name="set_detail">
+        <item quantity="other">%1$d枚 · 覚えた看板も含む</item>
+    </plurals>
+    <string name="legend_known">覚えた</string>
+    <string name="legend_review">復習</string>
+    <string name="legend_new">新しい</string>
+    <string name="status_review_again">もう一度復習</string>
+    <string name="start_set">このセットを始める</string>
+
+    <!-- SC-06 -->
+    <string name="records_title">単語帳</string>
+    <string name="filter_all">すべて %1$d</string>
+    <string name="filter_review">復習 %1$d</string>
+    <string name="filter_known">覚えた %1$d</string>
+    <string name="filters_description">絞り込み</string>
+    <string name="records_empty_title">ここに単語がたまっていきます。</string>
+    <string name="records_empty_body">スワイプした看板がここに表示されます。</string>
+    <string name="records_filter_empty_title">この条件の単語はありません。</string>
+    <string name="records_filter_empty_body">この絞り込みに当てはまる看板はありません。</string>
+    <string name="show_all">すべて表示</string>
+    <string name="start_learning">学習を始める</string>
+    <string name="due_now">今すぐ復習</string>
+    <plurals name="due_hours">
+        <item quantity="other">%1$d時間後</item>
+    </plurals>
+    <plurals name="due_days">
+        <item quantity="other">%1$d日後</item>
+    </plurals>
+    <string name="record_row">%1$s · %2$s</string>
+    <string name="stage_learning">学習中</string>
+    <string name="stage_almost">もう少し</string>
+    <string name="stage_mastered">マスター</string>
+    <string name="level_of_five">レベル %1$d / 5</string>
+
+    <!-- SC-07 -->
+    <string name="memory_level">記憶レベル</string>
+    <string name="memory_level_value">%1$s · %2$d / 5</string>
+    <string name="correct_count">正解</string>
+    <string name="wrong_count">不正解</string>
+    <string name="last_studied">最後に学習</string>
+    <string name="next_review">次の復習</string>
+    <string name="ready_to_revisit">復習できます</string>
+    <string name="about_scene">この場面について</string>
+    <string name="scene_fictional">AIで作った架空の店先です。</string>
+    <string name="scene_inspired">%1$sをもとにしています。</string>
+    <string name="scene_not_listing">学習用の場面で、実在の店の情報ではありません。</string>
+    <string name="open_photo">写真を開く</string>
+
+    <!-- SC-08 -->
+    <string name="settings_title">設定</string>
+    <string name="go_back">戻る</string>
+    <string name="how_swiping_works">スワイプの使い方</string>
+    <string name="reset_row">学習記録をリセット</string>
+    <string name="reset_nothing">リセットする学習記録はありません。</string>
+    <string name="data_note">学習記録はこの端末にだけ保存され、アカウントとは同期されません。</string>
+    <string name="reset_done">学習記録をリセットしました。</string>
+    <string name="error_reset">学習記録をリセットできませんでした。</string>
+
+    <!-- DG-03 / DG-04 -->
+    <string name="reset_title">学習記録をリセットしますか？</string>
+    <string name="reset_body">保存した選択と進行中のセッションをこの端末から削除します。看板の写真は残ります。</string>
+    <string name="reset_confirm">リセットする</string>
+    <string name="read_error_body">もう一度試すか、学習記録をリセットして最初から始めてください。</string>
+
+    <!-- ER-06 -->
+    <string name="image_unavailable">画像を表示できません</string>
+    <string name="skip_sign">この看板をスキップ</string>
+    <string name="error_skip">この看板をスキップできませんでした。</string>
+</resources>

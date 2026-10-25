@@ -15,6 +15,7 @@ import com.koreansignswipe.fixtures.FixtureCatalog
 import com.koreansignswipe.fixtures.InMemoryLearningStore
 import com.koreansignswipe.fixtures.SequenceIds
 import com.koreansignswipe.home.MainDispatcherRule
+import com.koreansignswipe.locale.FakeAppLanguagePort
 import com.koreansignswipe.ui.home.HomeViewModel
 import com.koreansignswipe.ui.learning.LearningUiState
 import com.koreansignswipe.ui.learning.LearningViewModel
@@ -44,7 +45,7 @@ class ReadRecoveryTest {
         store.damaged = StoreFailure.CORRUPTED
         app.resolve()
         assertEquals("a read failure opens the restricted home", Route.Home, app.route.value)
-        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app, LocalDateProvider.UTC)
+        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app, LocalDateProvider.UTC, FakeAppLanguagePort())
         assertTrue(home.uiState.value.readFailure)
         home.retryRead()
         assertTrue("still damaged: still the error, nothing written", home.uiState.value.readFailure)
@@ -53,7 +54,7 @@ class ReadRecoveryTest {
         store.damaged = null // e.g. storage became readable again
         home.retryRead()
         assertEquals("the unconfirmed answer comes first", Route.Learning(session), app.route.value)
-        val screen = LearningViewModel(store, FixtureCatalog(), preferences, learning, app, clock, LocalDateProvider.UTC)
+        val screen = LearningViewModel(store, FixtureCatalog(), preferences, learning, app, clock, LocalDateProvider.UTC, FakeAppLanguagePort())
         assertEquals(CardId("g01"), (screen.uiState.value as LearningUiState.AnswerPending).card.cardId)
         screen.acknowledgeAnswer()
         assertEquals(CardId("g02"), (screen.uiState.value as LearningUiState.Question).deck.first().cardId)
@@ -61,7 +62,7 @@ class ReadRecoveryTest {
 
     @Test fun homeResetLeavesTheReadError() {
         store.damaged = StoreFailure.UNSUPPORTED_SCHEMA
-        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app.also { runBlocking { it.resolve() } }, LocalDateProvider.UTC)
+        val home = HomeViewModel(store, FixtureCatalog(), clock, learning, app.also { runBlocking { it.resolve() } }, LocalDateProvider.UTC, FakeAppLanguagePort())
         assertTrue(home.uiState.value.readFailure)
         home.requestReset()
         assertTrue(home.uiState.value.confirmReset)
