@@ -1,0 +1,62 @@
+# Korean Sign Swipe 현장 미션 서버
+
+Android → Cloudflare Worker(fetch/TypeScript) → JEV의 중계 서버다. 서버만 구현한 Phase 17B이며 Android 촬영·달력 연결은 17C, 독립 사진/실기기 검증은 17D다.
+
+## 계약
+
+- `GET /health`: 상태와 서비스 버전만 반환.
+- `POST /v1/missions/evaluate`: 서명된 Bearer 토큰 + multipart `missionId`, `missionVersion`, `attemptId`, `photo`. 미지/중복 필드 거절.
+- 미션 ID: `cafe`, `bakery`, `bbq`, `pharmacy`, `hanbok-rental`. 버전 `missions-v1`. 미션 문장은 `src/missions.ts`가 기준이다.
+- JPEG 최대 2 MiB, 요청 전체 3 MiB. 각 변 280~1280px, baseline JPEG, EXIF/ICC/주석 등 APP1~15 메타데이터 제거. APP0/JFIF는 허용. 서버는 세그먼트·프레임·스캔 종료 구조를 검증하며 픽셀 전체 디코딩은 하지 않는다. 압축 데이터 자체의 손상은 제공자 오류로 처리되며 학습 오답으로 바꾸지 않는다.
+- `jev-1.14.0`, `field-v1-draft`, 임시 confidence 0.90. 사진+서버 미션을 한 요청에 전달. 부족한 근거/낮은 confidence는 `INSUFFICIENT`. confidence는 실제 정확도 보증이 아니다.
+- JEV 호출 상한 15초. 자동 재시도 없음. 오류 본문은 `error.code/retryable`만 있으며 원문/키를 노출하지 않는다.
+
+## 실행
+
+Node 24 환경에서 `server/`를 작업 폴더로 사용한다.
+
+```powershell
+npm.cmd ci
+npm.cmd test
+npm.cmd run typecheck
+npm.cmd run deploy:dry
+npx.cmd wrangler whoami
+npx.cmd wrangler deployments list
+```
+
+테스트는 fixture 키와 가짜 JEV 응답을 쓰고, 실제 Workers 런타임/SQLite Durable Object를 로컬에서 실행한다. 인터넷 API 비용은 발생하지 않는다. 테스트 결과와 실제 배포 검증은 구분한다.
+
+루트 `.env`의 `JEV_API_KEY`를 설정한 뒤 아래 명령으로 무작위 서명 키를 생성하고 두 Secret을 stdin으로 등록한다. `.dev.vars`는 재실행 시 같은 서명 키를 사용하며 Git 제외다. CLI/파일을 통해서도 키를 공개하지 않는다.
+
+```powershell
+npx.cmd tsx tools/configure-secrets.ts
+npm.cmd run deploy
+npx.cmd tsx tools/set-operation.ts SERVICE_ENABLED true
+npm.cmd run token -- demo-device demo-token.secret 24
+```
+
+토큰은 `demo-token.secret` 파일에만 저장한다. 출력에는 파일 경로·만료·폐기용 jti만 표시한다. 발급마다 jti가 달라지며 파일을 덮어쓰지 않는다. 같은 사용자의 재발급에는 같은 sub를 사용해야 일 한도가 유지된다. 장치별 sub는 운영자가 정하고 사용자가 임의로 변경할 수 없다.
+
+## 접근·비용·중복 처리
+
+토큰 최대 24시간, HMAC-SHA256 서명. `REVOKED_JTIS` Secret에 쉼표 구분 jti를 넣으면 즉시 폐기된다. `SERVICE_ENABLED`도 Secret이며 미설정 시 비활성이다. 일반 코드 배포가 이 두 운영 설정을 덮어쓰지 않는다. 서명 키 교체는 기존 토큰 전체를 무효화한다. APK에는 JEV/서명 키를 넣지 않는다.
+
+SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 관리한다. sub별 이동 60초 6회, UTC 일 100회, 전체 UTC 일 500회, 동시 실행 3회. 외부 호출 전 한도를 차감하고 오류도 반환하지 않는다. 사용자 수가 적은 발표용이며 비용 상한은 호출 수 기준이다. 요청별 JPEG 크기 제한으로 입력을 제한하지만 달러 단위의 확정 결제 상한은 아니다.
+
+같은 sub+attemptId+payload는 24시간 receipt 재사용(`X-Result-Source: cache`), 다른 사진/미션은 409. 진행 중 409 `IN_PROGRESS`는 2초 뒤 같은 요청으로 확인한다. 응답 저장 전 프로세스 중단 시 30초 이후 `RESULT_UNRECOVERABLE`이며 같은 ID를 자동 재호출하지 않는다. 성공뿐 아니라 제공자 오류도 최종 receipt(retryable=false, Retry-After 없음)로 저장하므로 실패 뒤 실제 새 평가를 원하면 새 attemptId가 필요하고 새 과금 가능성이 있다. 24시간 이후 동일 ID의 복구/중복 억제는 보장하지 않는다.
+
+사진은 요청 메모리에서만 사용하고 DO/R2에 저장하지 않는다. DO에는 sub·attemptId·payload 해시·카운터·응답만 보관하며 만료 시 조회에서 제외하고 시간별 alarm으로 정리한다. 로그에는 임의 requestId·정책/모델·HTTP 상태·소요시간·토큰 합계만 기록한다. Cloudflare 요청 기본 로그는 비활성화했다.
+
+## 배포·장애 대응
+
+대상은 `wrangler.jsonc`의 계정과 **korean-sign-study**로 고정했다. 기존 Flappy Bird 프로젝트를 사용하지 않는다. Worker 주소는 https://korean-sign-study.vanilla-flappy-bird.workers.dev 이다.
+
+- 전체 중지: `npx.cmd tsx tools/set-operation.ts SERVICE_ENABLED false` 실행. 기존 오프라인 학습에는 영향 없음.
+- 토큰 폐기: `npx.cmd tsx tools/set-operation.ts REVOKED_JTIS jti1,jti2` 실행. 기존 목록을 포함한 전체 목록을 입력한다. 대시보드에서도 동일 이름 Secret으로 변경할 수 있다. 일반 배포 후에도 폐기 토큰 403과 비활성 503 유지 여부를 확인한다. 폐기 목록을 비울 때만 값 `-`를 쓴다.
+- 키 교체: `.env`/`.dev.vars` 변경 → configure-secrets 도구 → 필요 시 새 토큰 발급. 키를 바꿔도 sub quota는 유지.
+- 정상 서버로 롤백: `wrangler deployments list`로 버전 확인 → `wrangler rollback <version-id>`. DO 마이그레이션 이전 Hello World로의 롤백은 DO 바인딩/마이그레이션 제약이 있으므로 보장하지 않는다. 최초 서버 배포에 문제가 생기면 우선 SERVICE_ENABLED Secret을 false로 변경해 비활성화한다. 저장소 namespace 삭제로 되돌리지 않는다.
+- JEV 402 → 503 BUDGET_EXHAUSTED. 사용자에게 충전을 요구하지 않는다. 운영자가 제공자 콘솔에서 확인한다.
+
+2026-10-27 확인: [Cloudflare 공식 요금](https://developers.cloudflare.com/durable-objects/platform/pricing/)상 SQLite DO는 Workers Free에도 제공된다. 무료 한도 초과 시 오류가 나며, 유료 계정은 초과 사용 요금이 발생할 수 있다. 실제 계정의 청구 플랜/금액은 청구 대시보드가 기준이다.
+
+[TypeSafe 데이터 처리 안내](https://help.typesafe.ai/articles/5974925716-how-is-submitted-data-used-or-retained)는 요청/응답으로 Jev를 학습하지 않는다고 밝히지만 서비스 제공·과금·남용 방지·telemetry 처리는 가능하며 보관 기간은 계약/ZDR 조건에 따른다. [개인정보 정책](https://typesafe.ai/legal/privacy-policy)도 적용된다. 우리 서버의 사진 미보관을 외부 제공자 무보관으로 표현하지 않는다. Android 첫 전송 동의에 외부 전송을 명시해야 한다.
