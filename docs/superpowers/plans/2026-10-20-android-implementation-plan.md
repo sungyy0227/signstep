@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료, Phase 16 진행 중(남은 일은 Phase 16 보고서).
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료. 2026-10-27 Phase 16 완료(일본어 문구 감수는 P17 gate). 다음은 Phase 17이며, 이어서 작업하는 사람·에이전트는 저장소 루트 [AGENTS.md](../../../AGENTS.md)부터 읽는다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -441,10 +441,10 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 **Interfaces:** `current(): AppLanguageState`, `choose(LanguageChoice): LanguageApplyResult`; LanguageChoice=System/Explicit(tag). 기기 목록 우선·en/ja 정규화·미지원 en을 구현하며 DB에 locale 선호를 추가하지 않는다.
 
 - [x] RED: `systemLocaleListSelectsSupportedLanguage`, `explicitJapaneseOverridesEnglishDevice`, `localeChangeKeepsInFlightCommandAndPending`, `slowJapaneseResponseCannotReplaceEnglish`, `undoDoesNotResetLocaleOrVoice`를 작성한다. LOC-01~08·AUD-13·UND-08이다.
-- [ ] RED 실행: 가짜 locale·지연 해설과 API 26/32/33/target의 실제 앱 언어 재생성을 실행한다. (2026-10-26: 가짜 locale·지연 해설과 API 26/37 완료, API 32/33 남음 — [Phase 16 보고서](../../../android/docs/phase-reports/phase-16.md))
-- [ ] 구현: System default/English/日本語 선택·플랫폼 저장/시스템 설정 동기화·AppCompat 호스트·autoStoreLocales·수동 locale 목록을 연결한다. 모든 UI·오류·접근성·날짜/숫자를 리소스화하고 일본어 UI 초안을 채운다. 해설 조회에 cardId+locale+revision 키/generation을 적용한다.
-- [ ] GREEN: 학습/답/결과/확대/기록/저장 중 외부 언어 변경에도 동일 상태·Undo·음성을 유지하고 소리/drag만 멈춰야 한다. StartSession/Classify의 재실행이 없어야 한다.
-- [ ] 커밋: `feat: 영어와 일본어 앱 언어 및 상태 보존 구현`.
+- [x] RED 실행: 가짜 locale·지연 해설과 API 26/32/33/target의 실제 앱 언어 재생성을 실행한다. (2026-10-27: API 26·32·33·37 완료. API 37의 사진 확대 재생성 테스트는 Espresso 유휴 확인 멈춤이 간헐적으로 있다 — [Phase 16 보고서](../../../android/docs/phase-reports/phase-16.md))
+- [x] 구현: System default/English/日本語 선택·플랫폼 저장/시스템 설정 동기화·AppCompat 호스트·autoStoreLocales·수동 locale 목록을 연결한다. 모든 UI·오류·접근성·날짜/숫자를 리소스화하고 일본어 UI 초안을 채운다. 해설 조회에 cardId+locale+revision 키/generation을 적용한다. (해설 조회는 ViewModel 단위 `mapLatest`로 같은 결과를 냈다. 차이는 Phase 16 보고서)
+- [x] GREEN: 학습/답/결과/확대/기록/저장 중 외부 언어 변경에도 동일 상태·Undo·음성을 유지하고 소리/drag만 멈춰야 한다. StartSession/Classify의 재실행이 없어야 한다.
+- [x] 커밋: `feat: 영어와 일본어 앱 언어 및 상태 보존 구현`. (실제 커밋: `38caa47` 1차, `40cd2f9` 마무리)
 
 **완료:** 설정 언어 선택과 플랫폼 언어가 같은 값을 쓰며 UI 하드코딩이 남지 않는다. 해설·감수 완료는 P17이다.
 

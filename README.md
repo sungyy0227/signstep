@@ -4,7 +4,7 @@
 
 Android 구현은 [Kotlin 구현 설계서](docs/superpowers/specs/2026-10-20-android-implementation-design.md)의 경량 헥사고날·생성자 DI·TDD를 필수로 따른다. 영어·일본어 현지화와 118개 테스트 케이스를 명세했다. 현재 HTML은 영어 프로토타입이며 일본어 UI·언어 설정·현지 해설은 Android에서 추가한다.
 
-개발 순서는 [1인 Android 구현 계획서](docs/superpowers/plans/2026-10-20-android-implementation-plan.md)를 따른다. Phase별 최대 약 3 man-day, 기본 54 man-day와 보정·인계 최대 3 man-day를 포함한 19개 Phase다. HTML 전체 동등 구현을 먼저 완성하고 일본어 확장·전체 인수를 마친다.
+개발 순서는 [1인 Android 구현 계획서](docs/superpowers/plans/2026-10-20-android-implementation-plan.md)를 따른다. Phase별 최대 약 3 man-day, 기본 54 man-day와 보정·인계 최대 3 man-day를 포함한 19개 Phase다. HTML 전체 동등 구현을 먼저 완성하고 일본어 확장·전체 인수를 마친다. 진행 상태와 다음 작업(Phase 17)은 [작업 인계](AGENTS.md)에 정리했다.
 
 ## 실행
 
