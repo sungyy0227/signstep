@@ -102,6 +102,20 @@ class LearningViewModelTest {
         assertEquals("the late Japanese read is dropped", "Meaning of 커피", answer().answer.meaning)
     }
 
+    @Test fun languageChangeWhileSavingKeepsOneWrite() { // LOC-07 during a commit
+        start(FixtureCards.FOOD)
+        question()
+        store.gate = CompletableDeferred()
+        viewModel.classify(REVIEW)
+        assertTrue("the choice is still saving", question().saving)
+        languages.choose(LanguageChoice.Explicit("ja"))
+        assertTrue("the language change neither cancels nor finishes the save", question().saving)
+        store.gate!!.complete(Unit)
+        assertEquals("the answer opens in the new language", "意味 Meaning of 커피", answer().answer.meaning)
+        assertEquals("one choice was saved", 1, store.inner.snapshot.state.session?.cursor)
+        assertEquals(CardId("g01"), store.inner.snapshot.state.pendingAnswer)
+    }
+
     @Test fun leftRevealsOnlyAfterSave() { // QUIZ-03
         start(FixtureCards.FOOD)
         assertEquals(0, question().header.done)

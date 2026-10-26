@@ -86,8 +86,8 @@
     <string name="listen_stop_description">韓国語の音声を停止</string>
     <string name="voice_typecast">부끄 · Typecast</string>
     <string name="voice_gemini">Kore · Gemini</string>
-    <string name="undo_this_swipe">このスワイプを元に戻す</string>
-    <string name="undo_last_swipe">最後のスワイプを元に戻す</string>
+    <string name="undo_this_swipe">スワイプを取り消す</string>
+    <string name="undo_last_swipe">最後のスワイプを取り消す</string>
 
     <!-- SC-09 -->
     <string name="photo_title">写真</string>

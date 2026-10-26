@@ -72,7 +72,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             VoiceSection(state, viewModel)
             Text(stringResource(R.string.settings_quiz_grading), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip(stringResource(R.string.grading_instant), state.grading == QuizGrading.INSTANT) { viewModel.chooseGrading(QuizGrading.INSTANT) }
                 Chip(stringResource(R.string.grading_check), state.grading == QuizGrading.CHECK) { viewModel.chooseGrading(QuizGrading.CHECK) }
             }
@@ -120,7 +120,8 @@ private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val colors = SignSwipeTheme.colors
     val title = stringResource(R.string.settings_voice)
     Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
-    Row(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Chip(stringResource(R.string.voice_typecast), state.voice == VoiceId.TYPECAST) { viewModel.chooseVoice(VoiceId.TYPECAST) }
         Chip(stringResource(R.string.voice_gemini), state.voice == VoiceId.GEMINI) { viewModel.chooseVoice(VoiceId.GEMINI) }
     }

@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -143,23 +144,29 @@ object SignSwipeSizes {
 
 private val Sans = FontFamily.SansSerif
 
+/**
+ * Japanese wraps between phrases (文節), not inside a word such as ホーム|に戻る (LOC-13). Only ja/ko text is
+ * affected and only from Android 13; older devices keep character wrapping.
+ */
+private val Base = TextStyle(fontFamily = Sans, lineBreak = LineBreak.Simple.copy(wordBreak = LineBreak.WordBreak.Phrase))
+
 /** Plain sans type scale of the prototype; no serif display face. */
 private val Type = Typography(
-    headlineMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.6).sp),
-    titleLarge = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp),
-    titleMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
+    headlineMedium = Base.copy(fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.6).sp),
+    titleLarge = Base.copy(fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp),
+    titleMedium = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
     /** `.question` 19px bold. */
-    headlineSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 25.sp),
-    titleSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp),
-    bodyLarge = TextStyle(fontFamily = Sans, fontSize = 15.sp, lineHeight = 22.sp),
-    bodyMedium = TextStyle(fontFamily = Sans, fontSize = 14.sp, lineHeight = 21.sp),
-    bodySmall = TextStyle(fontFamily = Sans, fontSize = 12.sp, lineHeight = 18.sp),
-    labelLarge = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 20.sp),
-    labelMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp),
-    displayLarge = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 42.sp, lineHeight = 48.sp),
-    displayMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 35.sp),
-    displaySmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 34.sp),
-    labelSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 14.sp),
+    headlineSmall = Base.copy(fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 25.sp),
+    titleSmall = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp),
+    bodyLarge = Base.copy(fontSize = 15.sp, lineHeight = 22.sp),
+    bodyMedium = Base.copy(fontSize = 14.sp, lineHeight = 21.sp),
+    bodySmall = Base.copy(fontSize = 12.sp, lineHeight = 18.sp),
+    labelLarge = Base.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 20.sp),
+    labelMedium = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp),
+    displayLarge = Base.copy(fontWeight = FontWeight.Bold, fontSize = 42.sp, lineHeight = 48.sp),
+    displayMedium = Base.copy(fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 35.sp),
+    displaySmall = Base.copy(fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, lineHeight = 34.sp),
+    labelSmall = Base.copy(fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 14.sp),
 )
 
 private val LocalColors = staticCompositionLocalOf { SignSwipeColors() }
