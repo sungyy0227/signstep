@@ -8,7 +8,7 @@ Android → Cloudflare Worker(fetch/TypeScript) → JEV의 중계 서버다. 서
 - `POST /v1/missions/evaluate`: 서명된 Bearer 토큰 + multipart `missionId`, `missionVersion`, `attemptId`, `photo`. 미지/중복 필드 거절.
 - 미션 ID: `cafe`, `bakery`, `bbq`, `pharmacy`, `hanbok-rental`. 버전 `missions-v1`. 미션 문장은 `src/missions.ts`가 기준이다.
 - JPEG 최대 2 MiB, 요청 전체 3 MiB. 각 변 280~1280px, baseline JPEG, EXIF/ICC/주석 등 APP1~15 메타데이터 제거. APP0/JFIF는 허용. 서버는 세그먼트·프레임·스캔 종료 구조를 검증하며 픽셀 전체 디코딩은 하지 않는다. 압축 데이터 자체의 손상은 제공자 오류로 처리되며 학습 오답으로 바꾸지 않는다.
-- `jev-1.14.0`, `field-v1-draft`, 임시 confidence 0.90. 사진+서버 미션을 한 요청에 전달. 부족한 근거/낮은 confidence는 `INSUFFICIENT`. confidence는 실제 정확도 보증이 아니다.
+- `jev-1.14.0`, `field-v1-draft`, confidence 임계값 0.70(2026-10-28 17D dev 세트로 결정, holdout 합격). 사진+서버 미션을 한 요청에 전달. 부족한 근거/낮은 confidence는 `INSUFFICIENT`. confidence는 실제 정확도 보증이 아니다.
 - JEV 호출 상한 15초. 자동 재시도 없음. 오류 본문은 `error.code/retryable`만 있으며 원문/키를 노출하지 않는다.
 
 ## 실행
@@ -46,6 +46,10 @@ SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 �
 같은 sub+attemptId+payload는 24시간 receipt 재사용(`X-Result-Source: cache`), 다른 사진/미션은 409. 진행 중 409 `IN_PROGRESS`는 2초 뒤 같은 요청으로 확인한다. 응답 저장 전 프로세스 중단 시 30초 이후 `RESULT_UNRECOVERABLE`이며 같은 ID를 자동 재호출하지 않는다. 성공뿐 아니라 제공자 오류도 최종 receipt(retryable=false, Retry-After 없음)로 저장하므로 실패 뒤 실제 새 평가를 원하면 새 attemptId가 필요하고 새 과금 가능성이 있다. 24시간 이후 동일 ID의 복구/중복 억제는 보장하지 않는다.
 
 사진은 요청 메모리에서만 사용하고 DO/R2에 저장하지 않는다. DO에는 sub·attemptId·payload 해시·카운터·응답만 보관하며 만료 시 조회에서 제외하고 시간별 alarm으로 정리한다. 로그에는 임의 requestId·정책/모델·HTTP 상태·소요시간·토큰 합계만 기록한다. Cloudflare 요청 기본 로그는 비활성화했다.
+
+## 판정 평가 runner (17D)
+
+`tools/evaluate.ts`는 운영 `judge()`/정책을 그대로 써서 PC에서 JEV를 직접 호출하는 평가 도구다. `--cap`으로 과금 호출 상한을 두고, `--confirm-paid` 없이는 계획 수만 표시한다. 결과 파일에 기록된 사례는 재실행 시 건너뛰며 결과 파일을 지우거나 새 폴더에서 돌리면 새 과금이다. holdout은 운영 임계값으로만 평가한다. 사용법과 판정 규칙은 [현장 미션 판정 검증](../android/docs/field-mission-validation.md)에 있다. 사진·결과는 Git 제외 `artifacts/phase-17d/`에만 둔다. 세트 정규화·중복 검사·라벨 검토표는 `tools/prepare_eval_set.py`(Python, `pip install -r tools/requirements-eval.txt`)로 만든다. holdout에는 라벨 검토 기록(`labelReview.method`: 사람 `human` 또는 사용자 요청 AI 비전 검토 `ai-vision-by-user-request`)이 필요하며 AI 검토는 사람 승인으로 보고하지 않는다.
 
 ## 배포·장애 대응
 

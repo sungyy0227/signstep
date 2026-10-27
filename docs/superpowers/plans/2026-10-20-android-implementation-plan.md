@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료. 2026-10-27 Phase 16 완료(일본어 문구 감수는 P17 gate). 다음은 Phase 17이며, 이어서 작업하는 사람·에이전트는 저장소 루트 [AGENTS.md](../../../AGENTS.md)부터 읽는다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료. 2026-10-27 Phase 16 완료(일본어 문구 감수는 P17 gate). 2026-10-27 Phase 17 코드·일본어 초안 구현 및 기술 검증 진행, 독립 감수 미완료로 Phase 17은 대기 상태다. Phase 18/19는 아직 착수하지 않았다. 2026-10-27 현장 미션 문서 추가: P17B 서버 구현·배포·실호출 검증 완료(51 테스트). P17C 앱 구현·자동 검증을 진행했고 수동 TalkBack 확인이 남았다. 다음 기술 작업은 P17D 판정·실기기 검증이다. P17 감수 대기 중 해당 기술 작업은 진행할 수 있으나 P18 진입에는 감수 승인과 P17B~D 완료가 모두 필요하다.  이어서 작업하는 사람·에이전트는 저장소 루트 [AGENTS.md](../../../AGENTS.md)부터 읽는다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Kotlin, Compose, Material 3, ViewModel/StateFlow, Hilt, Room, Media3, AppCompat 앱 언어, JUnit·coroutines-test·Compose/Room instrumented tests.
 
-**Spec:** [구현 설계서 1.0](../specs/2026-10-20-android-implementation-design.md), [PRD·SRS 1.1](../../../PRD_SRS.md), [최우선 화면·동작 기준 index.html](../../../index.html).
+**Spec:** [구현 설계서 1.1](../specs/2026-10-20-android-implementation-design.md), [PRD·SRS 1.4](../../../PRD_SRS.md), [최우선 화면·동작 기준 index.html](../../../index.html).
 
 ## 1. 범위·우선순위·산정
 
@@ -18,20 +18,21 @@
 2. Android 뒤로가기·수명주기·저장·오프라인·오류 처리는 SRS의 Android 대응을 따른다. 가짜 시계·목업 테두리·데스크톱 홍보 영역은 제외한다.
 3. 경량 헥사고날·DI·TDD는 모든 Phase에 적용한다. 이를 앱 완성 후 별도 리팩터링으로 미루지 않는다.
 4. SRS에 추가된 영어/일본어·언어 설정·문화 현지화도 필수 범위다. HTML에 없다는 이유로 제외하지 않되 기존 HTML 동등 구현을 먼저 완성한다.
-5. 정상 동작 충돌은 HTML을 따르고 차이를 기록한다. 플랫폼 필수 대응과 명시적인 다국어 확장을 제외한 임의 화면 재설계·새 기능은 넣지 않는다.
+5. 정상 동작 충돌은 HTML을 따르고 차이를 기록한다. 플랫폼 필수 대응과 명시적인 다국어·현장 미션 확장을 제외한 임의 화면 재설계·새 기능은 넣지 않는다.
 
 ### 1.2 인력·시간
 
 - 개발자 **1명**, 순차 작업. 1 man-day는 구현·TDD·자체 리뷰·검증·문서화를 포함한 **8시간의 개발 작업량**이다.
-- 각 Phase 예산은 **최대 약 3 man-day**다. Phase 1~18과 6B·10B·10C의 기본 작업 63 man-day(504시간), Phase 19 보정·최종 인계 최대 3 man-day를 포함해 **총 예산 66 man-day(528시간)**다. 10B는 2026-10-24 연속 학습(SRS FR-27), 6B·10C는 2026-10-25 기억 단계(FR-28)·4지선다 퀴즈(FR-29/30) 추가로 생긴 블록이다.
-- 주 5일 전담 작업 환산 약 13.2주다. 이는 시작일 없는 작업량 추정이며 휴일·외부 감수/시험 참여자 대기 시간은 별도다. 각 Phase를 반드시 3일 채워야 한다는 뜻은 아니다.
+- 각 Phase 예산은 **최대 약 3 man-day**다. Phase 1~18과 6B·10B·10C의 기본 작업 63 man-day(504시간), Phase 19 보정·최종 인계 최대 3 man-day를 포함해 **기존 예산 66 man-day(528시간)**다. 10B는 2026-10-24 연속 학습(SRS FR-27), 6B·10C는 2026-10-25 기억 단계(FR-28)·4지선다 퀴즈(FR-29/30) 추가로 생긴 블록이다.
+- 2026-10-27 P17B/C/D 각각 최대 3 man-day 추가로 총 계획 예산은 **75 man-day(600시간)**다. 실측 개발시간이나 완료 예정일이 아니다.
+- 주 5일 전담 작업 환산 약 15주다. 이는 시작일 없는 작업량 추정이며 휴일·외부 감수/시험 참여자 대기 시간은 별도다. 각 Phase를 반드시 3일 채워야 한다는 뜻은 아니다.
 - 일본어 전문 편집·한국어 의미 교차 감수와 사용자 관찰은 개발 병렬 인력이 아니다. 개발자 1명의 초안·통합·검수 대응 시간을 포함하고, 독립 감수자의 가용성은 별도 완료 의존성으로 관리한다.
 - 각 Phase는 실패 테스트·구현·검증을 포함한다. Phase 18만 테스트 기간인 계획이 아니다. 3 man-day를 넘으면 작업을 다음 3 man-day 블록으로 나누며 기능 삭제나 테스트 생략으로 일정을 맞추지 않는다.
 - Phase 19를 넘는 보정이나 외부 승인 지연은 실제 잔여 작업으로 재산정한다. 예산이 소진됐다고 완료 처리하지 않는다.
 
 ### 1.3 전체 순서
 
-Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase의 완료 조건을 통과한 뒤 진행한다.
+Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase의 완료 조건을 통과한 뒤 진행한다. 예외: P17의 외부 감수 대기 중 P17B~D 기술 작업을 허용하며 P18 gate는 완화하지 않는다.
 
 | Phase | 예산 | 누적 작업일 | 주 산출물 |
 | --- | --- | --- | --- |
@@ -55,8 +56,11 @@ Day는 실제 날짜가 아닌 1인 작업일 누적 예산이다. 선행 Phase�
 | 15 | ~3 man-day | D52~54 | HTML 전체 기능·시각 1차 동등성·성능 |
 | 16 | ~3 man-day | D55~57 | 앱 언어 설정·en/ja 리소스·상태 보존 |
 | 17 | ~3 man-day | D58~60 | 20개씩 문화 해설·감수·fallback·확장 |
-| 18 | ~3 man-day | D61~63 | 전체 인수·접근성·언어·사용자 관찰 |
-| 19 | ~3 man-day | D64~66 | 보정·최종 설치본·증거·운영 인계 |
+| 17B | ~3 man-day | D61~63 | Worker API·접근/한도·JEV·배포 검증 |
+| 17C | ~3 man-day | D64~66 | 촬영·판정·재촬영·시도 이력·달력 |
+| 17D | ~3 man-day | D67~69 | 새 사진 판정·실기기 통합·회귀 |
+| 18 | ~3 man-day | D70~72 | 신규 기능 포함 전체 인수·접근성·언어·사용자 관찰 |
+| 19 | ~3 man-day | D73~75 | 보정·최종 설치본·증거·운영 인계 |
 
 **중간 목표:** Phase 6B 이후 모든 학습 판단이 기억 단계로 저장되고, Phase 10C에서 퀴즈가 같은 단계를 공유한다. Phase 10B는 연속 학습이 실제 저장 기록으로 동작하는 시점이다. Phase 5는 버튼으로 저장되는 실제 학습, Phase 7은 스와이프·Undo·확대를 갖춘 핵심 경험, Phase 15는 기존 HTML 전체 동등 구현, Phase 18~19는 다국어를 포함한 SRS 전체 인수다. 중간 목표를 최종 납품으로 대신하지 않는다.
 
@@ -456,26 +460,38 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** `readExplanation(CardId, LearnerLocale): ExplanationResult`의 요청/실제 언어/fallback을 완성한다. 의미·맥락은 항목 전체 fallback, sourceMeaningRevision·review metadata·승인 상태를 검증한다.
 
-- [ ] RED: `missingJapaneseContextFallsBackWholeItem`, `bothPacksMissingKeepsPendingAndShowsError`, `draftCannotShip`, `newLanguageDoesNotChangeLearningSchema`를 작성한다. LOC-09~15/17/18/20·UI-12·QLT-04다.
-- [ ] RED 실행: ja 한 필드만 누락·en까지 손상·미감수·인자 뒤바뀜·가상 새 언어 fixture를 실행한다.
-- [ ] 구현: 20개씩 en/ja 의미·맥락·분류·지역과 UI 문구, P10C 퀴즈 문제 문장(ja)을 문화에 맞게 편집한다. 김밥/국수/소품샵/한복대여 등을 단어별로 오역하지 않는다. 원문 의미·현지 자연스러움을 독립 검토하고 승인/날짜/reviewer/source revision을 남긴다. 두 팩 모두 없으면 답을 확인한 것으로 만들지 않고 오류·재시도·가능 Undo를 제공한다.
+- [x] RED: `missingJapaneseContextFallsBackWholeItem`, `bothPacksMissingKeepsPendingAndShowsError`, `draftCannotShip`, `newLanguageDoesNotChangeLearningSchema`를 작성한다. LOC-09~15/17/18/20·UI-12·QLT-04다.
+- [x] RED 실행: ja 한 필드만 누락·en까지 손상·미감수·인자 뒤바뀜·가상 새 언어 fixture를 실행한다.
+- [x] 코드·초안 구현: 일본어 20해설·40퀴즈, 분류·지역, fallback 안내·pending 보호·재조회, 감수 검증 task를 구현했다. 상세 TDD·실행 증거는 [Phase 17 보고서](../../../android/docs/phase-reports/phase-17.md).
+- [ ] 구현·독립 감수 완료: 20개씩 en/ja 의미·맥락·분류·지역과 UI 문구, P10C 퀴즈 문제 문장(ja)을 문화에 맞게 편집한다. 김밥/국수/소품샵/한복대여 등을 단어별로 오역하지 않는다. 원문 의미·현지 자연스러움을 독립 검토하고 승인/날짜/reviewer/source revision을 남긴다. 두 팩 모두 없으면 답을 확인한 것으로 만들지 않고 오류·재시도·가능 Undo를 제공한다.
 - [ ] GREEN: en/ja 각 20/20 승인·UI 키/인자/숫자/날짜·두 언어 오프라인·Reset 선택 유지·새 언어 fixture. 독립 감수가 미완료면 draft를 승인으로 바꾸지 않고 Phase 미완료/대기로 기록한다.
 - [ ] 커밋: `feat: 문화에 맞춘 영어 일본어 해설과 현지화 검증 구현`.
 
+**현재:** Phase 미완료/감수 대기. en/ja 해설 승인 각 0/20, 파일 감수 0/6. draft release gate 차단은 정상이다. 커밋은 사용자 요청 전 보류한다.
+
 **완료:** 영어·일본어가 모두 정식 지원 범위다. 기계 생성 초안이나 영어 fallback만으로 일본어 완료를 주장하지 않는다. 외부 대기일은 1인 man-day와 분리한다.
+
+## Phase 17B·17C·17D — 현장 미션 확장 (각 ~3 man-day)
+
+상세 Files/Interfaces/RED/GREEN/증거는 [현장 미션 구현 계획](2026-10-27-field-mission-plan.md) T1~T6을 따른다. P17B 완료([보고서](../../../android/docs/phase-reports/phase-17b.md)), P17C Android 구현·자동 검증은 [보고서](../../../android/docs/phase-reports/phase-17c.md) 참조. 수동 TalkBack 확인 대기, P17D 미착수. 기존 HTML 수정·이미지 50표현 확장은 포함하지 않는다.
+
+- [x] P17B: T1 입력·판정 계약, T2 Secret·접근·quota·idempotency·배포 검증.
+- [ ] P17C: T3/T4/T5 구현·자동 검증 완료. 수동 TalkBack 음성 탐색 확인은 남아 있다.
+- [ ] P17D: T6 새 실제 사진 홀드아웃·임계값 검증·실기기→Worker→JEV·운영 인계.
+- [ ] 독립 감수 대상에 신규 상황/화면 en/ja 추가. P17 감수와 P17B~D 결과를 모두 확인한 뒤 P18 진입.
 
 ## Phase 18 (~3 man-day) — SRS 전체 인수·접근성
 
-**작업량:** 자동/기기 전체 인수 1.1 + 문화/접근성 0.9 + 사용자 관찰/기록 1.0. **선행:** P17.
+**작업량:** 자동/기기 전체 인수 1.1 + 문화/접근성 0.9 + 사용자 관찰/기록 1.0. **선행:** P17 독립 감수 및 P17B/C/D 완료.
 
 **Files:** Create `AI/acceptance/{FullAcceptanceTest,OfflineLanguageTest,AccessibilityTest}.kt`, `android/docs/acceptance-matrix.md`, `android/docs/user-observation.md`; Modify 재현된 결함과 대응 회귀 테스트만.
 
-**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 설계 150개 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
+**Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 기존 설계 150개 및 현장 미션 T1~T6 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
 
 - [ ] RED: `fullPrototypeJourneyInEnglishAndJapanese`, `questionTalkBackDoesNotLeakAnswers`, `largeTextKeepsConfirmationReachable`, `offlineInstallNeedsNoLanguageDownload` 및 이전 web golden 비교를 작성한다. LOC-16/19·UI-08/09/11/13을 검증한다.
 - [ ] RED 실행: 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
-- [ ] 구현/보정: 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다.
-- [ ] GREEN: AC-01~32·150개 설계 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
+- [ ] 구현/보정: 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다. SC-14~17 촬영 안내 이해·재촬영·O/X/보류 이해와 기존 오프라인 기능을 추가 관찰한다.
+- [ ] GREEN: AC-01~40·기존 150개 설계 및 현장 미션 T1~T6 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
 - [ ] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`.
 
 **완료:** HTML 동등성뿐 아니라 SRS 추가 요구가 모두 증거를 가진다. 중요 결함/감수 미완료/인수 실패가 있으면 P19의 보정 대상으로 넘기되 완료 표시하지 않는다.

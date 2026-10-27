@@ -1,8 +1,9 @@
 import { it, expect } from "vitest";
 import { evaluatePolicy } from "../src/policy";
 it.each([
-  [0.899, "INSUFFICIENT", "LOW_CONFIDENCE"],
-  [0.9, "MATCH", "MATCHED"],
+  // 0.70 fixed from the 17D dev split (artifacts/phase-17d/dev-sweep-fine.log).
+  [0.699, "INSUFFICIENT", "LOW_CONFIDENCE"],
+  [0.7, "MATCH", "MATCHED"],
   [1, "MATCH", "MATCHED"],
 ])("threshold %s", (confidence, verdict, reasonCode) => {
   expect(evaluatePolicy({ choice: "MATCH", confidence })).toEqual({
@@ -16,7 +17,7 @@ it("keeps insufficient even with high confidence", () =>
     reasonCode: "NOT_ENOUGH_EVIDENCE",
   }));
 it("negative result", () =>
-  expect(evaluatePolicy({ choice: "NO_MATCH", confidence: 0.9 })).toEqual({
+  expect(evaluatePolicy({ choice: "NO_MATCH", confidence: 0.7 })).toEqual({
     verdict: "NO_MATCH",
     reasonCode: "NOT_MATCHED",
   }));

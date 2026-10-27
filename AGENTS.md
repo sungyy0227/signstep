@@ -12,18 +12,25 @@
 2. [구현 설계서](docs/superpowers/specs/2026-10-20-android-implementation-design.md) — 경량 헥사고날·생성자 DI·TDD, 요구 ID(LOC/AUD/UND/QUIZ 등)와 테스트 케이스.
 3. [구현 계획서](docs/superpowers/plans/2026-10-20-android-implementation-plan.md) — Phase 1~19, Phase별 Files/Interfaces/RED/GREEN/커밋 문구. 체크박스가 진행 상태다.
 4. [Android README](android/README.md) — 실행법·구조·시험 장치.
-5. [Phase 보고서](android/docs/phase-reports/) — Phase마다 한 개. 가장 최근 것은 [Phase 16](android/docs/phase-reports/phase-16.md).
+5. [Phase 보고서](android/docs/phase-reports/) — Phase마다 한 개. 가장 최근 것은 진행 중인 [Phase 17D](android/docs/phase-reports/phase-17d.md)이며 [Phase 17](android/docs/phase-reports/phase-17.md)은 감수 대기다.
 
-## 현재 상태 (2026-10-27)
+## 현재 상태 (2026-10-28)
 
-- Phase 1~16 완료. 마지막 커밋은 브랜치 `codex/android-phase-1`의 Phase 16 마무리(`40cd2f9`)와 이 인계 문서 커밋이다. 아직 `main`에 병합하거나 푸시하지 않았다.
-- 남은 Phase: **17(문화 해설·감수·확장) → 18(SRS 전체 인수·접근성) → 19(보정·최종 설치본·인계)**.
+- Phase 1~16 완료. 마지막 커밋은 브랜치 `codex/android-phase-1`의 Phase 17B Worker(`5596ee8`)다. 아직 `main`에 병합하거나 푸시하지 않았다.
+- Phase 17 코드·일본어 초안·기술 검증 작업은 [Phase 17 보고서](android/docs/phase-reports/phase-17.md)에 기록했다. **독립 감수 대기로 Phase 미완료**이며 이번 변경은 아직 커밋하지 않았다.
+- 남은 Phase: **17(감수 대기) + 17C 수동 접근성 확인 → 17D(판정·통합 검증) → 18(전체 인수·접근성) → 19(보정·인계)**. 17B 서버 완료, 17C Android 구현·자동 검증 완료. 17D는 평가 runner(`server/tools/evaluate.ts`, 서버 테스트 81·0)와 인터넷 사진 세트 초안(`artifacts/phase-17d/set/`, 77장·holdout 37장 외관, AI 라벨 초안+Codex AI 1·2차 의견 반영, 사람 승인 아님)을 준비했다. 고깃집 미션은 "테이블에서 굽는 한국식 고깃집"으로 서버·앱 문안을 맞췄고 배포 Worker는 재배포 전이다. 라벨은 2026-10-28 사용자 요청에 따른 Codex 비전 검토로 확정·기록했다(`labelReview.method=ai-vision-by-user-request`, 사람 승인 아님, 서버 테스트 87·0). 남은 것: 과금 모델 평가(dev→holdout, 실행 전 사용자 확인), Worker 재배포·토큰 재발급, 실기기 통합(사용자와 별도 진행).
 - 일본어 UI 문자열(`android/app/src/main/res/values-ja/strings.xml`)은 **미감수 초안**이다. 승인으로 바꾸지 않는다.
-- 카테고리·지역·뜻·맥락의 일본어(`explanations/ja.json`)는 아직 없다. 지금은 영어 전체 항목 fallback이다.
+- 카테고리·지역·뜻·맥락의 일본어(`explanations/ja.json`)와 일본어 퀴즈 40문장은 초안으로 번들에 들어 있다. 손상된 해설만 영어 항목 전체 fallback이며 안내를 표시한다.
 
-## 다음 작업: Phase 17
+## 다음 기술 작업: Phase 17D 판정·실기기 검증
 
-계획서의 "Phase 17" 절을 그대로 따른다. 요점:
+Claude 재개용 상세 인계: [CLAUDE_HANDOFF_PHASE17D.md](CLAUDE_HANDOFF_PHASE17D.md). 현재 미커밋 작업 보존, 17D 순서·평가 기준·토큰 갱신·검증 명령을 정리했다.
+
+[현장 미션 설계](docs/superpowers/specs/2026-10-27-field-mission-design.md)와 [17B~D 계획](docs/superpowers/plans/2026-10-27-field-mission-plan.md)을 읽는다. 2026-10-27 Phase 17B 서버 구현·배포 완료. [17B 보고서](android/docs/phase-reports/phase-17b.md): 로컬 51테스트/타입 검사 통과, 실제 사진 3결과·중복 캐시·재배포 후 폐기/비활성 유지 확인. 운영법은 [server/README](server/README.md). 17C Android 촬영/전처리/결과/Room v2/달력 연결은 구현·자동 검증했다([17C 보고서](android/docs/phase-reports/phase-17c.md)). 수동 TalkBack 확인은 남아 있으며 다음 17D 실기기 시험 때 함께 확인한다. 기존 P17 변경과 17C는 작업 디렉터리에 보존되어 있다. 신뢰도 0.9는 임시값이다. 감수 대기 중 기술 작업은 가능하지만 P18은 P17 감수와 P17B~D 완료 뒤 진입한다.
+
+## 병행 대기: Phase 17 독립 감수
+
+계획서의 "Phase 17" 절을 그대로 따른다. 코드 구현과 자동 검증은 이번 작업에서 진행했으므로 보고서·현재 diff부터 확인하고 재구현하지 않는다. [감수 인계](android/docs/localization-review.md)·CSV의 실제 승인 기록이 남은 gate다. 아래는 원래 범위다:
 
 - 만들 것: `android/data/src/main/assets/explanations/ja.json`, `ExplanationResolver`·`EditorialValidator`와 테스트, `android/docs/localization-review.csv`.
 - RED 먼저: `missingJapaneseContextFallsBackWholeItem`, `bothPacksMissingKeepsPendingAndShowsError`, `draftCannotShip`, `newLanguageDoesNotChangeLearningSchema`(LOC-09~15/17/18/20·UI-12·QLT-04).
@@ -50,7 +57,8 @@
 .\gradlew.bat :app:pixelApi33DebugAndroidTest
 ```
 
-- 마지막 결과(2026-10-27): JVM 275·0, API 26 data 32·0 / app 72·0(건너뜀 2), API 32·33 LocaleRecreationTest 5·0.
+- P16 결과: JVM 275·0, API 26 data 32·0 / app 72·0(건너뜀 2), API 32·33 LocaleRecreationTest 5·0.
+- P17 결과(2026-10-27): JVM 291·0, API 26 전체 data 32·0 / app 74·0(건너뜀 2). 보정 후 자산 1·0 / 관련 app 14·0(건너뜀 1). release 감수 gate는 draft라 의도대로 차단. 상세 로그·실행 시점은 Phase 17 보고서 참조.
 - 에뮬레이터는 한 번에 하나만 띄운다. AVD `SignSwipe_API26`, `SignSwipe_API37`. API 32/33은 Gradle 관리 기기 `pixelApi32/33`이다.
 - 특정 클래스만: `-Pandroid.testInstrumentationRunnerArguments.class=com.koreansignswipe.locale.LocaleRecreationTest`.
 

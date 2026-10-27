@@ -1,0 +1,31 @@
+{
+  "schema": "field-eval-v1",
+  "labelReview": null,
+  "cases": [
+    {
+      "id": "h01-bbq-grill",
+      "split": "holdout",
+      "storeId": "store-017",
+      "missionId": "bbq",
+      "expected": "MATCH",
+      "capture": "guided",
+      "contextual": true,
+      "source": "user-photo",
+      "image": "holdout/h01.jpg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "h02-butcher",
+      "split": "holdout",
+      "storeId": "store-018",
+      "missionId": "bbq",
+      "expected": "NO_MATCH",
+      "capture": "guided",
+      "contextual": false,
+      "boundary": "butcher-vs-bbq",
+      "source": "user-photo",
+      "image": "holdout/h02.jpg",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ export const MISSIONS: Readonly<Record<string, string>> = Object.freeze({
   cafe: "Find a cafe where you can buy a cup of coffee. A cafe selling prepared coffee qualifies; a vending machine or a shop selling only coffee beans does not.",
   bakery:
     "Find a shop where you can buy bread. A bakery or another shop visibly selling bread qualifies; a restaurant menu without evidence of bread sales does not.",
-  bbq: "Find a restaurant where you can eat grilled meat. Grills, meat menus and dining tables can support the decision even without the target word on the sign. A butcher selling only raw meat does not qualify.",
+  bbq: "Find a Korean barbecue restaurant (gogitjip) where diners grill meat such as pork belly, galbi or beef at their table. Table grills, meat-cut menus and dining tables can support the decision even without the target word on the sign. A butcher-restaurant where you buy meat and grill it at the table qualifies. A butcher selling only raw meat does not qualify, nor do restaurants mainly serving burgers, fried chicken, cutlets, soups or noodles.",
   pharmacy:
     "Find a pharmacy where you can buy medicine. A pharmacy qualifies; a clinic or cosmetics shop alone does not.",
   "hanbok-rental":
