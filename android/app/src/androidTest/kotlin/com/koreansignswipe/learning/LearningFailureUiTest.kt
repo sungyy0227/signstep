@@ -1,5 +1,6 @@
 package com.koreansignswipe.learning
 
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -27,6 +28,26 @@ class LearningFailureUiTest {
 
     private val header = SessionHeader("Food & cafés", index = 1, total = 10, done = 0)
     private val card = DeckCard(CardId("g01"), AssetId("g01"), "Ikseon-dong · Seoul")
+
+    @Test fun missingExplanationDisablesConfirmationAndOffersRetryAndUndo() {
+        var retried = false
+        var undone = false
+        val pending = LearningUiState.AnswerPending(header.copy(done = 1), card, Answer("커피", null, null),
+            SpeechSlot("커피", available = false), isLast = false, canUndo = true)
+        compose.setContent { SignSwipeTheme { LearningContent(pending, LearningActions(retry = { retried = true }, undo = { undone = true })) } }
+        compose.onNodeWithText("Got it, next sign").assertIsNotEnabled()
+        compose.onNodeWithText("Retry").performClick()
+        compose.onNodeWithText("Undo this swipe").performClick()
+        assertTrue(retried)
+        assertTrue(undone)
+    }
+
+    @Test fun fallbackNoticeIsVisibleOnTheAnswer() {
+        val pending = LearningUiState.AnswerPending(header.copy(done = 1), card, Answer("커피", "Coffee", "A café sign.", true),
+            SpeechSlot("커피", available = false), isLast = false)
+        compose.setContent { SignSwipeTheme { LearningContent(pending, LearningActions()) } }
+        compose.onNodeWithText("This explanation is shown in English.").assertIsDisplayed()
+    }
 
     @Test fun failedChoiceKeepsTheQuestionAndHidesTheAnswer() {
         compose.setContent {

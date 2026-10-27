@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.koreansignswipe.ui.mission.MissionScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -34,7 +38,9 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 @Composable
 fun AppScreen(app: AppCoordinator, listen: ListenViewModel = hiltViewModel()) {
     val route by app.route.collectAsStateWithLifecycle()
-    LaunchedEffect(app) { if (app.route.value == Route.Loading) app.resolve() }
+    var missionVisible by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(app) { if (app.route.value == Route.Loading) { app.resolve(); if (missionVisible && app.route.value == Route.Home) app.openMissions() } }
+    LaunchedEffect(route) { if (route != Route.Loading) missionVisible = route == Route.Missions }
     CompositionLocalProvider(LocalListen provides listen) { Routes(app, route) }
 }
 
@@ -54,6 +60,7 @@ private fun Routes(app: AppCoordinator, route: Route) {
                 Route.Records -> RecordsScreen(onTab = app::openTab)
                 Route.Streak -> StreakScreen()
                 Route.Quiz -> QuizScreen()
+                Route.Missions -> MissionScreen(onHome = app::goHome)
                 is Route.Detail -> DetailScreen(current.cardId)
                 is Route.Learning -> LearningScreen()
                 Route.Settings -> SettingsScreen()

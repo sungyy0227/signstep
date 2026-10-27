@@ -55,7 +55,14 @@ class QuizViewModelTest {
     private val preferences = FakePreferencesStore()
     private val app = AppCoordinator(store, preferences).also { it.openQuiz() }
     private val learning = LearningCoordinator(ExecuteLearningCommand(store, FixtureCatalog(), FixedClock(1_000L), SequenceIds()))
-    private val viewModel by lazy { QuizViewModel(store, FixtureCatalog(), FixtureQuizBank(), preferences, learning, app, Random(seed), FakeAppLanguagePort()) }
+    private val languages = FakeAppLanguagePort()
+    private val localizedBank = object : com.koreansignswipe.domain.port.QuizBankPort {
+        override suspend fun readBank(locale: com.koreansignswipe.domain.model.LearnerLocale): com.koreansignswipe.domain.model.QuizBankResult =
+            com.koreansignswipe.domain.model.QuizBankResult.Loaded(FixtureQuizBank.BANK.copy(items = FixtureQuizBank.BANK.items.map {
+                if (locale.language == "ja") it.copy(prompt = "日本語: " + it.prompt) else it
+            }))
+    }
+    private val viewModel by lazy { QuizViewModel(store, FixtureCatalog(), localizedBank, preferences, learning, app, Random(seed), languages) }
     private val ui get() = viewModel.uiState.value
 
     /** The same quiz the screen builds from a fresh store with this seed. */
@@ -63,6 +70,29 @@ class QuizViewModelTest {
         QuizSelectionPolicy.build(mode, null, FixtureCards.all, emptyMap(), FixtureQuizBank.BANK, FixtureQuizBank.MEANINGS, Random(seed))
 
     private fun question() = ui.question ?: error("expected a question, got $ui")
+
+    @Test fun languageChangeUpdatesPromptButKeepsQuestionChoicesAndGrading() {
+        runBlocking { preferences.chooseQuizGrading(QuizGrading.CHECK) }
+        viewModel.open()
+        viewModel.start()
+        viewModel.pick(2)
+        val before = question()
+        val saved = store.inner.snapshot
+        languages.choose(com.koreansignswipe.platform.locale.LanguageChoice.Explicit("ja"))
+        assertEquals("日本語: " + before.prompt, question().prompt)
+        assertEquals(before.options, question().options)
+        assertEquals(before.index, question().index)
+        assertEquals(before.canCheck, question().canCheck)
+        assertEquals(saved, store.inner.snapshot)
+        viewModel.check()
+        val checked = question()
+        val afterSave = store.inner.snapshot
+        languages.choose(com.koreansignswipe.platform.locale.LanguageChoice.Explicit("en"))
+        assertEquals(before.prompt, question().prompt)
+        assertEquals(checked.correct, question().correct)
+        assertEquals(checked.options, question().options)
+        assertEquals(afterSave, store.inner.snapshot)
+    }
 
     @Test fun startShowsCountsPerModeAndCategory() { // MCQ-01..03, 07
         viewModel.open()

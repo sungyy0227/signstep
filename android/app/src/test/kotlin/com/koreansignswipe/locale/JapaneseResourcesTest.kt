@@ -41,6 +41,31 @@ class JapaneseResourcesTest {
         assertEquals(com.koreansignswipe.platform.locale.LanguageSelectionPolicy.SUPPORTED, listed)
     }
 
+    @Test fun bothLanguagesFormatZeroOneTwoTenAndLongNames() {
+        for (language in listOf("values", "values-ja")) {
+            val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File(res, "$language/strings.xml"))
+            for (tag in listOf("string", "item")) {
+                val nodes = doc.getElementsByTagName(tag)
+                for (i in 0 until nodes.length) {
+                    val template = nodes.item(i).textContent
+                    val arguments = Regex("""%(\d+)\$([ds])""").findAll(template).toList()
+                    for (count in listOf(0, 1, 2, 10)) {
+                        val args = Array<Any>(arguments.maxOfOrNull { it.groupValues[1].toInt() } ?: 0) { "長い地域名・韓屋のある通り・ソウル" }
+                        arguments.forEach { if (it.groupValues[2] == "d") args[it.groupValues[1].toInt() - 1] = count }
+                        val formatted = String.format(java.util.Locale.forLanguageTag(if (language == "values-ja") "ja" else "en"), template, *args)
+                        assertTrue(formatted.isNotBlank())
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun argumentTypeSwapIsDetectedButPositionReorderingIsAllowed() {
+        fun signature(text: String) = ARGUMENT.findAll(text).map { it.value }.toSet()
+        assertEquals(signature("%1\$s %2\$d"), signature("%2\$d年%1\$s"))
+        org.junit.Assert.assertNotEquals(signature("%1\$s %2\$d"), signature("%1\$d %2\$s"))
+    }
+
     private companion object {
         val ARGUMENT = Regex("""%\d\$[ds]""")
     }

@@ -56,6 +56,7 @@ data class DetailUiState(
     val readyToRevisit: Boolean,
     val source: SceneInfo,
     val audioAvailable: Boolean = false,
+    val isFallback: Boolean = false,
 )
 
 /**
@@ -107,6 +108,7 @@ class DetailViewModel(
             korean = card.koreanText,
             meaning = explanation?.meaning,
             context = explanation?.context,
+            isFallback = explanation != null && explanation.languageTag.language != learner.language,
             stage = record.stage,
             level = record.level,
             known = record.isKnown,

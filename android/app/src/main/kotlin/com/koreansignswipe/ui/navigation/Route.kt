@@ -20,6 +20,7 @@ sealed interface Route {
 
     /** SC-11..13 four-choice quiz (start, questions, result live in its ViewModel). */
     data object Quiz : Route
+    data object Missions : Route
 
     /** SC-10 Study streak. */
     data object Streak : Route

@@ -82,6 +82,7 @@ class LearningViewModel @Inject constructor(
         val labels: LocalizedLabels?,
         val explanations: Map<CardId, LocalizedExplanation>,
         val audio: Set<Pair<VoiceId, CardId>>,
+        val fallback: Set<CardId>,
     )
 
     private val local = MutableStateFlow(Local())
@@ -92,7 +93,8 @@ class LearningViewModel @Inject constructor(
     private val photos = MutableStateFlow(Photos())
     private var checkTimer: Job? = null
     /** Read again in the new language when it changes; a slower read in the old language is dropped (LOC-07). */
-    private val content = languages.learnerLocales().mapLatest { locale ->
+    private val contentAttempt = MutableStateFlow(0)
+    private val content = combine(languages.learnerLocales(), contentAttempt) { locale, _ -> locale }.mapLatest { locale ->
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty().associateBy { it.id }
         val explanations = cards.keys.mapNotNull { id ->
             (catalog.readExplanation(id, locale) as? ExplanationResult.Found)?.explanation?.let { id to it }
@@ -100,7 +102,8 @@ class LearningViewModel @Inject constructor(
         val audio = VoiceId.SUPPORTED.flatMap { voice ->
             cards.keys.filter { catalog.availableAudio(voice, it) is AudioAvailability.Available }.map { voice to it }
         }.toSet()
-        Content(cards, (catalog.readLabels(locale) as? LabelsResult.Found)?.labels, explanations, audio)
+        Content(cards, (catalog.readLabels(locale) as? LabelsResult.Found)?.labels, explanations, audio,
+            explanations.filterValues { it.languageTag.language != locale.language }.keys)
     }
     private val voice = preferences.observe().map { (it as? PreferencesResult.Loaded)?.preferences?.selectedVoiceId ?: VoiceId.DEFAULT }
 
@@ -126,7 +129,7 @@ class LearningViewModel @Inject constructor(
 
     fun acknowledgeAnswer() {
         val pending = uiState.value as? LearningUiState.AnswerPending ?: return
-        if (pending.saving || pending.failure != null) return
+        if (pending.saving || pending.failure != null || pending.answer.meaning.isNullOrBlank() || pending.answer.context.isNullOrBlank()) return
         val session = currentSession() ?: return
         submit(LearningFailure.ACKNOWLEDGE) { learning.submit(LearningCommand.AcknowledgeAnswer(session.id, pending.card.cardId)) }
     }
@@ -197,6 +200,11 @@ class LearningViewModel @Inject constructor(
 
     /** Re-sends the failed command's envelope unchanged. */
     fun retry() {
+        val pending = uiState.value as? LearningUiState.AnswerPending
+        if (pending != null && !pending.saving && pending.failure == null && pending.answer.meaning == null) {
+            contentAttempt.update { it + 1 }
+            return
+        }
         val failure = local.value.failure ?: return
         if (local.value.saving) return
         submit(failure) { learning.retryFailed() }
@@ -273,7 +281,7 @@ class LearningViewModel @Inject constructor(
                 val explanation = explanation(pending)
                 LearningUiState.AnswerPending(
                     header = header, card = card,
-                    answer = Answer(korean, explanation?.meaning, explanation?.context),
+                    answer = Answer(korean, explanation?.meaning, explanation?.context, pending in content.fallback),
                     speech = SpeechSlot(korean, (voice to pending) in content.audio),
                     isLast = session.lifecycle == SessionLifecycle.COMPLETED,
                     saving = local.saving, failure = local.failure, canUndo = canUndo,
@@ -302,7 +310,7 @@ class LearningViewModel @Inject constructor(
                     header = header,
                     deck = session.cardIds.drop(session.cursor).take(3).mapNotNull(::deckCard),
                     saving = local.saving, failure = local.failure,
-                    peek = peeked?.let { id -> Answer(content.cards[id]?.koreanText.orEmpty(), explanation(id)?.meaning, explanation(id)?.context) },
+                    peek = peeked?.let { id -> Answer(content.cards[id]?.koreanText.orEmpty(), explanation(id)?.meaning, explanation(id)?.context, id in content.fallback) },
                     canUndo = canUndo,
                     knownCheck = checked?.let { KnownCheck(content.cards[it]?.koreanText.orEmpty(), explanation(it)?.meaning) },
                     viewer = local.viewer?.let { id -> content.cards[id]?.let { PhotoView(id, it.photoAssetId) } },

@@ -69,7 +69,11 @@ fun AnswerSheet(
                 state.answer.context?.let {
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.text2, modifier = Modifier.padding(top = 4.dp, bottom = 10.dp))
                 }
+                if (state.answer.isFallback) Text(stringResource(R.string.explanation_english_fallback), style = MaterialTheme.typography.bodySmall, color = colors.muted)
                 ListenControl(state.card.cardId, state.speech.korean, state.speech.available)
+            }
+            if (state.answer.meaning == null) {
+                TextAction(stringResource(R.string.retry), onRetry, enabled = !state.saving, color = colors.errorInk)
             }
             if (state.failure == LearningFailure.ACKNOWLEDGE || state.failure == LearningFailure.UNDO) {
                 ErrorNotice(stringResource(if (state.failure == LearningFailure.UNDO) R.string.error_undo else R.string.error_acknowledge)) {
@@ -84,7 +88,7 @@ fun AnswerSheet(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             PillButton(stringResource(if (state.isLast) R.string.answer_results else R.string.answer_next), onNext,
-                enabled = !state.saving && state.failure == null)
+                enabled = !state.saving && state.failure == null && state.answer.meaning != null && state.answer.context != null)
             if (state.canUndo) TextAction(stringResource(R.string.undo_this_swipe), onUndo, enabled = !state.saving)
         }
     }

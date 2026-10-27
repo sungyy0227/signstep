@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "ja",
+  "revision": 1,
+  "origin": "機械生成の編集草案。日本語編集者と韓国語の意味を確認する別の担当者による独立した確認が必要です。",
+  "categories": {
+    "food": {
+      "name": "グルメ・カフェ",
+      "hint": "街歩きの途中で、食事やお茶を楽しみましょう。"
+    },
+    "shops": {
+      "name": "買い物・暮らし",
+      "hint": "韓国の街で、気になるお店を見つけましょう。"
+    },
+    "places": {
+      "name": "文化体験・宿泊",
+      "hint": "泊まる場所や、ものづくりの体験を探しましょう。"
+    }
+  },
+  "locations": {
+    "ikseon-dong-seoul": "益善洞（イクソンドン）・ソウル",
+    "seongsu-seoul": "聖水（ソンス）・ソウル",
+    "hongdae-seoul": "弘大（ホンデ）・ソウル",
+    "gwangjang-market-seoul": "広蔵市場（クァンジャンシジャン）・ソウル",
+    "myeongdong-seoul": "明洞（ミョンドン）・ソウル",
+    "hanok-village-jeonju": "韓屋村（ハノンマウル）・全州",
+    "haeundae-market-busan": "海雲台市場（ヘウンデシジャン）・釜山",
+    "market-streets-jeju": "市場の通り・済州",
+    "insadong-seoul": "仁寺洞（インサドン）・ソウル",
+    "jagalchi-busan": "チャガルチ・釜山",
+    "hwangnidan-gil-gyeongju": "皇理団通り（ファンニダンギル）・慶州",
+    "gamcheon-busan": "甘川（カムチョン）・釜山",
+    "dongmun-market-jeju": "東門市場（トンムンシジャン）・済州",
+    "seochon-seoul": "西村（ソチョン）・ソウル",
+    "haeundae-busan": "海雲台（ヘウンデ）・釜山",
+    "hanok-streets-seoul": "韓屋のある通り・ソウル",
+    "mangwon-seoul": "望遠（マンウォン）・ソウル",
+    "hanok-streets-jeonju": "韓屋のある通り・全州"
+  },
+  "cards": {
+    "g01": {
+      "meaning": "コーヒー",
+      "context": "カフェで見かける看板です。コーヒーを飲みたいときの目印になります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6967082dece2959fbb65902256e7bc95c430a0e5de6d0880f8fa687cde0b45b5"
+      }
+    },
+    "g02": {
+      "meaning": "パン屋",
+      "context": "パンや焼き菓子を売るお店です。朝食や軽いおやつを探すときに利用できます。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "17268330d13f4ae350123920f2b6fabbfc648434eb5d95ba50632bd78aceae62"
+      }
+    },
+    "g03": {
+      "meaning": "トッポッキ（もちの辛い煮込み）",
+      "context": "もちを辛いソースで煮た、韓国で親しまれている軽食です。甘いお菓子ではありません。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "ba9b4dd39d8c41648e8981a805adeaab1116b42ed28e7ef010189e332fe4c576"
+      }
+    },
+    "g04": {
+      "meaning": "キンパ（韓国ののり巻き）",
+      "context": "ご飯と野菜などの具をのりで巻いた料理です。ひと口サイズに切って出されることが多く、軽い食事にも選ばれます。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "1546509c86334895d42b7b2b15c18d28e5760c5521b957ca60a3641fe2809085"
+      }
+    },
+    "g05": {
+      "meaning": "韓国の麺料理",
+      "context": "麺料理を出すお店の看板です。温かい汁麺などがありますが、麺や味付けはメニューによって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "9566e37d85f0f26f3db56260b698e8e233ddd7b384ddc5d1c4c65d47dd7c7e12"
+      }
+    },
+    "g06": {
+      "meaning": "ビビンバ（具を混ぜて食べるご飯）",
+      "context": "ご飯に野菜などの具をのせ、食べる前に混ぜ合わせる料理です。具や味付けはお店によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "83406431c5e7a2d8d963fe73833ab532abcaf853642da599e8bd44df321d2471"
+      }
+    },
+    "g07": {
+      "meaning": "マンドゥ（韓国の餃子）",
+      "context": "肉や野菜などの具を皮で包んだ料理です。蒸す、焼く、スープに入れるなど、さまざまな食べ方があります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6ceef0bc8fadaf410bccb400b23d73ea27f20692bbbea987dc011a557ff4ce12"
+      }
+    },
+    "g08": {
+      "meaning": "サムギョプサル（豚バラ肉）",
+      "context": "韓国の焼肉でよく食べられる豚バラ肉です。テーブルで焼いて食べるお店も多くあります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "dad2dc46281d2e825b0eb294006373fbd8e6bb84c09a5a6b11f87cc80af627d1"
+      }
+    },
+    "g09": {
+      "meaning": "茶館（お茶を楽しむお店）",
+      "context": "座ってお茶を楽しめるお店です。韓国の伝統茶など、どんなお茶があるかメニューを見てみましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "fca561de6f6a7a57d851aed7add72fcca75e1c9fdbc532534e14e606b826c541"
+      }
+    },
+    "g10": {
+      "meaning": "刺身を中心にした海鮮料理店",
+      "context": "魚の刺身や海鮮料理を出す韓国のお店です。盛り合わせや付け合わせはお店によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "88ee534d79ecb2f6a00c7854287958abcbc92062fcd1538558135884778a0236"
+      }
+    },
+    "g11": {
+      "meaning": "書店",
+      "context": "本を売るお店です。店主が選んだ本を中心に扱う、小さな独立系書店もあります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "0f2ce3841487e5e077b003fcdd1354d79a7139c3b41681ea66b138e11bbe27b9"
+      }
+    },
+    "g12": {
+      "meaning": "雑貨店",
+      "context": "小さなインテリア用品や文房具、贈り物などを扱うお店です。品ぞろえはお店によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "5de55a8c1bfcfcc1945cbb3133275d4d9df33c51337ed7f94f28e464552a9ce9"
+      }
+    },
+    "g13": {
+      "meaning": "お土産・記念品",
+      "context": "旅の思い出に買ったり、人に贈ったりする品物です。お土産を探すときの目印になります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "17a38cd6a340841d36143d0479b0e561687c350c27fdc6364452eb27c2851937"
+      }
+    },
+    "g14": {
+      "meaning": "写真館",
+      "context": "人物写真などを撮影してもらえるお店です。証明写真など、撮りたい写真に対応しているか確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e2ffb8134a3bd887496ac9da8e0994695ccacad035dfd982b8418c485c8da9f4"
+      }
+    },
+    "g15": {
+      "meaning": "韓服（ハンボク）のレンタル",
+      "context": "韓国の伝統衣装を借りられるお店です。観光や記念撮影などで利用されます。日本の着物とは異なる衣装です。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "4808907ccfc985eb284100e3688e34d71722ba1e752cdfea5bab9c69bfa1a9a0"
+      }
+    },
+    "g16": {
+      "meaning": "コンビニ",
+      "context": "飲み物や軽食、日用品などを買える身近なお店です。営業時間はお店ごとに確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f827c85bf32912216ba71c941b6b0cba294aecfd4f47f66ada64d0ae07165c8c"
+      }
+    },
+    "g17": {
+      "meaning": "薬局",
+      "context": "薬を買ったり、薬剤師に相談したりできる場所です。購入方法や処方箋の要否は薬によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "0ce81f7b82d3ff5dfc7e26b558e1d202b6fc246d744565abddf123f0daff9cad"
+      }
+    },
+    "g18": {
+      "meaning": "ゲストハウス",
+      "context": "旅行者向けの小規模な宿泊施設です。相部屋や個室の有無、設備などは宿によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "fd818e757d8d4198305fc9b6a8c34e8a1278e62d9a97fa19517a199a09a13522"
+      }
+    },
+    "g19": {
+      "meaning": "花屋",
+      "context": "花や花束、鉢植えなどを扱うお店です。贈り物の花を探すときにも利用できます。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2442db9fe9288212e7fcdf02ddef8bb74277267b2e5832519c0d93d0d77fdcb1"
+      }
+    },
+    "g20": {
+      "meaning": "ものづくりの工房",
+      "context": "手作りの作品を制作する場所です。体験教室を開く工房もありますが、参加できるかは事前に確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2d384b37b3b2e8752bf946f9b2122c8c82a07f4a1a2f48b08a053f0f417e3cc5"
+      }
+    }
+  }
+}

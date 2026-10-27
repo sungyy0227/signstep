@@ -66,6 +66,8 @@ class SettingsViewModel @Inject constructor(
     catalog: CatalogPort,
     private val changeVoice: ChangeVoice,
     private val languages: AppLanguagePort,
+    activity: com.koreansignswipe.domain.port.StudyActivityPort = com.koreansignswipe.domain.port.LearningStudyActivity(store),
+    private val missionPrivacy: com.koreansignswipe.domain.port.MissionPrivacyPort = com.koreansignswipe.domain.port.NoMissionPrivacy,
 ) : ViewModel() {
     private data class Local(val confirm: Boolean = false, val busy: Boolean = false, val failed: Boolean = false, val done: Boolean = false)
 
@@ -84,14 +86,14 @@ class SettingsViewModel @Inject constructor(
         }.toSet())
     }
 
-    val uiState: StateFlow<SettingsUiState> = combine(store.observe(), local, chosen, clips, preferences.voiceSaveFailure) {
-            read, local, (grading, voice), (cards, audio), saveFailure ->
+    val uiState: StateFlow<SettingsUiState> = combine(combine(store.observe(), activity.observeDays()) { read, days -> read to days }, local, chosen, clips, preferences.voiceSaveFailure) {
+            (read, days), local, (grading, voice), (cards, audio), saveFailure ->
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state
         val voiced = cards.filter { (voice to it.id) in audio }
         SettingsUiState(
             loading = false,
             readFailure = state == null,
-            canReset = state == null || state.records.isNotEmpty() || state.session != null,
+            canReset = state == null || state.records.isNotEmpty() || state.session != null || !days.isNullOrEmpty(),
             confirmReset = local.confirm,
             busy = local.busy,
             resetFailed = local.failed,
@@ -153,7 +155,7 @@ class SettingsViewModel @Inject constructor(
         local.value = Local(busy = true)
         viewModelScope.launch {
             local.value = when (command()) {
-                is CommandResult.Applied, is CommandResult.AlreadyApplied -> Local(done = true)
+                is CommandResult.Applied, is CommandResult.AlreadyApplied -> { missionPrivacy.clear(); Local(done = true) }
                 else -> Local(failed = true)
             }
         }

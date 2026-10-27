@@ -79,3 +79,8 @@ dependencies {
     kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.compose.test.manifest)
 }
+
+// Unreviewed language drafts are available for debug QA, never a release artifact.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(":data:verifyEditorialRelease")
+}

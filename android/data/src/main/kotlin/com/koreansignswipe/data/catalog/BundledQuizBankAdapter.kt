@@ -19,8 +19,7 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * `assets/quiz/questions.json`, extracted from the prototype's `src/quiz-bank.js` (English; Japanese clues
- * arrive in Phase 17). A bank that fails [QuizBankValidator] is unavailable as a whole, never partly used.
+ * Registry-selected bundled English/Japanese quiz packs. A bank that fails [QuizBankValidator] is unavailable as a whole, never partly used.
  */
 class BundledQuizBankAdapter(
     private val assets: AssetSource,
@@ -30,16 +29,31 @@ class BundledQuizBankAdapter(
     override suspend fun readBank(locale: LearnerLocale): QuizBankResult {
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards
             ?: return QuizBankResult.Unavailable(CatalogFailure.INVALID)
-        val text = withContext(dispatcher) { assets.open(QUESTIONS)?.use { it.readBytes().toString(Charsets.UTF_8) } }
-            ?: return QuizBankResult.Unavailable(CatalogFailure.MISSING)
-        val bank = try {
-            parse(JSONObject(text))
-        } catch (_: JSONException) {
-            return QuizBankResult.Unavailable(CatalogFailure.MALFORMED)
-        } catch (_: IllegalArgumentException) { // unknown clue type or a pair that is not two ids
-            return QuizBankResult.Unavailable(CatalogFailure.INVALID)
+        return withContext(dispatcher) {
+            val registry = try {
+                assets.open("catalog/languages.json")?.use { JSONObject(it.readBytes().toString(Charsets.UTF_8)) }
+            } catch (_: JSONException) { null } ?: return@withContext QuizBankResult.Unavailable(CatalogFailure.MALFORMED)
+            val entries = registry.optJSONArray("languages") ?: return@withContext QuizBankResult.Unavailable(CatalogFailure.MALFORMED)
+            val paths = (0 until entries.length()).mapNotNull { entries.optJSONObject(it) }
+                .associate { it.optString("tag") to it.optString("quizPack") }
+            var failure = CatalogFailure.MISSING
+            for (tag in listOf(locale.language, registry.optString("fallback", "en")).distinct()) {
+                val path = paths[tag]?.takeIf { it.isNotBlank() } ?: continue
+                val text = assets.open(path)?.use { it.readBytes().toString(Charsets.UTF_8) } ?: continue
+                val bank = try {
+                    val root = JSONObject(text)
+                    if (root.getString("languageTag") != tag) { failure = CatalogFailure.INVALID; continue }
+                    parse(root)
+                } catch (_: JSONException) { failure = CatalogFailure.MALFORMED; continue }
+                  catch (_: IllegalArgumentException) { failure = CatalogFailure.INVALID; continue }
+                if (QuizBankValidator.errors(bank, cards).isEmpty() &&
+                    cards.all { card -> QuizItemType.entries.all { type -> bank.items.any { it.cardId == card.id && it.type == type } } }) {
+                    return@withContext QuizBankResult.Loaded(bank)
+                }
+                failure = CatalogFailure.INVALID
+            }
+            QuizBankResult.Unavailable(failure)
         }
-        return if (QuizBankValidator.errors(bank, cards).isEmpty()) QuizBankResult.Loaded(bank) else QuizBankResult.Unavailable(CatalogFailure.INVALID)
     }
 
     private fun parse(root: JSONObject): QuizBank {
@@ -56,12 +70,9 @@ class BundledQuizBankAdapter(
 
     private fun JSONArray.strings(): List<String> = List(length()) { getString(it) }
 
-    private companion object {
-        const val QUESTIONS = "quiz/questions.json"
-    }
 }
 
-/** The prototype's `validateBank`: linked cards, known types, unique ids, English clues without Hangul, known confusable pairs. */
+/** The prototype's `validateBank`: linked cards, known types, unique ids, localized clues without Hangul, known confusable pairs. */
 object QuizBankValidator {
     private val HANGUL = Regex("[가-힣]")
 
@@ -71,7 +82,7 @@ object QuizBankValidator {
         bank.items.forEach { item ->
             if (!seen.add(item.id)) add("${item.id}: duplicate id")
             if (item.cardId !in ids) add("${item.id}: unknown card")
-            if (item.prompt.isBlank() || HANGUL.containsMatchIn(item.prompt)) add("${item.id}: prompt must be English without Korean")
+            if (item.prompt.isBlank() || HANGUL.containsMatchIn(item.prompt)) add("${item.id}: prompt must be nonblank without the Korean answer")
         }
         bank.confusable.forEach { (a, b) -> if (a !in ids || b !in ids) add("confusable $a/$b: unknown card") }
         if (cards.map { it.koreanText }.toSet().size != cards.size) add("two cards share a Korean word")

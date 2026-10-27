@@ -12,7 +12,7 @@ data class SessionHeader(val categoryName: String?, val index: Int, val total: I
 data class DeckCard(val cardId: CardId, val photo: AssetId, val location: String?, val isNew: Boolean = false)
 
 /** What DG-01 reveals, only after the REVIEW choice is saved. [meaning] is null when no explanation could be read. */
-data class Answer(val korean: String, val meaning: String?, val context: String?)
+data class Answer(val korean: String, val meaning: String?, val context: String?, val isFallback: Boolean = false)
 
 enum class LearningFailure { CLASSIFY, ACKNOWLEDGE, UNDO, CORRECT, START, SKIP }
 

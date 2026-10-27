@@ -5,7 +5,18 @@
     {
       "tag": "en",
       "autonym": "English",
-      "pack": "explanations/en.json"
+      "pack": "explanations/en.json",
+      "editorialStatus": "draft",
+      "revision": 1,
+      "quizPack": "quiz/questions.json"
+    },
+    {
+      "tag": "ja",
+      "autonym": "日本語",
+      "pack": "explanations/ja.json",
+      "editorialStatus": "draft",
+      "revision": 1,
+      "quizPack": "quiz/questions-ja.json"
     }
   ]
 }

@@ -120,6 +120,7 @@ private fun WordPanel(detail: DetailUiState) {
         Text(detail.korean, style = MaterialTheme.typography.displayLarge.copy(localeList = LocaleList("ko")), color = colors.ink)
         Text(detail.meaning ?: stringResource(R.string.explanation_unavailable), style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.SemiBold, color = colors.ink)
+        if (detail.isFallback) Text(stringResource(R.string.explanation_english_fallback), style = MaterialTheme.typography.bodySmall, color = colors.muted)
         detail.context?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.text2) }
         ListenControl(detail.cardId, detail.korean, detail.audioAvailable, Modifier.padding(top = 8.dp))
     }

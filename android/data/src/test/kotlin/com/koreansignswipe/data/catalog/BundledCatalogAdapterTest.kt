@@ -59,7 +59,6 @@ class BundledCatalogAdapterTest {
             val found = adapter.readExplanation(CardId(id), LearnerLocale("en")) as ExplanationResult.Found
             assertEquals(id, meaning, found.explanation.meaning)
             assertEquals(id, context, found.explanation.context)
-            assertEquals(id, EditorialStatus.DRAFT, found.explanation.review.status)
         }
         Regex("\\{id:'(\\w+)',name:$quoted,hint:$quoted").findAll(content).forEach { match ->
             val (id, name, hint) = match.destructured
@@ -101,14 +100,14 @@ class BundledCatalogAdapterTest {
     }
 
     @Test fun unsupportedLanguageFallsBackToWholeEnglishItem() = runBlocking {
-        val japanese = adapter.readExplanation(CardId("g04"), LearnerLocale("ja-JP")) as ExplanationResult.Found
+        val japanese = adapter.readExplanation(CardId("g04"), LearnerLocale("fr-FR")) as ExplanationResult.Found
         assertTrue(japanese.isFallback)
-        assertEquals(LearnerLocale("ja-JP"), japanese.requested)
+        assertEquals(LearnerLocale("fr-FR"), japanese.requested)
         assertEquals(LearnerLocale("en"), japanese.actual)
         assertEquals("Seaweed rice rolls", japanese.explanation.meaning)
         val british = adapter.readExplanation(CardId("g04"), LearnerLocale("en-GB")) as ExplanationResult.Found
         assertFalse(british.isFallback)
-        assertTrue((adapter.readLabels(LearnerLocale("ja")) as LabelsResult.Found).isFallback)
+        assertTrue((adapter.readLabels(LearnerLocale("fr")) as LabelsResult.Found).isFallback)
         assertEquals(ExplanationResult.Unavailable(LearnerLocale("en"), CatalogFailure.MISSING),
             adapter.readExplanation(CardId("g99"), LearnerLocale("en")))
     }
@@ -133,8 +132,8 @@ class BundledCatalogAdapterTest {
         val damaged = BundledCatalogAdapter(AssetSource { path ->
             if (path == "explanations/en.json") pack.toString().byteInputStream() else bundled.open(path)
         }, Dispatchers.Unconfined)
-        assertEquals(ExplanationResult.Unavailable(LearnerLocale("ja"), CatalogFailure.INVALID),
-            damaged.readExplanation(CardId("g03"), LearnerLocale("ja")))
+        assertEquals(ExplanationResult.Unavailable(LearnerLocale("fr"), CatalogFailure.INVALID),
+            damaged.readExplanation(CardId("g03"), LearnerLocale("fr")))
         assertTrue(damaged.readExplanation(CardId("g04"), LearnerLocale("en")) is ExplanationResult.Found)
     }
 

@@ -52,6 +52,12 @@ class RecordsViewModelTest {
     private val viewModel by lazy { RecordsViewModel(store, FixtureCatalog(), clock, app, FakeAppLanguagePort()) }
     private val ui get() = viewModel.uiState.value
 
+    @Test fun japaneseDatesUseYearMonthDayWithoutChangingTheInstant() {
+        val epoch = java.time.Instant.parse("2026-10-25T05:20:00Z").toEpochMilli()
+        assertEquals("2026年10月25日 14:20", DateTimeFormatter.format(epoch, Locale.JAPAN, ZoneId.of("Asia/Seoul")))
+        assertEquals("2026年10月25日 05:20", DateTimeFormatter.format(epoch, Locale.JAPAN, ZoneId.of("UTC")))
+    }
+
     @Test fun recordsSortByLatestChoice() { // QUIZ-11: newest choice first, same time by id
         assertEquals(listOf("g01", "g11", "g03", "g15"), ui.rows.map { it.cardId.value })
         val first = ui.rows.first()

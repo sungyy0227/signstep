@@ -51,6 +51,7 @@ class RoomLearningStore(
                     dao.writeState(LearningStateEntity(revision = next.revision, schemaVersion = LearningStateCodec.PAYLOAD_SCHEMA_VERSION,
                         payloadJson = LearningStateCodec.encode(next.state)))
                     dao.deleteHistoryFrom(0)
+                    database.missionDao().reset()
                     CommitLearningResult.Applied(next)
                 }
             }
@@ -73,6 +74,7 @@ class RoomLearningStore(
         dao.writeState(LearningStateEntity(revision = next.revision, schemaVersion = LearningStateCodec.PAYLOAD_SCHEMA_VERSION,
             payloadJson = LearningStateCodec.encode(next.state)))
         writeHistory(current.state.history, next.state.history)
+        if (change.command == com.koreansignswipe.domain.model.LearningCommand.ResetLearning) database.missionDao().reset()
         dao.insertReceipt(CommandReceiptEntity(change.commandId, digest, next.revision))
         dao.pruneReceipts(RECEIPT_LIMIT)
         return CommitLearningResult.Applied(next)

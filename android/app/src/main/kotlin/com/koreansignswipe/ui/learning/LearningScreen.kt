@@ -217,6 +217,7 @@ private fun Peek(answer: Answer, modifier: Modifier) {
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(answer.korean, style = MaterialTheme.typography.displayMedium.copy(localeList = LocaleList("ko")), color = colors.ink)
+        if (answer.isFallback) Text(stringResource(R.string.explanation_english_fallback), style = MaterialTheme.typography.bodySmall)
         Text(answer.meaning ?: stringResource(R.string.explanation_unavailable), style = MaterialTheme.typography.titleLarge.copy(fontSize = 17.sp),
             fontWeight = FontWeight.SemiBold, color = colors.knownInk)
         Text(stringResource(R.string.peek_hint), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),

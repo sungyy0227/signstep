@@ -8,7 +8,7 @@ enum class QuizItemType { DEFINITION, SITUATION }
 /** When an answer is saved: on the tap (INSTANT) or after Check answer (CHECK). A preference, kept by Reset. */
 enum class QuizGrading { INSTANT, CHECK }
 
-/** One English clue for one card. The prompt never contains the Korean answer. */
+/** One localized clue for one card. The prompt never contains the Korean answer. */
 data class QuizItem(
     val id: String,
     val cardId: CardId,

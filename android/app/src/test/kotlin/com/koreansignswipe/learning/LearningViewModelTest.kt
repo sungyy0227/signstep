@@ -68,6 +68,35 @@ class LearningViewModelTest {
     private fun question() = state as? LearningUiState.Question ?: error("expected Question, got $state")
     private fun answer() = state as? LearningUiState.AnswerPending ?: error("expected AnswerPending, got $state")
 
+    @Test fun bothPacksMissingKeepsPendingAndShowsError() {
+        catalog.unavailable = true
+        start(FixtureCards.FOOD)
+        question()
+        viewModel.classify(REVIEW)
+        assertNull(answer().answer.meaning)
+        assertNull(answer().answer.context)
+        assertTrue(answer().canUndo)
+        val saved = store.inner.snapshot
+        viewModel.acknowledgeAnswer()
+        assertEquals("missing explanation must never be acknowledged", saved, store.inner.snapshot)
+        catalog.unavailable = false
+        viewModel.retry()
+        assertEquals("Meaning of 커피", answer().answer.meaning)
+        assertEquals(saved, store.inner.snapshot)
+        viewModel.acknowledgeAnswer()
+        assertNull(store.inner.snapshot.state.pendingAnswer)
+    }
+
+    @Test fun fallbackAnswerRetainsNoticeWithoutMixingLanguages() {
+        catalog.fallback = true
+        languages.choose(LanguageChoice.Explicit("ja"))
+        start(FixtureCards.FOOD)
+        question()
+        viewModel.classify(REVIEW)
+        assertEquals("Meaning of 커피", answer().answer.meaning)
+        assertTrue(answer().answer.isFallback)
+    }
+
     @Test fun languageChangeKeepsTheAnswerAndRereadsItsMeaning() { // LOC-07, FR-24
         start(FixtureCards.FOOD)
         question()

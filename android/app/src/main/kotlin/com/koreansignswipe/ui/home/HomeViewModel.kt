@@ -91,6 +91,8 @@ class HomeViewModel @Inject constructor(
     private val app: AppCoordinator,
     private val dates: LocalDateProvider,
     languages: AppLanguagePort,
+    activity: com.koreansignswipe.domain.port.StudyActivityPort = com.koreansignswipe.domain.port.LearningStudyActivity(store),
+    private val missionPrivacy: com.koreansignswipe.domain.port.MissionPrivacyPort = com.koreansignswipe.domain.port.NoMissionPrivacy,
 ) : ViewModel() {
     private data class Local(
         val prompt: SessionRequest? = null,
@@ -115,7 +117,7 @@ class HomeViewModel @Inject constructor(
         cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) }
     }
 
-    val uiState: StateFlow<HomeUiState> = combine(saved, content, local, ticks) { read, content, local, _ -> build(read, content, local) }
+    val uiState: StateFlow<HomeUiState> = combine(saved, content, local, ticks, activity.observeDays()) { read, content, local, _, days -> build(read, content, local, days) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())
 
     init {
@@ -192,6 +194,7 @@ class HomeViewModel @Inject constructor(
     fun openStreak() = app.openStreak()
 
     /** SC-11. */
+    fun openMissions() = app.openMissions()
     fun openQuiz() = app.openQuiz()
     /** DG-04 → DG-03: while learning cannot be read, the learner may choose to reset it (ER-05). */
     fun requestReset() = local.update { it.copy(confirmReset = true, resetFailed = false) }
@@ -203,7 +206,7 @@ class HomeViewModel @Inject constructor(
         local.update { it.copy(busy = true, resetFailed = false) }
         viewModelScope.launch {
             val ok = learning.reset().let { it is CommandResult.Applied || it is CommandResult.AlreadyApplied }
-            if (ok) app.resolve()
+            if (ok) { missionPrivacy.clear(); app.resolve() }
             local.update { it.copy(busy = false, confirmReset = false, resetFailed = !ok) }
         }
     }
@@ -249,7 +252,7 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun build(read: ReadLearningResult, content: Content?, local: Local): HomeUiState {
+    private fun build(read: ReadLearningResult, content: Content?, local: Local, days: Map<com.koreansignswipe.domain.model.LocalDateKey, Int>?): HomeUiState {
         if (content == null) return HomeUiState(loading = true)
         val name = { id: CategoryId -> content.labels?.categories?.get(id)?.name ?: id.value }
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state
@@ -268,7 +271,7 @@ class HomeViewModel @Inject constructor(
         val review = content.cards.count { status(it) == LearningStatus.REVIEW }
         return HomeUiState(
             loading = false,
-            readFailure = state == null,
+            readFailure = state == null || days == null,
             learned = known,
             toReview = review,
             fresh = content.cards.size - known - review,
@@ -278,7 +281,7 @@ class HomeViewModel @Inject constructor(
             emptyCategory = local.emptyCategory,
             busy = local.busy,
             startFailed = local.startFailed,
-            streak = StreakPolicy.summarize(state?.studyDays.orEmpty(), dates.dateOf(now).toLocalDate()),
+            streak = StreakPolicy.summarize(days.orEmpty(), dates.dateOf(now).toLocalDate()),
             confirmReset = local.confirmReset,
             resetFailed = local.resetFailed,
         )

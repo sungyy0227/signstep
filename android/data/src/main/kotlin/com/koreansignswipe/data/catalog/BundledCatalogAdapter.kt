@@ -55,9 +55,7 @@ class BundledCatalogAdapter(
             ?: return@withContext ExplanationResult.Unavailable(locale, (catalog as CatalogResult.Unavailable).reason)
         val card = cards.firstOrNull { it.id == cardId } ?: return@withContext ExplanationResult.Unavailable(locale, CatalogFailure.MISSING)
         val candidates = candidatePacks(locale) ?: return@withContext ExplanationResult.Unavailable(locale, CatalogFailure.MALFORMED)
-        candidates.firstNotNullOfOrNull { pack -> pack.explanations[cardId]?.takeIf { it.sourceMeaningRevision == card.meaningRevision } }
-            ?.let { ExplanationResult.Found(locale, it, isFallback = it.languageTag.language != locale.language) }
-            ?: ExplanationResult.Unavailable(locale, CatalogFailure.INVALID)
+        ExplanationResolver.resolve(card, locale, candidates.mapNotNull { it.explanations[cardId] })
     }
 
     override suspend fun readLabels(locale: LearnerLocale): LabelsResult = withContext(ioDispatcher) {

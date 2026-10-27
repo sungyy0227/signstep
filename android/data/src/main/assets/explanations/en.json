@@ -45,7 +45,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f8cf2c19be700fe128a7be7737f97fec6cca55ebae0b711dfcd05fc0918ab165"
       }
     },
     "g02": {
@@ -55,7 +58,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "d169861d65b7941d4e76b73dfc9a901c168fb09908c1697a74c28430b87bf6bf"
       }
     },
     "g03": {
@@ -65,7 +71,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "7c06d181711b2109267234ac011a079928a227ffa5877769cf354219afe96722"
       }
     },
     "g04": {
@@ -75,7 +84,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2581c240341869a5136b6fff0034c79e36795703d34c990acd2c0c75576e4287"
       }
     },
     "g05": {
@@ -85,7 +97,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "232eaa9bc2c0683a76e96cbfee22a31a954d931d0bf0eee9d83453006dcd7142"
       }
     },
     "g06": {
@@ -95,7 +110,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "36e1017fbcc2da58b948f00d62738bf79e47b2868513e81d6e8c81eab3c91d4b"
       }
     },
     "g07": {
@@ -105,7 +123,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e65eba461798bc0b18382dcb5e34047587ffed15b17b9514a76185f73f40a1b1"
       }
     },
     "g08": {
@@ -115,7 +136,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "45b67553ee016a999a1d9555c31998ee0af43a6da758582e33fac6d761b3a1ad"
       }
     },
     "g09": {
@@ -125,7 +149,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "1c97b91b8982fc3c30a9b1bb823f19269ce7acce4ff07b381d923d886962fbe0"
       }
     },
     "g10": {
@@ -135,7 +162,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "a078bb792331ed1a932f689f46569b008798647d7b59367f432d2c04ce023332"
       }
     },
     "g11": {
@@ -145,7 +175,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "8fe190771fd9361cece3cc03c57b807b6d65dcaaf2ae0d0e7b80e120a736cd30"
       }
     },
     "g12": {
@@ -155,7 +188,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "97d3c8b55b94cabd12fef08d2d53c4f783269e24e4d6a07902e20493e1e8b4b5"
       }
     },
     "g13": {
@@ -165,7 +201,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "b0bc3ed79f0f33247f831c2c693956bfeabdfaf08fda81b66e0da74ba4c3f62a"
       }
     },
     "g14": {
@@ -175,7 +214,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e619d5c232b988967c904a7aa47b6017d1864dfd72b24c07bc2b5f0ee68157ec"
       }
     },
     "g15": {
@@ -185,7 +227,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2c74f77551e7460bcfb3593bf7e833eab35d71351f48206f77fd2159675a70b6"
       }
     },
     "g16": {
@@ -195,7 +240,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "cccd2cbc72a49c44b36b46c3661167a6d754107daa7deb77a12976388e93db1f"
       }
     },
     "g17": {
@@ -205,7 +253,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "364d35ab1cd7a1a1e4fd8ad4aa8103ed09efa437a2e85ad6ade9f2428a840236"
       }
     },
     "g18": {
@@ -215,7 +266,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "98093afd807d29cba391286bc758888f8c4497b7f5b24663e4054237d6ab01d0"
       }
     },
     "g19": {
@@ -225,7 +279,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "817014a63bac67b6ad803599a789599d654acd287dd2c6f6f54e0a0456aa3601"
       }
     },
     "g20": {
@@ -235,7 +292,10 @@
       "review": {
         "status": "draft",
         "reviewerId": null,
-        "reviewedAt": null
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "c7b0e3e483d1ee774438f342eee212caa6626ee0a12bc98698810130b8d541bc"
       }
     }
   }

@@ -349,7 +349,7 @@ class QuizViewModel(
             val given = r.answers.getOrNull(r.index)
             val korean = content.cards.associate { it.id to it.koreanText }
             QuizQuestionState(
-                index = r.index, total = r.plan.questions.size, answeredCount = r.answers.size, type = q.type, prompt = q.prompt,
+                index = r.index, total = r.plan.questions.size, answeredCount = r.answers.size, type = q.type, prompt = bank?.items?.firstOrNull { it.id == q.itemId && it.cardId == q.cardId && it.type == q.type }?.prompt ?: q.prompt,
                 options = q.optionIds.mapIndexed { i, id ->
                     QuizOptionView(korean[id].orEmpty(), when {
                         given == null -> if (r.picked == i && grading == QuizGrading.CHECK) OptionLook.PICKED else OptionLook.PLAIN

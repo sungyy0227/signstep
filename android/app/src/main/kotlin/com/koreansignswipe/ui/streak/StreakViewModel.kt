@@ -49,12 +49,13 @@ class StreakViewModel @Inject constructor(
     private val clock: EpochClock,
     private val dates: LocalDateProvider,
     private val app: AppCoordinator,
+    activity: com.koreansignswipe.domain.port.StudyActivityPort = com.koreansignswipe.domain.port.LearningStudyActivity(store),
 ) : ViewModel() {
     /** Months back from the current one. */
     private val monthsBack = MutableStateFlow(0)
 
-    val uiState: StateFlow<StreakUiState> = combine(store.observe(), monthsBack) { read, back ->
-        val studyDays = (read as? ReadLearningResult.Loaded)?.learning?.state?.studyDays
+    val uiState: StateFlow<StreakUiState> = combine(activity.observeDays(), monthsBack) { read, back ->
+        val studyDays = read
             ?: return@combine StreakUiState(loading = false, readFailure = true)
         val today = dates.dateOf(clock.nowMs()).toLocalDate()
         val current = YearMonth.from(today)
