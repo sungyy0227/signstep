@@ -398,4 +398,9 @@
     <string name="mission_label">Your mission</string>
     <string name="interpret_tile_detail">Snap a sign, learn the shop</string>
     <string name="mission_tile_detail">Find shops on the street</string>
+    <string name="review_tile_none">All caught up</string>
+    <string name="review_empty_title">Nothing to review yet</string>
+    <string name="review_empty_body">Signs you swipe as “Don’t know” come back here so you can go over them. You can still take a quiz with any word.</string>
+    <string name="review_empty_quiz">Take a quiz</string>
+    <string name="review_empty_close">OK</string>
 </resources>

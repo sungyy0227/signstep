@@ -48,22 +48,22 @@ data class SignSwipeColors(
     val muted: Color = Color(0xFF6B7079),
     val faint: Color = Color(0xFF7D838C),
     /** `.primary` and every main action. */
-    val accent: Color = Color(0xFF4F76A6),
+    val accent: Color = Color(0xFF2F6FEB),
     /** Session/quiz progress and today's meter. */
-    val accentMid: Color = Color(0xFF6A90BD),
+    val accentMid: Color = Color(0xFF4C86F0),
     /** The active bottom tab. */
-    val accentTab: Color = Color(0xFF6F8FB8),
+    val accentTab: Color = Color(0xFF2F6FEB),
     /** Accent text and icons on white or light blue (links, "N to go", the brand mark). */
-    val accentInk: Color = Color(0xFF5F7EA6),
+    val accentInk: Color = Color(0xFF2563D9),
     /** The coloured word of the greeting. */
-    val accentText: Color = Color(0xFF7B97B8),
-    val accentSoft: Color = Color(0xFFEDF3F8),
+    val accentText: Color = Color(0xFF2F6FEB),
+    val accentSoft: Color = Color(0xFFEEF4FF),
     /** The Continue/Start learning card. */
-    val accentCard: Color = Color(0xFFE6EEF7),
-    val accentCardInk: Color = Color(0xFF2E3D52),
-    val accentCardText: Color = Color(0xFF66758A),
+    val accentCard: Color = Color(0xFFEAF1FE),
+    val accentCardInk: Color = Color(0xFF13306B),
+    val accentCardText: Color = Color(0xFF4A5F86),
     /** Only the Continue learning play disc and the chosen category chip. */
-    val navy: Color = Color(0xFF2F4E7A),
+    val navy: Color = Color(0xFF1F5BD8),
     /** Review / All signs tiles: neutral grey, so the learn card leads. */
     val tile: Color = Color(0xFFF6F7F9),
     val tileIcon: Color = Color(0xFFE9EBEF),
@@ -95,11 +95,11 @@ data class SignSwipeColors(
      * reads as "the quiz" or "missions" by colour as well as by words. Used on icon tiles, chips and status
      * discs, never as large backgrounds.
      */
-    val interpretHue: Hue = Hue(Color(0xFFE2F3F0), Color(0xFF2E7A70)),
-    val missionHue: Hue = Hue(Color(0xFFFBF0D9), Color(0xFF94650F)),
-    val quizHue: Hue = Hue(Color(0xFFEEEAF8), Color(0xFF6650A6)),
+    val interpretHue: Hue = Hue(Color(0xFFDDF5EF), Color(0xFF0F7A66)),
+    val missionHue: Hue = Hue(Color(0xFFFFF0D6), Color(0xFFA3620A)),
+    val quizHue: Hue = Hue(Color(0xFFEFEBFD), Color(0xFF6145CC)),
     val reviewHue: Hue = Hue(Color(0xFFF7E7E9), Color(0xFFA9505B)),
-    val browseHue: Hue = Hue(Color(0xFFE6EEF7), Color(0xFF3F6797)),
+    val browseHue: Hue = Hue(Color(0xFFEAF1FE), Color(0xFF2563D9)),
     val settingsHue: Hue = Hue(Color(0xFFEDEFF2), Color(0xFF4A5059)),
 )
 

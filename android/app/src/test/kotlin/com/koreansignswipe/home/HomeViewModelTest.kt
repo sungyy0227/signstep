@@ -174,6 +174,21 @@ class HomeViewModelTest {
         assertEquals(Route.Learning(session.id), home.app.route.value)
     }
 
+    @Test fun reviewWithNothingToReviewExplainsInsteadOfStarting() { // the tile stays tappable; an empty state answers
+        val (store, home) = harness(LearningState(records = mapOf(record("g01", KNOWN, now))))
+        assertEquals(0, home.viewModel.uiState.value.toReview)
+        home.viewModel.startReview()
+        assertTrue(home.viewModel.uiState.value.reviewEmpty)
+        assertNull("nothing is started or saved", store.snapshot.state.session)
+        assertEquals(Route.Home, home.app.route.value)
+        home.viewModel.dismissReviewEmpty()
+        assertFalse(home.viewModel.uiState.value.reviewEmpty)
+        home.viewModel.startReview()
+        home.viewModel.quizFromReviewEmpty()
+        assertFalse(home.viewModel.uiState.value.reviewEmpty)
+        assertEquals("the quiz still works without review words", Route.Quiz, home.app.route.value)
+    }
+
     @Test fun browseOpensAllSignsForTheCategory() {
         val (_, home) = harness()
         home.viewModel.browse(FixtureCards.SHOPS)

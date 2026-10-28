@@ -1,5 +1,9 @@
 package com.koreansignswipe.ui.home
 
+import androidx.compose.ui.text.style.TextAlign
+import com.koreansignswipe.ui.components.IconBadge
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import android.text.Annotation
 import android.text.Spanned
 import androidx.compose.foundation.background
@@ -128,12 +132,16 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
                     TextAction(stringResource(R.string.cancel), viewModel::dismissStartError, color = colors.errorInk)
                 }
             }
+            // The quiz is the other way to study, so it sits right under the learn card, full width; the four
+            // half tiles below then pair up evenly.
+            QuizTile(enabled = !state.loading && !state.readFailure, onClick = viewModel::openQuiz)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                val reviewEnabled = !state.readFailure && !state.busy && state.toReview > 0
+                // Always tappable: with nothing to review, the tap opens an empty state instead of a dimmed tile.
+                val reviewEnabled = !state.readFailure && !state.busy
                 Tile(
                     icon = SignIcons.repeat, iconTint = colors.reviewHue.ink, iconBackground = colors.reviewHue.soft,
                     title = if (state.readFailure) stringResource(R.string.review_tile_unavailable) else stringResource(R.string.review_tile, state.toReview),
-                    detail = stringResource(R.string.review_tile_detail),
+                    detail = stringResource(if (state.toReview == 0 && !state.readFailure) R.string.review_tile_none else R.string.review_tile_detail),
                     description = pluralStringResource(R.plurals.review_description, state.toReview, state.toReview),
                     enabled = reviewEnabled, onClick = viewModel::startReview,
                 )
@@ -162,11 +170,19 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
                     enabled = !state.loading && !state.readFailure, onClick = viewModel::openMissions,
                 )
             }
-            QuizTile(enabled = !state.loading && !state.readFailure, onClick = viewModel::openQuiz)
         }
         BottomTabs(AppTab.LEARN, viewModel::openTab)
     }
     if (state.confirmReset) ResetDialog(busy = state.busy, onConfirm = viewModel::confirmReset, onCancel = viewModel::cancelReset)
+    if (state.reviewEmpty)
+        AlertDialog(
+            onDismissRequest = viewModel::dismissReviewEmpty,
+            icon = { IconBadge(SignIcons.checkCircle, SignSwipeTheme.colors.reviewHue, 44.dp) },
+            title = { Text(stringResource(R.string.review_empty_title), textAlign = TextAlign.Center) },
+            text = { Text(stringResource(R.string.review_empty_body), textAlign = TextAlign.Center) },
+            confirmButton = { TextButton(onClick = viewModel::quizFromReviewEmpty) { Text(stringResource(R.string.review_empty_quiz)) } },
+            dismissButton = { TextButton(onClick = viewModel::dismissReviewEmpty) { Text(stringResource(R.string.review_empty_close)) } },
+        )
     if (state.replacePrompt) {
         ReplaceSessionDialog(
             onContinue = viewModel::continueSession,

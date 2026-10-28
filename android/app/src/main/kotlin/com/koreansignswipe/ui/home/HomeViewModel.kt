@@ -73,6 +73,8 @@ data class HomeUiState(
     val startFailed: Boolean = false,
     val confirmReset: Boolean = false,
     val resetFailed: Boolean = false,
+    /** Review was tapped with no words to review: an empty state explains it instead of a disabled tile. */
+    val reviewEmpty: Boolean = false,
     val streak: StreakSummary = StreakSummary(0, 0, 0, StreakPolicy.DAILY_GOAL, emptyList()),
 )
 
@@ -102,6 +104,7 @@ class HomeViewModel @Inject constructor(
         val startFailed: Boolean = false,
         val confirmReset: Boolean = false,
         val resetFailed: Boolean = false,
+        val reviewEmpty: Boolean = false,
     )
 
     private class Content(val categories: List<Category>, val cards: List<Card>, val labels: LocalizedLabels?)
@@ -218,9 +221,21 @@ class HomeViewModel @Inject constructor(
     fun refresh() = ticks.update { it + 1 }
 
     /** Every card currently to review, before its date too (SC-02 Review). */
+    fun dismissReviewEmpty() = local.update { it.copy(reviewEmpty = false) }
+
+    /** From the empty review state: the quiz works with any words, so it is the next useful step. */
+    fun quizFromReviewEmpty() {
+        dismissReviewEmpty()
+        openQuiz()
+    }
+
     fun startReview() {
         val state = uiState.value
-        if (state.readFailure || state.busy || state.loading || state.toReview == 0) return
+        if (state.readFailure || state.busy || state.loading) return
+        if (state.toReview == 0) {
+            local.update { it.copy(reviewEmpty = true) }
+            return
+        }
         val request = SessionRequest.Review(ReviewScope.All)
         if (state.active != null) local.update { it.copy(prompt = request, emptyCategory = null) }
         else run(request, replaceActive = false)
@@ -287,6 +302,7 @@ class HomeViewModel @Inject constructor(
             streak = StreakPolicy.summarize(days.orEmpty(), dates.dateOf(now).toLocalDate()),
             confirmReset = local.confirmReset,
             resetFailed = local.resetFailed,
+            reviewEmpty = local.reviewEmpty,
         )
     }
 

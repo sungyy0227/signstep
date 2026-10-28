@@ -59,6 +59,11 @@ class StartSessionTest {
         compose.passOnboarding()
         compose.waitForText("Start a streak today")
         compose.onNodeWithText("Review 0").assertExists()
+        // With nothing to review the tile still answers: an empty state, and the quiz as the next step.
+        compose.onNodeWithText("Review 0").performScrollTo().performClick()
+        compose.waitForText("Nothing to review yet")
+        compose.onNodeWithText("OK").performClick()
+        compose.onNodeWithText("Nothing to review yet").assertDoesNotExist()
         compose.onNodeWithText("3 decks · 20 words").assertExists()
         listOf("Food & cafés" to "10", "Shops & daily life" to "7", "Culture & stays" to "3").forEach { (name, ready) ->
             compose.onNode(hasContentDescription("Show $name") and hasAnyDescendant(hasText(ready)), useUnmergedTree = true).assertExists()

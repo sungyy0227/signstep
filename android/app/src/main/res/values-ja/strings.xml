@@ -386,4 +386,9 @@
     <string name="mission_label">ミッション</string>
     <string name="interpret_tile_detail">看板を撮ってお店を知る</string>
     <string name="mission_tile_detail">街でお店を探す</string>
+    <string name="review_tile_none">復習はありません</string>
+    <string name="review_empty_title">復習する単語はまだありません</string>
+    <string name="review_empty_body">「わからない」とスワイプした看板がここに戻ってきます。クイズはどの単語でもできます。</string>
+    <string name="review_empty_quiz">クイズをする</string>
+    <string name="review_empty_close">OK</string>
 </resources>
