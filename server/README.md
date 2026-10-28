@@ -41,7 +41,7 @@ npm.cmd run token -- demo-device demo-token.secret 24
 
 토큰 최대 24시간, HMAC-SHA256 서명. `REVOKED_JTIS` Secret에 쉼표 구분 jti를 넣으면 즉시 폐기된다. `SERVICE_ENABLED`도 Secret이며 미설정 시 비활성이다. 일반 코드 배포가 이 두 운영 설정을 덮어쓰지 않는다. 서명 키 교체는 기존 토큰 전체를 무효화한다. APK에는 JEV/서명 키를 넣지 않는다.
 
-SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 관리한다. sub별 이동 60초 6회, UTC 일 100회, 전체 UTC 일 500회, 동시 실행 3회. 외부 호출 전 한도를 차감하고 오류도 반환하지 않는다. 사용자 수가 적은 발표용이며 비용 상한은 호출 수 기준이다. 요청별 JPEG 크기 제한으로 입력을 제한하지만 달러 단위의 확정 결제 상한은 아니다.
+SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 관리한다. sub별 이동 60초 6회, UTC 일 100회, 전체 UTC 일 500회, 동시 실행 3회. 외부 호출 전 한도를 차감하고 오류도 반환하지 않는다. 사용자 수가 적은 발표용이며 비용 상한은 호출 수 기준이다. 요청별 JPEG 크기 제한으로 입력을 제한하지만 달러 단위의 확정 결제 상한은 아니다. 2026-10-28 확인한 JEV 요금은 입력 100만 토큰당 $0.042, 출력 무료다. 17D 평가 77회(사진 1장당 약 3,700 입력 토큰)는 합계 약 $0.012였으므로, 전체 일 한도 500회를 모두 써도 약 $0.08이다. 요금은 바뀔 수 있으니 과금 평가 전에 제공자 요금표를 다시 확인한다.
 
 같은 sub+attemptId+payload는 24시간 receipt 재사용(`X-Result-Source: cache`), 다른 사진/미션은 409. 진행 중 409 `IN_PROGRESS`는 2초 뒤 같은 요청으로 확인한다. 응답 저장 전 프로세스 중단 시 30초 이후 `RESULT_UNRECOVERABLE`이며 같은 ID를 자동 재호출하지 않는다. 성공뿐 아니라 제공자 오류도 최종 receipt(retryable=false, Retry-After 없음)로 저장하므로 실패 뒤 실제 새 평가를 원하면 새 attemptId가 필요하고 새 과금 가능성이 있다. 24시간 이후 동일 ID의 복구/중복 억제는 보장하지 않는다.
 
