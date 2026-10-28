@@ -176,7 +176,19 @@ TDD 증거(`artifacts/phase-20/history/`): 저장소 RED `red-store-compile.txt`
 
 미확인: 실제 휴대폰에서 촬영→보관→다시 보기 한 바퀴, 일본어 캡처, TalkBack.
 
-## 9. 남은 일
+## 9. 디자인 평가 후속: 보이지 않던 버튼과 현장 미션 화면 (2026-10-28 사용자 요청)
+
+전체 화면을 캡처해 평가하던 중 결함을 찾았다.
+
+- **결함**: Android 8(API 26)에서 퀴즈의 "Start quiz"가 흰색으로만 보였다(UI 트리에 있고 누르면 시작됨). 홈 아래의 "Field missions" 배경, Quiz 타일 테두리도 같은 증상이었다. 공통점은 `clip → background → alpha(enabled ? 1 : 0.4)` 순서다. 데이터를 읽은 뒤 `enabled`가 바뀌어 alpha 레이어가 갱신되면, API 26에서 그 아래 같은 레이어에 그린 배경이 사라졌다.
+- **RED**: `ButtonPaintTest`(실제 픽셀을 읽어 칠해진 비율 확인). Start quiz 0.0, Field missions 0.02로 실패(`design-fix/red-paint-api26.txt`).
+- **수정**: `PillButton`은 그래픽 레이어 대신 색에 투명도를 준다(배경·글자 색 × 0.4). 홈 `Tile`·`QuizTile`과 `DangerButton`은 alpha를 맨 바깥으로 옮겨 배경까지 감싸게 했다(이미 정상인 듣기 버튼과 같은 구조). GREEN(`design-fix/try1-paint-api26.txt`, 2·0). 실제 앱 캡처로 세 곳 모두 정상 확인.
+- **현장 미션 화면**: 해석기와 같은 틀로 바꿨다. 아이콘 뒤로가기·제목 상단 바와 설정 아이콘(데모 접근)을 쓰고, 제목+설명 머리말을 둔다. 미션은 번호 원이 붙은 회색 카드로, 고른 미션은 위쪽 파란 카드("Your mission")로 보인다. 사진은 둥근 사진 영역에 놓는다. 확인 중에는 진행 표시를 보인다. 오류는 공용 오류 상자와 재시도/새 확인 동작으로 처리한다. 결과는 상태 원·제목·한국어·뜻·저장 안내 순서이고, 그 아래 "다른 미션"과 "다시 찍기"를 둔다. "Demo access saved" 문구와 텍스트 "Back"을 없애고, 토큰이 없을 때만 안내 띠(해석기와 공용 `AccessNeeded`)를 보인다. ViewModel·서버 호출·흐름은 바꾸지 않았다.
+- **문구**: en/ja `mission_start_title`·`mission_start_body`·`mission_label`을 추가했다(ja draft). 쓰지 않게 된 `mission_back`·`mission_access_ready`는 삭제했다. CSV는 해시만 갱신했다.
+- **회귀**: JVM 333·0, API 26 app 계측 92·0·건너뜀 2(`design-fix/regression-api26.txt`).
+- **미확인**: API 37·실제 휴대폰에서의 미션 화면, 일본어 캡처, TalkBack.
+
+## 10. 남은 일
 
 | 항목 | 상태 |
 | --- | --- |
