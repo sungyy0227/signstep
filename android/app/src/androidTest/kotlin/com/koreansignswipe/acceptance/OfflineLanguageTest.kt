@@ -1,7 +1,6 @@
 package com.koreansignswipe.acceptance
 
 import android.content.res.Configuration
-import android.net.ConnectivityManager
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.appcompat.app.AppCompatDelegate
@@ -54,7 +53,8 @@ class OfflineLanguageTest {
         shell("svc data ${if (on) "enable" else "disable"}")
     }
 
-    private fun online() = context.getSystemService(ConnectivityManager::class.java).activeNetwork != null
+    /** Read from the system: the app does not hold ACCESS_NETWORK_STATE (UI-14). */
+    private fun online() = !String(shell("dumpsys connectivity")).contains("Active default network: none")
 
     @Before fun offline() {
         hilt.inject()

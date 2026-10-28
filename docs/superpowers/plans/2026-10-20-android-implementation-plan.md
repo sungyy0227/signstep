@@ -492,7 +492,7 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 - [x] RED 실행(2026-10-28 API 26·33, API 37은 Espresso 멈춤으로 제외, 430dp 전용 확인 없음 — [Phase 18 보고서](../../../android/docs/phase-reports/phase-18.md)): 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
 - [ ] 구현/보정(2026-10-28: 실제 실패 1건 `EncryptedMissionAccess` 메인 스레드 디스크 접근을 고치고 재실행. 시험자 관찰은 참여자 미확보로 미수행): 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다. SC-14~17 촬영 안내 이해·재촬영·O/X/보류 이해와 기존 오프라인 기능을 추가 관찰한다.
 - [ ] GREEN: AC-01~40·기존 150개 설계 및 현장 미션 T1~T6 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
-- [ ] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`.
+- [x] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`(`458d81a`, 본문에 Phase 미완료 명시).
 
 **완료:** HTML 동등성뿐 아니라 SRS 추가 요구가 모두 증거를 가진다. 중요 결함/감수 미완료/인수 실패가 있으면 P19의 보정 대상으로 넘기되 완료 표시하지 않는다.
 
@@ -504,11 +504,11 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** 새 기능 없음. 패키지 검사는 merged manifest·설치 APK·실제 언어 가용성·자산/키/권한을 검사하고 보고서와 SHA-256을 출력한다.
 
-- [ ] RED: 남은 버그별 최소 재현을 먼저 추가한다. `installedApkContainsBothLocalesAndFortyAudioClips`, `releaseWiringContainsNoFakeOrSecret`, `appBundleLanguageSplitIsDisabled`도 검증한다. UI-14·QLT-08과 Review Focus 5를 실제 설치에서 확인한다.
-- [ ] RED 실행: 실제 설치 APK와 bundle 산출물의 언어/자산·선택 변경을 검사한다. Gradle 설정 문자열만 보고 통과시키지 않는다.
-- [ ] 구현/보정: 불필요한 언어 split을 끄고 두 리소스/해설/음원을 최초 설치에 포함한다. 중요 결함을 회귀로 고치며 기간 초과면 추가 ~3 man-day 블록으로 재산정하고 기능을 빼지 않는다.
-- [ ] GREEN: `U+I+B`, 배포 후보 빌드와 API 26/target 새 설치·같은 schema 재설치·비행기 모드 전 흐름을 검증한다. 새 수정이 있으면 관련 suite와 전체 인수를 다시 실행한다.
-- [ ] 커밋: `chore: 전체 인수 완료와 Android 설치본 인계 정리`.
+- [x] RED(2026-10-28, [Phase 19 보고서](../../../android/docs/phase-reports/phase-19.md)): 남은 버그별 최소 재현을 먼저 추가한다. `installedApkContainsBothLocalesAndFortyAudioClips`, `releaseWiringContainsNoFakeOrSecret`, `appBundleLanguageSplitIsDisabled`도 검증한다. UI-14·QLT-08과 Review Focus 5를 실제 설치에서 확인한다.
+- [x] RED 실행: 실제 설치 APK와 bundle 산출물의 언어/자산·선택 변경을 검사한다. Gradle 설정 문자열만 보고 통과시키지 않는다.
+- [x] 구현/보정(언어 split 끔, Media3 권한 2개 제거): 불필요한 언어 split을 끄고 두 리소스/해설/음원을 최초 설치에 포함한다. 중요 결함을 회귀로 고치며 기간 초과면 추가 ~3 man-day 블록으로 재산정하고 기능을 빼지 않는다.
+- [x] GREEN(debug QA 설치본 기준. release는 일본어 draft로 차단되어 감수 뒤 재실행): `U+I+B`, 배포 후보 빌드와 API 26/target 새 설치·같은 schema 재설치·비행기 모드 전 흐름을 검증한다. 새 수정이 있으면 관련 suite와 전체 인수를 다시 실행한다.
+- [x] 커밋: 사람 gate가 열려 있어 "전체 인수 완료" 대신 `chore: Android 설치본 검사와 인계 정리`로 커밋했다.
 
 **완료:** 검증한 소스 commit·설치 가능한 QA APK·SHA-256·문서·증거·실행법을 인계한다. production 서명/Play 업로드는 수행하지 않는다. 실패가 남으면 남은 기능/원인/다음 작업을 명시하고 완료나 버그 0을 선언하지 않는다.
 

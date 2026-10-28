@@ -24,6 +24,8 @@ android {
         debug { isPseudoLocalesEnabled = true }
     }
     buildFeatures { compose = true }
+    // Switching to Japanese offline needs its resources already installed (Review Focus 5, LOC-17).
+    bundle { language { enableSplit = false } }
     testOptions {
         managedDevices {
             // API 26 uses the AVD script: build-managed devices require API 27+.
