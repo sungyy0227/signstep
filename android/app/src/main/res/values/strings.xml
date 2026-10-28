@@ -396,4 +396,6 @@
     <string name="mission_start_title">Find it on the street</string>
     <string name="mission_start_body">Pick a situation, find a shop nearby that fits, and photograph its sign.</string>
     <string name="mission_label">Your mission</string>
+    <string name="interpret_tile_detail">Snap a sign, learn the shop</string>
+    <string name="mission_tile_detail">Find shops on the street</string>
 </resources>

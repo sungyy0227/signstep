@@ -154,10 +154,10 @@ private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel) {
                     stringResource(
                         if (state.result?.status == InterpretStatus.IDENTIFIED) R.string.interpret_take_another else R.string.mission_retake
                     ),
-                    viewModel::takePhoto, enabled = !state.busy,
+                    viewModel::takePhoto, enabled = !state.busy, icon = SignIcons.camera,
                 )
             InterpretStage.CAPTURE -> {
-                PillButton(stringResource(R.string.mission_take_photo), viewModel::takePhoto, enabled = !state.busy)
+                PillButton(stringResource(R.string.mission_take_photo), viewModel::takePhoto, enabled = !state.busy, icon = SignIcons.camera)
                 Text(stringResource(R.string.mission_online), style = MaterialTheme.typography.bodySmall, color = colors.faint)
             }
         }
@@ -247,7 +247,7 @@ fun Result(state: InterpretUiState) {
         when (result.status) {
             InterpretStatus.IDENTIFIED -> {
                 val label = state.label ?: return@Column
-                ShopMeaning(label, result.level, live = true)
+                ShopMeaning(label, result.level, result.categoryId, live = true)
                 if (state.savedToHistory) Note(SignIcons.check, stringResource(R.string.interpret_saved), Modifier.testTag("interpret-saved"))
             }
             InterpretStatus.UNSUPPORTED -> {
@@ -285,15 +285,19 @@ fun Result(state: InterpretUiState) {
  * the title saying what kind of shop it is, the bundled description, then the notes. [live] announces the title.
  */
 @Composable
-internal fun ShopMeaning(label: ShopLabel, level: DescriptionLevel?, live: Boolean) {
+internal fun ShopMeaning(label: ShopLabel, level: DescriptionLevel?, categoryId: String?, live: Boolean) {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
     val specific = level == DescriptionLevel.SPECIFIC
-    Text(
-        if (specific) label.category else stringResource(R.string.interpret_shop_type),
-        style = MaterialTheme.typography.labelMedium, color = colors.accentInk,
-        modifier = Modifier.clip(shapes.tag).background(colors.accentSoft).padding(horizontal = 10.dp, vertical = 5.dp),
-    )
+    val hue = colors.interpretHue
+    Row(
+        Modifier.clip(shapes.tag).background(hue.soft).padding(start = 8.dp, end = 10.dp, top = 5.dp, bottom = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(shopIcon(categoryId), null, tint = hue.ink, modifier = Modifier.size(16.dp))
+        Text(if (specific) label.category else stringResource(R.string.interpret_shop_type), style = MaterialTheme.typography.labelMedium, color = hue.ink)
+    }
     Text(
         label.title,
         Modifier.testTag("interpret-category").semantics { heading(); if (live) liveRegion = LiveRegionMode.Polite },
@@ -308,6 +312,19 @@ internal fun ShopMeaning(label: ShopLabel, level: DescriptionLevel?, live: Boole
     Note(SignIcons.spark, stringResource(R.string.interpret_typical_note))
     if (label.fallback) Note(null, stringResource(R.string.interpret_fallback))
 }
+
+/** The broad category as an icon; the words come from the bundle. */
+internal fun shopIcon(categoryId: String?): ImageVector =
+    when (categoryId) {
+        "RESTAURANT" -> SignIcons.utensils
+        "CAFE" -> SignIcons.cup
+        "BAKERY" -> SignIcons.bread
+        "PHARMACY" -> SignIcons.pill
+        "CONVENIENCE_STORE" -> SignIcons.basket
+        "BUTCHER" -> SignIcons.meat
+        "HANBOK_RENTAL" -> SignIcons.hanbok
+        else -> SignIcons.store
+    }
 
 /** Secondary information: small, muted, with an optional leading glyph. */
 @Composable

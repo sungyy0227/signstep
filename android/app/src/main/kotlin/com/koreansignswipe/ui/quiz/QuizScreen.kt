@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.quiz
 
+import com.koreansignswipe.ui.components.IconBadge
 import com.koreansignswipe.ui.navigation.AppNavigationState
 import com.koreansignswipe.ui.navigation.BackDecision
 import com.koreansignswipe.ui.navigation.PolicyBackHandler
@@ -120,7 +121,7 @@ private fun QuizStart(state: QuizUiState, viewModel: QuizViewModel) {
                 style = MaterialTheme.typography.bodySmall, color = colors.muted)
             if (state.readFailure) ErrorNotice(stringResource(R.string.read_error))
         }
-        PillButton(stringResource(R.string.quiz_start), viewModel::start, enabled = start.canStart && !state.readFailure,
+        PillButton(stringResource(R.string.quiz_start), viewModel::start, enabled = start.canStart && !state.readFailure, icon = SignIcons.play,
             modifier = Modifier.padding(horizontal = SignSwipeSizes.screenPadding, vertical = 18.dp))
     }
 }
@@ -135,6 +136,11 @@ private fun ModeOption(mode: ModeCount, active: Boolean, onClick: () -> Unit) {
         QuizMode.MISTAKE -> R.string.quiz_mode_mistake to R.string.quiz_mode_mistake_hint
         QuizMode.CATEGORY -> R.string.quiz_mode_category to R.string.quiz_mode_category_hint
     }
+    val (icon, hue) = when (mode.mode) {
+        QuizMode.RANDOM -> SignIcons.shuffle to colors.quizHue
+        QuizMode.MISTAKE -> SignIcons.target to colors.reviewHue
+        QuizMode.CATEGORY -> SignIcons.folder to colors.browseHue
+    }
     Row(
         Modifier.fillMaxWidth().heightIn(min = 68.dp).clip(shape).background(if (active) colors.raised else colors.surface)
             .border(2.dp, if (active) colors.accent else Color.Transparent, shape)
@@ -142,6 +148,7 @@ private fun ModeOption(mode: ModeCount, active: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        IconBadge(icon, hue, 40.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(stringResource(name), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
             Text(stringResource(hint), style = MaterialTheme.typography.bodySmall, color = colors.muted)

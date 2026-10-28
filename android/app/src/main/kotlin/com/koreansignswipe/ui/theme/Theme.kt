@@ -90,7 +90,22 @@ data class SignSwipeColors(
     val scrim: Color = Color(0x6622262D),
     /** `.check-toast .text-btn`: "I didn't know" on the dark check. */
     val checkAction: Color = Color(0xFFF2BFC6),
+    /**
+     * Feature hues (2026-10-28): each feature keeps one soft fill and one ink wherever it appears, so a screen
+     * reads as "the quiz" or "missions" by colour as well as by words. Used on icon tiles, chips and status
+     * discs, never as large backgrounds.
+     */
+    val interpretHue: Hue = Hue(Color(0xFFE2F3F0), Color(0xFF2E7A70)),
+    val missionHue: Hue = Hue(Color(0xFFFBF0D9), Color(0xFF94650F)),
+    val quizHue: Hue = Hue(Color(0xFFEEEAF8), Color(0xFF6650A6)),
+    val reviewHue: Hue = Hue(Color(0xFFF7E7E9), Color(0xFFA9505B)),
+    val browseHue: Hue = Hue(Color(0xFFE6EEF7), Color(0xFF3F6797)),
+    val settingsHue: Hue = Hue(Color(0xFFEDEFF2), Color(0xFF4A5059)),
 )
+
+/** A feature's soft fill and the ink drawn on it (icons, chip text): at least 4.5:1. */
+@Immutable
+data class Hue(val soft: Color, val ink: Color)
 
 @Immutable
 data class SignSwipeShapes(

@@ -87,12 +87,12 @@ private fun EmptyShops(onExplain: () -> Unit) {
     val colors = SignSwipeTheme.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.size(56.dp).clip(SignSwipeTheme.shapes.round).background(colors.surface), contentAlignment = Alignment.Center) {
-            Icon(SignIcons.home, contentDescription = null, tint = colors.muted, modifier = Modifier.size(24.dp))
+        Box(Modifier.size(56.dp).clip(SignSwipeTheme.shapes.round).background(colors.interpretHue.soft), contentAlignment = Alignment.Center) {
+            Icon(SignIcons.store, contentDescription = null, tint = colors.interpretHue.ink, modifier = Modifier.size(24.dp))
         }
         Text(stringResource(R.string.shops_empty_title), style = MaterialTheme.typography.titleMedium, color = colors.ink, textAlign = TextAlign.Center)
         Text(stringResource(R.string.shops_empty_body), style = MaterialTheme.typography.bodySmall, color = colors.muted, textAlign = TextAlign.Center)
-        PillButton(stringResource(R.string.shops_empty_action), onExplain, modifier = Modifier.padding(top = 10.dp).heightIn(min = 48.dp))
+        PillButton(stringResource(R.string.shops_empty_action), onExplain, modifier = Modifier.padding(top = 10.dp).heightIn(min = 48.dp), icon = SignIcons.camera)
     }
 }
 
@@ -122,7 +122,7 @@ fun ShopDetailScreen(requestId: String, onBack: () -> Unit, viewModel: SavedShop
             photo?.let { ShopPhoto(it, 260.dp) }
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val label = row.label
-                if (label != null) ShopMeaning(label, row.level, live = false)
+                if (label != null) ShopMeaning(label, row.level, row.categoryId, live = false)
                 else Note(SignIcons.eye, stringResource(R.string.shop_unavailable))
                 Text(stringResource(R.string.shop_saved_at, savedDate(row.savedAtMs)), style = MaterialTheme.typography.bodySmall,
                     color = colors.faint, modifier = Modifier.padding(top = 4.dp))

@@ -116,7 +116,8 @@ private fun SectionSwitch(section: RecordsSection, onSection: (RecordsSection) -
         Modifier.padding(horizontal = SignSwipeSizes.screenPadding, vertical = 6.dp).fillMaxWidth().clip(SignSwipeTheme.shapes.pill)
             .background(colors.surface).padding(4.dp).semantics { contentDescription = description },
     ) {
-        listOf(RecordsSection.WORDS to R.string.records_words, RecordsSection.SHOPS to R.string.records_shops).forEach { (value, text) ->
+        listOf(Triple(RecordsSection.WORDS, R.string.records_words, SignIcons.book), Triple(RecordsSection.SHOPS, R.string.records_shops, SignIcons.store))
+            .forEach { (value, text, icon) ->
             val active = value == section
             Box(
                 Modifier.weight(1f).heightIn(min = SignSwipeSizes.minTouch).clip(SignSwipeTheme.shapes.pill)
@@ -125,8 +126,11 @@ private fun SectionSwitch(section: RecordsSection, onSection: (RecordsSection) -
                     .testTag("records-section-${value.name.lowercase()}"),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(stringResource(text), style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, color = if (active) colors.ink else colors.muted)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(icon, null, tint = if (active) colors.accentInk else colors.muted, modifier = Modifier.size(18.dp))
+                    Text(stringResource(text), style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, color = if (active) colors.ink else colors.muted)
+                }
             }
         }
     }

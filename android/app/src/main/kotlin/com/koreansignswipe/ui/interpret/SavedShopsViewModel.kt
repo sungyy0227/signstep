@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** One saved shop with its words in the app language; [label] is null when this build cannot show its IDs. */
-data class SavedShopRow(val requestId: String, val savedAtMs: Long, val level: DescriptionLevel?, val label: ShopLabel?)
+data class SavedShopRow(val requestId: String, val savedAtMs: Long, val level: DescriptionLevel?, val label: ShopLabel?, val categoryId: String? = null)
 
 data class SavedShopsUiState(val loading: Boolean = true, val rows: List<SavedShopRow> = emptyList())
 
@@ -48,7 +48,7 @@ class SavedShopsViewModel @Inject constructor(
         val label =
             if (i.taxonomyVersion != version || i.categoryId == null || i.descriptionId == null) null
             else (taxonomy.label(locale, i.categoryId!!, i.descriptionId!!) as? ShopLabelResult.Found)?.label
-        return SavedShopRow(i.requestId, shop.savedAtMs, i.level, label)
+        return SavedShopRow(i.requestId, shop.savedAtMs, i.level, label, i.categoryId)
     }
 
     suspend fun photo(requestId: String): ByteArray? = history.photo(requestId)

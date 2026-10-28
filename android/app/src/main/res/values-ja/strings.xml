@@ -384,4 +384,6 @@
     <string name="mission_start_title">街で見つけよう</string>
     <string name="mission_start_body">状況を選び、近くで合うお店を見つけて看板を撮りましょう。</string>
     <string name="mission_label">ミッション</string>
+    <string name="interpret_tile_detail">看板を撮ってお店を知る</string>
+    <string name="mission_tile_detail">街でお店を探す</string>
 </resources>

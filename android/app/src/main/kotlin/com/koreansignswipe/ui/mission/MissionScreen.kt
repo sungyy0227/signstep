@@ -149,7 +149,18 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
         )
 }
 
-/** The list: what this is, then each situation as a numbered card. The Korean answer is never shown here. */
+/** What each mission asks for, as an icon (the Korean answer is never shown in the list). */
+private fun missionIcon(id: String): ImageVector =
+    when (id) {
+        "cafe" -> SignIcons.cup
+        "bakery" -> SignIcons.bread
+        "bbq" -> SignIcons.grill
+        "pharmacy" -> SignIcons.pill
+        "hanbok-rental" -> SignIcons.hanbok
+        else -> SignIcons.flag
+    }
+
+/** The list: what this is, then each situation as a card with its icon. The Korean answer is never shown here. */
 @Composable
 fun MissionListScreen(missions: List<FieldMission>, onSelect: (String) -> Unit) {
     val colors = SignSwipeTheme.colors
@@ -160,7 +171,7 @@ fun MissionListScreen(missions: List<FieldMission>, onSelect: (String) -> Unit) 
     }
     if (missions.isEmpty()) MissionNote(stringResource(R.string.mission_empty))
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        missions.forEachIndexed { index, mission ->
+        missions.forEach { mission ->
             Row(
                 Modifier.fillMaxWidth().clip(shapes.card).background(colors.surface)
                     .clickable(role = Role.Button) { onSelect(mission.id) }
@@ -169,9 +180,7 @@ fun MissionListScreen(missions: List<FieldMission>, onSelect: (String) -> Unit) 
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Box(Modifier.size(36.dp).clip(shapes.round).background(colors.accentSoft), contentAlignment = Alignment.Center) {
-                    Text("${index + 1}", style = MaterialTheme.typography.labelLarge, color = colors.accentInk)
-                }
+                IconBadge(missionIcon(mission.id), colors.missionHue, 40.dp)
                 Text(mission.prompt, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = colors.ink)
                 Icon(SignIcons.chev, null, tint = colors.faint, modifier = Modifier.size(18.dp))
             }
@@ -185,10 +194,13 @@ fun MissionListScreen(missions: List<FieldMission>, onSelect: (String) -> Unit) 
 private fun MissionPrompt(prompt: String) {
     val colors = SignSwipeTheme.colors
     Column(
-        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.accentSoft).padding(16.dp),
+        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.missionHue.soft).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(stringResource(R.string.mission_label), style = MaterialTheme.typography.labelMedium, color = colors.accentInk)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(SignIcons.flag, null, tint = colors.missionHue.ink, modifier = Modifier.size(16.dp))
+            Text(stringResource(R.string.mission_label), style = MaterialTheme.typography.labelMedium, color = colors.missionHue.ink)
+        }
         Text(prompt, style = MaterialTheme.typography.titleMedium, color = colors.ink)
     }
 }
@@ -210,7 +222,7 @@ fun MissionCaptureScreen(state: MissionUiState, onCapture: () -> Unit, onSubmit:
         }
     Column(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (state.preview == null) PillButton(stringResource(R.string.mission_take_photo), onCapture, enabled = !state.busy)
+        if (state.preview == null) PillButton(stringResource(R.string.mission_take_photo), onCapture, enabled = !state.busy, icon = SignIcons.camera)
         else {
             PillButton(
                 stringResource(R.string.mission_submit),

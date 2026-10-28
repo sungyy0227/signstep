@@ -131,22 +131,37 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val reviewEnabled = !state.readFailure && !state.busy && state.toReview > 0
                 Tile(
-                    icon = SignIcons.repeat, iconTint = colors.tileIconInk, iconBackground = colors.tileIcon,
+                    icon = SignIcons.repeat, iconTint = colors.reviewHue.ink, iconBackground = colors.reviewHue.soft,
                     title = if (state.readFailure) stringResource(R.string.review_tile_unavailable) else stringResource(R.string.review_tile, state.toReview),
                     detail = stringResource(R.string.review_tile_detail),
                     description = pluralStringResource(R.plurals.review_description, state.toReview, state.toReview),
                     enabled = reviewEnabled, onClick = viewModel::startReview,
                 )
                 Tile(
-                    icon = SignIcons.book, iconTint = colors.tileIconInk, iconBackground = colors.tileIcon,
+                    icon = SignIcons.book, iconTint = colors.browseHue.ink, iconBackground = colors.browseHue.soft,
                     title = stringResource(R.string.all_signs_title),
                     detail = stringResource(R.string.all_signs_detail, state.categories.size, state.categories.sumOf { it.total }),
                     description = stringResource(R.string.all_signs_title),
                     enabled = !state.loading, onClick = { viewModel.browse(null) },
                 )
             }
-            PillButton(stringResource(R.string.interpret_entry), viewModel::openInterpret, Modifier.testTag("interpret-entry"), secondary = true)
-            PillButton(stringResource(R.string.mission_title), viewModel::openMissions, enabled = !state.loading && !state.readFailure, secondary = true)
+            // The camera features sit in the same half tiles as review and all signs, each in its own hue.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Tile(
+                    icon = SignIcons.camera, iconTint = colors.interpretHue.ink, iconBackground = colors.interpretHue.soft,
+                    title = stringResource(R.string.interpret_entry),
+                    detail = stringResource(R.string.interpret_tile_detail),
+                    description = stringResource(R.string.interpret_entry),
+                    enabled = true, onClick = viewModel::openInterpret, modifier = Modifier.testTag("interpret-entry"),
+                )
+                Tile(
+                    icon = SignIcons.flag, iconTint = colors.missionHue.ink, iconBackground = colors.missionHue.soft,
+                    title = stringResource(R.string.mission_title),
+                    detail = stringResource(R.string.mission_tile_detail),
+                    description = stringResource(R.string.mission_title),
+                    enabled = !state.loading && !state.readFailure, onClick = viewModel::openMissions,
+                )
+            }
             QuizTile(enabled = !state.loading && !state.readFailure, onClick = viewModel::openQuiz)
         }
         BottomTabs(AppTab.LEARN, viewModel::openTab)
@@ -336,8 +351,8 @@ private fun QuizTile(enabled: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(36.dp).clip(SignSwipeTheme.shapes.tag).background(Color(0xFFE9F0F8)), contentAlignment = Alignment.Center) {
-            Icon(SignIcons.spark, contentDescription = null, tint = colors.accentInk, modifier = Modifier.size(18.dp))
+        Box(Modifier.size(36.dp).clip(SignSwipeTheme.shapes.tag).background(colors.quizHue.soft), contentAlignment = Alignment.Center) {
+            Icon(SignIcons.spark, contentDescription = null, tint = colors.quizHue.ink, modifier = Modifier.size(18.dp))
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink,
@@ -361,10 +376,11 @@ private fun RowScope.Tile(
     description: String,
     enabled: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = SignSwipeTheme.colors
     Column(
-        Modifier.weight(1f).alpha(if (enabled) 1f else 0.4f).heightIn(min = 92.dp).clip(SignSwipeTheme.shapes.card).background(colors.tile)
+        modifier.weight(1f).alpha(if (enabled) 1f else 0.4f).heightIn(min = 92.dp).clip(SignSwipeTheme.shapes.card).background(colors.tile)
             .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = description; role = Role.Button }
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),

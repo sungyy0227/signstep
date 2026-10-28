@@ -1,5 +1,7 @@
 package com.koreansignswipe.ui.settings
 
+import com.koreansignswipe.ui.components.SectionTitle
+import com.koreansignswipe.ui.components.IconBadge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -71,7 +73,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             VoiceSection(state, viewModel)
-            Text(stringResource(R.string.settings_quiz_grading), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
+            SectionTitle(SignIcons.checkCircle, colors.quizHue, stringResource(R.string.settings_quiz_grading))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip(stringResource(R.string.grading_instant), state.grading == QuizGrading.INSTANT) { viewModel.chooseGrading(QuizGrading.INSTANT) }
                 Chip(stringResource(R.string.grading_check), state.grading == QuizGrading.CHECK) { viewModel.chooseGrading(QuizGrading.CHECK) }
@@ -80,17 +82,19 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                 style = MaterialTheme.typography.bodySmall, color = colors.muted)
             LanguageSection(language.choice, viewModel::chooseLanguage)
             Column(Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface).padding(horizontal = 18.dp)) {
-                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = viewModel::howSwipingWorks),
-                    verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable(role = Role.Button, onClick = viewModel::howSwipingWorks),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    IconBadge(SignIcons.help, colors.settingsHue, 32.dp)
                     Text(stringResource(R.string.how_swiping_works), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium,
                         color = colors.ink, modifier = Modifier.weight(1f))
                     Icon(SignIcons.chev, contentDescription = null, tint = colors.muted, modifier = Modifier.size(18.dp))
                 }
                 HorizontalDivider(color = colors.line, thickness = 1.dp)
                 val enabled = state.canReset && !state.busy
-                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).alpha(if (enabled) 1f else 0.4f)
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).alpha(if (enabled) 1f else 0.4f)
                     .clickable(enabled = enabled, role = Role.Button, onClick = viewModel::requestReset),
-                    verticalAlignment = Alignment.CenterVertically) {
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    IconBadge(SignIcons.trash, colors.reviewHue, 32.dp)
                     Text(stringResource(R.string.reset_row), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
                         color = colors.reviewInk)
                 }
@@ -119,7 +123,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
 private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val colors = SignSwipeTheme.colors
     val title = stringResource(R.string.settings_voice)
-    Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
+    SectionTitle(SignIcons.speaker, colors.browseHue, title)
     FlowRow(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Chip(stringResource(R.string.voice_typecast), state.voice == VoiceId.TYPECAST) { viewModel.chooseVoice(VoiceId.TYPECAST) }
@@ -141,7 +145,7 @@ private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
 private fun LanguageSection(choice: LanguageChoice, onChoose: (LanguageChoice) -> Unit) {
     val colors = SignSwipeTheme.colors
     val title = stringResource(R.string.settings_language)
-    Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = colors.ink)
+    SectionTitle(SignIcons.globe, colors.interpretHue, title)
     FlowRow(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Chip(stringResource(R.string.language_system), choice == LanguageChoice.System) { onChoose(LanguageChoice.System) }

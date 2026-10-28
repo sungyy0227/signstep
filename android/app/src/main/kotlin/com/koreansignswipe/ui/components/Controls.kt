@@ -47,6 +47,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
+import com.koreansignswipe.ui.theme.Hue
 import com.koreansignswipe.domain.model.AssetId
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -101,7 +103,7 @@ fun RoundIcon(icon: ImageVector, tint: Color) =
 /** Full-width 56dp button (`.primary` blue / `.secondary` grey card / `.secondary.review` soft red). */
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: Boolean = false,
-               review: Boolean = false) {
+               review: Boolean = false, icon: ImageVector? = null) {
     val colors = SignSwipeTheme.colors
     val shape = SignSwipeTheme.shapes.notice
     val (fill, ink) = when {
@@ -119,10 +121,28 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = ink.copy(alpha = ink.alpha * dim),
-            textAlign = TextAlign.Center)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (icon != null) Icon(icon, contentDescription = null, tint = ink.copy(alpha = ink.alpha * dim), modifier = Modifier.size(20.dp))
+            Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = ink.copy(alpha = ink.alpha * dim),
+                textAlign = TextAlign.Center)
+        }
     }
 }
+
+/** A feature's icon on its soft hue in a rounded square: the visual anchor of tiles, rows and section titles. */
+@Composable
+fun IconBadge(icon: ImageVector, hue: Hue, size: Dp = 36.dp) =
+    Box(Modifier.size(size).clip(SignSwipeTheme.shapes.tag).background(hue.soft), contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = hue.ink, modifier = Modifier.size(size / 2))
+    }
+
+/** A settings-style section title with its badge. */
+@Composable
+fun SectionTitle(icon: ImageVector, hue: Hue, text: String, modifier: Modifier = Modifier) =
+    Row(modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        IconBadge(icon, hue, 30.dp)
+        Text(text, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = SignSwipeTheme.colors.ink)
+    }
 
 /** Plain text action (`.text-btn`). */
 @Composable
