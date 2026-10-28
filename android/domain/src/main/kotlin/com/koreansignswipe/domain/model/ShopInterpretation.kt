@@ -22,6 +22,9 @@ data class ShopInterpretation(
     val modelVersion: String,
 )
 
+/** FR-42: one interpreted shop kept on this device, with when it was saved. */
+data class SavedShop(val interpretation: ShopInterpretation, val savedAtMs: Long)
+
 /** Errors reuse the field mission's codes: the same server, access token and network rules apply. */
 sealed interface InterpretResult {
     data class Success(val interpretation: ShopInterpretation) : InterpretResult
@@ -33,8 +36,11 @@ sealed interface InterpretResult {
     ) : InterpretResult
 }
 
-/** Bundled words for one result. [fallback] is true when the app language's item was unusable and English is shown. */
-data class ShopLabel(val category: String, val description: String, val fallback: Boolean)
+/**
+ * Bundled words for one result: the broad [category], a short [title] for the described kind of shop and its
+ * [description]. [fallback] is true when the app language's item was unusable and English is shown.
+ */
+data class ShopLabel(val category: String, val title: String, val description: String, val fallback: Boolean)
 
 sealed interface ShopLabelResult {
     data class Found(val label: ShopLabel) : ShopLabelResult

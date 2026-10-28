@@ -39,11 +39,24 @@ class InterpretViewModelTest {
         override suspend fun version() = "shop-taxonomy-v1"
         override suspend fun label(locale: String, categoryId: String, descriptionId: String) =
             if (!known) ShopLabelResult.Unknown
-            else ShopLabelResult.Found(ShopLabel("$locale:$categoryId", "$locale:$descriptionId", false))
+            else ShopLabelResult.Found(ShopLabel("$locale:$categoryId", "$locale:title:$descriptionId", "$locale:$descriptionId", false))
         override suspend fun categoryNames(locale: String) = listOf("$locale:Restaurant", "$locale:Cafe")
     }
 
-    private class Harness(saved: SavedStateHandle = SavedStateHandle()) {
+    private class History : ShopHistoryPort {
+        val saved = linkedMapOf<String, Pair<SavedShop, ByteArray>>()
+        override fun observe() = kotlinx.coroutines.flow.flowOf(saved.values.map { it.first })
+        override suspend fun save(interpretation: ShopInterpretation, photo: ByteArray, savedAtMs: Long): Boolean {
+            if (interpretation.status != InterpretStatus.IDENTIFIED) return false
+            saved.getOrPut(interpretation.requestId) { SavedShop(interpretation, savedAtMs) to photo }
+            return true
+        }
+        override suspend fun photo(requestId: String) = saved[requestId]?.second
+        override suspend fun delete(requestId: String) { saved.remove(requestId) }
+        override suspend fun clear() = saved.clear()
+    }
+
+    private class Harness(saved: SavedStateHandle = SavedStateHandle(), val history: History = History()) {
         val photos = Photos()
         val access = Access()
         val taxonomy = Taxonomy()
@@ -67,6 +80,8 @@ class InterpretViewModelTest {
                 SequenceIds("req"),
                 languages,
                 saved,
+                history,
+                { 42_000L },
             )
 
         fun preview() {
@@ -112,7 +127,7 @@ class InterpretViewModelTest {
         h.gate!!.complete(Unit)
         val state = h.vm.uiState.value
         assertEquals(InterpretStage.RESULT, state.stage)
-        assertEquals(ShopLabel("en:RESTAURANT", "en:KOREAN_PORRIDGE", false), state.label)
+        assertEquals(ShopLabel("en:RESTAURANT", "en:title:KOREAN_PORRIDGE", "en:KOREAN_PORRIDGE", false), state.label)
     }
 
     @Test
@@ -212,5 +227,40 @@ class InterpretViewModelTest {
         h.send()
         assertTrue(h.requests.isEmpty())
         assertEquals(MissionError.ACCESS_REQUIRED, h.vm.uiState.value.error?.code)
+    }
+
+    @Test
+    fun anExplainedShopIsSavedOnceWithItsPhoto() {
+        val history = History()
+        val saved = SavedStateHandle()
+        val h = Harness(saved, history)
+        h.preview()
+        h.send()
+        assertTrue("the result says where it went", h.vm.uiState.value.savedToHistory)
+        val (shop, photo) = history.saved.values.single()
+        assertEquals(h.requests.single(), shop.interpretation.requestId)
+        assertEquals(42_000L, shop.savedAtMs)
+        assertArrayEquals(byteArrayOf(1, 2), photo)
+        val restored = Harness(saved, history)
+        assertEquals("a restored result is not saved twice", 1, history.saved.size)
+        assertTrue(restored.vm.uiState.value.savedToHistory)
+        assertTrue(restored.requests.isEmpty())
+    }
+
+    @Test
+    fun onlyAShownExplanationIsSaved() {
+        for (answer in listOf(success("u", InterpretStatus.UNSUPPORTED), success("i", InterpretStatus.INSUFFICIENT))) {
+            val h = Harness()
+            h.answer = answer
+            h.preview()
+            h.send()
+            assertTrue(h.history.saved.isEmpty())
+            assertFalse(h.vm.uiState.value.savedToHistory)
+        }
+        val unknown = Harness()
+        unknown.taxonomy.known = false
+        unknown.preview()
+        unknown.send()
+        assertTrue("an ID the bundle cannot show is never kept", unknown.history.saved.isEmpty())
     }
 }

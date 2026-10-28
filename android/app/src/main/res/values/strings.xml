@@ -300,7 +300,7 @@
 
     <!-- DG-03 / DG-04 -->
     <string name="reset_title">Reset learning progress?</string>
-    <string name="reset_body">This removes your saved choices and current session from this device. The sign photos will stay.</string>
+    <string name="reset_body">This removes your saved choices, current session and saved shops from this device. The sign photos will stay.</string>
     <string name="reset_confirm">Reset progress</string>
     <string name="read_error_body">Try again, or reset your learning progress to start over.</string>
 
@@ -355,17 +355,15 @@
     <string name="mission_check_failed">Could not check this photo</string>
     <string name="interpret_entry">What’s this shop?</string>
     <string name="interpret_title">What’s this shop?</string>
-    <string name="interpret_hint">Photograph one shop at a time, with its sign and storefront together in the picture.</string>
     <string name="interpret_submit">Explain this shop</string>
     <string name="interpret_analyzing">Reading the sign and storefront…</string>
     <string name="interpret_shop_type">Shop type</string>
     <string name="interpret_general_note">The photo doesn’t show the exact kind of shop, so this is a general description.</string>
-    <string name="interpret_typical_note">This describes this kind of shop in general. Check the menu, prices and opening hours at the shop itself.</string>
+    <string name="interpret_typical_note">General traits of this kind of shop. Check the menu and hours at the shop.</string>
     <string name="interpret_fallback">Shown in English because the Japanese text for this item is unavailable.</string>
     <string name="interpret_unsupported_title">Not a kind of shop we cover yet</string>
-    <string name="interpret_unsupported_body">This feature explains: %1$s.</string>
     <string name="interpret_insufficient_title">Couldn’t tell from this photo</string>
-    <string name="interpret_insufficient_body">Step back so one shop’s sign and storefront are both clearly visible, then take the photo again.</string>
+    <string name="interpret_insufficient_body">Take it again with one shop’s sign and storefront clearly in view.</string>
     <string name="interpret_consent_title">Send this photo for an explanation?</string>
     <string name="interpret_consent_body">Your photo will be sent through our server to OpenAI to identify the shop. We do not store the photo on our server. The provider handles it under its own data policy. Avoid including people or private information.</string>
     <string name="interpret_leave_title">Stop explaining this photo?</string>
@@ -373,10 +371,28 @@
     <string name="interpret_leave">Leave</string>
     <string name="interpret_take_new_photo">Couldn’t explain this photo. Please take a new photo.</string>
     <string name="interpret_failed">Couldn’t explain this photo</string>
-    <string name="interpret_guide_title">Point at one shop’s sign and storefront</string>
     <string name="interpret_take_another">Explain another shop</string>
-    <string name="interpret_unsupported_chip">Not covered</string>
-    <string name="interpret_insufficient_chip">Try another photo</string>
     <string name="interpret_example">Good example</string>
     <string name="interpret_example_description">Example: a bakery with its sign and shop window in one photo</string>
+    <string name="interpret_start_title">Discover what this shop does</string>
+    <string name="interpret_start_body">Take a photo of one shop’s sign and storefront.</string>
+    <string name="interpret_tip_one_shop">One shop</string>
+    <string name="interpret_tip_sign">Readable sign</string>
+    <string name="interpret_tip_storefront">Storefront in view</string>
+    <string name="interpret_analyzing_hint">This takes a few seconds.</string>
+    <string name="interpret_access_needed">Set up demo access to send photos.</string>
+    <string name="interpret_supported_label">It can explain these kinds of shops:</string>
+    <string name="interpret_saved">Saved in My words › Shops</string>
+    <string name="records_sections">Saved</string>
+    <string name="records_words">Words</string>
+    <string name="records_shops">Shops</string>
+    <string name="shops_empty_title">No saved shops yet</string>
+    <string name="shops_empty_body">When the app explains a shop from your photo, it’s kept here so you can read it again.</string>
+    <string name="shops_empty_action">Explain a shop</string>
+    <string name="shop_saved_at">Saved %1$s</string>
+    <string name="shop_detail_title">Saved shop</string>
+    <string name="shop_delete">Delete</string>
+    <string name="shop_delete_title">Delete this shop?</string>
+    <string name="shop_delete_body">Its photo and explanation will be removed from this device.</string>
+    <string name="shop_unavailable">This explanation can’t be shown in this version of the app.</string>
 </resources>

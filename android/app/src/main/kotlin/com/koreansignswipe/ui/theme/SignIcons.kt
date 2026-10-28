@@ -30,6 +30,7 @@ object SignIcons {
     /** `.round-btn .icon` / `.guide-icon .icon` use a heavier stroke. */
     val closeBold = icon("close-bold", "m6 6 12 12M18 6 6 18", 2.6f)
     val checkBold = icon("check-bold", "m5 12 4 4L19 6", 2.6f)
+    val trash = icon("trash", "M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3")
     val settings = icon("settings", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2")
 
     private fun icon(name: String, path: String, stroke: Float = 1.9f): ImageVector = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).addPath(

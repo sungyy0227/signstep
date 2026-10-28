@@ -4,6 +4,7 @@ import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,14 +16,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
@@ -35,8 +40,9 @@ import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /**
- * SC-18: photograph a storefront, then read what kind of shop it is (FR-37). Built like the answer sheet:
- * the photo in a rounded card, a grey card with the result, and the main action fixed at the bottom.
+ * SC-18: photograph a storefront, then read what kind of shop it is (FR-37). The photo stays at the top through
+ * preview, analysis and result; the result reads as a title (the described kind of shop), its broad category as a
+ * small chip, and the bundled description. Only the main action sits in the fixed bottom bar.
  */
 @Composable
 fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltViewModel()) {
@@ -65,67 +71,40 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
         }
     }
     Column(Modifier.fillMaxSize().background(colors.bg).testTag("interpret")) {
-        AppBar(stringResource(R.string.interpret_title), leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) })
+        AppBar(
+            stringResource(R.string.interpret_title),
+            leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) },
+        ) { IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 8.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 12.dp)
+                .animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            if (state.preview == null) {
-                GuideCard()
-                ExampleCard()
+            val preview = state.preview
+            if (preview == null) Start()
+            else ShopPhoto(preview, if (state.stage == InterpretStage.RESULT) 220.dp else 300.dp)
+            when (state.stage) {
+                InterpretStage.UPLOADING -> Analyzing()
+                InterpretStage.RESULT -> Result(state)
+                else -> Unit
             }
-            else Photo(state.preview!!, analyzing = state.stage == InterpretStage.UPLOADING, compact = state.stage == InterpretStage.RESULT)
-            if (state.stage == InterpretStage.RESULT) Result(state)
-            else if (state.preview != null && state.stage == InterpretStage.PREVIEW && state.error == null)
-                Text(stringResource(R.string.interpret_hint), style = MaterialTheme.typography.bodySmall, color = colors.muted)
             state.error?.let { error ->
                 ErrorNotice(
                     stringResource(errorText(error.code)),
                     Modifier.testTag("interpret-error").semantics { liveRegion = LiveRegionMode.Polite },
                 ) {
                     if (state.retrySeconds > 0)
-                        Text(stringResource(R.string.mission_wait, state.retrySeconds), style = MaterialTheme.typography.bodySmall, color = colors.errorInk,
-                            modifier = Modifier.padding(top = 8.dp))
+                        Text(stringResource(R.string.mission_wait, state.retrySeconds), style = MaterialTheme.typography.bodySmall,
+                            color = colors.errorInk, modifier = Modifier.padding(top = 8.dp))
                     else if (error.retryable && state.preview != null && !state.busy)
                         TextAction(stringResource(R.string.retry), viewModel::retry, color = colors.errorInk)
                 }
             }
+            if (!state.accessReady && state.stage != InterpretStage.RESULT)
+                AccessNeeded(onSetUp = { accessOpen = true })
         }
-        Column(
-            Modifier.fillMaxWidth().padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 10.dp, bottom = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            when {
-                state.stage == InterpretStage.PREVIEW && state.error == null -> {
-                    PillButton(stringResource(R.string.interpret_submit), viewModel::submit, Modifier.testTag("interpret-submit"),
-                        enabled = !state.busy && state.retrySeconds == 0)
-                    PillButton(stringResource(R.string.mission_retake), viewModel::takePhoto, enabled = !state.busy, secondary = true)
-                }
-                state.stage == InterpretStage.UPLOADING -> PillButton(stringResource(R.string.interpret_submit), {}, enabled = false)
-                state.stage == InterpretStage.RESULT ->
-                    PillButton(
-                        stringResource(
-                            if (state.result?.status == InterpretStatus.IDENTIFIED) R.string.interpret_take_another else R.string.mission_retake
-                        ),
-                        viewModel::takePhoto, enabled = !state.busy,
-                    )
-                else -> PillButton(
-                    stringResource(if (state.preview == null) R.string.mission_take_photo else R.string.mission_retake),
-                    viewModel::takePhoto, enabled = !state.busy,
-                )
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (state.accessReady)
-                    Icon(SignIcons.check, null, tint = colors.knownInk, modifier = Modifier.size(16.dp))
-                TextAction(
-                    stringResource(if (state.accessReady) R.string.mission_access_ready else R.string.mission_access),
-                    { accessOpen = true }, enabled = !state.busy,
-                    color = if (state.accessReady) colors.knownInk else colors.accentInk,
-                )
-            }
-        }
+        BottomBar(state, viewModel)
     }
     if (state.askConsent)
         AlertDialog(
@@ -151,34 +130,50 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
     if (accessOpen) AccessDialog(onSave = viewModel::saveAccess, onClear = viewModel::clearAccess, onDismiss = { accessOpen = false })
 }
 
-/** Before the first photo: what to photograph, on the home screen's blue card. */
+/** One fixed action area: the next step for the current stage, nothing else. */
 @Composable
-private fun GuideCard() {
+private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel) {
     val colors = SignSwipeTheme.colors
-    val shapes = SignSwipeTheme.shapes
     Column(
-        Modifier.fillMaxWidth().clip(shapes.card).background(colors.accentCard).padding(22.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 10.dp, bottom = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(Modifier.size(52.dp).clip(shapes.round).background(colors.navy), contentAlignment = Alignment.Center) {
-            Icon(SignIcons.eye, null, tint = colors.raised, modifier = Modifier.size(24.dp))
+        when (state.stage) {
+            InterpretStage.PREVIEW ->
+                if (state.error == null || state.error.retryable) {
+                    PillButton(stringResource(R.string.interpret_submit), viewModel::submit, Modifier.testTag("interpret-submit"),
+                        enabled = !state.busy && state.retrySeconds == 0 && state.error == null)
+                    TextAction(stringResource(R.string.mission_retake), viewModel::takePhoto, enabled = !state.busy, color = colors.accentInk)
+                } else PillButton(stringResource(R.string.mission_retake), viewModel::takePhoto, enabled = !state.busy)
+            InterpretStage.UPLOADING ->
+                PillButton(stringResource(R.string.mission_cancel), viewModel::leave, secondary = true)
+            InterpretStage.RESULT ->
+                PillButton(
+                    stringResource(
+                        if (state.result?.status == InterpretStatus.IDENTIFIED) R.string.interpret_take_another else R.string.mission_retake
+                    ),
+                    viewModel::takePhoto, enabled = !state.busy,
+                )
+            InterpretStage.CAPTURE -> {
+                PillButton(stringResource(R.string.mission_take_photo), viewModel::takePhoto, enabled = !state.busy)
+                Text(stringResource(R.string.mission_online), style = MaterialTheme.typography.bodySmall, color = colors.faint)
+            }
         }
-        Text(stringResource(R.string.interpret_guide_title), style = MaterialTheme.typography.headlineSmall, color = colors.accentCardInk)
-        Text(stringResource(R.string.interpret_hint), style = MaterialTheme.typography.bodyMedium, color = colors.accentCardText)
-        Text(
-            stringResource(R.string.mission_online),
-            style = MaterialTheme.typography.labelSmall, color = colors.accentInk,
-            modifier = Modifier.clip(shapes.tag).background(colors.raised).padding(horizontal = 9.dp, vertical = 4.dp),
-        )
     }
 }
 
-/** A bundled street photo that shows what a good capture looks like: one shop, sign and storefront together. */
+/** Before the first photo: what this does, one good example, and three short capture rules. */
 @Composable
-private fun ExampleCard() {
+private fun Start() {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
-    Box(Modifier.fillMaxWidth().height(220.dp).clip(shapes.card).background(colors.surface)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.interpret_start_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink)
+        Text(stringResource(R.string.interpret_start_body), Modifier.testTag("interpret-start-body"),
+            style = MaterialTheme.typography.bodyLarge, color = colors.text2)
+    }
+    Box(Modifier.fillMaxWidth().height(260.dp).clip(shapes.card).background(colors.surface)) {
         SceneImage(AssetId("g02"), stringResource(R.string.interpret_example_description), Modifier.matchParentSize())
         Row(
             Modifier.padding(12.dp).clip(shapes.tag).background(colors.raised).padding(horizontal = 9.dp, vertical = 4.dp),
@@ -189,30 +184,69 @@ private fun ExampleCard() {
             Text(stringResource(R.string.interpret_example), style = MaterialTheme.typography.labelSmall, color = colors.ink)
         }
     }
+    CaptureTips()
 }
 
-/** The normalised photo, uncropped on a grey card; a scrim and progress while it is being read. */
+/** The three capture rules, also shown when a photo could not be read. They are guidance, not a diagnosis. */
 @Composable
-private fun Photo(bytes: ByteArray, analyzing: Boolean, compact: Boolean) {
+private fun CaptureTips() {
     val colors = SignSwipeTheme.colors
-    val bitmap = remember(bytes) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() } ?: return
-    Box(
-        Modifier.fillMaxWidth().height(if (compact) 200.dp else 320.dp).clip(SignSwipeTheme.shapes.card).background(colors.back),
-        contentAlignment = Alignment.Center,
-    ) {
-        Image(bitmap, stringResource(R.string.mission_preview), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-        if (analyzing)
-            Column(
-                Modifier.matchParentSize().background(colors.scrim).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                CircularProgressIndicator(color = colors.raised, strokeWidth = 3.dp, modifier = Modifier.size(36.dp))
-                Text(stringResource(R.string.interpret_analyzing), style = MaterialTheme.typography.labelLarge, color = colors.raised,
-                    modifier = Modifier.padding(top = 12.dp))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(R.string.interpret_tip_one_shop, R.string.interpret_tip_sign, R.string.interpret_tip_storefront).forEach { tip ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Box(Modifier.size(20.dp).clip(SignSwipeTheme.shapes.round).background(colors.knownSoft), contentAlignment = Alignment.Center) {
+                    Icon(SignIcons.check, null, tint = colors.knownInk, modifier = Modifier.size(12.dp))
+                }
+                Text(stringResource(tip), style = MaterialTheme.typography.labelMedium, color = colors.ink)
             }
+        }
     }
 }
+
+/** The normalised photo, uncropped on the grey photo backdrop. */
+@Composable
+internal fun ShopPhoto(bytes: ByteArray, height: Dp) {
+    val bitmap = remember(bytes) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() } ?: return
+    Box(Modifier.fillMaxWidth().height(height).clip(SignSwipeTheme.shapes.card).background(SignSwipeTheme.colors.back)) {
+        Image(bitmap, stringResource(R.string.mission_preview), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    }
+}
+
+/** While the request runs: real progress only (an indeterminate spinner), no invented steps or percentages. */
+@Composable
+private fun Analyzing() {
+    val colors = SignSwipeTheme.colors
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        CircularProgressIndicator(color = colors.accent, trackColor = colors.accentSoft, strokeWidth = 3.dp, modifier = Modifier.size(28.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.interpret_analyzing), style = MaterialTheme.typography.titleSmall, color = colors.ink)
+            Text(stringResource(R.string.interpret_analyzing_hint), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        }
+    }
+}
+
+@Composable
+private fun AccessNeeded(onSetUp: () -> Unit) {
+    val colors = SignSwipeTheme.colors
+    Row(
+        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.notice).background(colors.accentSoft).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.interpret_access_needed), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = colors.accentCardInk)
+        TextAction(stringResource(R.string.mission_access), onSetUp, color = colors.accentInk)
+    }
+}
+
+/** A small tinted disc with one glyph: the visual anchor of the two non-results. */
+@Composable
+private fun StatusIcon(icon: ImageVector, fill: Color, tint: Color) =
+    Box(Modifier.size(48.dp).clip(SignSwipeTheme.shapes.round).background(fill), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
+    }
 
 /** FR-38: specific, general, unsupported and not enough evidence each read differently. */
 @Composable
@@ -220,53 +254,79 @@ fun Result(state: InterpretUiState) {
     val result = state.result ?: return
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
-    @Composable
-    fun Chip(text: String, fill: androidx.compose.ui.graphics.Color, ink: androidx.compose.ui.graphics.Color) =
-        Text(text, style = MaterialTheme.typography.labelSmall, color = ink,
-            modifier = Modifier.clip(shapes.tag).background(fill).padding(horizontal = 9.dp, vertical = 4.dp))
-    Column(
-        Modifier.fillMaxWidth().clip(shapes.card).background(colors.surface).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (result.status) {
             InterpretStatus.IDENTIFIED -> {
                 val label = state.label ?: return@Column
-                Chip(stringResource(R.string.interpret_shop_type), colors.accentSoft, colors.accentInk)
-                Text(
-                    label.category,
-                    Modifier.testTag("interpret-category").padding(top = 2.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.displayMedium, color = colors.ink,
-                )
-                Text(label.description, Modifier.testTag("interpret-description"), style = MaterialTheme.typography.bodyLarge, color = colors.ink)
-                if (result.level == DescriptionLevel.GENERAL)
-                    Text(stringResource(R.string.interpret_general_note), style = MaterialTheme.typography.bodySmall, color = colors.muted)
-                HorizontalDivider(Modifier.padding(vertical = 6.dp), color = colors.border)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(SignIcons.spark, null, tint = colors.faint, modifier = Modifier.size(16.dp).padding(top = 2.dp))
-                    Text(stringResource(R.string.interpret_typical_note), style = MaterialTheme.typography.bodySmall, color = colors.muted)
-                }
-                if (label.fallback) Text(stringResource(R.string.interpret_fallback), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+                ShopMeaning(label, result.level, live = true)
+                if (state.savedToHistory) Note(SignIcons.check, stringResource(R.string.interpret_saved), Modifier.testTag("interpret-saved"))
             }
             InterpretStatus.UNSUPPORTED -> {
-                Chip(stringResource(R.string.interpret_unsupported_chip), colors.reviewSoft, colors.reviewInk)
+                StatusIcon(SignIcons.close, colors.reviewSoft, colors.review)
                 Text(
                     stringResource(R.string.interpret_unsupported_title),
-                    Modifier.testTag("interpret-unsupported").semantics { liveRegion = LiveRegionMode.Polite },
+                    Modifier.testTag("interpret-unsupported").semantics { heading(); liveRegion = LiveRegionMode.Polite },
                     style = MaterialTheme.typography.headlineSmall, color = colors.ink,
                 )
-                Text(stringResource(R.string.interpret_unsupported_body, state.categories.joinToString(", ")),
-                    style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+                Text(stringResource(R.string.interpret_supported_label), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    state.categories.forEach { name ->
+                        Text(name, style = MaterialTheme.typography.labelMedium, color = colors.ink,
+                            modifier = Modifier.clip(shapes.pill).background(colors.surface).padding(horizontal = 12.dp, vertical = 6.dp))
+                    }
+                }
             }
             InterpretStatus.INSUFFICIENT -> {
-                Chip(stringResource(R.string.interpret_insufficient_chip), colors.streakBg, colors.streakInk)
+                StatusIcon(SignIcons.eye, colors.streakBg, colors.streak)
                 Text(
                     stringResource(R.string.interpret_insufficient_title),
-                    Modifier.testTag("interpret-insufficient").semantics { liveRegion = LiveRegionMode.Polite },
+                    Modifier.testTag("interpret-insufficient").semantics { heading(); liveRegion = LiveRegionMode.Polite },
                     style = MaterialTheme.typography.headlineSmall, color = colors.ink,
                 )
                 Text(stringResource(R.string.interpret_insufficient_body), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+                Spacer(Modifier.height(2.dp))
+                CaptureTips()
             }
         }
+    }
+}
+
+/**
+ * An explained shop, shared by the result and a saved shop (FR-42): the broad category as a small chip (context),
+ * the title saying what kind of shop it is, the bundled description, then the notes. [live] announces the title.
+ */
+@Composable
+internal fun ShopMeaning(label: ShopLabel, level: DescriptionLevel?, live: Boolean) {
+    val colors = SignSwipeTheme.colors
+    val shapes = SignSwipeTheme.shapes
+    val specific = level == DescriptionLevel.SPECIFIC
+    Text(
+        if (specific) label.category else stringResource(R.string.interpret_shop_type),
+        style = MaterialTheme.typography.labelMedium, color = colors.accentInk,
+        modifier = Modifier.clip(shapes.tag).background(colors.accentSoft).padding(horizontal = 10.dp, vertical = 5.dp),
+    )
+    Text(
+        label.title,
+        Modifier.testTag("interpret-category").semantics { heading(); if (live) liveRegion = LiveRegionMode.Polite },
+        style = MaterialTheme.typography.headlineMedium, color = colors.ink,
+    )
+    Text(
+        label.description, Modifier.testTag("interpret-description"),
+        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 25.sp), color = colors.ink,
+    )
+    if (!specific) Note(SignIcons.eye, stringResource(R.string.interpret_general_note))
+    HorizontalDivider(Modifier.padding(top = 6.dp), color = colors.lineSoft)
+    Note(SignIcons.spark, stringResource(R.string.interpret_typical_note))
+    if (label.fallback) Note(null, stringResource(R.string.interpret_fallback))
+}
+
+/** Secondary information: small, muted, with an optional leading glyph. */
+@Composable
+internal fun Note(icon: ImageVector?, text: String, modifier: Modifier = Modifier) {
+    val colors = SignSwipeTheme.colors
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (icon != null) Icon(icon, null, tint = colors.faint, modifier = Modifier.padding(top = 1.dp).size(16.dp))
+        Text(text, style = MaterialTheme.typography.bodySmall, color = colors.muted, textAlign = TextAlign.Start)
     }
 }
 

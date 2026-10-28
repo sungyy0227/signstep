@@ -288,7 +288,7 @@
 
     <!-- DG-03 / DG-04 -->
     <string name="reset_title">学習記録をリセットしますか？</string>
-    <string name="reset_body">保存した選択と進行中のセッションをこの端末から削除します。看板の写真は残ります。</string>
+    <string name="reset_body">保存した選択、進行中のセッション、保存したお店をこの端末から削除します。看板の写真は残ります。</string>
     <string name="reset_confirm">リセットする</string>
     <string name="read_error_body">もう一度試すか、学習記録をリセットして最初から始めてください。</string>
 
@@ -343,17 +343,15 @@
     <string name="mission_check_failed">写真を判定できませんでした</string>
     <string name="interpret_entry">このお店は何？</string>
     <string name="interpret_title">このお店は何？</string>
-    <string name="interpret_hint">お店は1軒ずつ、看板と外観が一緒に写るように撮ってください。</string>
     <string name="interpret_submit">このお店を説明</string>
     <string name="interpret_analyzing">看板と外観を確認しています…</string>
     <string name="interpret_shop_type">お店の種類</string>
     <string name="interpret_general_note">写真からは詳しい種類まで分からないため、一般的な説明を表示しています。</string>
-    <string name="interpret_typical_note">この種類のお店の一般的な特徴です。実際のメニュー・値段・営業時間はお店で確認してください。</string>
+    <string name="interpret_typical_note">この種類のお店の一般的な特徴です。メニューや営業時間はお店で確認してください。</string>
     <string name="interpret_fallback">この項目の日本語が利用できないため、英語で表示しています。</string>
     <string name="interpret_unsupported_title">まだ対応していない種類のお店です</string>
-    <string name="interpret_unsupported_body">対応しているお店：%1$s</string>
     <string name="interpret_insufficient_title">この写真では判断できませんでした</string>
-    <string name="interpret_insufficient_body">1軒のお店の看板と外観がはっきり写るように、少し離れて撮り直してください。</string>
+    <string name="interpret_insufficient_body">1軒のお店の看板と外観がはっきり写るように撮り直してください。</string>
     <string name="interpret_consent_title">説明のためにこの写真を送信しますか？</string>
     <string name="interpret_consent_body">お店を判断するため、写真はこのアプリのサーバーを通してOpenAIに送られます。サーバーには写真を保存しません。提供元は独自のデータポリシーに従って扱います。人や個人情報が写らないようにしてください。</string>
     <string name="interpret_leave_title">この写真の説明をやめますか？</string>
@@ -361,10 +359,28 @@
     <string name="interpret_leave">やめる</string>
     <string name="interpret_take_new_photo">この写真を説明できませんでした。新しく撮ってください。</string>
     <string name="interpret_failed">この写真を説明できませんでした</string>
-    <string name="interpret_guide_title">1軒のお店の看板と外観を撮りましょう</string>
     <string name="interpret_take_another">別のお店を説明</string>
-    <string name="interpret_unsupported_chip">対象外</string>
-    <string name="interpret_insufficient_chip">撮り直しが必要</string>
     <string name="interpret_example">良い例</string>
     <string name="interpret_example_description">例：看板とお店の窓が1枚に写ったパン屋</string>
+    <string name="interpret_start_title">このお店が何をするお店か調べる</string>
+    <string name="interpret_start_body">1軒のお店の看板と外観を撮ってください。</string>
+    <string name="interpret_tip_one_shop">お店は1軒</string>
+    <string name="interpret_tip_sign">看板が読める</string>
+    <string name="interpret_tip_storefront">外観が写っている</string>
+    <string name="interpret_analyzing_hint">数秒かかります。</string>
+    <string name="interpret_access_needed">写真を送るにはデモアクセスを設定してください。</string>
+    <string name="interpret_supported_label">説明できるお店の種類：</string>
+    <string name="interpret_saved">単語帳の「お店」に保存しました</string>
+    <string name="records_sections">保存したもの</string>
+    <string name="records_words">単語</string>
+    <string name="records_shops">お店</string>
+    <string name="shops_empty_title">保存したお店はまだありません</string>
+    <string name="shops_empty_body">写真からお店の説明を見ると、ここに保存されます。あとで何度でも見返せます。</string>
+    <string name="shops_empty_action">お店を調べる</string>
+    <string name="shop_saved_at">%1$sに保存</string>
+    <string name="shop_detail_title">保存したお店</string>
+    <string name="shop_delete">削除</string>
+    <string name="shop_delete_title">このお店を削除しますか？</string>
+    <string name="shop_delete_body">写真と説明がこの端末から削除されます。</string>
+    <string name="shop_unavailable">この説明は、このバージョンのアプリでは表示できません。</string>
 </resources>

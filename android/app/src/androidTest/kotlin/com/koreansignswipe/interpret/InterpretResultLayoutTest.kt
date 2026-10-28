@@ -41,7 +41,7 @@ class InterpretResultLayoutTest {
             (runBlocking { taxonomy.label("ja", "RESTAURANT", description) } as ShopLabelResult.Found).label
         val states =
             listOf(
-                InterpretUiState(result = interpretation(InterpretStatus.IDENTIFIED, "KOREAN_PORRIDGE", DescriptionLevel.SPECIFIC), label = label("KOREAN_PORRIDGE")),
+                InterpretUiState(result = interpretation(InterpretStatus.IDENTIFIED, "KOREAN_PORRIDGE", DescriptionLevel.SPECIFIC), label = label("KOREAN_PORRIDGE"), savedToHistory = true),
                 InterpretUiState(result = interpretation(InterpretStatus.IDENTIFIED, "RESTAURANT_GENERAL", DescriptionLevel.GENERAL), label = label("RESTAURANT_GENERAL")),
                 InterpretUiState(result = interpretation(InterpretStatus.UNSUPPORTED), categories = runBlocking { taxonomy.categoryNames("ja") }),
                 InterpretUiState(result = interpretation(InterpretStatus.INSUFFICIENT)),
@@ -59,12 +59,18 @@ class InterpretResultLayoutTest {
                 }
             }
         }
-        compose.onNodeWithText("韓国のお粥（チュク）の専門店", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("韓国粥（チュク）の専門店").performScrollTo().assertIsDisplayed()
+        // The category chip above the specific title, the general result's title, and the unsupported list.
+        compose.onAllNodesWithText("飲食店").assertCountEquals(3)
         compose.onAllNodesWithTag("interpret-category").assertCountEquals(2)
         compose.onNodeWithText("写真からは詳しい種類まで分からないため", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("interpret-unsupported").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("対応しているお店：飲食店", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("説明できるお店の種類：").performScrollTo().assertIsDisplayed()
+        compose.onAllNodesWithText("コンビニ").assertCountEquals(1)
         compose.onNodeWithTag("interpret-insufficient").performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("一般的な特徴です", substring = true).assertCountEquals(2)
+        // FR-42: only the saved result says where it went.
+        compose.onAllNodesWithTag("interpret-saved").assertCountEquals(1)
+        compose.onNodeWithText("単語帳の「お店」に保存しました").performScrollTo().assertIsDisplayed()
     }
 }

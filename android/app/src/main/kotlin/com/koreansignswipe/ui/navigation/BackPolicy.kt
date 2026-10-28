@@ -58,7 +58,7 @@ object BackPolicy {
         state.answerPending -> BackDecision.KeepAnswer
         else -> when (val route = state.route) {
             is Route.Learning -> if (state.summary) BackDecision.LeaveSummary else BackDecision.LeaveLearning
-            is Route.Detail -> BackDecision.Records
+            is Route.Detail, is Route.ShopDetail -> BackDecision.Records
             is Route.Onboarding -> if (route.replay) BackDecision.Settings else BackDecision.Exit
             Route.Quiz -> BackDecision.LeaveQuiz
             is Route.Browse, Route.Records, Route.Settings, Route.Streak, Route.Missions, Route.Interpret -> BackDecision.Home

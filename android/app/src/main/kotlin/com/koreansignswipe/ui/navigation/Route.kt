@@ -34,6 +34,9 @@ sealed interface Route {
     /** SC-07 for one studied card; Back returns to [Records] with its filter and scroll. */
     data class Detail(val cardId: CardId) : Route
 
+    /** FR-42 one saved shop; Back returns to [Records] on its Shops section. */
+    data class ShopDetail(val requestId: String) : Route
+
     /** SC-04 for the saved session. */
     data class Learning(val sessionId: SessionId) : Route
 

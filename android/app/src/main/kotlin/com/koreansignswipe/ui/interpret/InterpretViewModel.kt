@@ -36,11 +36,14 @@ data class InterpretUiState(
     val categories: List<String> = emptyList(),
     val retrySeconds: Int = 0,
     val confirmLeave: Boolean = false,
+    /** FR-42: the shown result and its photo are in My words › Shops. */
+    val savedToHistory: Boolean = false,
 )
 
 /**
  * SC-18 sign interpreter (FR-37..41). One request ID per photo: retries and recreation reuse it, so the
- * server's receipt answers instead of a second paid call. Nothing calls the server by itself.
+ * server's receipt answers instead of a second paid call. Nothing calls the server by itself. A result that is
+ * shown is kept in [history] with its photo (FR-42), once per request ID.
  */
 @dagger.hilt.android.lifecycle.HiltViewModel
 class InterpretViewModel
@@ -53,6 +56,8 @@ constructor(
     private val ids: IdGenerator,
     private val languages: AppLanguagePort,
     private val savedState: SavedStateHandle,
+    private val history: ShopHistoryPort,
+    private val clock: EpochClock,
 ) : ViewModel() {
     private val state = MutableStateFlow(InterpretUiState())
     val uiState = state.asStateFlow()
@@ -118,7 +123,10 @@ constructor(
         state.update { it.copy(categories = taxonomy.categoryNames(locale)) }
         if (result.status != InterpretStatus.IDENTIFIED) return
         when (val found = taxonomy.label(locale, result.categoryId!!, result.descriptionId!!)) {
-            is ShopLabelResult.Found -> state.update { it.copy(label = found.label) }
+            is ShopLabelResult.Found -> {
+                state.update { it.copy(label = found.label) }
+                keep(result)
+            }
             ShopLabelResult.Unknown -> {
                 savedState.remove<ArrayList<String>>("result")
                 state.update {
@@ -133,11 +141,19 @@ constructor(
         }
     }
 
+    /** Saves a shown result once; a restored result asks again, which the store answers without a second copy. */
+    private suspend fun keep(result: ShopInterpretation) {
+        if (state.value.savedToHistory) return
+        val photo = state.value.preview ?: return
+        val kept = history.save(result, photo, clock.nowMs())
+        if (kept && state.value.result?.requestId == result.requestId) state.update { it.copy(savedToHistory = true) }
+    }
+
     fun takePhoto() {
         if (state.value.busy) return
         val mine = ++generation
         countdown?.cancel()
-        state.update { it.copy(busy = true, error = null, result = null, label = null, preview = null, retrySeconds = 0) }
+        state.update { it.copy(busy = true, error = null, result = null, label = null, preview = null, retrySeconds = 0, savedToHistory = false) }
         operation =
             viewModelScope.launch {
                 state.value.photoKey?.let { photos.delete(it) }
@@ -250,7 +266,7 @@ constructor(
                         r.taxonomyVersion,
                         r.modelVersion,
                     )
-                state.update { it.copy(stage = InterpretStage.RESULT, result = r, label = null, busy = false) }
+                state.update { it.copy(stage = InterpretStage.RESULT, result = r, label = null, busy = false, savedToHistory = false) }
                 relabel()
             }
             is InterpretResult.Error -> {

@@ -24,7 +24,7 @@ class InterpretScreenTest {
     fun homeOpensTheInterpreterWithCaptureGuidance() {
         compose.passOnboarding()
         compose.onNodeWithTag("interpret-entry").performScrollTo().performClick()
-        compose.waitForText("Photograph one shop at a time, with its sign and storefront together in the picture.")
+        compose.waitForText("Take a photo of one shop’s sign and storefront.")
         compose.onNodeWithText("Take photo").assertIsDisplayed()
         compose.onNodeWithTag("interpret-submit").assertDoesNotExist()
         compose.onNodeWithText("Good example").assertExists()

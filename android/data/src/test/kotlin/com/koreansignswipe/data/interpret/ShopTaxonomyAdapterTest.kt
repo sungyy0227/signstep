@@ -32,6 +32,7 @@ class ShopTaxonomyAdapterTest {
             descriptions.forEach { (id, category) ->
                 assertEquals("$tag/$id category", category, texts.getJSONObject(id).getString("category"))
                 assertTrue("$tag/$id text", texts.getJSONObject(id).getString("text").isNotBlank())
+                assertTrue("$tag/$id title", texts.getJSONObject(id).optString("title").isNotBlank())
             }
         }
     }
@@ -44,6 +45,8 @@ class ShopTaxonomyAdapterTest {
         val ja = (taxonomy.label("ja", "RESTAURANT", "KOREAN_PORRIDGE") as ShopLabelResult.Found).label
         assertEquals("Restaurant", en.category)
         assertEquals("飲食店", ja.category)
+        assertEquals("Korean porridge restaurant", en.title)
+        assertEquals("韓国粥（チュク）の専門店", ja.title)
         assertTrue(en.description.contains("porridge"))
         assertFalse(ja.fallback)
         assertEquals(7, taxonomy.categoryNames("ja").size)
@@ -53,14 +56,25 @@ class ShopTaxonomyAdapterTest {
     fun aDamagedJapaneseItemFallsBackWholeToEnglish() = runBlocking {
         val broken = adapter { path ->
             if (path == "interpret/ja.json")
-                File(assets, path).readText().replace("\"text\": \"韓国のお粥", "\"text\": \"\", \"x\": \"")
+                File(assets, path).readText().replace("\"text\": \"かぼちゃ粥", "\"text\": \"\", \"x\": \"")
             else null
         }
         val label = (broken.label("ja", "RESTAURANT", "KOREAN_PORRIDGE") as ShopLabelResult.Found).label
-        assertEquals(ShopLabel("Restaurant", label.description, true), label)
+        assertEquals(ShopLabel("Restaurant", "Korean porridge restaurant", label.description, true), label)
         assertTrue(label.description.contains("porridge"))
         val other = (broken.label("ja", "CAFE", "CAFE_GENERAL") as ShopLabelResult.Found).label
         assertFalse("other items stay Japanese", other.fallback)
+    }
+
+    @Test
+    fun aJapaneseItemWithoutATitleFallsBackWholeToEnglish() = runBlocking {
+        val untitled = adapter { path ->
+            if (path == "interpret/ja.json")
+                File(assets, path).readText().replace("\"title\": \"韓国粥（チュク）の専門店\"", "\"title\": \"\"")
+            else null
+        }
+        val label = (untitled.label("ja", "RESTAURANT", "KOREAN_PORRIDGE") as ShopLabelResult.Found).label
+        assertEquals("Korean porridge restaurant" to true, label.title to label.fallback)
     }
 
     @Test

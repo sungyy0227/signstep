@@ -15,7 +15,7 @@ class SchemaExportTest {
         "data/schemas/com.koreansignswipe.data.storage.SignSwipeDatabase")
 
     @Test fun versionOneSchemaIsExportedWithFourTables() {
-        assertEquals(listOf("1.json", "2.json"), schemas.list()?.sorted())
+        assertEquals(listOf("1.json", "2.json", "3.json"), schemas.list()?.sorted())
         val database = JSONObject(File(schemas, "1.json").readText()).getJSONObject("database")
         assertEquals(1, database.getInt("version"))
         val entities = database.getJSONArray("entities")
@@ -32,5 +32,15 @@ class SchemaExportTest {
             "nextReviewAtMs"), columns["study_history"])
         val all = columns.values.flatten()
         assertTrue("no locale columns: $all", all.none { it.contains("locale", true) || it.contains("meaning", true) || it.endsWith("Ja") })
+    }
+
+    /** v3 adds saved shops (FR-42): IDs and a time only; the words and the app language are never stored. */
+    @Test fun versionThreeAddsSavedShopsWithoutLanguageColumns() {
+        val database = JSONObject(File(schemas, "3.json").readText()).getJSONObject("database")
+        assertEquals(3, database.getInt("version"))
+        val entities = database.getJSONArray("entities")
+        val shops = (0 until entities.length()).map { entities.getJSONObject(it) }.single { it.getString("tableName") == "shop_interpretations" }
+        val fields = shops.getJSONArray("fields").let { a -> (0 until a.length()).map { a.getJSONObject(it).getString("columnName") }.toSet() }
+        assertEquals(setOf("requestId", "status", "categoryId", "descriptionId", "level", "taxonomyVersion", "modelVersion", "savedAt"), fields)
     }
 }

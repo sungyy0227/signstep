@@ -29,71 +29,88 @@
  "descriptions": {
   "RESTAURANT_GENERAL": {
    "category": "RESTAURANT",
+   "title": "Restaurant",
    "text": "A place where you sit down for a meal. Most Korean restaurants show their main dishes on the sign or on a menu board by the door."
   },
   "KOREAN_BBQ": {
    "category": "RESTAURANT",
-   "text": "A Korean barbecue restaurant (gogitjip). You order cuts such as pork belly or marinated ribs and grill them yourself at your table, with side dishes and lettuce for wrapping."
+   "title": "Korean barbecue restaurant",
+   "text": "Also called gogitjip. You order cuts such as pork belly or marinated ribs and grill them yourself at the table, with side dishes and lettuce for wrapping."
   },
   "KOREAN_PORRIDGE": {
    "category": "RESTAURANT",
-   "text": "A Korean porridge (juk) restaurant. Rice porridge, such as pumpkin, vegetable or abalone porridge, is the main dish, and it is often chosen as a light or comforting meal."
+   "title": "Korean porridge restaurant",
+   "text": "Rice porridge (juk), such as pumpkin, vegetable or abalone porridge, is the main dish. People often choose it for a light or comforting meal."
   },
   "GIMBAP_SNACKS": {
    "category": "RESTAURANT",
-   "text": "A Korean snack restaurant (bunsik). It serves quick, low-priced meals such as gimbap rolls, ramyeon, tteokbokki and simple rice dishes, for eating in or taking away."
+   "title": "Korean snack restaurant",
+   "text": "Also called bunsik. Quick, low-priced meals such as gimbap rolls, ramyeon, tteokbokki and simple rice dishes, to eat in or take away."
   },
   "SOUP_AND_STEW": {
    "category": "RESTAURANT",
-   "text": "A restaurant built around Korean soups and stews, such as rice soup (gukbap), beef bone soup or hangover soup, usually served with rice and side dishes."
+   "title": "Korean soup and stew restaurant",
+   "text": "Built around soups and stews such as rice soup (gukbap), beef bone soup or hangover soup, usually served with rice and side dishes."
   },
   "NOODLES": {
    "category": "RESTAURANT",
-   "text": "A noodle restaurant. Typical dishes include knife-cut noodles (kalguksu), cold buckwheat noodles (naengmyeon) or noodle soups."
+   "title": "Noodle restaurant",
+   "text": "Typical dishes are knife-cut noodles (kalguksu), cold buckwheat noodles (naengmyeon) and noodle soups."
   },
   "FRIED_CHICKEN": {
    "category": "RESTAURANT",
-   "text": "A Korean fried chicken shop. Chicken comes plain or with sauces, and many shops focus on takeaway and delivery; some also serve beer."
+   "title": "Korean fried chicken shop",
+   "text": "Chicken comes plain or with sauces. Many shops focus on takeaway and delivery, and some also serve beer."
   },
   "RAW_FISH": {
    "category": "RESTAURANT",
-   "text": "A raw fish restaurant (hoetjip). Fish is often chosen from tanks and served sliced raw, with side dishes and sometimes a spicy fish stew afterwards."
+   "title": "Raw fish restaurant",
+   "text": "Also called hoetjip. Fish is often chosen from tanks and served sliced raw, with side dishes and sometimes a spicy fish stew afterwards."
   },
   "PORK_CUTLET": {
    "category": "RESTAURANT",
-   "text": "A pork cutlet restaurant (donkatsu). Breaded, fried pork cutlets are the main dish, usually served with sauce, rice and salad."
+   "title": "Pork cutlet restaurant",
+   "text": "Breaded, fried pork cutlets (donkatsu) are the main dish, usually served with sauce, rice and salad."
   },
   "BURGER": {
    "category": "RESTAURANT",
-   "text": "A burger restaurant or fast-food shop, where you order burgers, fries and drinks to eat in or take away."
+   "title": "Burger restaurant",
+   "text": "A burger or fast-food shop where you order burgers, fries and drinks to eat in or take away."
   },
   "CAFE_GENERAL": {
    "category": "CAFE",
-   "text": "A café for coffee, tea and other drinks. Many also sell cakes or light desserts, and you can usually sit and stay a while."
+   "title": "Café",
+   "text": "For coffee, tea and other drinks. Many also sell cakes or light desserts, and you can usually sit and stay a while."
   },
   "TRADITIONAL_TEA_HOUSE": {
    "category": "CAFE",
-   "text": "A traditional Korean tea house. It serves teas such as citron (yuja), jujube or ginseng tea, often with traditional sweets, in a quiet setting."
+   "title": "Traditional tea house",
+   "text": "Serves Korean teas such as citron (yuja), jujube or ginseng tea, often with traditional sweets, in a quiet setting."
   },
   "BAKERY_GENERAL": {
    "category": "BAKERY",
-   "text": "A bakery selling bread, pastries and cakes. Many Korean bakeries let you pick items yourself with a tray and tongs, and some have seats or drinks."
+   "title": "Bakery",
+   "text": "Sells bread, pastries and cakes. In many Korean bakeries you pick items yourself with a tray and tongs, and some have seats or drinks."
   },
   "PHARMACY_GENERAL": {
    "category": "PHARMACY",
-   "text": "A pharmacy, where you can buy medicines and ask a pharmacist for advice. Prescriptions from Korean clinics are filled here."
+   "title": "Pharmacy",
+   "text": "You can buy medicines and ask a pharmacist for advice. Prescriptions from Korean clinics are filled here."
   },
   "CONVENIENCE_STORE_GENERAL": {
    "category": "CONVENIENCE_STORE",
-   "text": "A convenience store selling snacks, drinks, simple meals and daily goods. Many are open late or around the clock."
+   "title": "Convenience store",
+   "text": "Sells snacks, drinks, simple meals and daily goods. Many are open late or around the clock."
   },
   "BUTCHER_GENERAL": {
    "category": "BUTCHER",
-   "text": "A butcher shop selling raw meat to take home and cook. It is a shop, not a place to eat; for grilling at the table, look for a Korean barbecue restaurant."
+   "title": "Butcher shop",
+   "text": "Sells raw meat to take home and cook. It is a shop, not a place to eat; to grill meat at your table, look for a Korean barbecue restaurant."
   },
   "HANBOK_RENTAL_GENERAL": {
    "category": "HANBOK_RENTAL",
-   "text": "A shop that rents out hanbok, traditional Korean clothes, by the hour or day, often near palaces and historic streets. Some also offer hair styling or accessories."
+   "title": "Hanbok rental",
+   "text": "Rents out hanbok, traditional Korean clothes, by the hour or day, often near palaces and historic streets. Some also offer hair styling or accessories."
   }
  }
 }

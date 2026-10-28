@@ -30,6 +30,9 @@ import kotlinx.coroutines.flow.update
 /** SC-06 filter tabs: All, To review (levels 1–2), Known (3–5). */
 enum class RecordFilter { ALL, REVIEW, KNOWN }
 
+/** FR-42: My words holds the studied words and the saved shops. */
+enum class RecordsSection { WORDS, SHOPS }
+
 /** Why the list is empty: nothing studied yet (Start learning) or only this filter (Show all). */
 enum class RecordsEmpty { NOTHING_YET, FILTER }
 
@@ -76,6 +79,7 @@ data class RecordsUiState(
     val empty: RecordsEmpty? = null,
     /** First visible row and its offset, kept while a detail is open (`detailBackRestoresFilterAndScroll`). */
     val scroll: Pair<Int, Int> = 0 to 0,
+    val section: RecordsSection = RecordsSection.WORDS,
 )
 
 /**
@@ -92,7 +96,11 @@ class RecordsViewModel @Inject constructor(
     private val app: AppCoordinator,
     languages: AppLanguagePort,
 ) : ViewModel() {
-    private data class Local(val filter: RecordFilter = RecordFilter.ALL, val scroll: Pair<Int, Int> = 0 to 0)
+    private data class Local(
+        val filter: RecordFilter = RecordFilter.ALL,
+        val scroll: Pair<Int, Int> = 0 to 0,
+        val section: RecordsSection = RecordsSection.WORDS,
+    )
 
     private val local = MutableStateFlow(Local())
     private val content = languages.learnerLocales().mapLatest { locale ->
@@ -102,7 +110,7 @@ class RecordsViewModel @Inject constructor(
 
     val uiState: StateFlow<RecordsUiState> = combine(store.observe(), content, local) { read, (cards, labels), local ->
         val records = (read as? ReadLearningResult.Loaded)?.learning?.state?.records
-            ?: return@combine RecordsUiState(loading = false, readFailure = true, filter = local.filter)
+            ?: return@combine RecordsUiState(loading = false, readFailure = true, filter = local.filter, section = local.section)
         val now = clock.nowMs()
         val studied = cards.filter { it.id in records }
         val shown = studied.filter { card ->
@@ -128,10 +136,14 @@ class RecordsViewModel @Inject constructor(
                 else -> null
             },
             scroll = local.scroll,
+            section = local.section,
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, RecordsUiState())
 
-    fun setFilter(filter: RecordFilter) = local.update { if (it.filter == filter) it else Local(filter = filter) }
+    fun setFilter(filter: RecordFilter) = local.update { if (it.filter == filter) it else Local(filter = filter, section = it.section) }
+
+    /** The section stays while a saved shop or a word is open, so Back returns to it. */
+    fun setSection(section: RecordsSection) = local.update { it.copy(section = section) }
 
     fun showAll() = setFilter(RecordFilter.ALL)
 

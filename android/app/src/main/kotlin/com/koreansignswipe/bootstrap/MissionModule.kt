@@ -61,13 +61,21 @@ object MissionModule {
         store: MissionAttemptStore,
     ): MissionAccessPort = EncryptedMissionAccess(context, store)
 
+    /** FR-42 saved shops: app-private files (not the cache), so the system does not clear them. */
     @Provides
     @Singleton
-    fun privacy(access: MissionAccessPort, photos: MissionPhotoPort): MissionPrivacyPort =
+    fun shops(@ApplicationContext context: Context, db: SignSwipeDatabase): ShopHistoryPort =
+        RoomShopHistory(db, java.io.File(context.filesDir, "shops"))
+
+    /** Reset removes everything the camera features keep: the access token, temporary photos and saved shops. */
+    @Provides
+    @Singleton
+    fun privacy(access: MissionAccessPort, photos: MissionPhotoPort, shops: ShopHistoryPort): MissionPrivacyPort =
         object : MissionPrivacyPort {
             override suspend fun clear() {
                 access.clear()
                 photos.clearAll()
+                shops.clear()
             }
         }
 }

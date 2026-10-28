@@ -37,9 +37,10 @@ class ShopTaxonomyAdapter(private val readText: (String) -> String) : ShopTaxono
             fun found(pack: Pack?): ShopLabel? {
                 val category = pack?.categories?.optJSONObject(categoryId)?.optString("name").orEmpty()
                 val item = pack?.descriptions?.optJSONObject(descriptionId)
+                val title = item?.optString("title").orEmpty()
                 val text = item?.optString("text").orEmpty()
-                return if (category.isNotBlank() && text.isNotBlank() && item?.optString("category") == categoryId)
-                    ShopLabel(category, text, false)
+                return if (category.isNotBlank() && title.isNotBlank() && text.isNotBlank() && item?.optString("category") == categoryId)
+                    ShopLabel(category, title, text, false)
                 else null
             }
             val english = found(en) ?: return@withContext ShopLabelResult.Unknown

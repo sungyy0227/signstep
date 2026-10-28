@@ -51,6 +51,8 @@ import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.LevelDots
 import com.koreansignswipe.ui.components.PillButton
 import com.koreansignswipe.ui.components.StageChip
+import com.koreansignswipe.ui.interpret.SavedShopsList
+import androidx.compose.ui.platform.testTag
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -64,6 +66,12 @@ fun RecordsScreen(onTab: (AppTab) -> Unit, viewModel: RecordsViewModel = hiltVie
     Column(Modifier.fillMaxSize()) {
         Text(stringResource(R.string.records_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp))
+        SectionSwitch(state.section, viewModel::setSection)
+        if (state.section == RecordsSection.SHOPS) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { SavedShopsList() }
+            BottomTabs(AppTab.RECORDS, onTab)
+            return@Column
+        }
         val filtersDescription = stringResource(R.string.filters_description)
         // `.tab-row`: underlined tabs over a hairline, the active one in ink.
         Row(Modifier.fillMaxWidth().drawBehind {
@@ -96,6 +104,31 @@ private fun WordList(state: RecordsUiState, viewModel: RecordsViewModel) {
     LazyColumn(state = list, contentPadding = PaddingValues(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 8.dp, bottom = 22.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items(state.rows, key = { it.cardId.value }) { row -> WordCard(row) { viewModel.openDetail(row.cardId) } }
+    }
+}
+
+/** FR-42: Words or Shops, as a two-part pill switch above the word filters. */
+@Composable
+private fun SectionSwitch(section: RecordsSection, onSection: (RecordsSection) -> Unit) {
+    val colors = SignSwipeTheme.colors
+    val description = stringResource(R.string.records_sections)
+    Row(
+        Modifier.padding(horizontal = SignSwipeSizes.screenPadding, vertical = 6.dp).fillMaxWidth().clip(SignSwipeTheme.shapes.pill)
+            .background(colors.surface).padding(4.dp).semantics { contentDescription = description },
+    ) {
+        listOf(RecordsSection.WORDS to R.string.records_words, RecordsSection.SHOPS to R.string.records_shops).forEach { (value, text) ->
+            val active = value == section
+            Box(
+                Modifier.weight(1f).heightIn(min = SignSwipeSizes.minTouch).clip(SignSwipeTheme.shapes.pill)
+                    .background(if (active) colors.raised else colors.surface)
+                    .clickable(role = Role.Tab) { onSection(value) }.semantics { selected = active }
+                    .testTag("records-section-${value.name.lowercase()}"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(text), style = MaterialTheme.typography.labelLarge,
+                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, color = if (active) colors.ink else colors.muted)
+            }
+        }
     }
 }
 

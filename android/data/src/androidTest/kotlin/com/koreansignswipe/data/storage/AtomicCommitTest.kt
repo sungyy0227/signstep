@@ -121,15 +121,17 @@ class AtomicCommitTest {
     @Test fun newerSchemaFileIsReportedAndKept() = runBlocking { // no destructive migration
         val (name, db) = databases.fresh()
         RoomLearningStore(db).commit(startChange)
+        // One version past whatever this build writes, so the test keeps meaning "newer" after each upgrade.
+        val newer = db.openHelper.readableDatabase.version + 1
         db.close()
         val path = databases.file(name).path
-        SQLiteDatabase.openDatabase(path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = 3 }
+        SQLiteDatabase.openDatabase(path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = newer }
 
         val reopened = databases.reopen(name)
         assertEquals(ReadLearningResult.Unavailable(StoreFailure.UNSUPPORTED_SCHEMA), RoomLearningStore(reopened).read())
         reopened.close()
         SQLiteDatabase.openDatabase(path, null, SQLiteDatabase.OPEN_READONLY).use { raw ->
-            assertEquals(3, raw.version)
+            assertEquals(newer, raw.version)
             raw.rawQuery("SELECT revision FROM learning_state WHERE singletonId = 1", null).use { cursor ->
                 assertTrue("the learning row must still be there", cursor.moveToFirst())
                 assertEquals(1L, cursor.getLong(0))
