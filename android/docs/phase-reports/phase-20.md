@@ -203,7 +203,16 @@ TDD 증거(`artifacts/phase-20/history/`): 저장소 RED `red-store-compile.txt`
 - **회귀**: JVM 333·0, API 26 app 계측 92·0·건너뜀 2(`design-fix/icons-regression-api26.txt`).
 - **확인**: API 26 실제 앱 캡처 9장(홈·퀴즈·설정·미션·해석기·Shops·가게 상세)을 찍었고, 임시 캡처 테스트는 삭제했다.
 
-## 11. 남은 일
+## 11. 선명한 파랑(B안)·퀴즈 위치·복습 빈 상태 (2026-10-28 사용자 요청)
+
+- **색**: 주 색이 채도 약 36%의 회청색(`#4F76A6`)이라 버튼이 비활성처럼 보였다. 사용자가 비교 시안 세 가지 중 B안(선명한 파랑)을 골랐다. 이후 미리보기 APK로 확인했다. 테마 파일의 파랑 계열만 바꿨다: accent `#2F6FEB`, accentInk `#2563D9`, navy `#1F5BD8`, accentSoft·accentCard는 맑은 하늘색이다. 흰 글자 대비는 약 4.6:1이다. 기능 색(청록·황토·보라·파랑)도 함께 조금 더 선명하게 했다.
+- **홈**: 퀴즈를 학습 카드 바로 아래(한 줄 전체)로 옮겼다. 그 아래 복습·전체 보기·해석기·미션 네 타일이 2×2로 맞아떨어진다.
+- **복습 빈 상태**: 퀴즈의 Mistakes 모드와 홈의 Review(스와이프 복습) 타일이 둘 다 "복습"으로 읽힌다. 게다가 0개일 때 타일이 흐려져 사용자가 퀴즈가 꺼진 것으로 오해했다. 이제 Review 타일은 항상 누를 수 있다. 0개면 설명이 "All caught up"으로 바뀌고, 누르면 "Nothing to review yet" 안내(이유 설명 + "Take a quiz"/"OK")를 띄운다. 세션은 만들지 않는다.
+  - RED `HomeViewModelTest.reviewWithNothingToReviewExplainsInsteadOfStarting`(`red-review-empty.txt`, 상태 없음으로 컴파일 실패) → GREEN 14·0. `StartSessionTest.homeShowsCountsTenSevenThree`에 안내 열기·닫기를 추가했다(API 26 5·0, `green-review-empty.txt`).
+- **회귀**: JVM 334·0, API 26 app 계측 92·0·건너뜀 2(`palette-review-regression-api26-2.txt`). 첫 실행은 에뮬레이터가 도중에 꺼져(device offline) 중단되어, 다시 켜서 재실행했다.
+- **문구**: en/ja `review_tile_none`·`review_empty_*` 5개를 추가했다(ja draft). CSV는 해시만 갱신했다.
+
+## 12. 남은 일
 
 | 항목 | 상태 |
 | --- | --- |
