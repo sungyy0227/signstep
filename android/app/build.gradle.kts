@@ -19,6 +19,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    buildTypes {
+        // QA only: en-XA (long accented text) and ar-XB (right to left) for the LOC-19 screen checks.
+        debug { isPseudoLocalesEnabled = true }
+    }
     buildFeatures { compose = true }
     testOptions {
         managedDevices {

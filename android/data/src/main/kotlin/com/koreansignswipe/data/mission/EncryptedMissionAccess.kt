@@ -19,7 +19,8 @@ import kotlinx.coroutines.withContext
 class EncryptedMissionAccess(private val context: Context, private val store: MissionAttemptStore) :
     MissionAccessPort {
     private val lock = Mutex()
-    private val preferences = context.getSharedPreferences("mission-access", Context.MODE_PRIVATE)
+    // Opened on first use, inside Dispatchers.IO: Hilt builds this on the main thread when home first draws.
+    private val preferences by lazy { context.getSharedPreferences("mission-access", Context.MODE_PRIVATE) }
 
     private fun key(): SecretKey {
         val keys = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

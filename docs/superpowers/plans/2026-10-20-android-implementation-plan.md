@@ -1,6 +1,6 @@
 # Korean Sign Swipe — 1인 Kotlin Android 구현 계획서
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료. 2026-10-27 Phase 16 완료(일본어 문구 감수는 P17 gate). 2026-10-27 Phase 17 코드·일본어 초안 구현 및 기술 검증 진행, 독립 감수 미완료로 Phase 17은 대기 상태다. Phase 18/19는 아직 착수하지 않았다. 2026-10-27 현장 미션 문서 추가: P17B 서버 구현·배포·실호출 검증 완료(51 테스트). P17C 앱 구현·자동 검증을 진행했고 수동 TalkBack 확인이 남았다. 다음 기술 작업은 P17D 판정·실기기 검증이다. P17 감수 대기 중 해당 기술 작업은 진행할 수 있으나 P18 진입에는 감수 승인과 P17B~D 완료가 모두 필요하다.  이어서 작업하는 사람·에이전트는 저장소 루트 [AGENTS.md](../../../AGENTS.md)부터 읽는다.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 개발자는 1명이며 Phase를 순서대로 수행한다. 2026-10-24 기준 Phase 1 구현·검증·사후 리뷰, Phase 2~6 구현·검증 완료. Phase 6부터 학습·정답·첫 안내 화면과 Theme 토큰은 확정 디자인(`bf01385`)을 따른다. 결과는 아래 체크박스와 Phase 보고서에 기록한다. 2026-10-25 Phase 6B·7·8·9·10·10B·10C·11·12·13·14 완료. 2026-10-26 Phase 15 완료. 2026-10-27 Phase 16 완료(일본어 문구 감수는 P17 gate). 2026-10-27 Phase 17 코드·일본어 초안 구현 및 기술 검증 진행, 독립 감수 미완료로 Phase 17은 대기 상태다. 2026-10-28 사용자 요청으로 Phase 18·19의 자동·기기 부분을 진행했다. 사람 gate(P17 감수, 시험자 5명 관찰, 실기기·TalkBack)는 열려 있어 두 Phase 모두 완료가 아니다([인수 매트릭스](../../../android/docs/acceptance-matrix.md)). 2026-10-27 현장 미션 문서 추가: P17B 서버 구현·배포·실호출 검증 완료(51 테스트). P17C 앱 구현·자동 검증을 진행했고 수동 TalkBack 확인이 남았다. 다음 기술 작업은 P17D 판정·실기기 검증이다. P17 감수 대기 중 해당 기술 작업은 진행할 수 있으나 P18 진입에는 감수 승인과 P17B~D 완료가 모두 필요하다.  이어서 작업하는 사람·에이전트는 저장소 루트 [AGENTS.md](../../../AGENTS.md)부터 읽는다.
 
 **Goal:** index.html의 모바일 화면·상호작용·20개 콘텐츠·두 음성을 Kotlin Android 앱으로 모두 구현하고, SRS의 영어/일본어·실패 보호·접근성·테스트 요구까지 충족한다.
 
@@ -488,9 +488,9 @@ Phase별 Red 명령은 해당 테스트의 Gradle task에 `--tests "전체클래
 
 **Interfaces:** 새 제품 기능 없음. FR/SC/DG/ER/EM/NFR/AC/AP와 기존 설계 150개 및 현장 미션 T1~T6 테스트의 증거 위치를 매핑한다. 결과는 Passed/Failed/Blocked와 재현 조건을 갖는다.
 
-- [ ] RED: `fullPrototypeJourneyInEnglishAndJapanese`, `questionTalkBackDoesNotLeakAnswers`, `largeTextKeepsConfirmationReachable`, `offlineInstallNeedsNoLanguageDownload` 및 이전 web golden 비교를 작성한다. LOC-16/19·UI-08/09/11/13을 검증한다.
-- [ ] RED 실행: 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
-- [ ] 구현/보정: 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다. SC-14~17 촬영 안내 이해·재촬영·O/X/보류 이해와 기존 오프라인 기능을 추가 관찰한다.
+- [x] RED: `fullPrototypeJourneyInEnglishAndJapanese`, `questionTalkBackDoesNotLeakAnswers`, `largeTextKeepsConfirmationReachable`, `offlineInstallNeedsNoLanguageDownload` 및 이전 web golden 비교를 작성한다. LOC-16/19·UI-08/09/11/13을 검증한다.
+- [x] RED 실행(2026-10-28 API 26·33, API 37은 Espresso 멈춤으로 제외, 430dp 전용 확인 없음 — [Phase 18 보고서](../../../android/docs/phase-reports/phase-18.md)): 320/390/430dp·짧은 높이·200%·TalkBack·en-XA/ar-XB·en/ja·API 26/32/33/target 매트릭스를 실행한다. reduced motion·OS Back·오디오 focus도 포함한다.
+- [ ] 구현/보정(2026-10-28: 실제 실패 1건 `EncryptedMissionAccess` 메인 스레드 디스크 접근을 고치고 재실행. 시험자 관찰은 참여자 미확보로 미수행): 실제 실패만 회귀로 고치고 전체 인수 재실행한다. SRS 관찰 목표를 위해 한글을 대략 읽는 시험자 5명(영어/일본어 각 최소 2명)에게 첫 카드·방향·10개 완주를 관찰한다. 표현 5개의 의미 회상도 기록하되 점수 기능을 추가하지 않는다. SC-14~17 촬영 안내 이해·재촬영·O/X/보류 이해와 기존 오프라인 기능을 추가 관찰한다.
 - [ ] GREEN: AC-01~40·기존 150개 설계 및 현장 미션 T1~T6 케이스·오류/빈 상태 체크리스트 통과. 사용자 목표 4/5 이상 달성 여부를 기록하고 실패/참여자 미확보는 숨기지 않는다. 관찰을 확보하지 못한 경우 시험 목표 완료를 주장하지 않는다.
 - [ ] 커밋: `test: Android 전체 요구사항과 두 언어 인수 검증`.
 
