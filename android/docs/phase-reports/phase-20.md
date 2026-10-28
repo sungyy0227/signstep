@@ -188,7 +188,22 @@ TDD 증거(`artifacts/phase-20/history/`): 저장소 RED `red-store-compile.txt`
 - **회귀**: JVM 333·0, API 26 app 계측 92·0·건너뜀 2(`design-fix/regression-api26.txt`).
 - **미확인**: API 37·실제 휴대폰에서의 미션 화면, 일본어 캡처, TalkBack.
 
-## 10. 남은 일
+## 10. 색·아이콘 정리: 글자 위주 화면 줄이기 (2026-10-28 사용자 요청)
+
+사용자는 프로토타입 느낌의 원인을 두 가지로 짚었다. 연파랑·회색·흰색 세 가지 색만 쓰는 것, 그리고 아이콘 없이 글자 위주인 UI다. 아이콘과 색이 있는 홈은 덜 그렇다는 판단이다. 기능·흐름·문구 의미는 바꾸지 않고 겉모습만 고쳤다.
+
+- **기능 색(`SignSwipeColors.*Hue`)**: 해석기 청록, 미션 황토, 퀴즈 보라, 복습 분홍, 전체 보기·목소리 파랑, 설정 회색. 연한 바탕과 진한 잉크 한 쌍으로, 아이콘 타일·칩·라벨에만 쓰고 큰 배경에는 쓰지 않는다.
+- **아이콘 17개**를 기존 24px 선 스타일로 추가했다: camera, flag, shuffle, target, folder, globe, check-circle, help, store, cup, bread, grill, pill, hanbok, utensils, basket, meat. 공용 `IconBadge`·`SectionTitle`을 만들고, `PillButton`에 선택 아이콘을 붙일 수 있게 했다.
+- **홈**: "What's this shop?"·"Field missions"를 한 줄 전체 버튼에서 복습·전체 보기와 같은 반반 타일로 바꿨다(카메라·깃발 아이콘, 한 줄 설명 추가). 타일 아이콘에 기능 색을 넣었고, Quiz 타일은 보라색이다.
+- **퀴즈**: 모드마다 아이콘(섞기·과녁·폴더)을 넣었다. Start quiz 버튼에 재생 아이콘을 붙였다.
+- **설정**: 섹션 제목에 아이콘(스피커·체크·지구본)을 넣었다. 줄 항목에는 도움말·휴지통 아이콘을 넣었다.
+- **현장 미션**: 번호 대신 미션별 아이콘(컵·빵·불판·약·한복)을 쓴다. 고른 미션 카드는 미션 색이다. Take photo 버튼에 카메라 아이콘을 붙였다.
+- **해석기·가게 기록**: 업종 칩에 업종 아이콘과 청록색을 넣었다. 촬영 버튼에 카메라 아이콘을 붙였다. My words의 Words/Shops 전환에 책·가게 아이콘을 넣었고, 빈 화면에는 청록 가게 아이콘을 쓴다.
+- **문구**: en/ja `interpret_tile_detail`·`mission_tile_detail`을 추가했다(ja draft). CSV는 해시만 갱신했다.
+- **회귀**: JVM 333·0, API 26 app 계측 92·0·건너뜀 2(`design-fix/icons-regression-api26.txt`).
+- **확인**: API 26 실제 앱 캡처 9장(홈·퀴즈·설정·미션·해석기·Shops·가게 상세)을 찍었고, 임시 캡처 테스트는 삭제했다.
+
+## 11. 남은 일
 
 | 항목 | 상태 |
 | --- | --- |
