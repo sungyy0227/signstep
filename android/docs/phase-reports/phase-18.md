@@ -60,7 +60,7 @@ API 37은 이번에 돌리지 않았다. 알려진 Espresso 멈춤([알려진 �
 ## 결정·계획과의 차이
 
 1. **사람 gate 없이 진입**: 계획은 P17 감수와 P17B~D 완료 뒤 진입이다. 사용자 요청으로 자동·기기 부분만 먼저 했고, gate는 완화하지 않았다. 매트릭스에서 사람 확인이 필요한 AC는 Blocked다.
-2. **390/430dp**: 전용 테스트를 따로 두지 않았다. 320dp(가장 좁음)·200%를 자동화했고, 기본 411dp(API 26)와 Pixel 2(API 33) 폭에서 전체 계측이 돈다. 430dp 전용 확인은 하지 않았다.
+2. **390/430dp**: P18에서는 320dp만 자동화했다. 2026-10-28 P19 보정에서 `widerPhoneWidthsKeepTheAnswerReachable`(200%에서 390dp·430dp)을 추가했다([Phase 19 보고서](phase-19.md) 보정 2).
 3. **TalkBack**: 실제 음성 탐색은 자동화할 수 없어 semantics 트리 검사로 대신했다. 실제 TalkBack 확인은 실기기 gate에 남는다.
 4. **reduced motion·OS Back·오디오 focus**: 이번에 새 테스트를 만들지 않았고 기존 RecreationTest·InterruptionTest·BackPolicyTest 회귀로 확인했다.
 

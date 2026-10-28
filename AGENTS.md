@@ -66,7 +66,7 @@ Claude 재개용 상세 인계: [CLAUDE_HANDOFF_PHASE17D.md](CLAUDE_HANDOFF_PHAS
 
 ## 알려진 함정
 
-- **API 37 Espresso 멈춤**: `LocaleRecreationTest.photoViewerAndSummaryUndoSurviveTheChange`가 API 37에서 가끔 끝나지 않는다. 메인 스레드가 Espresso 유휴 확인(`TestLooperManager`, Android 17 `nextDeliQueue`)에서 돈다. 앱 결함이 아니다(실제 앱 8회 반복 정상). 실행이 멈추면 `timeout`으로 끊고 API 33에서 확인한다. P18에서 Espresso 갱신이나 우회를 다시 본다.
+- **API 37 Espresso 멈춤**: `LocaleRecreationTest.photoViewerAndSummaryUndoSurviveTheChange`가 API 37에서 가끔 끝나지 않는다. 메인 스레드가 Espresso 유휴 확인(`TestLooperManager`, Android 17 `nextDeliQueue`)에서 돈다. 앱 결함이 아니다(실제 앱 8회 반복 정상). 실행이 멈추면 `timeout`으로 끊고 API 33에서 확인한다. 2026-10-28 조사 결과 Compose·장벽·AsyncTask는 원인이 아니며 우회 4가지(Espresso 3.8.0-alpha01 포함)가 모두 실패했다([known-issues](android/docs/known-issues.md)). 같은 우회를 반복하지 않는다.
 - `uiAutomation.executeShellCommand`는 셸을 거치지 않는다. `''` 같은 따옴표는 글자 그대로 전달된다(`--locales ''`가 `[und]`가 됨). 앱 언어를 비울 때는 `--locales` 인자를 빼고 `cmd locale set-app-locales <pkg>`를 쓴다.
 - AppCompat 1.7.1의 Android 13+ 첫 실행 동기화가 설치 직후 OS에서 고른 언어를 지운다. `AppCompatLanguageAdapter.keepOsLanguageOnFirstLaunch`가 이를 막는다. 지우지 않는다.
 - 계측 테스트는 `HiltTestApplication`으로 돌아서 `SignSwipeApplication.onCreate`가 실행되지 않는다.

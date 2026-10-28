@@ -136,6 +136,26 @@ class AccessibilityTest {
         compose.waitForText("Language")
     }
 
+    /** UI-08, AC-19: the wider phone widths at the same 200% text; 320dp is covered above. */
+    @Test fun widerPhoneWidthsKeepTheAnswerReachable() {
+        reach("Start").performClick()
+        compose.waitForHome()
+        compose.startVisibleCategory("Food & cafés")
+        listOf(390 to "커피", 430 to "빵집").forEachIndexed { index, (width, korean) ->
+            display.widthDp(width)
+            compose.waitUntil(10_000) {
+                runCatching { compose.activity.resources.configuration.screenWidthDp in width - 1..width + 1 }.getOrDefault(false)
+            }
+            compose.waitForText("${index + 1} / 10")
+            reachDescribed("Don’t know — show the meaning").performClick()
+            compose.waitForText("Got it, next sign")
+            reachDescribed("Listen to $korean")
+            reach("Got it, next sign").performClick()
+        }
+        compose.waitForText("3 / 10")
+        reachDescribed("I know it")
+    }
+
     /**
      * LOC-19 at 200% and 320dp: en-XA (longer accented text) and ar-XB (right to left) reach the same answer
      * controls. Pseudo locales are not app languages, so the content stays English while every UI string changes.
@@ -178,7 +198,8 @@ class AccessibilityTest {
 
 /**
  * 200% font and a 320dp-wide, short window (the density of the real panel is raised), set before the activity
- * starts and undone after the test. Shell settings are what the user changes in Display settings.
+ * starts and undone after the test; [widthDp] changes the width during a test. Shell settings are what the user
+ * changes in Display settings.
  */
 class LargeTextNarrowScreen : ExternalResource() {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -188,11 +209,18 @@ class LargeTextNarrowScreen : ExternalResource() {
             String(it.readBytes())
         }
 
+    private var panelWidth = 0
+
     override fun before() {
         val size = Regex("""(\d+)x(\d+)""").findAll(shell("wm size")).last().destructured
-        val width = minOf(size.component1().toInt(), size.component2().toInt())
-        shell("wm density ${width * 160 / 320}")
+        panelWidth = minOf(size.component1().toInt(), size.component2().toInt())
+        widthDp(320)
         shell("settings put system font_scale 2.0")
+    }
+
+    /** Raises or lowers the density so the panel is [dp] wide; the activity is recreated for the new size. */
+    fun widthDp(dp: Int) {
+        shell("wm density ${panelWidth * 160 / dp}")
     }
 
     override fun after() {

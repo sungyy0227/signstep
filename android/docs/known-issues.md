@@ -6,11 +6,20 @@
 
 | 문제 | 영향 | 우회·다음 조치 |
 | --- | --- | --- |
-| API 37에서 `LocaleRecreationTest.photoViewerAndSummaryUndoSurviveTheChange`가 가끔 끝나지 않는다. 메인 스레드가 Espresso 유휴 확인(Android 17 `TestLooperManager`)에서 돈다 | API 37 계측 실행이 멈출 수 있다. 실제 앱은 8회 반복해도 정상이었다(P16) | 멈추면 `timeout`으로 끊고 API 33에서 확인한다. Espresso가 갱신되면 다시 본다 |
+| API 37에서 `LocaleRecreationTest`가 가끔 끝나지 않는다(2026-10-28 재현: 클래스 실행 5회 중 2회, 반복 묶음마다 1~3회. 멈추는 테스트는 매번 다름. 모두 언어 변경으로 Activity가 다시 만들어진 직후). 아래 "API 37 멈춤 조사" 참조 | API 37 계측 실행이 멈출 수 있다. 실제 앱은 정상이다(P16 8회 반복, P19 설치본 수동 흐름) | 멈추면 `timeout`으로 끊고 API 33에서 확인한다. 같은 클래스는 API 26·33에서 매번 통과한다 |
 | Android 11 미만에서는 계측 테스트의 shell 사용자가 Wi-Fi·데이터를 끌 수 없다 | API 26에서 `OfflineLanguageTest`가 네트워크를 못 끄면 건너뛴다(assume) | 호스트에서 `adb root` 후 `svc wifi/data disable`로 끄고 실행한다. API 33은 테스트가 비행기 모드를 직접 켠다 |
 | 글자 크기·화면 밀도를 바꾼 직후에는 런처가 다시 그려져, 바로 다음 테스트의 Activity 실행이 45초 제한에 걸릴 수 있다 | P18 첫 실행에서 2개가 실행 실패로 끝났다 | `LargeTextNarrowScreen`이 되돌린 뒤 3초 기다린다 |
 | StrictMode 검사(`firstEntryAndSwipesKeepDiskOffTheMainThread`)는 API 28 미만에서 건너뛴다 | API 26만 돌리면 메인 스레드 디스크 접근을 놓친다. P18에서 17C의 결함을 API 33에서 처음 잡았다 | 회귀 때 API 33 관리 기기 실행을 빼지 않는다 |
 | 상태 표시줄 시계가 200% 글자에서 잘린다 | 시스템 UI라 앱과 무관하다 | 없음 |
+
+### API 37 멈춤 조사 (2026-10-28, 미해결)
+
+진단 로그는 git 제외 `artifacts/phase-19b/`에 있다. 멈춘 프로세스 안에서 40초마다 메인 스레드·큐·Compose 상태를 찍어 확인한 사실:
+
+- 메인 스레드는 Espresso `UiControllerImpl.loopMainThreadUntilIdle` → `Interrogator`에서 계속 돈다(CPU 사용). `Interrogator` 디버그 로그를 켜면 90초 동안 10만 줄이 나오며, 큐 맨 앞은 홈 화면의 다음 복습 갱신용 24시간 뒤 메시지 하나뿐이다(`due long`).
+- **원인이 아닌 것**: Compose 유휴 판정은 그 순간 idle이다(6회 연속 확인). Compose 등록 루트 중 측정 대기는 없다(파괴된 이전 Activity의 뷰는 등록에서 이미 빠져 있다). Compose `pollJob`은 정상 종료됐고 `onIdle` 콜백도 있다. 동기화 장벽도 없고 AsyncTask 풀도 비어 있다.
+- **시도했지만 해결되지 않은 우회**: Espresso 3.8.0-alpha01(5회 중 3회 멈춤), 파괴된 Activity의 Compose 뷰 배치 강제(악화), 떨어진 Compose 루트 등록 해제(효과 없음, 실행 3배 느려짐), Compose `onIdle` 재알림(10회 중 1회 멈춤). 모두 되돌렸다.
+- 결론: Espresso 3.7.0의 Android 17 `TestLooperManager` 경로가 빈 큐 앞에서 끝나지 않는 문제로 보이며, 앱 코드로 고칠 대상이 아니다. androidx.test 정식 수정판이 나오면 다시 확인한다.
 
 ## 사람 확인이 필요한 미검증 범위
 

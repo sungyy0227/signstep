@@ -52,6 +52,13 @@
 3. **API 26 재설치 흐름의 언어**: API 26은 OS 앱별 언어가 없어, 재설치 뒤 앱 언어 유지는 AppCompat 저장소로 P16에서 확인한 것에 기댄다. 이번 재설치 확인은 학습 기록·정답 복원만 봤다.
 4. **이월된 확인 정리**: P16의 "설치 직후 OS 언어 유지는 P19 설치본 검사에서 API 33으로 다시 확인" 항목은 대화형 에뮬레이터가 있는 API 37에서 확인했다(관리 기기 API 33은 대화형으로 조작할 수 없음).
 
+## 보정 2 (2026-10-28 사용자 요청: API 37 멈춤과 430dp)
+
+| 항목 | 결과 |
+| --- | --- |
+| 430dp 확인 | `AccessibilityTest.widerPhoneWidthsKeepTheAnswerReachable`: 글자 200%에서 화면 밀도를 바꿔 390dp → 430dp로 넓히며 모름·듣기·다음·알아요가 닿는지 확인. 처음부터 통과(RED 없음, 회귀 방지). API 26 AccessibilityTest 4·0, API 33 4·0(`artifacts/phase-19b/api26-accessibility.log`, `api33-accessibility.log`). JVM 309·0 |
+| API 37 Espresso 멈춤 | **미해결.** 재현(클래스 실행 5회 중 2회)과 프로세스 안 진단으로 Compose·장벽·AsyncTask가 원인이 아님을 확인했고, 우회 4가지(Espresso 3.8.0-alpha01, 이전 뷰 배치 강제, 떨어진 루트 해제, `onIdle` 재알림)가 모두 효과가 없어 되돌렸다. 앱 코드 결함이 아니라 Espresso와 Android 17 `TestLooperManager`의 문제로 판단한다. 상세는 [알려진 문제](../known-issues.md#api-37-멈춤-조사-2026-10-28-미해결) |
+
 ## 남은 일
 
 | 항목 | 내용 |
@@ -59,4 +66,5 @@
 | 일본어 독립 감수 | 승인 뒤 release 빌드와 `verify-package.ps1`을 release 산출물로 다시 실행 |
 | 실기기 통합·TalkBack | 휴대폰에 QA APK 설치 → 데모 토큰 → 촬영 → 배포 Worker → JEV, 임시 사진 삭제, TalkBack 음성 |
 | 시험자 5명 관찰 | [관찰 기록](../user-observation.md) |
+| API 37 계측 멈춤 | androidx.test 수정판이 나오면 재확인. 그때까지 API 37 확인은 `timeout`으로 감싸고 API 33 결과를 기준으로 한다 |
 | 푸시 | git remote 미설정 |
