@@ -35,6 +35,7 @@ import com.koreansignswipe.domain.model.*
 import com.koreansignswipe.platform.mission.MissionCameraAccess
 import com.koreansignswipe.ui.components.*
 import com.koreansignswipe.ui.mission.AccessDialog
+import com.koreansignswipe.ui.mission.AccessNeeded
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
@@ -226,18 +227,6 @@ private fun Analyzing() {
             Text(stringResource(R.string.interpret_analyzing), style = MaterialTheme.typography.titleSmall, color = colors.ink)
             Text(stringResource(R.string.interpret_analyzing_hint), style = MaterialTheme.typography.bodySmall, color = colors.muted)
         }
-    }
-}
-
-@Composable
-private fun AccessNeeded(onSetUp: () -> Unit) {
-    val colors = SignSwipeTheme.colors
-    Row(
-        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.notice).background(colors.accentSoft).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(R.string.interpret_access_needed), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = colors.accentCardInk)
-        TextAction(stringResource(R.string.mission_access), onSetUp, color = colors.accentInk)
     }
 }
 

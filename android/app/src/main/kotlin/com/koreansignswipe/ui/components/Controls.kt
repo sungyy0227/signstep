@@ -109,15 +109,18 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
         secondary -> colors.surface to colors.ink
         else -> colors.accent to colors.raised
     }
+    // Disabled dims the colours, not a graphics layer: on Android 8 a layer whose alpha changed after the first
+    // frame dropped the fill drawn under it, leaving a white button (ButtonPaintTest).
+    val dim = if (enabled) 1f else 0.4f
     Box(
         modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.primaryButton).clip(shape)
-            .background(fill)
-            .alpha(if (enabled) 1f else 0.4f)
+            .background(fill.copy(alpha = fill.alpha * dim))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = ink, textAlign = TextAlign.Center)
+        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = ink.copy(alpha = ink.alpha * dim),
+            textAlign = TextAlign.Center)
     }
 }
 

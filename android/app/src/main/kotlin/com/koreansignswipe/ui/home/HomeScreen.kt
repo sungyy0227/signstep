@@ -329,8 +329,9 @@ private fun QuizTile(enabled: Boolean, onClick: () -> Unit) {
     val colors = SignSwipeTheme.colors
     val title = stringResource(R.string.quiz_title)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 66.dp).clip(WideTile).background(colors.raised).border(1.dp, Color(0xFFDFE4EA), WideTile)
-            .alpha(if (enabled) 1f else 0.4f)
+        // The dimming layer wraps the fill: under it, Android 8 dropped the fill once enabled changed (ButtonPaintTest).
+        Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.4f).heightIn(min = 66.dp).clip(WideTile).background(colors.raised)
+            .border(1.dp, Color(0xFFDFE4EA), WideTile)
             .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = title; role = Role.Button }
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -363,7 +364,7 @@ private fun RowScope.Tile(
 ) {
     val colors = SignSwipeTheme.colors
     Column(
-        Modifier.weight(1f).heightIn(min = 92.dp).clip(SignSwipeTheme.shapes.card).background(colors.tile).alpha(if (enabled) 1f else 0.4f)
+        Modifier.weight(1f).alpha(if (enabled) 1f else 0.4f).heightIn(min = 92.dp).clip(SignSwipeTheme.shapes.card).background(colors.tile)
             .clickable(enabled = enabled, onClick = onClick).semantics(mergeDescendants = true) { contentDescription = description; role = Role.Button }
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),

@@ -1,35 +1,49 @@
 package com.koreansignswipe.ui.mission
 
-import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.*
 import com.koreansignswipe.platform.mission.MissionCameraAccess
-import com.koreansignswipe.ui.components.PillButton
+import com.koreansignswipe.ui.components.*
+import com.koreansignswipe.ui.interpret.ShopPhoto
+import com.koreansignswipe.ui.theme.SignIcons
+import com.koreansignswipe.ui.theme.SignSwipeSizes
+import com.koreansignswipe.ui.theme.SignSwipeTheme
 
+/**
+ * SC-14..17 field missions, in the same frame as the sign interpreter: an app bar with Back and demo access, the
+ * scrolling content, and the stage's actions. The list reads as numbered cards; a chosen mission stays on top as a
+ * card while the photo, the check and the result follow under it.
+ */
 @Composable
 fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val colors = SignSwipeTheme.colors
     val context = LocalContext.current
     val camera = remember(context) { MissionCameraAccess(context) }
     val launcher =
@@ -55,65 +69,45 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
             }
         }
     }
-    Column(
-        Modifier.fillMaxSize()
-            .testTag("field-missions")
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        TextButton(onClick = back) { Text(stringResource(R.string.mission_back)) }
-        Text(
+    Column(Modifier.fillMaxSize().background(colors.bg).testTag("field-missions")) {
+        AppBar(
             stringResource(R.string.mission_title),
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Text(stringResource(R.string.mission_online), style = MaterialTheme.typography.bodyMedium)
-        if (state.stage == MissionStage.LIST) MissionListScreen(state.missions, viewModel::select)
-        else {
-            Text(state.selected?.prompt.orEmpty(), style = MaterialTheme.typography.titleLarge)
-            if (state.stage == MissionStage.RESULT)
-                MissionResultScreen(
-                    state,
-                    viewModel::retrySave,
-                    viewModel::takePhoto,
-                    viewModel::leave,
-                )
-            else MissionCaptureScreen(state, viewModel::takePhoto, viewModel::submit)
-            state.error?.let { error ->
-                Text(
-                    stringResource(errorText(error.code)),
-                    Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    color = MaterialTheme.colorScheme.error,
-                )
-                if (
-                    error.code != MissionError.SAVE_FAILED && state.preview != null && !state.busy
-                ) {
-                    if (state.retrySeconds > 0)
-                        Text(stringResource(R.string.mission_wait, state.retrySeconds))
-                    if (error.retryable)
-                        PillButton(
-                            stringResource(R.string.mission_retry),
-                            viewModel::retry,
-                            enabled = state.retrySeconds == 0,
-                        )
-                    else if (
-                        error.code !in
-                            setOf(MissionError.ACCESS_REQUIRED, MissionError.ACCESS_EXPIRED)
+            leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) },
+        ) { IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState())
+                .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 22.dp)
+                .animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            if (state.stage == MissionStage.LIST) MissionListScreen(state.missions, viewModel::select)
+            else {
+                state.selected?.let { MissionPrompt(it.prompt) }
+                if (state.stage == MissionStage.RESULT)
+                    MissionResultScreen(state, viewModel::retrySave, viewModel::takePhoto, viewModel::leave)
+                else MissionCaptureScreen(state, viewModel::takePhoto, viewModel::submit)
+                state.error?.let { error ->
+                    val canAct = error.code != MissionError.SAVE_FAILED && state.preview != null && !state.busy
+                    val newAttempt = canAct && !error.retryable &&
+                        error.code !in setOf(MissionError.ACCESS_REQUIRED, MissionError.ACCESS_EXPIRED)
+                    ErrorNotice(
+                        stringResource(errorText(error.code)),
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     ) {
-                        Text(stringResource(R.string.mission_new_attempt_hint))
-                        PillButton(
-                            stringResource(R.string.mission_new_attempt),
-                            viewModel::newAttempt,
-                            enabled = state.retrySeconds == 0,
-                        )
+                        when {
+                            !canAct -> Unit
+                            state.retrySeconds > 0 ->
+                                Text(stringResource(R.string.mission_wait, state.retrySeconds), style = MaterialTheme.typography.bodySmall,
+                                    color = colors.errorInk, modifier = Modifier.padding(top = 8.dp))
+                            error.retryable -> TextAction(stringResource(R.string.mission_retry), viewModel::retry, color = colors.errorInk)
+                            newAttempt -> TextAction(stringResource(R.string.mission_new_attempt), viewModel::newAttempt, color = colors.errorInk)
+                        }
                     }
+                    if (newAttempt) MissionNote(stringResource(R.string.mission_new_attempt_hint))
                 }
             }
+            if (!state.accessReady && state.stage != MissionStage.RESULT) AccessNeeded(onSetUp = { accessOpen = true })
         }
-        TextButton(onClick = { accessOpen = true }, enabled = !state.busy) {
-            Text(stringResource(R.string.mission_access))
-        }
-        if (state.accessReady) Text(stringResource(R.string.mission_access_ready))
     }
     if (state.askConsent)
         AlertDialog(
@@ -155,54 +149,81 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
         )
 }
 
+/** The list: what this is, then each situation as a numbered card. The Korean answer is never shown here. */
 @Composable
 fun MissionListScreen(missions: List<FieldMission>, onSelect: (String) -> Unit) {
-    if (missions.isEmpty()) Text(stringResource(R.string.mission_empty))
-    missions.forEach { mission ->
-        OutlinedButton(
-            onClick = { onSelect(mission.id) },
-            modifier = Modifier.fillMaxWidth().testTag("mission-${mission.id}"),
+    val colors = SignSwipeTheme.colors
+    val shapes = SignSwipeTheme.shapes
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.mission_start_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink)
+        Text(stringResource(R.string.mission_start_body), style = MaterialTheme.typography.bodyLarge, color = colors.text2)
+    }
+    if (missions.isEmpty()) MissionNote(stringResource(R.string.mission_empty))
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        missions.forEachIndexed { index, mission ->
+            Row(
+                Modifier.fillMaxWidth().clip(shapes.card).background(colors.surface)
+                    .clickable(role = Role.Button) { onSelect(mission.id) }
+                    .testTag("mission-${mission.id}")
+                    .padding(start = 14.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Box(Modifier.size(36.dp).clip(shapes.round).background(colors.accentSoft), contentAlignment = Alignment.Center) {
+                    Text("${index + 1}", style = MaterialTheme.typography.labelLarge, color = colors.accentInk)
+                }
+                Text(mission.prompt, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = colors.ink)
+                Icon(SignIcons.chev, null, tint = colors.faint, modifier = Modifier.size(18.dp))
+            }
+        }
+    }
+    Text(stringResource(R.string.mission_online), style = MaterialTheme.typography.bodySmall, color = colors.faint)
+}
+
+/** The chosen situation stays on top while the photo is taken and checked. */
+@Composable
+private fun MissionPrompt(prompt: String) {
+    val colors = SignSwipeTheme.colors
+    Column(
+        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.accentSoft).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(stringResource(R.string.mission_label), style = MaterialTheme.typography.labelMedium, color = colors.accentInk)
+        Text(prompt, style = MaterialTheme.typography.titleMedium, color = colors.ink)
+    }
+}
+
+/** Capture: the hint, the photo, real progress while checking, then the next step (send, or take a photo). */
+@Composable
+fun MissionCaptureScreen(state: MissionUiState, onCapture: () -> Unit, onSubmit: () -> Unit) {
+    val colors = SignSwipeTheme.colors
+    if (state.preview == null) MissionNote(stringResource(R.string.mission_capture_hint))
+    state.preview?.let { ShopPhoto(it, 300.dp) }
+    if (state.busy)
+        Row(
+            Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(mission.prompt, Modifier.padding(vertical = 10.dp))
+            CircularProgressIndicator(color = colors.accent, trackColor = colors.accentSoft, strokeWidth = 3.dp, modifier = Modifier.size(28.dp))
+            Text(stringResource(R.string.mission_checking), style = MaterialTheme.typography.titleSmall, color = colors.ink)
+        }
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (state.preview == null) PillButton(stringResource(R.string.mission_take_photo), onCapture, enabled = !state.busy)
+        else {
+            PillButton(
+                stringResource(R.string.mission_submit),
+                onSubmit,
+                Modifier.testTag("mission-submit"),
+                enabled = !state.busy && state.retrySeconds == 0 && state.error == null,
+            )
+            TextAction(stringResource(R.string.mission_retake), onCapture, enabled = !state.busy, color = colors.accentInk)
         }
     }
 }
 
-@Composable
-fun MissionCaptureScreen(state: MissionUiState, onCapture: () -> Unit, onSubmit: () -> Unit) {
-    Text(stringResource(R.string.mission_capture_hint))
-    state.preview?.let { bytes ->
-        val bitmap =
-            remember(bytes) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }
-        if (bitmap != null)
-            Image(
-                bitmap,
-                stringResource(R.string.mission_preview),
-                Modifier.fillMaxWidth().height(220.dp),
-                contentScale = ContentScale.Fit,
-            )
-    }
-    if (state.busy)
-        Text(
-            stringResource(R.string.mission_checking),
-            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-    PillButton(
-        stringResource(
-            if (state.preview == null) R.string.mission_take_photo else R.string.mission_retake
-        ),
-        onCapture,
-        enabled = !state.busy,
-    )
-    if (state.preview != null)
-        PillButton(
-            stringResource(R.string.mission_submit),
-            onSubmit,
-            Modifier.testTag("mission-submit"),
-            enabled = !state.busy && state.retrySeconds == 0 && state.error == null,
-        )
-}
-
+/** Result: a status disc and title, the Korean word and meaning only when the photo decided it, then what next. */
 @Composable
 fun MissionResultScreen(
     state: MissionUiState,
@@ -211,38 +232,66 @@ fun MissionResultScreen(
     onList: () -> Unit,
 ) {
     val result = state.result ?: return
-    val title =
+    val colors = SignSwipeTheme.colors
+    val (title, icon, tones) =
         when (result.verdict) {
-            MissionVerdict.MATCH -> R.string.mission_correct
-            MissionVerdict.NO_MATCH -> R.string.mission_wrong
-            MissionVerdict.INSUFFICIENT -> R.string.mission_insufficient
+            MissionVerdict.MATCH -> Triple(R.string.mission_correct, SignIcons.check, colors.knownSoft to colors.knownInk)
+            MissionVerdict.NO_MATCH -> Triple(R.string.mission_wrong, SignIcons.close, colors.reviewSoft to colors.review)
+            MissionVerdict.INSUFFICIENT -> Triple(R.string.mission_insufficient, SignIcons.eye, colors.streakBg to colors.streak)
         }
-    Text(
-        stringResource(title),
-        Modifier.testTag("mission-result").semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.headlineSmall,
-    )
-    if (result.verdict == MissionVerdict.INSUFFICIENT)
-        Text(stringResource(R.string.mission_more_evidence))
-    else {
-        Text(state.selected?.korean.orEmpty(), style = MaterialTheme.typography.headlineMedium)
-        Text(state.selected?.meaning.orEmpty())
-        if (state.saved) Text(stringResource(R.string.mission_saved))
-        else if (state.error?.code == MissionError.SAVE_FAILED)
-            PillButton(stringResource(R.string.mission_save_result), onSave, enabled = !state.busy)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        StatusDisc(icon, tones.first, tones.second)
+        Text(
+            stringResource(title),
+            Modifier.testTag("mission-result").semantics { heading(); liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.headlineSmall, color = colors.ink,
+        )
+        if (result.verdict == MissionVerdict.INSUFFICIENT)
+            Text(stringResource(R.string.mission_more_evidence), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+        else {
+            Text(state.selected?.korean.orEmpty(), style = MaterialTheme.typography.headlineMedium.copy(localeList = LocaleList("ko")),
+                color = colors.ink)
+            Text(state.selected?.meaning.orEmpty(), style = MaterialTheme.typography.bodyLarge, color = colors.text2)
+            if (state.saved) MissionNote(stringResource(R.string.mission_saved), SignIcons.check)
+        }
     }
-    PillButton(
-        stringResource(R.string.mission_retake),
-        onRetake,
-        enabled = !state.busy,
-        secondary = true,
-    )
-    PillButton(
-        stringResource(R.string.mission_another),
-        onList,
-        enabled = !state.busy,
-        secondary = true,
-    )
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (result.verdict != MissionVerdict.INSUFFICIENT && !state.saved && state.error?.code == MissionError.SAVE_FAILED)
+            PillButton(stringResource(R.string.mission_save_result), onSave, enabled = !state.busy)
+        PillButton(stringResource(R.string.mission_another), onList, enabled = !state.busy,
+            secondary = result.verdict != MissionVerdict.INSUFFICIENT && state.error?.code == MissionError.SAVE_FAILED)
+        TextAction(stringResource(R.string.mission_retake), onRetake, enabled = !state.busy, color = colors.accentInk)
+    }
+}
+
+@Composable
+private fun StatusDisc(icon: ImageVector, fill: Color, tint: Color) =
+    Box(Modifier.size(48.dp).clip(SignSwipeTheme.shapes.round).background(fill), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
+    }
+
+/** Secondary information: small and muted, with an optional leading glyph. */
+@Composable
+private fun MissionNote(text: String, icon: ImageVector? = null) {
+    val colors = SignSwipeTheme.colors
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (icon != null) Icon(icon, null, tint = colors.knownInk, modifier = Modifier.padding(top = 1.dp).size(16.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+    }
+}
+
+/** Shown while no demo access token is saved; the app bar's settings icon opens the same dialog. */
+@Composable
+fun AccessNeeded(onSetUp: () -> Unit) {
+    val colors = SignSwipeTheme.colors
+    Row(
+        Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.notice).background(colors.accentSoft).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.interpret_access_needed), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = colors.accentCardInk)
+        TextAction(stringResource(R.string.mission_access), onSetUp, color = colors.accentInk)
+    }
 }
 
 private fun errorText(code: MissionError) =

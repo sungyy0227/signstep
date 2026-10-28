@@ -301,7 +301,6 @@
     <!-- Phase 17C: field mission copy; independent review pending. -->
     <string name="mission_title">街で探す</string>
     <string name="mission_online">インターネット接続が必要です</string>
-    <string name="mission_back">戻る</string>
     <string name="mission_capture_hint">看板全体を写してください。店の種類が分かりにくい場合は、入口やメニューも入れてください。</string>
     <string name="mission_take_photo">写真を撮る</string>
     <string name="mission_retake">撮り直す</string>
@@ -327,7 +326,6 @@
     <string name="mission_token">利用トークン</string>
     <string name="mission_delete_access">利用情報を削除</string>
     <string name="mission_save_access">利用情報を保存</string>
-    <string name="mission_access_ready">デモ利用情報を保存済み</string>
     <string name="mission_empty">利用できるミッションがありません</string>
     <string name="mission_retry">再試行</string>
     <string name="mission_wait">%1$d秒後に再試行できます</string>
@@ -383,4 +381,7 @@
     <string name="shop_delete_title">このお店を削除しますか？</string>
     <string name="shop_delete_body">写真と説明がこの端末から削除されます。</string>
     <string name="shop_unavailable">この説明は、このバージョンのアプリでは表示できません。</string>
+    <string name="mission_start_title">街で見つけよう</string>
+    <string name="mission_start_body">状況を選び、近くで合うお店を見つけて看板を撮りましょう。</string>
+    <string name="mission_label">ミッション</string>
 </resources>

@@ -51,8 +51,8 @@ fun ResetDialog(busy: Boolean, onConfirm: () -> Unit, onCancel: () -> Unit) {
 fun DangerButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = SignSwipeTheme.colors
     Box(
-        modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.primaryButton).clip(SignSwipeTheme.shapes.notice).background(colors.review)
-            .alpha(if (enabled) 1f else 0.4f).clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
+        modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.4f).heightIn(min = SignSwipeSizes.primaryButton).clip(SignSwipeTheme.shapes.notice)
+            .background(colors.review).clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, style = MaterialTheme.typography.labelLarge, color = colors.raised) }
 }

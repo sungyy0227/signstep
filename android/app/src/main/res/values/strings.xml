@@ -313,7 +313,6 @@
     <!-- Phase 17C: field mission copy; independent review pending. -->
     <string name="mission_title">Field missions</string>
     <string name="mission_online">Internet required</string>
-    <string name="mission_back">Back</string>
     <string name="mission_capture_hint">Include the whole sign. If the shop type is unclear, include the entrance or menu too.</string>
     <string name="mission_take_photo">Take photo</string>
     <string name="mission_retake">Retake</string>
@@ -339,7 +338,6 @@
     <string name="mission_token">Access token</string>
     <string name="mission_delete_access">Delete access</string>
     <string name="mission_save_access">Save access</string>
-    <string name="mission_access_ready">Demo access saved</string>
     <string name="mission_empty">No missions available</string>
     <string name="mission_retry">Retry</string>
     <string name="mission_wait">Try again in %1$d seconds</string>
@@ -395,4 +393,7 @@
     <string name="shop_delete_title">Delete this shop?</string>
     <string name="shop_delete_body">Its photo and explanation will be removed from this device.</string>
     <string name="shop_unavailable">This explanation can’t be shown in this version of the app.</string>
+    <string name="mission_start_title">Find it on the street</string>
+    <string name="mission_start_body">Pick a situation, find a shop nearby that fits, and photograph its sign.</string>
+    <string name="mission_label">Your mission</string>
 </resources>
