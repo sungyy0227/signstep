@@ -108,9 +108,11 @@ class PhotoNormalizer(private val context: Context) : MissionPhotoPort {
                     )
                 }
                 val bytes =
-                    ByteArrayOutputStream()
-                        .apply { check(result.compress(Bitmap.CompressFormat.JPEG, 90, this)) }
-                        .toByteArray()
+                    JpegMetadata.strip(
+                        ByteArrayOutputStream()
+                            .apply { check(result.compress(Bitmap.CompressFormat.JPEG, 90, this)) }
+                            .toByteArray()
+                    )
                 require(bytes.size <= 2 * 1024 * 1024)
                 coroutineContext.ensureActive()
                 synchronized(fileLock) {

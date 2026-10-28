@@ -83,4 +83,57 @@ class PhotoNormalizerTest {
         assertTrue(runCatching { port.fileFor("../outside") }.isFailure)
         port.delete(key)
     }
+
+    /**
+     * The Worker accepts only what its validateJpeg accepts (FM-04): baseline frame, 280..1280 px, and no APP1..APP15
+     * or COM segment. Phone photos are often Display P3; newer encoders may add a colour profile segment.
+     */
+    @Test
+    fun outputPassesTheServerJpegRules() = runBlocking {
+        val port = PhotoNormalizer(context)
+        val key = port.create()
+        val space = android.graphics.ColorSpace.get(android.graphics.ColorSpace.Named.DISPLAY_P3)
+        val source = Bitmap.createBitmap(3000, 4000, Bitmap.Config.ARGB_8888, true, space)
+        source.eraseColor(Color.rgb(200, 80, 40))
+        port.fileFor(key).outputStream().use { source.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+        source.recycle()
+        val bytes = port.normalize(key)
+        assertEquals(emptyList<String>(), serverJpegProblems(bytes))
+        assertEquals(emptyList<String>(), serverJpegProblems(port.read(key)))
+        port.delete(key)
+    }
+
+    /** The Worker's structural JPEG rules (server/src/contract.ts validateJpeg), as a list of problems. */
+    private fun serverJpegProblems(b: ByteArray): List<String> {
+        val problems = mutableListOf<String>()
+        fun u(i: Int) = b[i].toInt() and 0xFF
+        if (b.size < 4 || u(0) != 0xFF || u(1) != 0xD8) return listOf("no SOI")
+        var p = 2
+        var frame = false
+        while (p < b.size) {
+            if (u(p++) != 0xFF) return problems + "marker expected at ${p - 1}"
+            while (u(p) == 0xFF) p++
+            val marker = u(p++)
+            if (marker == 0xD9) return problems + listOfNotNull("no frame".takeIf { !frame })
+            val len = (u(p) shl 8) or u(p + 1)
+            if (marker in 0xE1..0xEF || marker == 0xFE) problems += "segment 0x%02X (%d bytes)".format(marker, len)
+            if (marker in 0xC0..0xCF && marker !in listOf(0xC4, 0xC8, 0xCC)) {
+                if (marker != 0xC0) problems += "not baseline: 0x%02X".format(marker)
+                val h = (u(p + 3) shl 8) or u(p + 4)
+                val w = (u(p + 5) shl 8) or u(p + 6)
+                if (w !in 280..1280 || h !in 280..1280) problems += "size ${w}x$h"
+                frame = true
+            }
+            if (marker == 0xDA) {
+                p += len
+                while (p < b.size) {
+                    if (u(p) != 0xFF) { p++; continue }
+                    val next = u(p + 1)
+                    if (next == 0 || next in 0xD0..0xD7) { p += 2; continue }
+                    break
+                }
+            } else p += len
+        }
+        return problems + "no EOI"
+    }
 }
