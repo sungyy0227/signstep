@@ -41,3 +41,10 @@
 - [x] 회귀(서버 138·0, JVM 326·0, API 26 data 41·0 / app 87·0 + 오프라인 재실행 1·0): JVM 전체, API 26 계측 전체, 서버 테스트.
 - [x] 보고서·README·AGENTS 갱신. 남은 일(실기기·감수)을 미완료로 기록.
 - [ ] 실기기 확인(AC-46), 일본어 감수, 평가 라벨 사람 검토.
+
+## 20E — 해석 결과 보관 (FR-42, 2026-10-28 사용자 요청)
+
+- [x] RED: 저장소 계측(재시작 뒤 최신순·사진 유지, 요청 ID당 1회·IDENTIFIED만·경로 문자 거절, 삭제·초기화 시 사진까지 삭제, v2→v3 마이그레이션), 스키마 v3 언어 열 없음, ViewModel(표시된 결과 1회 저장, 복원 시 중복 없음, 미지원·판단 불가·알 수 없는 ID 미저장).
+- [x] 구현: domain `SavedShop`·`ShopHistoryPort`, data `ShopInterpretationEntity`·`RoomShopHistory`·`MIGRATION_2_3`·스키마 `3.json`, app `SavedShopsViewModel`·`SavedShopsList`·`ShopDetailScreen`·`Route.ShopDetail`·My words Words/Shops 전환·결과 화면 저장 안내·초기화 연결, en/ja 문자열(ja draft).
+- [x] GREEN: JVM 전체, API 37 저장소·화면 계측, API 26 data·app 전체 회귀.
+- [x] 보고서 갱신.

@@ -139,7 +139,44 @@
 - **디자인**: 첫 화면이 기본 Material 위젯을 나열한 문서 같은 모양이라는 사용자 지적에 따라 앱의 디자인 체계로 다시 만들었다. AppBar와 뒤로 아이콘, 파란 안내 카드(아이콘·제목·"Internet required" 칩), 번들 거리 사진의 "Good example" 카드, 둥근 사진 카드(분석 중에는 사진 위 진행 표시), 정답 화면과 같은 회색 결과 카드(상태 칩·큰 업종명·설명·구분선 아래 일반 특징 안내), 미지원·판단 불가 칩, 오류는 공용 `ErrorNotice`, 하단 고정 버튼, 데모 접근은 아래쪽 보조 링크. 판단 불가·미지원 결과의 버튼은 "Retake", 업종 결과는 "Explain another shop". en/ja 문구 6개를 추가했다(일본어 draft).
 - **검증**: API 37 에뮬레이터에서 안내·미리보기·분석 중·결과 화면을 캡처해 확인했고(상세 설명 결과 카드는 임시 캡처 테스트로 확인 후 삭제), JVM 전체 check 통과(`jvm-check-3.log`), 해석 계측 2·0(`api37-interpret-design.log`).
 
-## 7. 남은 일
+## 7. UI/UX 개선 (2026-10-28 사용자 요청)
+
+API 호출·프롬프트·서버 계약·검증·재시도는 바꾸지 않았다. Terra 응답은 상태·업종 ID·설명 ID·설명 수준뿐이며, 화면 문장은 번들 문구에서 온다.
+
+- **결과 위계**: 설명 ID마다 번들 문구에 짧은 제목(`title`, 예: "Korean porridge restaurant" / "韓国粥（チュク）の専門店")을 추가했다. 응답 ID로 고르는 앱의 검증된 문구라 API 계약 밖의 정보를 만들지 않는다. 상세 결과는 업종을 작은 칩, 제목을 크게, 설명을 본문 크기(16sp, 줄 간격 25sp)로 보여 준다. 일반 결과는 "Shop type" 칩과 업종명 제목, "정확한 종류는 사진으로 확인되지 않음" 보조 문구를 쓴다. 회색 카드를 없애고 주의 문구는 구분선 아래 보조 정보로 내렸다. 설명문 첫 문장이 제목과 겹치지 않도록 en/ja 설명을 다듬었다(일본어 draft).
+- **시작**: "Discover what this shop does" 제목과 한 줄 설명, 크게 보이는 "Good example" 사진, 촬영 요령 체크 3개(한 가게, 읽히는 간판, 외관). 인터넷 안내는 촬영 버튼 아래 보조 문구.
+- **분석 중**: 사진 위 어두운 막을 없애고 사진 아래에 진행 표시(불확정)와 "몇 초 걸린다"는 안내만 둔다. 가짜 진행률·단계 없음. 하단은 취소 버튼(기존 `leave`).
+- **판단 불가·미지원**: 아이콘 원, 짧은 제목·안내, 판단 불가에는 촬영 요령 체크(원인 진단이 아닌 일반 안내), 미지원에는 지원 업종 칩. 버튼은 다시 찍기. 시스템·네트워크 오류는 공용 오류 상자로 구분.
+- **데모 접근**: "Demo access saved" 문구를 없앴다. 상단 바의 설정 아이콘으로 열고, 토큰이 없을 때만 안내 띠를 보여 준다. 접근 기능은 그대로다.
+- **깜빡임**: 사진 위치를 단계마다 유지하고 내용 영역에 크기 애니메이션을 둔다.
+- **검증**: `ShopTaxonomyAdapterTest`에 제목 계약(모든 설명에 en/ja 제목, 일본어 제목이 비면 항목 전체 영어)을 먼저 추가해 RED(`red-title.log`) 후 GREEN(`green-title.log`). JVM 전체 check(`jvm-check-ux.log`), API 37 해석 계측 2·0(`api37-interpret-ux.log`), 현장 미션 계측 5·0(`api37-mission-ux.log`). 실제 앱 API 37 영어(시작·미리보기·분석 중·판단 불가)와 일본어·글자 200%·320dp(시작·판단 불가)를 캡처해 확인했고, 성공·일반·미지원 결과는 번들 문구로 그린 임시 캡처 테스트로 영어와 일본어 200%·320dp를 확인한 뒤 삭제했다.
+- **미확인**: 실제 가게를 찍은 성공 화면의 휴대폰 렌더링, TalkBack 음성 낭독.
+
+## 8. 해석 결과 보관 — My words › Shops (FR-42, 2026-10-28 사용자 요청)
+
+"찍은 사진을 한 번 보고 마는 게 아니라 기록·보관 탭에서 다시 볼 수 있게" 요청으로 추가했다. 서버·API·지시문·검증·재시도는 바꾸지 않았다. 설계는 [설계서 8절](../../../docs/superpowers/specs/2026-10-28-sign-interpreter-design.md), 요구는 PRD 16절 FR-42·IN-08 수정·AC-47.
+
+- **보관**: 화면에 표시된 업종 결과(IDENTIFIED)만 자동 보관한다. Room 스키마 v3 `shop_interpretations`(ID·수준·taxonomy/모델 버전·저장 시각, 문장·언어 열 없음)와 `files/shops/<requestId>.jpg`. `MIGRATION_2_3`은 표 추가만 한다. 요청 ID당 한 행이라 재생성·복원 시 사본이 생기지 않는다. 미지원·판단 불가·오류·번들에 없는 ID는 보관하지 않는다.
+- **화면**: My words 상단 Words/Shops 전환(선택 상태는 상세를 다녀와도 유지). Shops는 최신순 카드(썸네일·제목·상세 업종·저장 시각), 비었으면 "Explain a shop". 상세는 실시간 결과와 같은 `ShopMeaning`(업종 칩·제목·설명·주의 문구)과 사진·저장 시각, 상단 휴지통 → 확인 후 삭제. 결과 화면에 "Saved in My words › Shops" 안내. 일반 설명 카드에서 업종명이 제목과 겹쳐 두 번 보이던 것을 캡처에서 발견해 상세 수준일 때만 업종을 붙이도록 고쳤다.
+- **문장·언어**: 다시 볼 때 ID로 앱 언어의 번들 문구를 찾는다. taxonomy 버전이 다르거나 모르는 ID면 다른 설명으로 바꾸지 않고 "이 버전에서 표시할 수 없음"을 보인다.
+- **삭제·초기화**: 항목 삭제는 행과 사진을 함께 지운다. 학습 초기화(`MissionPrivacyPort`)가 보관한 가게 전체도 지우며, 초기화 안내 문구(en/ja)에 이를 적었다.
+- **문구**: en 13개 추가·초기화 안내 1개 수정, ja 같은 키 draft. `localization-review.csv` 해시만 갱신(draft 유지).
+
+| 요구 | 테스트 |
+| --- | --- |
+| FR-42 보관·재시작·최신순 | `ShopHistoryStoreTest.aSavedShopAndItsPhotoSurviveAReopenNewestFirst` |
+| FR-42 1회·IDENTIFIED만·경로 거절 | `ShopHistoryStoreTest.theSameRequestIsKeptOnceAndOnlyIdentifiedResultsAreKept` |
+| FR-42 삭제·초기화 | `ShopHistoryStoreTest.deleteAndClearRemoveRowsAndPhotos`, `SavedShopsTest.resetRemovesSavedShops` |
+| AC-47 v2→v3 | `ShopHistoryStoreTest.versionTwoUpgradesWithAnEmptyShopList`, `SchemaExportTest.versionThreeAddsSavedShopsWithoutLanguageColumns` |
+| 자동 저장·중복 없음 | `InterpretViewModelTest.anExplainedShopIsSavedOnceWithItsPhoto`, `onlyAShownExplanationIsSaved` |
+| 목록→상세→삭제, Back | `SavedShopsTest.aSavedShopOpensAgainAndCanBeDeleted`, `backFromASavedShopReturnsToShops` |
+| 결과 화면 안내(ja·200%·320dp) | `InterpretResultLayoutTest` |
+
+TDD 증거(`artifacts/phase-20/history/`): 저장소 RED `red-store-compile.txt`(클래스·마이그레이션 없음) → GREEN `green-store-api37.txt`(API 37 5·0), ViewModel RED `red-viewmodel.txt`(생성자·상태 없음) → GREEN `green-viewmodel.txt`(10·0), 화면 `ui-api37.txt`(API 37 7·0). 첫 전체 회귀(`regression-api26.txt`)에서 `AtomicCommitTest.newerSchemaFileIsReportedAndKept`가 실패했다: "더 새 스키마" 버전을 3으로 하드코딩해 둔 테스트라 v3가 현재 버전이 되자 의미를 잃었다. 현재 버전+1로 바꿔 다시 돌렸다. 최종: JVM 333·0(`jvm-final.txt`), API 26 data 46·0(`regression-api26-2.txt`), app 90·0·건너뜀 2(`regression-api26-app.txt`, 두 실행이 한 에뮬레이터에서 겹쳐 파일 잠금으로 중단된 회차를 버리고 단독 재실행). 실제 앱 API 37 영어 캡처(목록·상세·삭제 확인·빈 화면)는 임시 캡처 테스트로 확인한 뒤 테스트를 삭제했다.
+
+미확인: 실제 휴대폰에서 촬영→보관→다시 보기 한 바퀴, 일본어 캡처, TalkBack.
+
+## 9. 남은 일
 
 | 항목 | 상태 |
 | --- | --- |
@@ -148,3 +185,4 @@
 | 평가 라벨 사람 검토 | AI 초안. 보정 2건 포함 사람 확인 필요 |
 | 평가 보강 | 본죽·횟집·국수·전통찻집·실제 흔들림·실제 거리 다중 매장 사진 |
 | 운영 | 사용자별 무료 횟수·결제 등은 사용자 결정 전이라 미구현. 쿼터 인스턴스만 분리해 두었다 |
+| 가게 보관(8절) | 자동 검증 완료. 휴대폰 실사용 확인·일본어 감수 남음 |

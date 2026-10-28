@@ -147,3 +147,14 @@
 - 업종명·설명·UI 문구는 en/ja 번들. 일본어는 기존처럼 감수 전 draft이며 `localization-review.csv`에 행을 추가해 release gate에 묶는다.
 - 일본어 항목이 손상·누락되면 그 항목 전체를 영어로 보여 주고 안내한다(기존 해설 fallback 규칙과 같음).
 - 문구는 "이 가게는 ~를 판다"가 아니라 "이런 가게는 보통 ~"처럼 유형의 일반 특징으로 쓴다.
+
+## 8. 해석 결과 보관 (FR-42, 2026-10-28 추가)
+
+사용자 요청("찍은 사진을 한 번 보고 마는 게 아니라 따로 다시 볼 수 있게")으로 추가했다. 서버 계약·지시문·검증은 바꾸지 않는다.
+
+- **무엇을**: 화면에 표시된 IDENTIFIED 결과만. 미지원·판단 불가·오류는 다시 볼 설명이 없어 보관하지 않는다. 번들에 없는 ID(표시 거절)도 보관하지 않는다.
+- **어디에**: Room 스키마 v3의 `shop_interpretations`(requestId PK, status, categoryId, descriptionId, level, taxonomyVersion, modelVersion, savedAt). 마이그레이션 `MIGRATION_2_3`은 표 추가만 하는 비파괴 변경이다. 사진은 정규화된 JPEG를 `filesDir/shops/<requestId>.jpg`(캐시가 아님)로 복사한다. 사진을 먼저 쓰고 행을 넣으므로 목록의 항목은 사진을 가진다. 요청 ID 형식이 아니면 파일 이름으로 쓰지 않는다.
+- **문장**: 저장하지 않는다. 표시할 때 ID와 앱 언어로 번들 문구를 다시 찾는다(언어 변경 즉시 반영, 일본어 항목 손상 시 영어 항목 전체 fallback 동일). taxonomy 버전이 다르거나 ID를 모르면 다른 설명으로 바꾸지 않고 "이 버전에서는 표시할 수 없음"을 보인다.
+- **중복**: 요청 ID당 한 행(`INSERT IGNORE`). 재생성·프로세스 종료 뒤 복원된 결과가 다시 저장을 요청해도 사본이 생기지 않는다. 다시 보기는 서버를 호출하지 않는다.
+- **화면**: My words 상단에 Words/Shops 전환. Shops는 최신순 카드(썸네일·제목·상세 업종·저장 시각), 비어 있으면 "Explain a shop"으로 해석기 진입. 상세(`Route.ShopDetail`)는 실시간 결과와 같은 구성(`ShopMeaning`)으로 사진·업종 칩·제목·설명·주의 문구, 저장 시각, 상단 삭제(확인 대화상자). Back은 Shops로 돌아간다. 해석 결과 화면에는 "Saved in My words › Shops"를 표시한다.
+- **삭제**: 항목 삭제는 행과 사진 파일을 함께 지운다. 학습 초기화(`MissionPrivacyPort`)는 접근 토큰·임시 사진과 함께 보관한 가게 전체를 지운다. 초기화 안내 문구에 이를 적었다. `allowBackup=false`라 백업으로 나가지 않는다.
