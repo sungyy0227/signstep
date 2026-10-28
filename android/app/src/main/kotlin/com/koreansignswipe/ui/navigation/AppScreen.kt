@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.koreansignswipe.ui.mission.MissionScreen
+import com.koreansignswipe.ui.interpret.InterpretScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -38,9 +39,20 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 @Composable
 fun AppScreen(app: AppCoordinator, listen: ListenViewModel = hiltViewModel()) {
     val route by app.route.collectAsStateWithLifecycle()
-    var missionVisible by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(app) { if (app.route.value == Route.Loading) { app.resolve(); if (missionVisible && app.route.value == Route.Home) app.openMissions() } }
-    LaunchedEffect(route) { if (route != Route.Loading) missionVisible = route == Route.Missions }
+    // The two camera screens survive process death: the camera app may push this one out of memory.
+    var cameraScreen by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(app) {
+        if (app.route.value == Route.Loading) {
+            app.resolve()
+            if (app.route.value == Route.Home) when (cameraScreen) {
+                "missions" -> app.openMissions()
+                "interpret" -> app.openInterpret()
+            }
+        }
+    }
+    LaunchedEffect(route) {
+        if (route != Route.Loading) cameraScreen = when (route) { Route.Missions -> "missions"; Route.Interpret -> "interpret"; else -> "" }
+    }
     CompositionLocalProvider(LocalListen provides listen) { Routes(app, route) }
 }
 
@@ -61,6 +73,7 @@ private fun Routes(app: AppCoordinator, route: Route) {
                 Route.Streak -> StreakScreen()
                 Route.Quiz -> QuizScreen()
                 Route.Missions -> MissionScreen(onHome = app::goHome)
+                Route.Interpret -> InterpretScreen(onHome = app::goHome)
                 is Route.Detail -> DetailScreen(current.cardId)
                 is Route.Learning -> LearningScreen()
                 Route.Settings -> SettingsScreen()

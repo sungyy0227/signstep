@@ -22,6 +22,9 @@ sealed interface Route {
     data object Quiz : Route
     data object Missions : Route
 
+    /** SC-18 sign interpreter: what kind of shop is this? */
+    data object Interpret : Route
+
     /** SC-10 Study streak. */
     data object Streak : Route
 

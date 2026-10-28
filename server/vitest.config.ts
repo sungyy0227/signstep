@@ -21,6 +21,7 @@ export default defineConfig({
         ),
         bindings: {
           JEV_API_KEY: "fixture-only",
+          OPENAI_API_KEY: "fixture-openai",
           DEMO_SIGNING_KEY: "fixture-signing-key-at-least-32-characters",
           SERVICE_ENABLED: "true",
           REVOKED_JTIS: "",

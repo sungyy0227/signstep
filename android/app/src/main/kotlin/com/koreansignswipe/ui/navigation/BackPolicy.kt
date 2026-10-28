@@ -61,7 +61,7 @@ object BackPolicy {
             is Route.Detail -> BackDecision.Records
             is Route.Onboarding -> if (route.replay) BackDecision.Settings else BackDecision.Exit
             Route.Quiz -> BackDecision.LeaveQuiz
-            is Route.Browse, Route.Records, Route.Settings, Route.Streak, Route.Missions -> BackDecision.Home
+            is Route.Browse, Route.Records, Route.Settings, Route.Streak, Route.Missions, Route.Interpret -> BackDecision.Home
             Route.Home, Route.Loading -> BackDecision.Exit
         }
     }

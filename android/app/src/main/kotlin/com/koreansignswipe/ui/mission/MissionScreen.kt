@@ -38,7 +38,6 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
             viewModel::cameraResult,
         )
     var accessOpen by rememberSaveable { mutableStateOf(false) }
-    var token by remember { mutableStateOf("") }
     val back = {
         if (state.stage == MissionStage.LIST) {
             viewModel.leave()
@@ -149,55 +148,10 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
             },
         )
     if (accessOpen)
-        AlertDialog(
-            onDismissRequest = {
-                accessOpen = false
-                token = ""
-            },
-            title = { Text(stringResource(R.string.mission_access)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.mission_access_help))
-                    OutlinedTextField(
-                        value = token,
-                        onValueChange = { token = it.take(2048) },
-                        label = { Text(stringResource(R.string.mission_token)) },
-                        visualTransformation = PasswordVisualTransformation(),
-                        modifier = Modifier.testTag("mission-token"),
-                    )
-                    TextButton(
-                        onClick = {
-                            viewModel.clearAccess()
-                            token = ""
-                            accessOpen = false
-                        }
-                    ) {
-                        Text(stringResource(R.string.mission_delete_access))
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.saveAccess(token)
-                        token = ""
-                        accessOpen = false
-                    },
-                    enabled = token.isNotBlank(),
-                ) {
-                    Text(stringResource(R.string.mission_save_access))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        token = ""
-                        accessOpen = false
-                    }
-                ) {
-                    Text(stringResource(R.string.mission_cancel))
-                }
-            },
+        AccessDialog(
+            onSave = viewModel::saveAccess,
+            onClear = viewModel::clearAccess,
+            onDismiss = { accessOpen = false },
         )
 }
 
@@ -303,3 +257,47 @@ private fun errorText(code: MissionError) =
         MissionError.SAVE_FAILED -> R.string.mission_save_failed
         else -> R.string.mission_check_failed
     }
+
+/** The demo access token, shared by field missions and the sign interpreter. */
+@Composable
+fun AccessDialog(onSave: (String) -> Unit, onClear: () -> Unit, onDismiss: () -> Unit) {
+    var token by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.mission_access)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.mission_access_help))
+                OutlinedTextField(
+                    value = token,
+                    onValueChange = { token = it.take(2048) },
+                    label = { Text(stringResource(R.string.mission_token)) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.testTag("mission-token"),
+                )
+                TextButton(
+                    onClick = {
+                        onClear()
+                        onDismiss()
+                    }
+                ) {
+                    Text(stringResource(R.string.mission_delete_access))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onSave(token)
+                    onDismiss()
+                },
+                enabled = token.isNotBlank(),
+            ) {
+                Text(stringResource(R.string.mission_save_access))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.mission_cancel)) }
+        },
+    )
+}

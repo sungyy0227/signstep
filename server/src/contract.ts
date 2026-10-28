@@ -1,5 +1,7 @@
 import { ApiError } from "./errors";
 import { MISSIONS, MISSION_VERSION } from "./missions";
+import taxonomy from "./taxonomy.json";
+const TAXONOMY = taxonomy as { version: string };
 export interface Submission {
   missionId: string;
   missionVersion: string;
@@ -94,7 +96,10 @@ export function validateJpeg(b: Uint8Array): void {
   }
   bad();
 }
-export async function parseSubmission(request: Request): Promise<Submission> {
+const UUID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// Exactly these multipart fields, each once; anything else (labels, rules, prompts) is rejected.
+async function readForm(request: Request, keys: string[]): Promise<FormData> {
   if (
     !/^multipart\/form-data\s*;/i.test(
       request.headers.get("content-type") ?? "",
@@ -110,12 +115,37 @@ export async function parseSubmission(request: Request): Promise<Submission> {
   } catch {
     throw new ApiError(400, "INVALID_REQUEST");
   }
-  const keys = ["missionId", "missionVersion", "attemptId", "photo"];
   if (
     [...form.keys()].some((k) => !keys.includes(k)) ||
     keys.some((k) => form.getAll(k).length !== 1)
   )
     throw new ApiError(400, "INVALID_REQUEST");
+  return form;
+}
+async function readPhoto(file: File): Promise<Uint8Array> {
+  if (file.size > 2 * 1024 * 1024) throw new ApiError(413, "IMAGE_TOO_LARGE");
+  if (file.type !== "image/jpeg") throw new ApiError(415, "UNSUPPORTED_IMAGE");
+  const photo = new Uint8Array(await file.arrayBuffer());
+  validateJpeg(photo);
+  return photo;
+}
+async function hashWith(prefix: string[], photo: Uint8Array): Promise<string> {
+  const head = new TextEncoder().encode(JSON.stringify(prefix));
+  const input = new Uint8Array(head.length + photo.length);
+  input.set(head);
+  input.set(photo, head.length);
+  return Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", input)),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("");
+}
+export async function parseSubmission(request: Request): Promise<Submission> {
+  const form = await readForm(request, [
+    "missionId",
+    "missionVersion",
+    "attemptId",
+    "photo",
+  ]);
   const missionId = form.get("missionId"),
     missionVersion = form.get("missionVersion"),
     attemptId = form.get("attemptId"),
@@ -125,34 +155,49 @@ export async function parseSubmission(request: Request): Promise<Submission> {
     typeof missionVersion !== "string" ||
     typeof attemptId !== "string" ||
     !(file instanceof File) ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
-      attemptId,
-    )
+    !UUID.test(attemptId)
   )
     throw new ApiError(400, "INVALID_REQUEST");
   if (!Object.hasOwn(MISSIONS, missionId))
     throw new ApiError(404, "UNKNOWN_MISSION");
   if (missionVersion !== MISSION_VERSION)
     throw new ApiError(409, "MISSION_VERSION_MISMATCH");
-  if (file.size > 2 * 1024 * 1024) throw new ApiError(413, "IMAGE_TOO_LARGE");
-  if (file.type !== "image/jpeg") throw new ApiError(415, "UNSUPPORTED_IMAGE");
-  const photo = new Uint8Array(await file.arrayBuffer());
-  validateJpeg(photo);
-  const prefix = new TextEncoder().encode(
-    JSON.stringify([missionId, missionVersion]),
-  );
-  const input = new Uint8Array(prefix.length + photo.length);
-  input.set(prefix);
-  input.set(photo, prefix.length);
-  const payloadHash = Array.from(
-    new Uint8Array(await crypto.subtle.digest("SHA-256", input)),
-    (b) => b.toString(16).padStart(2, "0"),
-  ).join("");
+  const photo = await readPhoto(file);
   return {
     missionId,
     missionVersion,
     attemptId: attemptId.toLowerCase(),
     photo,
-    payloadHash,
+    payloadHash: await hashWith([missionId, missionVersion], photo),
+  };
+}
+export interface InterpretSubmission {
+  taxonomyVersion: string;
+  requestId: string;
+  photo: Uint8Array;
+  payloadHash: string;
+}
+export async function parseInterpretRequest(
+  request: Request,
+): Promise<InterpretSubmission> {
+  const form = await readForm(request, ["taxonomyVersion", "requestId", "photo"]);
+  const taxonomyVersion = form.get("taxonomyVersion"),
+    requestId = form.get("requestId"),
+    file = form.get("photo");
+  if (
+    typeof taxonomyVersion !== "string" ||
+    typeof requestId !== "string" ||
+    !(file instanceof File) ||
+    !UUID.test(requestId)
+  )
+    throw new ApiError(400, "INVALID_REQUEST");
+  if (taxonomyVersion !== TAXONOMY.version)
+    throw new ApiError(409, "TAXONOMY_VERSION_MISMATCH");
+  const photo = await readPhoto(file);
+  return {
+    taxonomyVersion,
+    requestId: requestId.toLowerCase(),
+    photo,
+    payloadHash: await hashWith(["interpret", taxonomyVersion], photo),
   };
 }

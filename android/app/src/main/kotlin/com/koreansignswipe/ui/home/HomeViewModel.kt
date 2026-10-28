@@ -195,6 +195,9 @@ class HomeViewModel @Inject constructor(
 
     /** SC-11. */
     fun openMissions() = app.openMissions()
+
+    /** SC-18. */
+    fun openInterpret() = app.openInterpret()
     fun openQuiz() = app.openQuiz()
     /** DG-04 → DG-03: while learning cannot be read, the learner may choose to reset it (ER-05). */
     fun requestReset() = local.update { it.copy(confirmReset = true, resetFailed = false) }

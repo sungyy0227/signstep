@@ -1,6 +1,7 @@
 package com.koreansignswipe.bootstrap
 
 import android.content.Context
+import com.koreansignswipe.data.interpret.*
 import com.koreansignswipe.data.mission.*
 import com.koreansignswipe.data.storage.SignSwipeDatabase
 import com.koreansignswipe.domain.port.*
@@ -24,6 +25,22 @@ object MissionModule {
     @Provides
     @Singleton
     fun judge(): MissionJudgePort = HttpMissionJudgeAdapter(WorkerHttpTransport())
+
+    /** The sign interpreter shares the Worker, its access token and photo rules, on its own path. */
+    @Provides
+    @Singleton
+    fun interpreter(): SignInterpreterPort =
+        HttpSignInterpreterAdapter(
+            WorkerHttpTransport({
+                java.net.URL("https://korean-sign-study.vanilla-flappy-bird.workers.dev/v1/signs/interpret")
+                    .openConnection() as java.net.HttpURLConnection
+            })
+        )
+
+    @Provides
+    @Singleton
+    fun taxonomy(@ApplicationContext context: Context): ShopTaxonomyPort =
+        ShopTaxonomyAdapter { path -> context.assets.open(path).bufferedReader().use { it.readText() } }
 
     @Provides
     @Singleton

@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "languageTag": "ja",
+ "taxonomyVersion": "shop-taxonomy-v1",
+ "origin": "Phase 20の機械生成の編集草案。独立した確認が必要です。",
+ "categories": {
+  "RESTAURANT": {
+   "name": "飲食店"
+  },
+  "CAFE": {
+   "name": "カフェ"
+  },
+  "BAKERY": {
+   "name": "パン屋"
+  },
+  "PHARMACY": {
+   "name": "薬局"
+  },
+  "CONVENIENCE_STORE": {
+   "name": "コンビニ"
+  },
+  "BUTCHER": {
+   "name": "精肉店"
+  },
+  "HANBOK_RENTAL": {
+   "name": "韓服レンタル"
+  }
+ },
+ "descriptions": {
+  "RESTAURANT_GENERAL": {
+   "category": "RESTAURANT",
+   "text": "座って食事をするお店です。韓国の飲食店の多くは、看板や入口のメニューに主な料理を書いています。"
+  },
+  "KOREAN_BBQ": {
+   "category": "RESTAURANT",
+   "text": "韓国式の焼肉店（コギチプ）です。サムギョプサルや味付けカルビなどを注文し、テーブルで自分たちで焼いて、おかずや葉野菜と一緒に食べます。"
+  },
+  "KOREAN_PORRIDGE": {
+   "category": "RESTAURANT",
+   "text": "韓国のお粥（チュク）の専門店です。かぼちゃ粥、野菜粥、あわび粥などが中心で、軽めの食事や体をいたわりたいときに選ばれます。"
+  },
+  "GIMBAP_SNACKS": {
+   "category": "RESTAURANT",
+   "text": "韓国の軽食店（粉食・プンシク）です。キンパ、ラーメン、トッポッキ、簡単なご飯ものなどを手頃な値段で出し、店内でも持ち帰りでも食べられます。"
+  },
+  "SOUP_AND_STEW": {
+   "category": "RESTAURANT",
+   "text": "クッパ、牛骨スープ、ヘジャンクク（酔い覚ましスープ）など、韓国のスープや鍋料理が中心のお店です。ご飯とおかずが付くことが多いです。"
+  },
+  "NOODLES": {
+   "category": "RESTAURANT",
+   "text": "麺料理のお店です。手打ちのカルグクス、冷麺（ネンミョン）、温かい汁麺などが代表的です。"
+  },
+  "FRIED_CHICKEN": {
+   "category": "RESTAURANT",
+   "text": "韓国式フライドチキンのお店です。そのままの味やソース味があり、持ち帰りや配達が中心の店も多く、ビールを出す店もあります。"
+  },
+  "RAW_FISH": {
+   "category": "RESTAURANT",
+   "text": "刺身のお店（フェッチプ）です。水槽の魚を選んで刺身にしてもらうことが多く、おかずや、最後に辛い魚のスープが出ることもあります。"
+  },
+  "PORK_CUTLET": {
+   "category": "RESTAURANT",
+   "text": "とんかつ（トンカス）のお店です。衣を付けて揚げた豚カツが中心で、ソース、ご飯、サラダと一緒に出ることが多いです。"
+  },
+  "BURGER": {
+   "category": "RESTAURANT",
+   "text": "ハンバーガーやファストフードのお店です。バーガー、ポテト、飲み物を店内または持ち帰りで注文します。"
+  },
+  "CAFE_GENERAL": {
+   "category": "CAFE",
+   "text": "コーヒーやお茶などの飲み物を楽しむカフェです。ケーキや軽いデザートを置く店も多く、ゆっくり座って過ごせます。"
+  },
+  "TRADITIONAL_TEA_HOUSE": {
+   "category": "CAFE",
+   "text": "韓国の伝統茶のお店です。ゆず茶、なつめ茶、高麗人参茶などを、伝統菓子と一緒に落ち着いた雰囲気で楽しめます。"
+  },
+  "BAKERY_GENERAL": {
+   "category": "BAKERY",
+   "text": "パン、ペストリー、ケーキを売るお店です。韓国のパン屋はトレーとトングで自分で選ぶ店が多く、席や飲み物がある店もあります。"
+  },
+  "PHARMACY_GENERAL": {
+   "category": "PHARMACY",
+   "text": "薬を買ったり、薬剤師に相談したりできる薬局です。韓国の病院で出た処方せんもここで薬に替えます。"
+  },
+  "CONVENIENCE_STORE_GENERAL": {
+   "category": "CONVENIENCE_STORE",
+   "text": "お菓子、飲み物、簡単な食事、日用品を売るコンビニです。深夜や24時間営業の店も多いです。"
+  },
+  "BUTCHER_GENERAL": {
+   "category": "BUTCHER",
+   "text": "生の肉を買って持ち帰るための精肉店です。食事をする場所ではありません。テーブルで肉を焼いて食べたい場合は焼肉店を探しましょう。"
+  },
+  "HANBOK_RENTAL_GENERAL": {
+   "category": "HANBOK_RENTAL",
+   "text": "韓国の伝統衣装・韓服（ハンボク）を時間単位や1日単位で借りられるお店です。王宮や歴史ある通りの近くに多く、ヘアセットや小物を用意する店もあります。"
+  }
+ }
+}

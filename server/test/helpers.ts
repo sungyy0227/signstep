@@ -65,3 +65,39 @@ export function upstream(choice = "MATCH", confidence = 0.95) {
     usage: { input_tokens: 123, output_tokens: 40 },
   };
 }
+export function interpretRequest(
+  fields: Record<string, string> = {},
+  photo = jpeg(),
+): Request {
+  const form = new FormData();
+  for (const [k, v] of Object.entries({
+    taxonomyVersion: "shop-taxonomy-v1",
+    requestId: id,
+    ...fields,
+  }))
+    form.set(k, v);
+  form.set("photo", new Blob([photo], { type: "image/jpeg" }), "photo.jpg");
+  return new Request("https://test/v1/signs/interpret", {
+    method: "POST",
+    body: form,
+  });
+}
+export function openai(
+  answer: unknown = {
+    status: "IDENTIFIED",
+    category_id: "RESTAURANT",
+    description_id: "KOREAN_PORRIDGE",
+  },
+) {
+  return {
+    model: "gpt-6.1-terra",
+    status: "completed",
+    output: [
+      {
+        type: "message",
+        content: [{ type: "output_text", text: JSON.stringify(answer) }],
+      },
+    ],
+    usage: { input_tokens: 2000, output_tokens: 15 },
+  };
+}

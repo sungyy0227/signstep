@@ -145,6 +145,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
                     enabled = !state.loading, onClick = { viewModel.browse(null) },
                 )
             }
+            PillButton(stringResource(R.string.interpret_entry), viewModel::openInterpret, Modifier.testTag("interpret-entry"), secondary = true)
             PillButton(stringResource(R.string.mission_title), viewModel::openMissions, enabled = !state.loading && !state.readFailure, secondary = true)
             QuizTile(enabled = !state.loading && !state.readFailure, onClick = viewModel::openQuiz)
         }

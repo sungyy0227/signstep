@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "languageTag": "en",
+ "taxonomyVersion": "shop-taxonomy-v1",
+ "origin": "Draft written for Phase 20. Not yet independently reviewed.",
+ "categories": {
+  "RESTAURANT": {
+   "name": "Restaurant"
+  },
+  "CAFE": {
+   "name": "Café"
+  },
+  "BAKERY": {
+   "name": "Bakery"
+  },
+  "PHARMACY": {
+   "name": "Pharmacy"
+  },
+  "CONVENIENCE_STORE": {
+   "name": "Convenience store"
+  },
+  "BUTCHER": {
+   "name": "Butcher shop"
+  },
+  "HANBOK_RENTAL": {
+   "name": "Hanbok rental"
+  }
+ },
+ "descriptions": {
+  "RESTAURANT_GENERAL": {
+   "category": "RESTAURANT",
+   "text": "A place where you sit down for a meal. Most Korean restaurants show their main dishes on the sign or on a menu board by the door."
+  },
+  "KOREAN_BBQ": {
+   "category": "RESTAURANT",
+   "text": "A Korean barbecue restaurant (gogitjip). You order cuts such as pork belly or marinated ribs and grill them yourself at your table, with side dishes and lettuce for wrapping."
+  },
+  "KOREAN_PORRIDGE": {
+   "category": "RESTAURANT",
+   "text": "A Korean porridge (juk) restaurant. Rice porridge, such as pumpkin, vegetable or abalone porridge, is the main dish, and it is often chosen as a light or comforting meal."
+  },
+  "GIMBAP_SNACKS": {
+   "category": "RESTAURANT",
+   "text": "A Korean snack restaurant (bunsik). It serves quick, low-priced meals such as gimbap rolls, ramyeon, tteokbokki and simple rice dishes, for eating in or taking away."
+  },
+  "SOUP_AND_STEW": {
+   "category": "RESTAURANT",
+   "text": "A restaurant built around Korean soups and stews, such as rice soup (gukbap), beef bone soup or hangover soup, usually served with rice and side dishes."
+  },
+  "NOODLES": {
+   "category": "RESTAURANT",
+   "text": "A noodle restaurant. Typical dishes include knife-cut noodles (kalguksu), cold buckwheat noodles (naengmyeon) or noodle soups."
+  },
+  "FRIED_CHICKEN": {
+   "category": "RESTAURANT",
+   "text": "A Korean fried chicken shop. Chicken comes plain or with sauces, and many shops focus on takeaway and delivery; some also serve beer."
+  },
+  "RAW_FISH": {
+   "category": "RESTAURANT",
+   "text": "A raw fish restaurant (hoetjip). Fish is often chosen from tanks and served sliced raw, with side dishes and sometimes a spicy fish stew afterwards."
+  },
+  "PORK_CUTLET": {
+   "category": "RESTAURANT",
+   "text": "A pork cutlet restaurant (donkatsu). Breaded, fried pork cutlets are the main dish, usually served with sauce, rice and salad."
+  },
+  "BURGER": {
+   "category": "RESTAURANT",
+   "text": "A burger restaurant or fast-food shop, where you order burgers, fries and drinks to eat in or take away."
+  },
+  "CAFE_GENERAL": {
+   "category": "CAFE",
+   "text": "A café for coffee, tea and other drinks. Many also sell cakes or light desserts, and you can usually sit and stay a while."
+  },
+  "TRADITIONAL_TEA_HOUSE": {
+   "category": "CAFE",
+   "text": "A traditional Korean tea house. It serves teas such as citron (yuja), jujube or ginseng tea, often with traditional sweets, in a quiet setting."
+  },
+  "BAKERY_GENERAL": {
+   "category": "BAKERY",
+   "text": "A bakery selling bread, pastries and cakes. Many Korean bakeries let you pick items yourself with a tray and tongs, and some have seats or drinks."
+  },
+  "PHARMACY_GENERAL": {
+   "category": "PHARMACY",
+   "text": "A pharmacy, where you can buy medicines and ask a pharmacist for advice. Prescriptions from Korean clinics are filled here."
+  },
+  "CONVENIENCE_STORE_GENERAL": {
+   "category": "CONVENIENCE_STORE",
+   "text": "A convenience store selling snacks, drinks, simple meals and daily goods. Many are open late or around the clock."
+  },
+  "BUTCHER_GENERAL": {
+   "category": "BUTCHER",
+   "text": "A butcher shop selling raw meat to take home and cook. It is a shop, not a place to eat; for grilling at the table, look for a Korean barbecue restaurant."
+  },
+  "HANBOK_RENTAL_GENERAL": {
+   "category": "HANBOK_RENTAL",
+   "text": "A shop that rents out hanbok, traditional Korean clothes, by the hour or day, often near palaces and historic streets. Some also offer hair styling or accessories."
+  }
+ }
+}

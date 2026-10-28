@@ -29,7 +29,8 @@ class EditorialReleaseTest {
         val expected = listOf("data/src/main/assets/explanations/en.json", "data/src/main/assets/explanations/ja.json",
             "data/src/main/assets/quiz/questions.json", "data/src/main/assets/quiz/questions-ja.json",
             "app/src/main/res/values/strings.xml", "app/src/main/res/values-ja/strings.xml",
-            "data/src/main/assets/missions/en.json", "data/src/main/assets/missions/ja.json")
+            "data/src/main/assets/missions/en.json", "data/src/main/assets/missions/ja.json",
+            "data/src/main/assets/interpret/en.json", "data/src/main/assets/interpret/ja.json")
         assertEquals("review inventory must cover all language assets", expected.toSet(), csv.map { it[0] }.toSet())
         assertEquals(expected.size, csv.size)
         csv.forEach { row ->
