@@ -51,6 +51,14 @@ SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 �
 
 `tools/evaluate.ts`는 운영 `judge()`/정책을 그대로 써서 PC에서 JEV를 직접 호출하는 평가 도구다. `--cap`으로 과금 호출 상한을 두고, `--confirm-paid` 없이는 계획 수만 표시한다. 결과 파일에 기록된 사례는 재실행 시 건너뛰며 결과 파일을 지우거나 새 폴더에서 돌리면 새 과금이다. holdout은 운영 임계값으로만 평가한다. 사용법과 판정 규칙은 [현장 미션 판정 검증](../android/docs/field-mission-validation.md)에 있다. 사진·결과는 Git 제외 `artifacts/phase-17d/`에만 둔다. 세트 정규화·중복 검사·라벨 검토표는 `tools/prepare_eval_set.py`(Python, `pip install -r tools/requirements-eval.txt`)로 만든다. holdout에는 라벨 검토 기록(`labelReview.method`: 사람 `human` 또는 사용자 요청 AI 비전 검토 `ai-vision-by-user-request`)이 필요하며 AI 검토는 사람 승인으로 보고하지 않는다.
 
+## 간판 해석 API (Phase 20)
+
+`POST /v1/signs/interpret`(multipart `taxonomyVersion`·`requestId`·`photo`). 인증·사진 규칙·receipt 캐시는 현장 미션과 같고, 쿼터는 별도 Durable Object 인스턴스 `interpret-v1`이다. 모델은 OpenAI `gpt-6.1-terra` 한 번 호출, 출력은 업종·설명 ID만(strict JSON schema), 서버가 `src/taxonomy.json` 기준으로 허용 ID·조합을 검증한다. 분류 체계를 바꾸면 버전을 올리고 Android `data/src/main/assets/interpret/{en,ja}.json`을 함께 바꾼다(JVM 계약 테스트가 불일치를 막는다).
+
+- 키 등록: 루트 `.env`의 `OPENAI_API_KEY`를 `npm.cmd run deploy:dry` 뒤 `npx.cmd tsx tools/set-openai-secret.ts`로 stdin 등록한다. 다른 Secret은 건드리지 않는다. 키가 없으면 이 경로만 503이다.
+- 비용: 2026-10-28 평가에서 호출당 약 $0.003(입력 약 2.9천·출력 약 30토큰, 입력 $1·출력 $5 / 백만 토큰). 전체 하루 500회 상한이면 약 $1.5.
+- 평가: `python server/tools/build_interpret_set.py ...`로 세트를 만들고, `server/`에서 `npx.cmd tsx tools/interpret-evaluate.ts <manifest> --cap N [--repeats id,...] [--confirm-paid]`. `--confirm-paid` 없이는 계획만 출력한다. 결과는 manifest 옆 `results.jsonl`·`summary.json`.
+
 ## 배포·장애 대응
 
 대상은 `wrangler.jsonc`의 계정과 **korean-sign-study**로 고정했다. 기존 Flappy Bird 프로젝트를 사용하지 않는다. Worker 주소는 https://korean-sign-study.vanilla-flappy-bird.workers.dev 이다.
