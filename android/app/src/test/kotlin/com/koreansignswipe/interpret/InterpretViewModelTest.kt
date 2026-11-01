@@ -64,6 +64,7 @@ class InterpretViewModelTest {
         val requests = mutableListOf<String>()
         var gate: CompletableDeferred<Unit>? = null
         var answer: InterpretResult? = null
+        val credits=com.koreansignswipe.fixtures.FakeCredits()
         val vm =
             InterpretViewModel(
                 object : SignInterpreterPort {
@@ -82,6 +83,8 @@ class InterpretViewModelTest {
                 saved,
                 history,
                 { 42_000L },
+                credits,
+                com.koreansignswipe.fixtures.FakeAds(credits),
             )
 
         fun preview() {
@@ -262,5 +265,24 @@ class InterpretViewModelTest {
         unknown.preview()
         unknown.send()
         assertTrue("an ID the bundle cannot show is never kept", unknown.history.saved.isEmpty())
+    }
+
+    @Test fun exhaustedDoesNotSendInterpretationAndKeepsPhoto() {
+        val h=Harness();h.credits.remaining=0
+        kotlinx.coroutines.runBlocking { h.vm.scan.refresh() }
+        h.preview();h.send()
+        assertTrue(h.requests.isEmpty());assertTrue(h.vm.scan.state.value.exhausted);assertNotNull(h.vm.uiState.value.preview)
+    }
+
+    @Test fun leavingDuringBalanceRefreshDiscardsLateInterpretation() {
+        val h=Harness();h.preview();val gate=CompletableDeferred<Unit>();h.credits.gate=gate;h.send()
+        assertEquals(1,h.requests.size);h.vm.leave();gate.complete(Unit)
+        assertNull(h.vm.uiState.value.result);assertEquals(InterpretStage.CAPTURE,h.vm.uiState.value.stage)
+    }
+
+    @Test fun aSlowBalanceRefreshDoesNotDelayTheAnalysisResult() {
+        val h=Harness();h.preview();h.credits.gate=CompletableDeferred<Unit>();h.send()
+        assertNotNull(h.vm.uiState.value.result)
+        h.credits.gate!!.complete(Unit)
     }
 }

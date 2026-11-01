@@ -26,10 +26,10 @@ Phase 15의 인수 기준표다. 기준은 저장소 루트의 `index.html`과 �
 | FR-14 | All signs·카테고리 칩·Set n·known 포함 | SC-03 | `ReviewScopeTest.allSignsStartsAKnownSetAgain`, `BrowseViewModelTest.setsAreTenSevenThree`, `HtmlParityTest.allPrototypeActionsHaveWorkingRoutes` | Passed |
 | FR-15 | My words 필터·상세·출처·날짜·듣기 | SC-06·SC-07 | `RecordDetailTest.filterDetailAndBackWithoutWriting`, `RecordsViewModelTest.sourceExplainsFictionalScene`, `RecordsViewModelTest.datesUseTheDeviceZone` | Passed |
 | FR-16 | Reset 확인/취소·안내·음성·채점 보존 | DG-03 | `SettingsResetTest.resetKeepsOnboardingAndVoice`, `SettingsViewModelTest.resetCancelChangesNothing`, `SettingsViewModelTest.gradingIsAPreferenceResetKeeps` | Passed |
-| FR-17 | 설치 자산만으로 동작(사진 20·음원 40) | 번들 assets | `BundledCatalogAdapterTest.everySceneIsBundledWithTheSourceHash`, `AudioManifestTest.allFortyClipsAreBundledFromThePrototype`, `AudioDecodeTest.allFortyClipsDecodeOffline` | Passed |
+| FR-17 | 설치 자산만으로 동작(사진 30·물리 음원 30(일반/느림 공유)) | 번들 assets | `BundledCatalogAdapterTest.everySceneIsBundledWithTheSourceHash`, `AudioManifestTest.thirtyKoreanRecordingsAreSharedByNormalAndSlow`, `AudioDecodeTest.allThirtyClipsDecodeOfflineAtBothSpeeds` | Passed |
 | FR-18 | 듣기·Cancel·Stop audio·Retry audio·끝난 뒤 다시 | ListenControl | `ListenFlowTest.listenPlaysToTheEndAndAgain`, `ListenFlowTest.stopAndLeavingSilenceTheClip`, `ListenViewModelTest.cancelWhileLoadingAndStopWhilePlaying` | Passed |
 | FR-19 | 저장·읽기·사진·음원 실패 보호 | 오류 안내·Retry | `LearningFailureUiTest.failedChoiceKeepsTheQuestionAndHidesTheAnswer`, `ReadRecoveryTest.damagedLearningIsKeptUntilAConfirmedReset`, `LearningViewModelTest.photoErrorBlocksChoiceAndZoomThenRetries` | Passed |
-| FR-20 | 부끄/Kore 선택·기본 부끄 | SC-08 Korean voice | `VoiceSettingsTest.koreIsChosenSampledAndUsedInTheAnswer`, `VoiceSelectionTest.defaultIsBooqooWithCoffeeSample` | Passed |
+| FR-20 | 일반/느림 선택·기본 일반 | SC-08 Korean playback speed | `VoiceSettingsTest.koreIsChosenSampledAndUsedInTheAnswer`, `VoiceSelectionTest.defaultIsBooqooWithCoffeeSample` | Passed |
 | FR-21 | 선택 음성의 커피 미리듣기 | 설정 Listen | `VoiceSelectionTest.sampleUsesCoffeeInSelectedVoice`, `VoiceSettingsTest.koreIsChosenSampledAndUsedInTheAnswer` | Passed |
 | FR-22 | 음성 교체 시 중지·누락 대체 금지 | ChangeVoice | `VoiceSelectionTest.voiceSwitchStopsWithoutAutoplay`, `PlayKoreanTest.missingVoiceClipDoesNotBorrowOtherVoice` | Passed |
 | FR-23 | 뒤로가기·화면 이탈 시 재생 중단 | Android Back·수명주기 | `BackPolicyTest.eachScreenGoesWhereThePrdSays`, `InterruptionTest.backgroundStopsWithoutResume`, `RecreationTest.photoDetailSettingsAndReplayBack` | Passed |

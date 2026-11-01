@@ -1,1 +1,1 @@
-{"version":"missions-v1","missions":[{"id":"cafe","korean":"카페"},{"id":"bakery","korean":"빵집"},{"id":"bbq","korean":"고깃집"},{"id":"pharmacy","korean":"약국"},{"id":"hanbok-rental","korean":"한복대여"}]}
+{"version":"missions-v1","missions":[{"id":"cafe","korean":"카페","targetCategoryId":"CAFE"},{"id":"bakery","korean":"빵집","targetCategoryId":"BAKERY"},{"id":"bbq","korean":"고깃집","targetCategoryId":"RESTAURANT"},{"id":"pharmacy","korean":"약국","targetCategoryId":"PHARMACY"},{"id":"hanbok-rental","korean":"한복대여","targetCategoryId":"HANBOK_RENTAL"}]}

@@ -33,7 +33,10 @@ $package = 'com.koreansignswipe'
 $adb = Join-Path $Sdk 'platform-tools\adb.exe'
 $aapt2 = Get-ChildItem (Join-Path $Sdk 'build-tools') -Directory | Sort-Object { [version]($_.Name -replace '[^0-9.]', '') } |
     ForEach-Object { Join-Path $_.FullName 'aapt2.exe' } | Where-Object { Test-Path $_ } | Select-Object -Last 1
-$work = Join-Path $env:TEMP 'sign-swipe-package-check'
+$temporaryRoot = [System.IO.Path]::GetFullPath($env:TEMP).TrimEnd('\') + '\'
+$work = [System.IO.Path]::GetFullPath((Join-Path $temporaryRoot 'sign-swipe-package-check'))
+if (-not $work.StartsWith($temporaryRoot, [System.StringComparison]::OrdinalIgnoreCase) -or
+    [System.IO.Path]::GetFileName($work) -ne 'sign-swipe-package-check') { throw 'Invalid package-check temporary directory' }
 if (Test-Path $work) { Remove-Item -Recurse -Force $work }
 New-Item -ItemType Directory -Force $work | Out-Null
 
@@ -90,41 +93,82 @@ $Apk = (Resolve-Path $Apk).Path
 $entries = Read-Zip $Apk
 $badging = & $aapt2 dump badging $Apk
 
-# ---- installedApkContainsBothLocalesAndFortyAudioClips
+# ---- installedApkContainsFourLocalesAndFortyAudioClips
 $problems = New-Object System.Collections.Generic.List[string]
 if ($null -ne $installedSplits -and $installedSplits.Count -gt 0) { $problems.Add("installed split APKs: $($installedSplits.Count)") }
 $localesLine = ($badging | Where-Object { $_ -like 'locales:*' }) -join ' '
-foreach ($locale in @("'--_--'", "'ja'")) { if ($localesLine -notlike "*$locale*") { $problems.Add("resource locale $locale missing") } }
-# Every string and plural of the app's own Japanese file must be in the APK (language-neutral names have none).
-$jaFile = Join-Path $android 'app\src\main\res\values-ja\strings.xml'
-$wanted = @(([xml](Get-Content -Raw -Encoding UTF8 $jaFile)).resources.ChildNodes |
-    Where-Object { $_.LocalName -eq 'string' -or $_.LocalName -eq 'plurals' } | ForEach-Object { "$($_.LocalName)/$($_.name)" })
-$present = New-Object 'System.Collections.Generic.HashSet[string]'
-$current = $null
-foreach ($line in (& $aapt2 dump resources $Apk)) {
-    if ($line -match '^\s+resource 0x[0-9a-f]+ ((string|plurals)/\S+)') { $current = $Matches[1] }
-    elseif ($line -match '^\s+resource ') { $current = $null }
-    elseif ($current -and $line -match '^\s+\(ja\) ') { [void]$present.Add($current); $current = $null }
+$resourceDump = @(& $aapt2 dump resources $Apk)
+$counts = New-Object System.Collections.Generic.List[string]
+foreach ($language in @(
+    @{ Tag = 'ja'; Folder = 'values-ja'; Config = 'ja'; Badging = "'ja'" },
+    @{ Tag = 'zh-CN'; Folder = 'values-b+zh+Hans'; Config = 'b+zh+Hans'; Badging = "'zh-Hans'" },
+    @{ Tag = 'zh-TW'; Folder = 'values-b+zh+Hant'; Config = 'b+zh+Hant'; Badging = "'zh-Hant'" }
+)) {
+    if (-not $localesLine.Contains($language.Badging)) { $problems.Add("resource locale $($language.Tag) missing") }
+    $file = Join-Path $android "app/src/main/res/$($language.Folder)/strings.xml"
+    $wanted = @(([xml](Get-Content -Raw -Encoding UTF8 $file)).resources.ChildNodes |
+        Where-Object { $_.LocalName -eq 'string' -or $_.LocalName -eq 'plurals' } | ForEach-Object { "$($_.LocalName)/$($_.name)" })
+    $present = New-Object 'System.Collections.Generic.HashSet[string]'
+    $current = $null
+    $configuration = '^\s+\(' + [regex]::Escape($language.Config) + '\) '
+    foreach ($line in $resourceDump) {
+        if ($line -match '^\s+resource 0x[0-9a-f]+ ((string|plurals)/\S+)') { $current = $Matches[1] }
+        elseif ($line -match '^\s+resource ') { $current = $null }
+        elseif ($current -and $line -match $configuration) { [void]$present.Add($current); $current = $null }
+    }
+    $found = @($wanted | Where-Object { $present.Contains($_) }).Count
+    $counts.Add("$($language.Tag) $found/$($wanted.Count)")
+    if ($wanted.Count -eq 0 -or $found -ne $wanted.Count) { $problems.Add("$($language.Tag) strings $found / $($wanted.Count)") }
 }
-$japanese = @($wanted | Where-Object { $present.Contains($_) }).Count
-if ($wanted.Count -eq 0 -or $japanese -ne $wanted.Count) { $problems.Add("Japanese strings $japanese / $($wanted.Count)") }
-foreach ($asset in @('explanations/en.json', 'explanations/ja.json', 'missions/en.json', 'missions/ja.json', 'quiz/questions.json', 'quiz/questions-ja.json', 'catalog/cards.json', 'catalog/languages.json')) {
+if (-not $localesLine.Contains("'--_--'")) { $problems.Add('default English resource locale missing') }
+$assets = @('catalog/cards.json', 'catalog/languages.json', 'quiz/questions.json', 'quiz/questions-ja.json')
+foreach ($tag in @('en', 'ja', 'zh-CN', 'zh-TW')) {
+    foreach ($folder in @('explanations', 'missions', 'interpret')) { $assets += "$folder/$tag.json" }
+}
+$assets += @('quiz/zh-CN.json', 'quiz/zh-TW.json')
+foreach ($asset in $assets) {
     if (-not $entries.ContainsKey("assets/$asset")) { $problems.Add("assets/$asset missing") }
 }
 $photos = @($entries.Keys | Where-Object { $_ -match '^assets/scenes/g\d\d\.jpg$' }).Count
-if ($photos -ne 20) { $problems.Add("photos $photos / 20") }
+if ($photos -ne 30) { $problems.Add("photos $photos / 30") }
+$catalog = [System.Text.Encoding]::UTF8.GetString($entries['assets/catalog/cards.json']) | ConvertFrom-Json
+if ($catalog.cards.Count -ne 30) { $problems.Add("cards $($catalog.cards.Count) / 30") }
+foreach ($category in $catalog.categories) {
+    $count = @($catalog.cards | Where-Object { $_.category -eq $category.id }).Count
+    if ($count -ne 10) { $problems.Add("$($category.id) cards $count / 10") }
+}
+foreach ($card in $catalog.cards) {
+    $scene = $catalog.scenes.($card.photo)
+    $name = "assets/$($scene.path)"
+    if (-not $entries.ContainsKey($name) -or (Get-BytesSha256 $entries[$name]) -ne $scene.sha256) {
+        $problems.Add("$($card.id) photo missing or hash mismatch")
+    }
+}
 $manifest = [System.Text.Encoding]::UTF8.GetString($entries['assets/audio/manifest.json']) | ConvertFrom-Json
+if ($manifest.voices.korean.provider -ne 'Gemini' -or
+    $manifest.voices.korean.model -ne 'gemini-3.8-flash-lite-tts' -or
+    $manifest.voices.korean.voice_name -ne 'ko-kr-concierge-5') {
+    $problems.Add('selected C Korean voice/model is not installed')
+}
 $clips = 0; $badClips = 0
 foreach ($voice in $manifest.voices.PSObject.Properties) {
     foreach ($card in $voice.Value.cards.PSObject.Properties) {
         $name = "assets/audio/$($card.Value.file)"
         if ($entries.ContainsKey($name) -and (Get-BytesSha256 $entries[$name]) -eq $card.Value.sha256) { $clips++ } else { $badClips++ }
+        if ($card.Value.provider -ne 'Gemini' -or $card.Value.model -ne 'gemini-3.8-flash-lite-tts' -or
+            $card.Value.voice_name -ne 'ko-kr-concierge-5') { $problems.Add("$($card.Name) is not selected C voice") }
     }
 }
-$audioFiles = @($entries.Keys | Where-Object { $_ -match '^assets/audio/(gemini|typecast)/g\d\d\.(wav|mp3)$' }).Count
-if ($clips -ne 40 -or $badClips -ne 0 -or $audioFiles -ne 40) { $problems.Add("clips matching the manifest $clips / 40, files $audioFiles, mismatched $badClips") }
-Add-Result 'installedApkContainsBothLocalesAndFortyAudioClips' ($problems.Count -eq 0) $(if ($problems.Count) { $problems -join '; ' } else {
-    "no split APK; locales en+ja; Japanese strings $japanese/$($wanted.Count); 20 photos; 40 clips match manifest SHA-256" })
+$audioFiles = @($entries.Keys | Where-Object { $_ -match '^assets/audio/[^/]+/g\d\d\.(wav|mp3)$' }).Count
+if ($clips -ne 30 -or $badClips -ne 0 -or $audioFiles -ne 30) { $problems.Add("clips matching the manifest $clips / 30, files $audioFiles, mismatched $badClips") }
+foreach ($card in $catalog.cards) {
+    if (-not $manifest.voices.korean.cards.($card.id)) { $problems.Add("$($card.id) audio missing") }
+}
+if ($manifest.playbackModes.typecast.speed -ne 1.0 -or $manifest.playbackModes.gemini.speed -ne 0.8) {
+    $problems.Add('normal/slow playback speeds differ from 1.0/0.8')
+}
+Add-Result 'installedApkContainsFourLocalesAndThirtyWordBundles' ($problems.Count -eq 0) $(if ($problems.Count) { $problems -join '; ' } else {
+    "no split APK; locales en+ja+zh-CN+zh-TW; strings $($counts -join "; "); 30 cards/photos/clips match manifest SHA-256; normal/slow share clips" })
 
 # ---- releaseWiringContainsNoFakeOrSecret
 $problems = New-Object System.Collections.Generic.List[string]
@@ -165,12 +209,12 @@ if (Test-Path $Apks) {
         [System.IO.Compression.ZipFileExtensions]::ExtractToFile(($zip.Entries | Where-Object { $_.FullName -eq 'splits/base-master.apk' }), $master)
     } finally { $zip.Dispose() }
     # Language splits are named by a 2-3 letter code (base-ja.apk, base-ja_2.apk); ABI and density splits are not.
-    $languageSplits = @($names | Where-Object { $_ -match '^splits/base-[a-z]{2,3}(_\d+)?\.apk$' })
+    $languageSplits = @($names | Where-Object { $_ -match '^splits/base-[a-z]{2,3}([_-][A-Za-z0-9]+)*\.apk$' })
     $masterLocales = ((& $aapt2 dump badging $master) | Where-Object { $_ -like 'locales:*' }) -join ' '
-    $masterHasJa = $masterLocales -like "*'ja'*"
-    $ok = $languageSplits.Count -eq 0 -and $masterHasJa
-    Add-Result 'appBundleLanguageSplitIsDisabled' $ok $(if ($ok) { "$($names.Count) entries, no language split; base-master has en+ja" } else {
-        "$($languageSplits.Count) language splits (e.g. $(($languageSplits | Select-Object -First 3) -join ', ')); base-master has ja: $masterHasJa" })
+    $missingLocales = @("'--_--'", "'ja'", "'zh-Hans'", "'zh-Hant'") | Where-Object { -not $masterLocales.Contains($_) }
+    $ok = $languageSplits.Count -eq 0 -and @($missingLocales).Count -eq 0
+    Add-Result 'appBundleLanguageSplitIsDisabled' $ok $(if ($ok) { "$($names.Count) entries, no language split; base-master has en+ja+zh-CN+zh-TW" } else {
+        "$($languageSplits.Count) language splits (e.g. $(($languageSplits | Select-Object -First 3) -join ', ')); base-master missing locales: $($missingLocales -join ", ")" })
 } else {
     Add-Result 'appBundleLanguageSplitIsDisabled' $false "no APK set at $Apks (run :app:makeApkFromBundleForDebug)"
 }

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.koreansignswipe.bootstrap.MainActivity
@@ -109,8 +111,8 @@ class HtmlParityTest {
         seedLastMonth()
         act("onboarding-done") { compose.passOnboarding() }
         act("home-cat") {
-            clickDescribed("Show Culture & stays")
-            compose.waitForDescription("Start Culture & stays")
+            clickDescribed("Show Travel & facilities")
+            compose.waitForDescription("Start Travel & facilities")
             clickDescribed("Show Food & cafés")
         }
         act("category") { clickDescribed("Start Food & cafés"); compose.waitForText("1 / 10"); deckShown() }
@@ -156,7 +158,7 @@ class HtmlParityTest {
 
         // All signs: a known-ones-included set, the replace dialog, and the session summary.
         act("browse") { clickDescribed("All signs"); compose.waitForText("Set 1") }
-        act("browse-filter") { click("Culture & stays"); compose.waitForText("3 signs · known ones included") }
+        act("browse-filter") { click("Travel & facilities"); compose.waitForText("10 signs · known ones included") }
         assertBrowseFollowsThePrototype()
         act("set") { click("Start this set"); compose.waitForText("You have a session in progress.") }
         act("modal") {
@@ -165,16 +167,20 @@ class HtmlParityTest {
             click("Start this set")
             compose.waitForText("Start new session")
             click("Start new session")
-            compose.waitForText("1 / 3")
+            compose.waitForText("1 / 10")
         }
         deckShown()
         clickDescribed("Don’t know — show the meaning")
         compose.waitForText("Got it, next sign")
         click("Got it, next sign")
-        compose.waitForText("2 / 3"); deckShown()
+        compose.waitForText("2 / 10"); deckShown()
         clickDescribed("I know it")
-        compose.waitForText("3 / 3"); deckShown()
+        compose.waitForText("3 / 10"); deckShown()
         clickDescribed("I know it")
+        for (position in 4..10) {
+            compose.waitForText("$position / 10"); deckShown()
+            clickDescribed("I know it")
+        }
         compose.waitForTextContaining("Session complete")
         assertSummaryFollowsThePrototype(review = 1)
         act("session-review") { click("Review 1 again"); compose.waitForText("1 / 1"); deckShown() }
@@ -185,11 +191,11 @@ class HtmlParityTest {
         compose.waitForTextContaining("Session complete")
         act("home") { click("Back to home"); compose.waitForHome() }
 
-        // Culture & stays is now all known: nothing ready, so home offers to browse it (EM-01).
-        clickDescribed("Show Culture & stays")
-        clickDescribed("Start Culture & stays")
-        compose.waitForText("No signs are ready in Culture & stays. You can still browse all signs.")
-        act("browse-category") { click("Browse this category"); compose.waitForText("3 signs · known ones included") }
+        // Travel & facilities is now all known: nothing ready, so home offers to browse it (EM-01).
+        clickDescribed("Show Travel & facilities")
+        clickDescribed("Start Travel & facilities")
+        compose.waitForText("No signs are ready in Travel & facilities. You can still browse all signs.")
+        act("browse-category") { click("Browse this category"); compose.waitForText("10 signs · known ones included") }
         clickDescribed("Go back")
         compose.waitForHome()
 
@@ -201,10 +207,10 @@ class HtmlParityTest {
         compose.waitForHome()
 
         // Settings before the quiz, so Check first is in force there.
-        act("settings") { click("Settings"); compose.waitForText("Korean voice") }
-        act("voice") { click("Kore · Gemini"); compose.waitForText("Kore · Gemini") }
+        act("settings") { click("Settings"); compose.waitForText("Korean playback speed") }
+        act("voice") { click("Slow · 0.8×"); compose.waitForText("Slow · 0.8×") }
         act("grading") { click("Check first"); compose.waitForText("Tap a choice, then press Check answer. You can change your choice before checking.") }
-        act("tutorial") { click("How swiping works"); compose.waitForText("Done"); click("Done"); compose.waitForText("Korean voice") }
+        act("tutorial") { click("How swiping works"); compose.waitForText("Done"); click("Done"); compose.waitForText("Korean playback speed") }
         act("home") { click("Learn"); compose.waitForHome() }
 
         val toReview = state().records.count { it.value.isReview }
@@ -220,7 +226,7 @@ class HtmlParityTest {
         act("photo") { clickDescribed("Expand photo"); compose.waitForText("Photo"); clickDescribed("Close photo"); compose.waitForText("Memory level") }
         act("back") { clickDescribed("Go back"); compose.waitForTextContaining("To review") }
 
-        act("settings") { click("Settings"); compose.waitForText("Korean voice") }
+        act("settings") { click("Settings"); compose.waitForText("Korean playback speed") }
         act("reset") {
             click("Reset learning progress")
             compose.waitForText("Reset learning progress?")
@@ -254,25 +260,27 @@ class HtmlParityTest {
 
         act("quiz") { clickDescribed("Quiz"); compose.waitForText("Read the English clue and pick the Korean word that fits.") }
         act("quiz-mode") { click("Category"); compose.waitForText("Words from one deck") }
-        act("quiz-cat") { click("Culture & stays 3"); compose.waitForText("Only 3 words available, so this quiz has 3 questions.") }
-        act("quiz-start") { click("Start quiz"); compose.waitForText("1 / 3") }
+        act("quiz-cat") { click("Travel & facilities 10"); compose.waitForText("Start quiz") }
+        act("quiz-start") { click("Start quiz"); compose.waitForText("1 / 10") }
         act("quiz-option") { pick(wrong = true) }
         done += "quiz-check"
-        act("quiz-next") { click("Next question"); compose.waitForText("2 / 3") }
-        act("back") { clickDescribed("Leave quiz"); compose.waitForText("Leave this quiz?"); click("Keep going"); compose.waitForText("2 / 3") }
+        act("quiz-next") { click("Next question"); compose.waitForText("2 / 10") }
+        act("back") { clickDescribed("Leave quiz"); compose.waitForText("Leave this quiz?"); click("Keep going"); compose.waitForText("2 / 10") }
         pick(wrong = false)
         click("Next question")
-        compose.waitForText("3 / 3")
-        pick(wrong = false)
-        click("See results")
+        for (position in 3..10) {
+            compose.waitForText("$position / 10")
+            pick(wrong = false)
+            click(if (position == 10) "See results" else "Next question")
+        }
         compose.waitForText("Quiz complete")
-        compose.onNodeWithText("2 of 3 correct").assertExists()
-        act("quiz-again") { click("Play again"); compose.waitForText("Only 3 words available, so this quiz has 3 questions.") }
+        compose.onNodeWithText("9 of 10 correct").assertExists()
+        act("quiz-again") { click("Play again"); compose.waitForText("Start quiz") }
         click("Start quiz")
-        compose.waitForText("1 / 3")
-        repeat(3) { index ->
+        compose.waitForText("1 / 10")
+        repeat(10) { index ->
             pick(wrong = index == 0)
-            click(if (index == 2) "See results" else "Next question")
+            click(if (index == 9) "See results" else "Next question")
         }
         compose.waitForText("Quiz complete")
         act("quiz-review-wrong") {
@@ -288,7 +296,7 @@ class HtmlParityTest {
     /** SC-05 as in the prototype: no title, two stat cards, then Review N again beside Back to home. */
     private fun assertSummaryFollowsThePrototype(review: Int) {
         compose.onNodeWithContentDescription("Close results").assertExists()
-        assertTrue("the summary has no category title", compose.onAllNodesWithText("Culture & stays").fetchSemanticsNodes().isEmpty())
+        assertTrue("the summary has no category title", compose.onAllNodesWithText("Travel & facilities").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("Review tomorrow").assertExists()
         val again = bounds("Review $review again")
         val home = bounds("Back to home")
@@ -299,7 +307,7 @@ class HtmlParityTest {
     /** SC-03 as in the prototype: the chips wrap inside the screen and each set lists its words in two columns. */
     private fun assertBrowseFollowsThePrototype() {
         val width = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
-        listOf("Food & cafés", "Shops & daily life", "Culture & stays").forEach { chip ->
+        listOf("Food & cafés", "Shops & daily life", "Travel & facilities").forEach { chip ->
             val node = compose.onNodeWithText(chip, useUnmergedTree = true).fetchSemanticsNode()
             val box = node.boundsInRoot
             assertTrue("$chip is fully on screen, not clipped by a scrolling row", box.left >= 0f && box.right <= width && box.width >= node.size.width - 1)
@@ -308,12 +316,13 @@ class HtmlParityTest {
         compose.waitForText("10 signs · known ones included")
         val columns = listOf("커피", "빵집", "떡볶이", "김밥").map { bounds(it).left }.distinct()
         assertEquals("two columns of words", 2, columns.size)
-        click("Culture & stays")
-        compose.waitForText("3 signs · known ones included")
+        click("Travel & facilities")
+        compose.waitForText("10 signs · known ones included")
     }
 
     /** SC-06 as in the prototype: the stage tag sits at the top right of each word card, level with the Korean word. */
     private fun assertRecordCardsFollowThePrototype() {
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("빵집"))
         val word = bounds("빵집")
         val stage = compose.onAllNodesWithText("Almost there", useUnmergedTree = true).fetchSemanticsNodes()
             .map { it.boundsInRoot }.minBy { kotlin.math.abs(it.center.y - word.center.y) }
@@ -402,7 +411,7 @@ class HtmlParityTest {
         clickDescribed("Close learning")
         compose.waitForHome()
         click("Settings")
-        compose.waitForText("Korean voice")
+        compose.waitForText("Korean playback speed")
         check("settings")
         click("My words")
         compose.waitForTextContaining("To review")

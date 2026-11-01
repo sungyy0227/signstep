@@ -46,14 +46,14 @@ class RecordDetailTest {
 
     @Test fun filterDetailAndBackWithoutWriting() {
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("Don’t know — show the meaning").performClick()
         compose.waitForText("Got it, next sign")
         compose.onNodeWithText("Got it, next sign").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("3 / 3")
+        compose.waitForText("3 / 10")
         compose.onNodeWithContentDescription("Close learning").performClick()
         compose.waitForHome()
 
@@ -61,19 +61,19 @@ class RecordDetailTest {
         compose.waitForText("All 2")
         val before = saved()
         compose.onNodeWithText("To review 1").performClick()
-        compose.waitForText("한복대여")
+        compose.waitForText("게스트하우스")
         compose.onNodeWithText("Learning").assertExists()
-        compose.onNodeWithText("한복대여").performClick()
-        compose.waitForText("Hanbok rental")
+        compose.onNodeWithText("게스트하우스").performClick()
+        compose.waitForText("Guesthouse")
         compose.onNodeWithText("Memory level").assertExists()
         compose.onNodeWithText("About this scene").performScrollTo().performClick()
         compose.waitForText("AI-generated fictional storefront.")
-        compose.onNodeWithText("JPEG encoding only; no cropping or text retouching.").assertExists()
+        compose.onNodeWithText("AI-generated fictional Korean street scene for learning; not a photograph of a real business or location.").assertExists()
 
         compose.onNodeWithContentDescription("Expand photo").performScrollTo().performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("photo-viewer")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Close photo").performClick()
-        compose.waitForText("Hanbok rental")
+        compose.waitForText("Guesthouse")
 
         compose.onNodeWithContentDescription("Go back").performClick()
         compose.waitForText("To review 1")

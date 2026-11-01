@@ -1,0 +1,101 @@
+{
+  "request": {
+    "model": "gemini-3.8-flash-lite-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "병원. 은행. 호텔. 게스트하우스. 화장실.",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "ko-kr-concierge-5"
+        }
+      ],
+      "max_output_tokens": 1280
+    }
+  },
+  "cards": [
+    {
+      "id": "g27",
+      "korean": "병원",
+      "category": "shops",
+      "photo": "g27",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g28",
+      "korean": "은행",
+      "category": "shops",
+      "photo": "g28",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g29",
+      "korean": "호텔",
+      "category": "places",
+      "photo": "g29",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g18",
+      "korean": "게스트하우스",
+      "category": "places",
+      "photo": "g18",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g30",
+      "korean": "화장실",
+      "category": "places",
+      "photo": "g30",
+      "location": "korean-street",
+      "meaningRevision": 1
+    }
+  ],
+  "sourceFile": "batches/29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d.wav",
+  "sourceSha256": "29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d",
+  "generatedAt": "2026-10-29T07:09:38.150Z",
+  "usage": {
+    "total_tokens": 211,
+    "total_input_tokens": 16,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 16
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 195,
+    "output_tokens_by_modality": [
+      {
+        "modality": "audio",
+        "tokens": 195
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 98
+  }
+}

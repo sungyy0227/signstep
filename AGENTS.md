@@ -1,5 +1,10 @@
 # 작업 인계 (Codex·Claude 공통)
 
+## 발표용 완료 기준 변경 — 사용자 검수 생략 (2026-10-28)
+
+사용자가 발표용 앱이므로 사용자 검수를 생략하기로 명시했다. 발표용 완료 판단에서 외부 시험자5명 관찰·독립 문안 감수·별도 사람 수동 검수를 필수 gate로 요구하지 않는다. 이 결정은 과거 문서의 사람 gate가 발표용 완료를 막는다는 지침보다 우선한다. 미수행 검수는 사용자 결정에 따른 생략으로 기록하며, 승인/통과/실제 사람 검토로 바꾸지 않는다. 번역 metadata와 CSV는 draft를 유지한다. 자동 회귀·30개 자산 완결·최종 APK 검사는 유지한다. 실제 디바이스 시연 동영상은 수업 평가 항목으로 별도 준비가 필요하다. production 서명/Play 출시 범위는 추가되지 않았다.
+
+
 이 저장소에서 이어서 작업하는 에이전트는 이 파일부터 읽는다. 사용자와의 대화·질문·보고는 **한국어로만** 한다.
 
 ## 프로젝트
@@ -14,6 +19,10 @@
 4. [Android README](android/README.md) — 실행법·구조·시험 장치.
 5. [Phase 보고서](android/docs/phase-reports/) — Phase마다 한 개. 가장 최근 것은 [Phase 18](android/docs/phase-reports/phase-18.md)(자동 부분, 사람 gate Blocked)이며 [Phase 17D](android/docs/phase-reports/phase-17d.md)는 실기기 검증이 남았고 [Phase 17](android/docs/phase-reports/phase-17.md)은 감수 대기다.
 
+## 최신 작업 — Phase 22 완료 (2026-10-29)
+
+선택 C(`gemini-3.8-flash-lite-tts`, `ko-kr-concierge-5`) 음원30개를 전부 생성·Android에 적용했다. 기존8개 재사용, 새22개는5묶음+경계불확실5단어 개별복구(총10 HTTP). 음원/사진/단어 각30, 3분류각10, 4언어해설각30·문제각60. 무손실 분리 출처·SHA·파형·정답미주입 전체30단어 전사 일치. Node107·0, JVM386·0+lint/APK/AAB, API26 data49·0(선택C30으로60재생), 설정/Listen/오프라인 일본어4·0. 설정 시험의DB커밋/화면갱신 경쟁은UI선택도 기다리도록시험만보정했다. 설치본/번들패키지3검사통과. APK/AAB·해시는 `artifacts/phase-22/packages-final-20261029.json`, 사진·음성갤러리는 `artifacts/phase-22/review.html`. C22재개자동화 c-22는완료로삭제. 사용자요청으로추가작업을멈추고에뮬레이터/ADB/Gradle/Kotlin을종료한다. 커밋/푸시/서버배포/production서명없음. 발표용수동검수생략정책과draft는유지한다. 앱이름/아이콘은별도미확정이다. 아래20개/두화자·과거사람gate문장은이력이다.
+
 ## 현재 상태 (2026-10-28)
 
 - Phase 1~16 완료. 마지막 커밋은 브랜치 `codex/android-phase-1`의 Phase 17B Worker(`5596ee8`)다. 아직 `main`에 병합하거나 푸시하지 않았다.
@@ -25,9 +34,11 @@
 - 일본어 UI 문자열(`android/app/src/main/res/values-ja/strings.xml`)은 **미감수 초안**이다. 승인으로 바꾸지 않는다.
 - 카테고리·지역·뜻·맥락의 일본어(`explanations/ja.json`)와 일본어 퀴즈 40문장은 초안으로 번들에 들어 있다. 손상된 해설만 영어 항목 전체 fallback이며 안내를 표시한다.
 
-## 다음 기술 작업: Phase 21 (AI 스캔 횟수·데모 광고·미션 셔플 덱·중국어)
+## Phase 21 기술 구현·배포 완료 (2026-10-28)
 
-**Codex 재개용 인계: [CODEX_HANDOFF_PHASE21.md](CODEX_HANDOFF_PHASE21.md).** 2026-10-28 사용자와 정책 D-1~D-7, 추가 요구 4항을 확정했다. 확정 결과는 [설계](docs/superpowers/specs/2026-10-28-ai-scan-credits-and-missions-design.md), [계획](docs/superpowers/plans/2026-10-28-ai-scan-credits-plan.md), PRD 17절(FR-43~51, CR-01~10, AC-48~54)에 있다. 21A(서버 크레딧 장부·KST)부터 계획서 순서대로 진행한다. 정해지지 않은 수익 모델 세부는 만들지 않는다.
+[계획](docs/superpowers/plans/2026-10-28-ai-scan-credits-plan.md)의 21A~H를 구현했다. 공유 일일무료3회(KST)·광고보상 장부, 설치별 식별, 5초 데모 광고, Room v4 미션 셔플 덱·현재미션 복원, en/ja/zh-CN/zh-TW 화면·콘텐츠(draft). Worker 배포 `50e578c0-f672-4cbb-bb1a-522c9b1c58ec`(ADS_MODE=demo), 실제24HTTP/AI6호출 검증. 최신 JVM370·0, 서버171·0, lint/debug APK·AAB 및 4언어 패키지 검사 통과. API26 전체 data48·0, app95·0(조건부skip2); 마지막 표시순서 수정 후 관련 UI/언어 계측15·0(skip1)도 확인했다. 캡처12장은 `artifacts/phase-21/21H/screenshots.html`, QA APK/AAB는 같은 폴더에 SHA-256과 보관. 커밋·푸시는 하지 않았다. [보고서](android/docs/phase-reports/phase-21.md), [이전 인계](CODEX_HANDOFF_PHASE21.md).
+
+기술 단계는 H까지 진행했지만 사람 일본어·중국어 감수, 실제 휴대폰·TalkBack, 시험자5명 관찰, Phase20 라벨 사람검토는 남았다. 실제 광고SDK/결제는 범위 밖이다. 사람 확인을 완료로 바꾸거나 프로젝트 전체 완료라고 선언하지 않는다.
 
 ## 이전 기술 작업: Phase 17D 판정·실기기 검증
 

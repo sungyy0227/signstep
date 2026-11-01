@@ -1,402 +1,3770 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": {
-    "typecast": "assets/audio/manifest.json",
-    "gemini": "assets/audio/gemini/manifest.json"
+    "korean": "assets/audio/korean/manifest.json"
   },
-  "voices": {
+  "generation_status": "READY_MACHINE_CHECKED",
+  "selected_voice_ready": 30,
+  "remaining_ids": [],
+  "playbackModes": {
     "typecast": {
-      "provider": "Typecast",
-      "voice_name": "부끄",
-      "format": "mp3",
-      "cards": {
-        "g01": {
-          "file": "typecast/g01.mp3",
-          "text": "커피",
-          "sha256": "ed314b825e793c8a7fc2a960716226e3adeb49f2e69d8c4fc4e8fa4895970e60",
-          "bytes": 53332,
-          "fingerprint": "99dc32c01407e3f64f5e864a60c37c464539ebcf163660d56e8cb20fddc0335c",
-          "generated_at": "2026-10-07T02:42:22.904Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g02": {
-          "file": "typecast/g02.mp3",
-          "text": "빵집",
-          "sha256": "f1a429ffaaf4306fce36e728b8adbfad8a871d39231b4c4ebbeeb71c4a7b7336",
-          "bytes": 44973,
-          "fingerprint": "04f379767e49eee19b248f2fe806fa838b1a3be1e9cc7f59963acd7898a497c7",
-          "generated_at": "2026-10-20T04:34:02.679Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g03": {
-          "file": "typecast/g03.mp3",
-          "text": "떡볶이",
-          "sha256": "14abd60f1e475bb7d2d81ce98e8a8be02ff5b17265e7c928a62b87905fdeffcf",
-          "bytes": 44973,
-          "fingerprint": "46ac5d264afa5919202419f842dc5c31905383b3640213d491be1d6e1eb2305e",
-          "generated_at": "2026-10-20T04:34:03.015Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g04": {
-          "file": "typecast/g04.mp3",
-          "text": "김밥",
-          "sha256": "cef7dfda0af43e7e6a6e31a2719e1eb1d6695ef9f80ae7e8e0794bfe2ae18abd",
-          "bytes": 44973,
-          "fingerprint": "870867012fff3f48894adc87c1857ca204a7660123954e6b3b047f43eb01240b",
-          "generated_at": "2026-10-20T04:34:03.389Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g05": {
-          "file": "typecast/g05.mp3",
-          "text": "국수",
-          "sha256": "d92c97472b855f4146ce6f5b9dbe716967e5f09afcd3045e378693a34411ddd2",
-          "bytes": 51243,
-          "fingerprint": "fc7b7fd29d787f5ab0273fbeef73baee114f4bbae1cf34217da0d1ac1e5e247c",
-          "generated_at": "2026-10-20T04:34:03.724Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g06": {
-          "file": "typecast/g06.mp3",
-          "text": "비빔밥",
-          "sha256": "77546523484c0ea469571ed0d48fd5bf14911eb83c500891b0a7e2c5d8570a92",
-          "bytes": 60647,
-          "fingerprint": "53084d7ae98347570845db8f5f07c230c1584c9ffb8e3532d0f898e1c60d14a2",
-          "generated_at": "2026-10-20T04:34:04.108Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g07": {
-          "file": "typecast/g07.mp3",
-          "text": "만두",
-          "sha256": "ac0bbb95a297d9bf15f7bea383ceb275581fafa60eb0d7d3b122d3a931a063c9",
-          "bytes": 53332,
-          "fingerprint": "be1751d3cb07b21bca2d6e93d909955ce7a46f7ce627d0a87be2a9e50e030423",
-          "generated_at": "2026-10-20T04:34:04.454Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g08": {
-          "file": "typecast/g08.mp3",
-          "text": "삼겹살",
-          "sha256": "39151572f928128a637041ab0f1e88c07ca979be09536d97fe1d3c0d83258fe7",
-          "bytes": 56467,
-          "fingerprint": "49f37e8fd705991245397738cbf94035deae8f7efcb76944594523d9264bf423",
-          "generated_at": "2026-10-20T04:34:04.826Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g09": {
-          "file": "typecast/g09.mp3",
-          "text": "찻집",
-          "sha256": "f503fcf3b5b27615c97f532a37be8dca38f144e3f6cfc1121d6500fd4a6830c2",
-          "bytes": 49153,
-          "fingerprint": "2d697e744cbab8eaa8a0a2cf83fd9ea12c52d9fa0f234aa430a4c3b362a04a20",
-          "generated_at": "2026-10-07T02:42:24.529Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g10": {
-          "file": "typecast/g10.mp3",
-          "text": "횟집",
-          "sha256": "16f646c06e66cad78c5a7aa626d292dd1b3b8993d1c7bac039fa1ea560aab40c",
-          "bytes": 42884,
-          "fingerprint": "a6f5a8e1bd6c1803d92ea5369a59fd9b7bd2abd380e84adbc7f28df2a80b40be",
-          "generated_at": "2026-10-20T04:34:05.125Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g11": {
-          "file": "typecast/g11.mp3",
-          "text": "서점",
-          "sha256": "decdcbda89fa0863da67deeac447a20e1873479c54747fc059e90e2a01a9c620",
-          "bytes": 49153,
-          "fingerprint": "29b3bf5c2d73f834740c0e58fe696af65190c14882d6213a4b486a15f74a8efe",
-          "generated_at": "2026-10-07T02:42:30.398Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g12": {
-          "file": "typecast/g12.mp3",
-          "text": "소품샵",
-          "sha256": "939f5fcc08cbc717e1515d69d6b97d0d7eeec32313965a22701c92711f1f8b6a",
-          "bytes": 64826,
-          "fingerprint": "9d8835432af16a4974dd13ab0d864f11f9865b0dd5270a93696c7fa4e2029e6d",
-          "generated_at": "2026-10-20T04:34:05.559Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g13": {
-          "file": "typecast/g13.mp3",
-          "text": "기념품",
-          "sha256": "2cc58bf798c4ebb5b58439e68e27e6dba0d0b06a6c71c477bec6c62f4c79aadf",
-          "bytes": 60647,
-          "fingerprint": "7ce4df41b689ddd59b41c9f5f825ddf93db1e32b68fa8b3ae16f5f0e408a51cd",
-          "generated_at": "2026-10-20T04:34:05.950Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g14": {
-          "file": "typecast/g14.mp3",
-          "text": "사진관",
-          "sha256": "2274c0776dbf4a135be4e4d9baa0d0da266be83741a405dd6143ac1c1f24458a",
-          "bytes": 44973,
-          "fingerprint": "57a7f0e1165e8c45d0b7312da399a41c3bcda0a8951dbbe98db04836e31458e1",
-          "generated_at": "2026-10-20T04:34:06.271Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g15": {
-          "file": "typecast/g15.mp3",
-          "text": "한복대여",
-          "sha256": "f7340f6d2ab9d21f54d3c66087fa549a620d706345d8390b80f4665322e47e25",
-          "bytes": 62737,
-          "fingerprint": "cb7a04e806ecc2ab81205e65d1355419d702162f38f306826f6767ffbbf86369",
-          "generated_at": "2026-10-20T04:34:06.660Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g16": {
-          "file": "typecast/g16.mp3",
-          "text": "편의점",
-          "sha256": "cbf0e360e52d93f4c7eb8bd851e4a373f61bdc9a6bb3285258b601e3d824051f",
-          "bytes": 51243,
-          "fingerprint": "ebc1199bca3da7f3424b63a4058bd8d9285afb034144d0626cbd966aea221d3b",
-          "generated_at": "2026-10-20T04:34:06.988Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g17": {
-          "file": "typecast/g17.mp3",
-          "text": "약국",
-          "sha256": "73210e6796353492824521bd6efa096caea4a5a98b6bffb3c5afcf87409c46fa",
-          "bytes": 44973,
-          "fingerprint": "0eae426a6457ffd38e08985a67079b6169851d5bd1f6d13e515b2f82a78b8647",
-          "generated_at": "2026-10-07T02:42:26.977Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g18": {
-          "file": "typecast/g18.mp3",
-          "text": "게스트하우스",
-          "sha256": "6fa3a0db5120e5c1486c9e2011a13c09867aa4dfb8fd773ceec91d1be43c0ee7",
-          "bytes": 66916,
-          "fingerprint": "8c8b612db4b015487df5ed86769894d9fb5987e5aa4d98a648238172d1b162a9",
-          "generated_at": "2026-10-20T04:34:07.402Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g19": {
-          "file": "typecast/g19.mp3",
-          "text": "꽃집",
-          "sha256": "5130832732aa8ad3de322b607778e1547e2ddcad79aa7d2c664bef7f543cfca2",
-          "bytes": 42884,
-          "fingerprint": "51553b13024f8e8d09b680abf11ff877a0c8ec463ab2ce8ddd51138a8e399ace",
-          "generated_at": "2026-10-20T04:34:07.733Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        },
-        "g20": {
-          "file": "typecast/g20.mp3",
-          "text": "공방",
-          "sha256": "9243c80c909be774ca729d92ed5cf5b8c3b8b23bee4c67a07f73ba657f7bbe17",
-          "bytes": 47063,
-          "fingerprint": "9316396e47b730e20320baadc88407503e176022cbbe0c080fab1c5b64b5637b",
-          "generated_at": "2026-10-20T04:34:08.078Z",
-          "voice_id": "tc_699d27d2f197c861791ac91b",
-          "model": "ssfm-v30"
-        }
-      }
+      "mode": "normal",
+      "audioVoice": "korean",
+      "speed": 1,
+      "pitch": 1,
+      "legacyStoredId": true
     },
     "gemini": {
+      "mode": "slow",
+      "audioVoice": "korean",
+      "speed": 0.8,
+      "pitch": 1,
+      "legacyStoredId": true
+    }
+  },
+  "voices": {
+    "korean": {
       "provider": "Gemini",
-      "voice_name": "Kore",
-      "model": "gemini-3.8-flash-tts",
+      "voice_name": "ko-kr-concierge-5",
+      "model": "gemini-3.8-flash-lite-tts",
       "format": "wav",
       "cards": {
         "g01": {
-          "file": "gemini/g01.wav",
+          "file": "korean/g01.wav",
           "text": "커피",
-          "sha256": "45eddb4925c2032879daa2ea9616c50f3467019d39399eb0980de03c894dcd18",
-          "bytes": 86758,
-          "fingerprint": "db83c0a2aade5806bbb6c8af81f9a8acc0789749b8f88c2fc280c41de9b2766b",
-          "generated_at": "2026-10-20T05:08:18.950Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "28887b6c0da16dc7d9ab58896c8aac11ab8a3de83c984f01e377a4ca6263cf65",
+          "sha256": "85e5993ab8cc9b7c8481da220db5beb2aa25d77f09fd74827b72ce1257fb4c55",
+          "bytes": 61796,
+          "generated_at": "2026-10-28T12:18:02.094Z",
+          "usage": {
+            "total_tokens": 32,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 29,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 29
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          }
         },
         "g02": {
-          "file": "gemini/g02.wav",
+          "file": "korean/g02.wav",
           "text": "빵집",
-          "sha256": "f554765d6da9d4d14ee6c9e471b1cfa1f0dbb842bce742fd1d22dd1e2d745773",
-          "bytes": 79078,
-          "fingerprint": "b70c2e60995b45f69705772e94a5302b72e6abb73363fea6f4b8030a9fe717f8",
-          "generated_at": "2026-10-20T05:08:24.422Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "e9e2ac64e15943f7e74de8461378f213681c4bf2de1ee3e215a71936b0b4d777",
+          "sha256": "8b61ab9321c670e9cadae90b21edcb53eaf09115675fcb63a5b1b101a043018f",
+          "bytes": 61796,
+          "generated_at": "2026-10-28T12:18:06.725Z",
+          "usage": {
+            "total_tokens": 32,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 29,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 29
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          }
         },
         "g03": {
-          "file": "gemini/g03.wav",
+          "file": "korean/g03.wav",
           "text": "떡볶이",
-          "sha256": "382f926377791d4defc33ff4332b91f9b9d8a4b101f6b9cc82cb56f7fe1189c1",
-          "bytes": 79078,
-          "fingerprint": "efd666c34ad71f3edcdb6d6368eec704f6c1579945f52c9fdba97452c1bbb997",
-          "generated_at": "2026-10-20T05:08:30.624Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "8eb355da91987fbcf2450b92db791e16dcebd0e7d75da81fcda97154a831b509",
+          "sha256": "fba6a2c985eb99011cc9f83422c8a43d18f84ae10337588e59ee2c5663b9d50e",
+          "bytes": 73316,
+          "generated_at": "2026-10-28T12:18:11.115Z",
+          "usage": {
+            "total_tokens": 39,
+            "total_input_tokens": 4,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 4
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 35,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 35
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 86
+          }
         },
         "g04": {
-          "file": "gemini/g04.wav",
+          "file": "korean/g04.wav",
           "text": "김밥",
-          "sha256": "0c92c8ec06d4aebf40e8cb842309f058342085907a6d26834f5fa232ea5ad40b",
-          "bytes": 86758,
-          "fingerprint": "b544da9c2ae85d9daf51139569be3c53044d9c1ee669912e0b9659982146242b",
-          "generated_at": "2026-10-20T05:08:36.260Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "dc121b8270a6e8e62e7ccef005e36997be195961049a767fcbd0974b751efbde",
+          "sha256": "31a6062f2e77e53fbcb65f0cb1d259fe9ea677f3a4ae06a192acabde1f5ff6bd",
+          "bytes": 63716,
+          "generated_at": "2026-10-28T12:18:16.757Z",
+          "usage": {
+            "total_tokens": 33,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 30,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 30
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          }
         },
         "g05": {
-          "file": "gemini/g05.wav",
+          "file": "korean/g05.wav",
           "text": "국수",
-          "sha256": "4ab2361796ade0ea31fc38612eba76919fb3581aadc40dd1e29f397d73a0cc2b",
-          "bytes": 80998,
-          "fingerprint": "442034e0bf4dda33fd2a0608add672db9bdee0293b873e30f6d1f069ecc3035b",
-          "generated_at": "2026-10-20T05:08:41.202Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "c4a74d4f11c969e652efedc5390bec544c28f377bd82c5b3980311d961a1d79d",
+          "sha256": "3918c04e014b031e1cd5214b8e5d166cfda65052c3b413b2cbd695419495452f",
+          "bytes": 59876,
+          "generated_at": "2026-10-28T12:20:15.145Z",
+          "usage": {
+            "total_tokens": 32,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 29,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 29
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          }
         },
         "g06": {
-          "file": "gemini/g06.wav",
+          "file": "korean/g06.wav",
           "text": "비빔밥",
-          "sha256": "87f4388cf3d09368f85f92aa3aab094e38259d41374ecdc75a399293920245f7",
-          "bytes": 104038,
-          "fingerprint": "6cf38a2f761c64a30cf377f7727c5675ec549d791f477bb69ca654b38cd4fd04",
-          "generated_at": "2026-10-20T05:08:46.546Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "7513b246663deee15c059a164b59fb06ad22338cfe02052b4c7e35b206eb61b3",
+          "sha256": "90bbbb1e552ff8da89b9528aa65acf566b7b711b8a7c9d1db0c3e3de991b7205",
+          "bytes": 61796,
+          "generated_at": "2026-10-28T12:20:35.694Z",
+          "usage": {
+            "total_tokens": 33,
+            "total_input_tokens": 4,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 4
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 29,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 29
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 86
+          }
         },
         "g07": {
-          "file": "gemini/g07.wav",
+          "file": "korean/g07.wav",
           "text": "만두",
-          "sha256": "89bb0ad3f8f95e961b6e9620c4d15c31c59e9817c31f2f867fda9d0a4133aa46",
-          "bytes": 82918,
-          "fingerprint": "4bde92a74885ff53a45423e11f7626bfc6b9196364b6c564afd6794ff8402ddf",
-          "generated_at": "2026-10-20T05:09:34.609Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "13d47edc1bd3294fc461420b56ea61199c3d40861f830b639c5f185280a888fc",
+          "sha256": "9209656da00fa7136f1d68f4f389b7277320613794f172606d04f269c07c68d5",
+          "bytes": 67556,
+          "generated_at": "2026-10-28T12:20:54.455Z",
+          "usage": {
+            "total_tokens": 35,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 32,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 32
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          }
         },
         "g08": {
-          "file": "gemini/g08.wav",
+          "file": "korean/g08.wav",
           "text": "삼겹살",
-          "sha256": "7a5d2a8211771125b8e4c0f135e0471eff8428e095a825bd54ba9960a2ecd25d",
-          "bytes": 102118,
-          "fingerprint": "f3591142bda5512c5113bc287687f14605d879683802941c795e9e30abfa6e3c",
-          "generated_at": "2026-10-20T05:09:39.393Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "d59486abba3a36177b0d882db7709fd438008e3ad0bce7b813810686992dd14f",
+          "sha256": "d3bc4c8f875fa932f45731afdb64d4396804b2fe87dbd20802c12304a27e555b",
+          "bytes": 73316,
+          "generated_at": "2026-10-28T12:21:15.375Z",
+          "usage": {
+            "total_tokens": 39,
+            "total_input_tokens": 4,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 4
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 35,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 35
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 86
+          }
         },
-        "g09": {
-          "file": "gemini/g09.wav",
-          "text": "찻집",
-          "sha256": "887e294f218482c16ea05bfffb7ba4ce57d6e22fc907e5b34b3bd295ba2d1920",
+        "g21": {
+          "file": "korean/g21.wav",
+          "text": "고깃집",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "adbbaee4ae0c640ea58aaaab097ddb81a5e21ca53d345db4bd27c5eb92be7e5a",
+          "sha256": "40b61b82c620ffc9e89551339cf0ddfedba519f9faad699ec3006272ca5caf52",
           "bytes": 73318,
-          "fingerprint": "418208d402ded2480e5bbbc65bd89b3f2dac353e9d0249104c8282eda24b3170",
-          "generated_at": "2026-10-20T05:09:44.396Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "generated_at": "2026-10-29T07:10:37.732Z",
+          "usage": {
+            "total_tokens": 39,
+            "total_input_tokens": 4,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 4
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 35,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 35
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 86
+          },
+          "generation": {
+            "kind": "individual",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "고깃집",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 256
+              }
+            }
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "고깃집.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 21,
+              "input_tokens": 14,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 14
+              },
+              "output_tokens": 7
+            },
+            "requestId": "req_9f1b426cd6404324b5c7b57f8bf7cac4",
+            "recordedAt": "2026-10-29T07:10:38.144Z",
+            "exact": true
+          }
         },
-        "g10": {
-          "file": "gemini/g10.wav",
-          "text": "횟집",
-          "sha256": "be847f19132864cd54c2e83a0369134cdb6d270945a07f9932164701e41d0c67",
-          "bytes": 79078,
-          "fingerprint": "daf5c4f6ecd8eaa151ea1257d2cf1853781ba92d71c2288721c760dcc9d3e685",
-          "generated_at": "2026-10-20T05:09:48.901Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
-        },
-        "g11": {
-          "file": "gemini/g11.wav",
-          "text": "서점",
-          "sha256": "a7166b5e973bb3ccea8d795c8d9dc084b0b3c94d4fc87164abcad0edbb43b716",
-          "bytes": 88678,
-          "fingerprint": "dc460af9f578fdb28cf2d0e390d013c0a2ac21399f3a278ce81d3bdf3324e8e4",
-          "generated_at": "2026-10-20T05:10:05.152Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
-        },
-        "g12": {
-          "file": "gemini/g12.wav",
-          "text": "소품샵",
-          "sha256": "d286c7e2b877eb01390ce258b436d4cb6817a92b069dfad7cc21a6ef3ee7c486",
-          "bytes": 127078,
-          "fingerprint": "d70061584d708ce5e656cdaeed7eedfcc9ab6f1042a3829a7ed7cd970b0c187f",
-          "generated_at": "2026-10-20T05:11:06.666Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
-        },
-        "g13": {
-          "file": "gemini/g13.wav",
-          "text": "기념품",
-          "sha256": "cc8075235acad805367ab835ad5a2a786cf745e7353c9da230157086cb0b76da",
-          "bytes": 98278,
-          "fingerprint": "7324fc07dc0abf1d41f5485dec09ea08b03c82011034376d1b7f0c1dc28fc595",
-          "generated_at": "2026-10-20T05:11:11.042Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
-        },
-        "g14": {
-          "file": "gemini/g14.wav",
-          "text": "사진관",
-          "sha256": "d3b4ef7fd85f8ad6241f7efc33030471f73e7082a82761cff27e58901c4def9c",
-          "bytes": 113638,
-          "fingerprint": "3a47f224de125129c9a7df7bcecbe35a94bc7679ad6c1da0f1e4f6fc5280efb4",
-          "generated_at": "2026-10-20T08:43:40.661Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
-        },
-        "g15": {
-          "file": "gemini/g15.wav",
-          "text": "한복대여",
-          "sha256": "bbcd6c973777d57fe70ed1b467c74b44b0d4781bb1d8f63f2d42e3d6b58538de",
-          "bytes": 127078,
-          "fingerprint": "d883fa45bef05c0a5b6824299f21d9b67a7409b1ef04520dc436e2738ece8c1b",
-          "generated_at": "2026-10-20T08:43:45.601Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        "g22": {
+          "file": "korean/g22.wav",
+          "text": "치킨",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "738b9e1886cb37ea5cd5637932cb93aa44426a9bfc23f17a50ca2aeef0e6cbde",
+          "sha256": "8f45ea5246f1ebeb0e005cf9cab4d417404a061c7bc4509facf617dcaa3a768e",
+          "bytes": 57958,
+          "generated_at": "2026-10-29T07:10:57.137Z",
+          "usage": {
+            "total_tokens": 30,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 27,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 27
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          },
+          "generation": {
+            "kind": "individual",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "치킨",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 256
+              }
+            }
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "치킨",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 14,
+              "input_tokens": 10,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 10
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_5badf74ab09842c9a3f1ffb6bae1672c",
+            "recordedAt": "2026-10-29T07:10:59.171Z",
+            "exact": true
+          }
         },
         "g16": {
-          "file": "gemini/g16.wav",
+          "file": "korean/g16.wav",
           "text": "편의점",
-          "sha256": "a8e984079a1e7c83196481a996e8ade45a26cdaca2d41c9c10ec1c222bcdd304",
-          "bytes": 107878,
-          "fingerprint": "ee0037d9b2d0ef80df1746eee15b0c86a899045b79a437c212bcac135f28b03f",
-          "generated_at": "2026-10-20T08:43:50.220Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "5e8fbf55f086d2a3a3f26eeab16e7eba85cd7e064e32598137f4e2726b00a44b",
+          "sha256": "284f3f2a15dc60db2b7a46cc1de92f197187bee0f5e9ad363b84d9d94bc16904",
+          "bytes": 61798,
+          "generated_at": "2026-10-29T07:11:17.777Z",
+          "usage": {
+            "total_tokens": 33,
+            "total_input_tokens": 4,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 4
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 29,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 29
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 86
+          },
+          "generation": {
+            "kind": "individual",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "편의점",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 256
+              }
+            }
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "편의점.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 17,
+              "input_tokens": 11,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 11
+              },
+              "output_tokens": 6
+            },
+            "requestId": "req_17da8c41064643de929161efb8d74270",
+            "recordedAt": "2026-10-29T07:11:18.316Z",
+            "exact": true
+          }
         },
         "g17": {
-          "file": "gemini/g17.wav",
+          "file": "korean/g17.wav",
           "text": "약국",
-          "sha256": "7a0aa65751d3a00325742a215e85462ec7869cb0602ca6347b047c41b69cfea8",
-          "bytes": 79078,
-          "fingerprint": "d6eeee42288210f4d034bb2925064c31773e665d900f1c8802faf833994357ef",
-          "generated_at": "2026-10-20T08:43:56.391Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "1e10607a749064f4db49ef883b60179902976e5d75b03f8a3ead7f5dbb2439e8",
+          "sha256": "ed7c6143ad570c2bb8742ed6778d4e09c91444b78c9123d458626ea9584dd43a",
+          "bytes": 67558,
+          "generated_at": "2026-10-29T07:11:37.536Z",
+          "usage": {
+            "total_tokens": 35,
+            "total_input_tokens": 3,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 3
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 32,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 32
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 85
+          },
+          "generation": {
+            "kind": "individual",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "약국",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 256
+              }
+            }
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "약국.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 17,
+              "input_tokens": 12,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 12
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_2dbbeef030ac4933ad5e71659b18d904",
+            "recordedAt": "2026-10-29T07:11:38.072Z",
+            "exact": true
+          }
         },
-        "g18": {
-          "file": "gemini/g18.wav",
-          "text": "게스트하우스",
-          "sha256": "978b9bce1f6c3659d1c5564e974fe3b018964e162e4c26d4343f0d133fcd13e1",
-          "bytes": 186598,
-          "fingerprint": "8e026374be6842df46435056153bfe8011463591241d62e2e2df7d6f7740775e",
-          "generated_at": "2026-10-20T08:44:02.130Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        "g23": {
+          "file": "korean/g23.wav",
+          "text": "마트",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "ccbe639a59b7958a438f5a0cdf62a3f3c735048002399ff2753f21ef14d87dea",
+          "sha256": "1edbcb914b9457733e066d46f90851302f12b99891cd6b80c0a0cc7f650d07aa",
+          "bytes": 59878,
+          "generated_at": "2026-10-29T07:11:57.247Z",
+          "usage": {
+            "total_tokens": 31,
+            "total_input_tokens": 2,
+            "input_tokens_by_modality": [
+              {
+                "modality": "text",
+                "tokens": 2
+              }
+            ],
+            "total_cached_tokens": 0,
+            "total_output_tokens": 29,
+            "output_tokens_by_modality": [
+              {
+                "modality": "audio",
+                "tokens": 29
+              }
+            ],
+            "total_tool_use_tokens": 0,
+            "total_thought_tokens": 0,
+            "initial_input_tokens": 84
+          },
+          "generation": {
+            "kind": "individual",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "마트",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 256
+              }
+            }
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "마트",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 14,
+              "input_tokens": 11,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 11
+              },
+              "output_tokens": 3
+            },
+            "requestId": "req_ed24169f258743918d05d3aaa09d8154",
+            "recordedAt": "2026-10-29T07:11:58.762Z",
+            "exact": true
+          }
+        },
+        "g11": {
+          "file": "korean/g11.wav",
+          "text": "서점",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "0b72de72149e72344d4cd04fc32db67515e7a3613f0230c053924e8d941159e2",
+          "sha256": "241fc67acd32192090adf59847867d63187b8f71d25a42aac0fbbb06e12c7ec1",
+          "bytes": 60524,
+          "generated_at": "2026-10-29T07:09:01.308Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "서점. 꽃집. 미용실. 세탁소. 안경점.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g11",
+                "korean": "서점",
+                "category": "shops",
+                "photo": "g11",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g19",
+                "korean": "꽃집",
+                "category": "shops",
+                "photo": "g19",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g24",
+                "korean": "미용실",
+                "category": "shops",
+                "photo": "g24",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g25",
+                "korean": "세탁소",
+                "category": "shops",
+                "photo": "g25",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g26",
+                "korean": "안경점",
+                "category": "shops",
+                "photo": "g26",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 0,
+            "sourceFile": "batches/95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9.wav",
+            "sourceSha256": "95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9",
+            "sourceFrames": 179520,
+            "sourceDataOffset": 44,
+            "startFrame": 0,
+            "endFrameExclusive": 30240,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30240,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 41280,
+                "silenceFrames": 22080,
+                "guardFrames": 2880,
+                "guardPeak": 0.0009765625
+              },
+              {
+                "frame": 62760,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 73680,
+                "silenceFrames": 21840,
+                "guardFrames": 2880,
+                "guardPeak": 0.00286865234375
+              },
+              {
+                "frame": 101760,
+                "silenceStartFrame": 90480,
+                "silenceEndFrame": 113040,
+                "silenceFrames": 22560,
+                "guardFrames": 2880,
+                "guardPeak": 0.00103759765625
+              },
+              {
+                "frame": 141840,
+                "silenceStartFrame": 130320,
+                "silenceEndFrame": 153360,
+                "silenceFrames": 23040,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 206,
+              "total_input_tokens": 19,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 19
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 187,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 187
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 101
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "서점",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 16,
+              "input_tokens": 12,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 12
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_786d495248c54dbbb4b762c3467d5cd2",
+            "recordedAt": "2026-10-29T07:09:29.375Z",
+            "exact": true
+          }
         },
         "g19": {
-          "file": "gemini/g19.wav",
+          "file": "korean/g19.wav",
           "text": "꽃집",
-          "sha256": "f1818c7efc4064b960552429252e77dab9b0a1517eaac580b620fa34d5c5f857",
-          "bytes": 86758,
-          "fingerprint": "dd3857dad1bc161046397e08a071e9cde049c023de30fa723e3a235534e01617",
-          "generated_at": "2026-10-20T08:45:03.745Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "0b72de72149e72344d4cd04fc32db67515e7a3613f0230c053924e8d941159e2",
+          "sha256": "38f18a490cb36d43db551709d06a4adc07c01692ec03981ceb0531ab57e70f6a",
+          "bytes": 65084,
+          "generated_at": "2026-10-29T07:09:01.308Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "서점. 꽃집. 미용실. 세탁소. 안경점.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g11",
+                "korean": "서점",
+                "category": "shops",
+                "photo": "g11",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g19",
+                "korean": "꽃집",
+                "category": "shops",
+                "photo": "g19",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g24",
+                "korean": "미용실",
+                "category": "shops",
+                "photo": "g24",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g25",
+                "korean": "세탁소",
+                "category": "shops",
+                "photo": "g25",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g26",
+                "korean": "안경점",
+                "category": "shops",
+                "photo": "g26",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 1,
+            "sourceFile": "batches/95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9.wav",
+            "sourceSha256": "95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9",
+            "sourceFrames": 179520,
+            "sourceDataOffset": 44,
+            "startFrame": 30240,
+            "endFrameExclusive": 62760,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30240,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 41280,
+                "silenceFrames": 22080,
+                "guardFrames": 2880,
+                "guardPeak": 0.0009765625
+              },
+              {
+                "frame": 62760,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 73680,
+                "silenceFrames": 21840,
+                "guardFrames": 2880,
+                "guardPeak": 0.00286865234375
+              },
+              {
+                "frame": 101760,
+                "silenceStartFrame": 90480,
+                "silenceEndFrame": 113040,
+                "silenceFrames": 22560,
+                "guardFrames": 2880,
+                "guardPeak": 0.00103759765625
+              },
+              {
+                "frame": 141840,
+                "silenceStartFrame": 130320,
+                "silenceEndFrame": 153360,
+                "silenceFrames": 23040,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 206,
+              "total_input_tokens": 19,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 19
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 187,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 187
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 101
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "꽃집.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 18,
+              "input_tokens": 13,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 13
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_dc3c68f0eb7240d287b94102867c40f8",
+            "recordedAt": "2026-10-29T07:09:30.495Z",
+            "exact": true
+          }
         },
-        "g20": {
-          "file": "gemini/g20.wav",
-          "text": "공방",
-          "sha256": "048bfddac9b78b52164423862041fd9238df4e74e3630f22954758f6f475e73f",
-          "bytes": 94438,
-          "fingerprint": "1894783719bd30e3f2b6b0556ce9a62865714880a3f22e4527c4e2b1d457f01c",
-          "generated_at": "2026-10-20T08:45:08.593Z",
-          "style": "calm, clear and slightly slow, like a friendly Korean teacher reading one word to a learner"
+        "g24": {
+          "file": "korean/g24.wav",
+          "text": "미용실",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "0b72de72149e72344d4cd04fc32db67515e7a3613f0230c053924e8d941159e2",
+          "sha256": "c9690ede51e55b20537fa60f6b4a635b2b5f6d9acd744a423e10715e4dd43331",
+          "bytes": 78044,
+          "generated_at": "2026-10-29T07:09:01.308Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "서점. 꽃집. 미용실. 세탁소. 안경점.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g11",
+                "korean": "서점",
+                "category": "shops",
+                "photo": "g11",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g19",
+                "korean": "꽃집",
+                "category": "shops",
+                "photo": "g19",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g24",
+                "korean": "미용실",
+                "category": "shops",
+                "photo": "g24",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g25",
+                "korean": "세탁소",
+                "category": "shops",
+                "photo": "g25",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g26",
+                "korean": "안경점",
+                "category": "shops",
+                "photo": "g26",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 2,
+            "sourceFile": "batches/95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9.wav",
+            "sourceSha256": "95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9",
+            "sourceFrames": 179520,
+            "sourceDataOffset": 44,
+            "startFrame": 62760,
+            "endFrameExclusive": 101760,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30240,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 41280,
+                "silenceFrames": 22080,
+                "guardFrames": 2880,
+                "guardPeak": 0.0009765625
+              },
+              {
+                "frame": 62760,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 73680,
+                "silenceFrames": 21840,
+                "guardFrames": 2880,
+                "guardPeak": 0.00286865234375
+              },
+              {
+                "frame": 101760,
+                "silenceStartFrame": 90480,
+                "silenceEndFrame": 113040,
+                "silenceFrames": 22560,
+                "guardFrames": 2880,
+                "guardPeak": 0.00103759765625
+              },
+              {
+                "frame": 141840,
+                "silenceStartFrame": 130320,
+                "silenceEndFrame": 153360,
+                "silenceFrames": 23040,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 206,
+              "total_input_tokens": 19,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 19
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 187,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 187
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 101
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "미용실",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 21,
+              "input_tokens": 16,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 16
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_4cc300ca844b4e56bc644fbbbb901d64",
+            "recordedAt": "2026-10-29T07:09:31.681Z",
+            "exact": true
+          }
+        },
+        "g25": {
+          "file": "korean/g25.wav",
+          "text": "세탁소",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "0b72de72149e72344d4cd04fc32db67515e7a3613f0230c053924e8d941159e2",
+          "sha256": "a0226920109622853a7a572287cf65e317a7a712f1ec27483d020e277627543e",
+          "bytes": 80204,
+          "generated_at": "2026-10-29T07:09:01.308Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "서점. 꽃집. 미용실. 세탁소. 안경점.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g11",
+                "korean": "서점",
+                "category": "shops",
+                "photo": "g11",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g19",
+                "korean": "꽃집",
+                "category": "shops",
+                "photo": "g19",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g24",
+                "korean": "미용실",
+                "category": "shops",
+                "photo": "g24",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g25",
+                "korean": "세탁소",
+                "category": "shops",
+                "photo": "g25",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g26",
+                "korean": "안경점",
+                "category": "shops",
+                "photo": "g26",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 3,
+            "sourceFile": "batches/95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9.wav",
+            "sourceSha256": "95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9",
+            "sourceFrames": 179520,
+            "sourceDataOffset": 44,
+            "startFrame": 101760,
+            "endFrameExclusive": 141840,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30240,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 41280,
+                "silenceFrames": 22080,
+                "guardFrames": 2880,
+                "guardPeak": 0.0009765625
+              },
+              {
+                "frame": 62760,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 73680,
+                "silenceFrames": 21840,
+                "guardFrames": 2880,
+                "guardPeak": 0.00286865234375
+              },
+              {
+                "frame": 101760,
+                "silenceStartFrame": 90480,
+                "silenceEndFrame": 113040,
+                "silenceFrames": 22560,
+                "guardFrames": 2880,
+                "guardPeak": 0.00103759765625
+              },
+              {
+                "frame": 141840,
+                "silenceStartFrame": 130320,
+                "silenceEndFrame": 153360,
+                "silenceFrames": 23040,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 206,
+              "total_input_tokens": 19,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 19
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 187,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 187
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 101
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "세탁소",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 21,
+              "input_tokens": 16,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 16
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_6ba12bc683c544f696c162caca7eb69f",
+            "recordedAt": "2026-10-29T07:09:32.627Z",
+            "exact": true
+          }
+        },
+        "g26": {
+          "file": "korean/g26.wav",
+          "text": "안경점",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "0b72de72149e72344d4cd04fc32db67515e7a3613f0230c053924e8d941159e2",
+          "sha256": "a087a2969b556158f8ff93999141afabc7c94d5871a9d4a7f0eb8e085e511a03",
+          "bytes": 75404,
+          "generated_at": "2026-10-29T07:09:01.308Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "서점. 꽃집. 미용실. 세탁소. 안경점.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g11",
+                "korean": "서점",
+                "category": "shops",
+                "photo": "g11",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g19",
+                "korean": "꽃집",
+                "category": "shops",
+                "photo": "g19",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g24",
+                "korean": "미용실",
+                "category": "shops",
+                "photo": "g24",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g25",
+                "korean": "세탁소",
+                "category": "shops",
+                "photo": "g25",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g26",
+                "korean": "안경점",
+                "category": "shops",
+                "photo": "g26",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 4,
+            "sourceFile": "batches/95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9.wav",
+            "sourceSha256": "95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9",
+            "sourceFrames": 179520,
+            "sourceDataOffset": 44,
+            "startFrame": 141840,
+            "endFrameExclusive": 179520,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30240,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 41280,
+                "silenceFrames": 22080,
+                "guardFrames": 2880,
+                "guardPeak": 0.0009765625
+              },
+              {
+                "frame": 62760,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 73680,
+                "silenceFrames": 21840,
+                "guardFrames": 2880,
+                "guardPeak": 0.00286865234375
+              },
+              {
+                "frame": 101760,
+                "silenceStartFrame": 90480,
+                "silenceEndFrame": 113040,
+                "silenceFrames": 22560,
+                "guardFrames": 2880,
+                "guardPeak": 0.00103759765625
+              },
+              {
+                "frame": 141840,
+                "silenceStartFrame": 130320,
+                "silenceEndFrame": 153360,
+                "silenceFrames": 23040,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 206,
+              "total_input_tokens": 19,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 19
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 187,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 187
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 101
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "안경점.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 21,
+              "input_tokens": 15,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 15
+              },
+              "output_tokens": 6
+            },
+            "requestId": "req_08a4d78e31ee44c2ae2cdae7b2292052",
+            "recordedAt": "2026-10-29T07:09:33.439Z",
+            "exact": true
+          }
+        },
+        "g27": {
+          "file": "korean/g27.wav",
+          "text": "병원",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "543ace3945f56ce1ddf422dbdf7fe10fb1334bd2ff044d3e6d1fc0026e1caa64",
+          "sha256": "0d487ac88bf80cced8182c2b821a8183857be445385c8f6f51a9d6575cef4ba8",
+          "bytes": 65324,
+          "generated_at": "2026-10-29T07:09:38.150Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "병원. 은행. 호텔. 게스트하우스. 화장실.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g27",
+                "korean": "병원",
+                "category": "shops",
+                "photo": "g27",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g28",
+                "korean": "은행",
+                "category": "shops",
+                "photo": "g28",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g29",
+                "korean": "호텔",
+                "category": "places",
+                "photo": "g29",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g18",
+                "korean": "게스트하우스",
+                "category": "places",
+                "photo": "g18",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g30",
+                "korean": "화장실",
+                "category": "places",
+                "photo": "g30",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 0,
+            "sourceFile": "batches/29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d.wav",
+            "sourceSha256": "29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d",
+            "sourceFrames": 187200,
+            "sourceDataOffset": 44,
+            "startFrame": 0,
+            "endFrameExclusive": 32640,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32640,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 46080,
+                "silenceFrames": 26880,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 69120,
+                "silenceStartFrame": 56400,
+                "silenceEndFrame": 81840,
+                "silenceFrames": 25440,
+                "guardFrames": 2880,
+                "guardPeak": 0.00146484375
+              },
+              {
+                "frame": 105000,
+                "silenceStartFrame": 92880,
+                "silenceEndFrame": 117120,
+                "silenceFrames": 24240,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 151920,
+                "silenceStartFrame": 140160,
+                "silenceEndFrame": 163680,
+                "silenceFrames": 23520,
+                "guardFrames": 2880,
+                "guardPeak": 0.001129150390625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 211,
+              "total_input_tokens": 16,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 16
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 195,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 195
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 98
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "병원",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 17,
+              "input_tokens": 13,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 13
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_46d4a443c8a24488923bb654566ecc7f",
+            "recordedAt": "2026-10-29T07:09:39.024Z",
+            "exact": true
+          }
+        },
+        "g28": {
+          "file": "korean/g28.wav",
+          "text": "은행",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "543ace3945f56ce1ddf422dbdf7fe10fb1334bd2ff044d3e6d1fc0026e1caa64",
+          "sha256": "395e0ddba18410fa273689d57f898af1599981f95efe886c7dc7553a4ac54858",
+          "bytes": 73004,
+          "generated_at": "2026-10-29T07:09:38.150Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "병원. 은행. 호텔. 게스트하우스. 화장실.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g27",
+                "korean": "병원",
+                "category": "shops",
+                "photo": "g27",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g28",
+                "korean": "은행",
+                "category": "shops",
+                "photo": "g28",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g29",
+                "korean": "호텔",
+                "category": "places",
+                "photo": "g29",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g18",
+                "korean": "게스트하우스",
+                "category": "places",
+                "photo": "g18",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g30",
+                "korean": "화장실",
+                "category": "places",
+                "photo": "g30",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 1,
+            "sourceFile": "batches/29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d.wav",
+            "sourceSha256": "29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d",
+            "sourceFrames": 187200,
+            "sourceDataOffset": 44,
+            "startFrame": 32640,
+            "endFrameExclusive": 69120,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32640,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 46080,
+                "silenceFrames": 26880,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 69120,
+                "silenceStartFrame": 56400,
+                "silenceEndFrame": 81840,
+                "silenceFrames": 25440,
+                "guardFrames": 2880,
+                "guardPeak": 0.00146484375
+              },
+              {
+                "frame": 105000,
+                "silenceStartFrame": 92880,
+                "silenceEndFrame": 117120,
+                "silenceFrames": 24240,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 151920,
+                "silenceStartFrame": 140160,
+                "silenceEndFrame": 163680,
+                "silenceFrames": 23520,
+                "guardFrames": 2880,
+                "guardPeak": 0.001129150390625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 211,
+              "total_input_tokens": 16,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 16
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 195,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 195
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 98
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "은행.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 19,
+              "input_tokens": 15,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 15
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_378398ebf9614c9baebcc48cc3333922",
+            "recordedAt": "2026-10-29T07:09:39.482Z",
+            "exact": true
+          }
+        },
+        "g29": {
+          "file": "korean/g29.wav",
+          "text": "호텔",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "543ace3945f56ce1ddf422dbdf7fe10fb1334bd2ff044d3e6d1fc0026e1caa64",
+          "sha256": "27800430e4e13d23159ba6052a127ae8cc7adbbdf7c446701eb6a4d204a06065",
+          "bytes": 71804,
+          "generated_at": "2026-10-29T07:09:38.150Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "병원. 은행. 호텔. 게스트하우스. 화장실.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g27",
+                "korean": "병원",
+                "category": "shops",
+                "photo": "g27",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g28",
+                "korean": "은행",
+                "category": "shops",
+                "photo": "g28",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g29",
+                "korean": "호텔",
+                "category": "places",
+                "photo": "g29",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g18",
+                "korean": "게스트하우스",
+                "category": "places",
+                "photo": "g18",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g30",
+                "korean": "화장실",
+                "category": "places",
+                "photo": "g30",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 2,
+            "sourceFile": "batches/29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d.wav",
+            "sourceSha256": "29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d",
+            "sourceFrames": 187200,
+            "sourceDataOffset": 44,
+            "startFrame": 69120,
+            "endFrameExclusive": 105000,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32640,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 46080,
+                "silenceFrames": 26880,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 69120,
+                "silenceStartFrame": 56400,
+                "silenceEndFrame": 81840,
+                "silenceFrames": 25440,
+                "guardFrames": 2880,
+                "guardPeak": 0.00146484375
+              },
+              {
+                "frame": 105000,
+                "silenceStartFrame": 92880,
+                "silenceEndFrame": 117120,
+                "silenceFrames": 24240,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 151920,
+                "silenceStartFrame": 140160,
+                "silenceEndFrame": 163680,
+                "silenceFrames": 23520,
+                "guardFrames": 2880,
+                "guardPeak": 0.001129150390625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 211,
+              "total_input_tokens": 16,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 16
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 195,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 195
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 98
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "호텔.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 18,
+              "input_tokens": 14,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 14
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_c72ed3d920f94759a968e888dd4997f9",
+            "recordedAt": "2026-10-29T07:09:40.220Z",
+            "exact": true
+          }
+        },
+        "g18": {
+          "file": "korean/g18.wav",
+          "text": "게스트하우스",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "543ace3945f56ce1ddf422dbdf7fe10fb1334bd2ff044d3e6d1fc0026e1caa64",
+          "sha256": "9e403301896bf81cfe2132fc6cfa2c4e6e714042ca9161e7b7cff802d5144244",
+          "bytes": 93884,
+          "generated_at": "2026-10-29T07:09:38.150Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "병원. 은행. 호텔. 게스트하우스. 화장실.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g27",
+                "korean": "병원",
+                "category": "shops",
+                "photo": "g27",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g28",
+                "korean": "은행",
+                "category": "shops",
+                "photo": "g28",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g29",
+                "korean": "호텔",
+                "category": "places",
+                "photo": "g29",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g18",
+                "korean": "게스트하우스",
+                "category": "places",
+                "photo": "g18",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g30",
+                "korean": "화장실",
+                "category": "places",
+                "photo": "g30",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 3,
+            "sourceFile": "batches/29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d.wav",
+            "sourceSha256": "29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d",
+            "sourceFrames": 187200,
+            "sourceDataOffset": 44,
+            "startFrame": 105000,
+            "endFrameExclusive": 151920,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32640,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 46080,
+                "silenceFrames": 26880,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 69120,
+                "silenceStartFrame": 56400,
+                "silenceEndFrame": 81840,
+                "silenceFrames": 25440,
+                "guardFrames": 2880,
+                "guardPeak": 0.00146484375
+              },
+              {
+                "frame": 105000,
+                "silenceStartFrame": 92880,
+                "silenceEndFrame": 117120,
+                "silenceFrames": 24240,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 151920,
+                "silenceStartFrame": 140160,
+                "silenceEndFrame": 163680,
+                "silenceFrames": 23520,
+                "guardFrames": 2880,
+                "guardPeak": 0.001129150390625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 211,
+              "total_input_tokens": 16,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 16
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 195,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 195
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 98
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "게스트하우스.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 27,
+              "input_tokens": 19,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 19
+              },
+              "output_tokens": 8
+            },
+            "requestId": "req_e489f7d971e34971999cf03fe094b7f6",
+            "recordedAt": "2026-10-29T07:09:41.182Z",
+            "exact": true
+          }
+        },
+        "g30": {
+          "file": "korean/g30.wav",
+          "text": "화장실",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "543ace3945f56ce1ddf422dbdf7fe10fb1334bd2ff044d3e6d1fc0026e1caa64",
+          "sha256": "165c556d06c647d1f3c4f7b3d8f72d35604242b5ad5208c7af005368f15cb82c",
+          "bytes": 70604,
+          "generated_at": "2026-10-29T07:09:38.150Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "병원. 은행. 호텔. 게스트하우스. 화장실.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g27",
+                "korean": "병원",
+                "category": "shops",
+                "photo": "g27",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g28",
+                "korean": "은행",
+                "category": "shops",
+                "photo": "g28",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g29",
+                "korean": "호텔",
+                "category": "places",
+                "photo": "g29",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g18",
+                "korean": "게스트하우스",
+                "category": "places",
+                "photo": "g18",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g30",
+                "korean": "화장실",
+                "category": "places",
+                "photo": "g30",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 4,
+            "sourceFile": "batches/29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d.wav",
+            "sourceSha256": "29e3e96e3ac0fb427f7d512b4cca8fad3c01c39dd46bdd02a88bf031367d227d",
+            "sourceFrames": 187200,
+            "sourceDataOffset": 44,
+            "startFrame": 151920,
+            "endFrameExclusive": 187200,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32640,
+                "silenceStartFrame": 19200,
+                "silenceEndFrame": 46080,
+                "silenceFrames": 26880,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 69120,
+                "silenceStartFrame": 56400,
+                "silenceEndFrame": 81840,
+                "silenceFrames": 25440,
+                "guardFrames": 2880,
+                "guardPeak": 0.00146484375
+              },
+              {
+                "frame": 105000,
+                "silenceStartFrame": 92880,
+                "silenceEndFrame": 117120,
+                "silenceFrames": 24240,
+                "guardFrames": 2880,
+                "guardPeak": 0.00091552734375
+              },
+              {
+                "frame": 151920,
+                "silenceStartFrame": 140160,
+                "silenceEndFrame": 163680,
+                "silenceFrames": 23520,
+                "guardFrames": 2880,
+                "guardPeak": 0.001129150390625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 211,
+              "total_input_tokens": 16,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 16
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 195,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 195
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 98
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "화장실",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 19,
+              "input_tokens": 14,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 14
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_682e25b1e9fc42239681cbf9e74d0c11",
+            "recordedAt": "2026-10-29T07:09:41.857Z",
+            "exact": true
+          }
+        },
+        "g31": {
+          "file": "korean/g31.wav",
+          "text": "주차장",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "58c49263a6221db7d77cc5f6a583dc5cfa22548be1706e49a7a1569e70d42f3d",
+          "sha256": "cbf01001fa3e6335fd50f931fc8427c42935cfc87661fb73cb9a044fb59907bf",
+          "bytes": 61964,
+          "generated_at": "2026-10-29T07:09:59.095Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "주차장. 입구. 출구. 매표소. 안내소.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g31",
+                "korean": "주차장",
+                "category": "places",
+                "photo": "g31",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g32",
+                "korean": "입구",
+                "category": "places",
+                "photo": "g32",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g33",
+                "korean": "출구",
+                "category": "places",
+                "photo": "g33",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g34",
+                "korean": "매표소",
+                "category": "places",
+                "photo": "g34",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g35",
+                "korean": "안내소",
+                "category": "places",
+                "photo": "g35",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 0,
+            "sourceFile": "batches/05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e.wav",
+            "sourceSha256": "05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e",
+            "sourceFrames": 158400,
+            "sourceDataOffset": 44,
+            "startFrame": 0,
+            "endFrameExclusive": 30960,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30960,
+                "silenceStartFrame": 21600,
+                "silenceEndFrame": 40320,
+                "silenceFrames": 18720,
+                "guardFrames": 2880,
+                "guardPeak": 0.006256103515625
+              },
+              {
+                "frame": 61320,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 70800,
+                "silenceFrames": 18960,
+                "guardFrames": 2880,
+                "guardPeak": 0.0076904296875
+              },
+              {
+                "frame": 92280,
+                "silenceStartFrame": 82080,
+                "silenceEndFrame": 102480,
+                "silenceFrames": 20400,
+                "guardFrames": 2880,
+                "guardPeak": 0.0010986328125
+              },
+              {
+                "frame": 128040,
+                "silenceStartFrame": 118320,
+                "silenceEndFrame": 137760,
+                "silenceFrames": 19440,
+                "guardFrames": 2880,
+                "guardPeak": 0.001068115234375
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 183,
+              "total_input_tokens": 18,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 18
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 165,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 165
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 100
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "주차장.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 18,
+              "input_tokens": 12,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 12
+              },
+              "output_tokens": 6
+            },
+            "requestId": "req_eebfd34de79941cabbf761f929066818",
+            "recordedAt": "2026-10-29T07:10:00.004Z",
+            "exact": true
+          }
+        },
+        "g32": {
+          "file": "korean/g32.wav",
+          "text": "입구",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "58c49263a6221db7d77cc5f6a583dc5cfa22548be1706e49a7a1569e70d42f3d",
+          "sha256": "47d9ead84cedc0bd8a0e97c6640aff80d08c994ef3ad5efec543941324bb5623",
+          "bytes": 60764,
+          "generated_at": "2026-10-29T07:09:59.095Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "주차장. 입구. 출구. 매표소. 안내소.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g31",
+                "korean": "주차장",
+                "category": "places",
+                "photo": "g31",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g32",
+                "korean": "입구",
+                "category": "places",
+                "photo": "g32",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g33",
+                "korean": "출구",
+                "category": "places",
+                "photo": "g33",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g34",
+                "korean": "매표소",
+                "category": "places",
+                "photo": "g34",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g35",
+                "korean": "안내소",
+                "category": "places",
+                "photo": "g35",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 1,
+            "sourceFile": "batches/05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e.wav",
+            "sourceSha256": "05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e",
+            "sourceFrames": 158400,
+            "sourceDataOffset": 44,
+            "startFrame": 30960,
+            "endFrameExclusive": 61320,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30960,
+                "silenceStartFrame": 21600,
+                "silenceEndFrame": 40320,
+                "silenceFrames": 18720,
+                "guardFrames": 2880,
+                "guardPeak": 0.006256103515625
+              },
+              {
+                "frame": 61320,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 70800,
+                "silenceFrames": 18960,
+                "guardFrames": 2880,
+                "guardPeak": 0.0076904296875
+              },
+              {
+                "frame": 92280,
+                "silenceStartFrame": 82080,
+                "silenceEndFrame": 102480,
+                "silenceFrames": 20400,
+                "guardFrames": 2880,
+                "guardPeak": 0.0010986328125
+              },
+              {
+                "frame": 128040,
+                "silenceStartFrame": 118320,
+                "silenceEndFrame": 137760,
+                "silenceFrames": 19440,
+                "guardFrames": 2880,
+                "guardPeak": 0.001068115234375
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 183,
+              "total_input_tokens": 18,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 18
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 165,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 165
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 100
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "입구",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 16,
+              "input_tokens": 12,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 12
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_61270638f1724b68915196ea80e52a06",
+            "recordedAt": "2026-10-29T07:10:00.391Z",
+            "exact": true
+          }
+        },
+        "g33": {
+          "file": "korean/g33.wav",
+          "text": "출구",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "58c49263a6221db7d77cc5f6a583dc5cfa22548be1706e49a7a1569e70d42f3d",
+          "sha256": "340e512e22c0ec90f1ea8f89f1e7de53ed6e62f5a491dd8d1d6caa061b2df525",
+          "bytes": 61964,
+          "generated_at": "2026-10-29T07:09:59.095Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "주차장. 입구. 출구. 매표소. 안내소.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g31",
+                "korean": "주차장",
+                "category": "places",
+                "photo": "g31",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g32",
+                "korean": "입구",
+                "category": "places",
+                "photo": "g32",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g33",
+                "korean": "출구",
+                "category": "places",
+                "photo": "g33",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g34",
+                "korean": "매표소",
+                "category": "places",
+                "photo": "g34",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g35",
+                "korean": "안내소",
+                "category": "places",
+                "photo": "g35",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 2,
+            "sourceFile": "batches/05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e.wav",
+            "sourceSha256": "05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e",
+            "sourceFrames": 158400,
+            "sourceDataOffset": 44,
+            "startFrame": 61320,
+            "endFrameExclusive": 92280,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30960,
+                "silenceStartFrame": 21600,
+                "silenceEndFrame": 40320,
+                "silenceFrames": 18720,
+                "guardFrames": 2880,
+                "guardPeak": 0.006256103515625
+              },
+              {
+                "frame": 61320,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 70800,
+                "silenceFrames": 18960,
+                "guardFrames": 2880,
+                "guardPeak": 0.0076904296875
+              },
+              {
+                "frame": 92280,
+                "silenceStartFrame": 82080,
+                "silenceEndFrame": 102480,
+                "silenceFrames": 20400,
+                "guardFrames": 2880,
+                "guardPeak": 0.0010986328125
+              },
+              {
+                "frame": 128040,
+                "silenceStartFrame": 118320,
+                "silenceEndFrame": 137760,
+                "silenceFrames": 19440,
+                "guardFrames": 2880,
+                "guardPeak": 0.001068115234375
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 183,
+              "total_input_tokens": 18,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 18
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 165,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 165
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 100
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "출구",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 16,
+              "input_tokens": 12,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 12
+              },
+              "output_tokens": 4
+            },
+            "requestId": "req_a473637cf2514ba5901efa0376d1fef0",
+            "recordedAt": "2026-10-29T07:10:00.727Z",
+            "exact": true
+          }
+        },
+        "g34": {
+          "file": "korean/g34.wav",
+          "text": "매표소",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "58c49263a6221db7d77cc5f6a583dc5cfa22548be1706e49a7a1569e70d42f3d",
+          "sha256": "7ca51451753fafe71fdf8a5b7d58c5ba4cd416731f43d44ba2cf56763331603c",
+          "bytes": 71564,
+          "generated_at": "2026-10-29T07:09:59.095Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "주차장. 입구. 출구. 매표소. 안내소.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g31",
+                "korean": "주차장",
+                "category": "places",
+                "photo": "g31",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g32",
+                "korean": "입구",
+                "category": "places",
+                "photo": "g32",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g33",
+                "korean": "출구",
+                "category": "places",
+                "photo": "g33",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g34",
+                "korean": "매표소",
+                "category": "places",
+                "photo": "g34",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g35",
+                "korean": "안내소",
+                "category": "places",
+                "photo": "g35",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 3,
+            "sourceFile": "batches/05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e.wav",
+            "sourceSha256": "05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e",
+            "sourceFrames": 158400,
+            "sourceDataOffset": 44,
+            "startFrame": 92280,
+            "endFrameExclusive": 128040,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30960,
+                "silenceStartFrame": 21600,
+                "silenceEndFrame": 40320,
+                "silenceFrames": 18720,
+                "guardFrames": 2880,
+                "guardPeak": 0.006256103515625
+              },
+              {
+                "frame": 61320,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 70800,
+                "silenceFrames": 18960,
+                "guardFrames": 2880,
+                "guardPeak": 0.0076904296875
+              },
+              {
+                "frame": 92280,
+                "silenceStartFrame": 82080,
+                "silenceEndFrame": 102480,
+                "silenceFrames": 20400,
+                "guardFrames": 2880,
+                "guardPeak": 0.0010986328125
+              },
+              {
+                "frame": 128040,
+                "silenceStartFrame": 118320,
+                "silenceEndFrame": 137760,
+                "silenceFrames": 19440,
+                "guardFrames": 2880,
+                "guardPeak": 0.001068115234375
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 183,
+              "total_input_tokens": 18,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 18
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 165,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 165
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 100
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "매표소",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 19,
+              "input_tokens": 14,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 14
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_ac20dd4f05644906a83641d3cff4b699",
+            "recordedAt": "2026-10-29T07:10:01.318Z",
+            "exact": true
+          }
+        },
+        "g35": {
+          "file": "korean/g35.wav",
+          "text": "안내소",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "58c49263a6221db7d77cc5f6a583dc5cfa22548be1706e49a7a1569e70d42f3d",
+          "sha256": "fad800a47ce951795078dbebb736259af68486263562075641e86c0e0da39b34",
+          "bytes": 60764,
+          "generated_at": "2026-10-29T07:09:59.095Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "주차장. 입구. 출구. 매표소. 안내소.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 1280
+              }
+            },
+            "cards": [
+              {
+                "id": "g31",
+                "korean": "주차장",
+                "category": "places",
+                "photo": "g31",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g32",
+                "korean": "입구",
+                "category": "places",
+                "photo": "g32",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g33",
+                "korean": "출구",
+                "category": "places",
+                "photo": "g33",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g34",
+                "korean": "매표소",
+                "category": "places",
+                "photo": "g34",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g35",
+                "korean": "안내소",
+                "category": "places",
+                "photo": "g35",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 4,
+            "sourceFile": "batches/05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e.wav",
+            "sourceSha256": "05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e",
+            "sourceFrames": 158400,
+            "sourceDataOffset": 44,
+            "startFrame": 128040,
+            "endFrameExclusive": 158400,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 30960,
+                "silenceStartFrame": 21600,
+                "silenceEndFrame": 40320,
+                "silenceFrames": 18720,
+                "guardFrames": 2880,
+                "guardPeak": 0.006256103515625
+              },
+              {
+                "frame": 61320,
+                "silenceStartFrame": 51840,
+                "silenceEndFrame": 70800,
+                "silenceFrames": 18960,
+                "guardFrames": 2880,
+                "guardPeak": 0.0076904296875
+              },
+              {
+                "frame": 92280,
+                "silenceStartFrame": 82080,
+                "silenceEndFrame": 102480,
+                "silenceFrames": 20400,
+                "guardFrames": 2880,
+                "guardPeak": 0.0010986328125
+              },
+              {
+                "frame": 128040,
+                "silenceStartFrame": 118320,
+                "silenceEndFrame": 137760,
+                "silenceFrames": 19440,
+                "guardFrames": 2880,
+                "guardPeak": 0.001068115234375
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 183,
+              "total_input_tokens": 18,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 18
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 165,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 165
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 100
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "안내소.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 18,
+              "input_tokens": 12,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 12
+              },
+              "output_tokens": 6
+            },
+            "requestId": "req_87eaf5e78bd34ee79d2d1f832b8bdbec",
+            "recordedAt": "2026-10-29T07:10:01.939Z",
+            "exact": true
+          }
+        },
+        "g36": {
+          "file": "korean/g36.wav",
+          "text": "지하철",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "6122f287f487a96302fb3b70e501a1c8216bda079280b3afc46c6fc760e4fe80",
+          "sha256": "ba944c2a12f8637d9e673a013ef6a8072164399e7e74e996ab6245b563d678c2",
+          "bytes": 64844,
+          "generated_at": "2026-10-29T07:10:17.717Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "지하철. 버스정류장.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 512
+              }
+            },
+            "cards": [
+              {
+                "id": "g36",
+                "korean": "지하철",
+                "category": "places",
+                "photo": "g36",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g37",
+                "korean": "버스정류장",
+                "category": "places",
+                "photo": "g37",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 0,
+            "sourceFile": "batches/8588867e80ffa68593962ad8aa7b8baa58349fea064a7efa5f715344b29150cd.wav",
+            "sourceSha256": "8588867e80ffa68593962ad8aa7b8baa58349fea064a7efa5f715344b29150cd",
+            "sourceFrames": 75840,
+            "sourceDataOffset": 44,
+            "startFrame": 0,
+            "endFrameExclusive": 32400,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32400,
+                "silenceStartFrame": 20400,
+                "silenceEndFrame": 44400,
+                "silenceFrames": 24000,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 90,
+              "total_input_tokens": 11,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 11
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 79,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 79
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 93
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "지하철",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 18,
+              "input_tokens": 13,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 13
+              },
+              "output_tokens": 5
+            },
+            "requestId": "req_a3276fb20c4f49a08a0e21f968f1d0b7",
+            "recordedAt": "2026-10-29T07:10:18.331Z",
+            "exact": true
+          }
+        },
+        "g37": {
+          "file": "korean/g37.wav",
+          "text": "버스정류장",
+          "provider": "Gemini",
+          "voice_name": "ko-kr-concierge-5",
+          "model": "gemini-3.8-flash-lite-tts",
+          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+          "output": {
+            "mime_type": "audio/wav",
+            "sample_rate": 24000
+          },
+          "fingerprint": "6122f287f487a96302fb3b70e501a1c8216bda079280b3afc46c6fc760e4fe80",
+          "sha256": "fc4ec7b044e08c26ee1806dbc535e843cffacf1a7cde75d509a9110caa5c4a8a",
+          "bytes": 86924,
+          "generated_at": "2026-10-29T07:10:17.717Z",
+          "usage": null,
+          "generation": {
+            "kind": "batch-slice",
+            "splitterVersion": "silence-v1",
+            "request": {
+              "model": "gemini-3.8-flash-lite-tts",
+              "input": [
+                {
+                  "type": "user_input",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "지하철. 버스정류장.",
+                      "annotations": [
+                        {
+                          "type": "speech_metadata",
+                          "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "response_format": {
+                "type": "audio",
+                "mime_type": "audio/wav",
+                "sample_rate": 24000
+              },
+              "generation_config": {
+                "speech_config": [
+                  {
+                    "voice": "ko-kr-concierge-5"
+                  }
+                ],
+                "max_output_tokens": 512
+              }
+            },
+            "cards": [
+              {
+                "id": "g36",
+                "korean": "지하철",
+                "category": "places",
+                "photo": "g36",
+                "location": "korean-street",
+                "meaningRevision": 1
+              },
+              {
+                "id": "g37",
+                "korean": "버스정류장",
+                "category": "places",
+                "photo": "g37",
+                "location": "korean-street",
+                "meaningRevision": 1
+              }
+            ],
+            "index": 1,
+            "sourceFile": "batches/8588867e80ffa68593962ad8aa7b8baa58349fea064a7efa5f715344b29150cd.wav",
+            "sourceSha256": "8588867e80ffa68593962ad8aa7b8baa58349fea064a7efa5f715344b29150cd",
+            "sourceFrames": 75840,
+            "sourceDataOffset": 44,
+            "startFrame": 32400,
+            "endFrameExclusive": 75840,
+            "sampleRate": 24000,
+            "channels": 1,
+            "bits": 16,
+            "boundaries": [
+              {
+                "frame": 32400,
+                "silenceStartFrame": 20400,
+                "silenceEndFrame": 44400,
+                "silenceFrames": 24000,
+                "guardFrames": 2880,
+                "guardPeak": 0.000885009765625
+              }
+            ],
+            "sharedBatchUsage": {
+              "total_tokens": 90,
+              "total_input_tokens": 11,
+              "input_tokens_by_modality": [
+                {
+                  "modality": "text",
+                  "tokens": 11
+                }
+              ],
+              "total_cached_tokens": 0,
+              "total_output_tokens": 79,
+              "output_tokens_by_modality": [
+                {
+                  "modality": "audio",
+                  "tokens": 79
+                }
+              ],
+              "total_tool_use_tokens": 0,
+              "total_thought_tokens": 0,
+              "initial_input_tokens": 93
+            },
+            "transform": "Contiguous PCM16 frame slice only; no resampling, speed change, denoising, fades or sample replacement. Original WAV retained."
+          },
+          "transcription": {
+            "model": "gpt-4o-transcribe",
+            "text": "버스정류장.",
+            "targetTextProvided": false,
+            "language": "ko",
+            "usage": {
+              "type": "tokens",
+              "total_tokens": 26,
+              "input_tokens": 18,
+              "input_token_details": {
+                "text_tokens": 0,
+                "audio_tokens": 18
+              },
+              "output_tokens": 8
+            },
+            "requestId": "req_966c4c507f094fe69fa7968fb494bb44",
+            "recordedAt": "2026-10-29T07:10:18.876Z",
+            "exact": true
+          }
         }
       }
     }

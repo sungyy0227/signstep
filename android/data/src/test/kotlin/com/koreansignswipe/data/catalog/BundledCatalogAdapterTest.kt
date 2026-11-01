@@ -10,7 +10,6 @@ import com.koreansignswipe.domain.model.ExplanationResult
 import com.koreansignswipe.domain.model.LabelsResult
 import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.VoiceId
-import com.koreansignswipe.fixtures.FixtureCards
 import java.io.File
 import java.io.InputStream
 import java.security.MessageDigest
@@ -32,64 +31,56 @@ class BundledCatalogAdapterTest {
     private fun loaded() = runBlocking { adapter.readCards() } as? CatalogResult.Loaded
         ?: error("catalog must load: ${runBlocking { adapter.readCards() }}")
 
-    @Test fun loadsTwentyLanguageIndependentCardsTenSevenThree() {
+    @Test fun loadsThirtyLanguageIndependentCardsTenPerCategory() {
         val catalog = loaded().catalog
-        assertEquals(FixtureCards.all, catalog.cards)
-        assertEquals(FixtureCards.categories, catalog.categories)
-        assertEquals(listOf(10, 7, 3), catalog.categories.map { c -> catalog.cards.count { it.categoryId == c.id } })
+        val root = JSONObject(File(assetsDir, "catalog/cards.json").readText())
+        val vocabulary = org.json.JSONArray(File(repoRoot, root.getJSONObject("source").getString("file")).readText())
+        assertEquals(List(vocabulary.length()) { vocabulary.getJSONObject(it).getString("id") }, catalog.cards.map { it.id.value })
+        assertEquals(listOf("food", "shops", "places"), catalog.categories.map { it.id.value })
+        assertEquals(listOf(10, 10, 10), catalog.categories.map { c -> catalog.cards.count { it.categoryId == c.id } })
         val raw = File(assetsDir, "catalog/cards.json").readText()
         listOf("meaning", "context", "meaningEn", "contextJa").forEach { assertFalse("cards.json is locale independent: $it", "\"$it\"" in raw) }
     }
 
-    /** The prototype content as index.html embeds it is the single source of the 20 cards. */
-    @Test fun cardsAndEnglishPackMatchPrototypeContentJs() = runBlocking {
-        val content = File(repoRoot, "src/content.js").readText()
-        assertTrue("index.html must embed src/content.js verbatim", File(repoRoot, "index.html").readText().contains(content.trim()))
-        val quoted = "'((?:[^'\\\\]|\\\\.)*)'"
-        val rows = Regex("\\[$quoted,$quoted,$quoted,$quoted,$quoted,$quoted]").findAll(content).map { it.groupValues.drop(1) }.toList()
-        assertEquals(20, rows.size)
+    /** Android curriculum evolves independently from the preserved HTML prototype. */
+    @Test fun cardsMatchTheTrackedAndroidVocabularySource() = runBlocking {
+        val root = JSONObject(File(assetsDir, "catalog/cards.json").readText())
+        val source = root.getJSONObject("source")
+        val sourceFile = File(repoRoot, source.getString("file"))
+        assertEquals("tracked vocabulary source hash", sha256(sourceFile), source.getString("sha256"))
+        val rows = org.json.JSONArray(sourceFile.readText())
+        assertEquals(30, rows.length())
+        val catalog = loaded().catalog
         val labels = (adapter.readLabels(LearnerLocale("en")) as LabelsResult.Found).labels
-        rows.forEach { row ->
-            val (id, category, korean, meaning, context) = row
-            val location = row[5]
-            val card = loaded().catalog.cards.single { it.id == CardId(id) }
-            assertEquals(id, CategoryId(category), card.categoryId)
-            assertEquals(id, korean, card.koreanText)
-            assertEquals(id, location, labels.locations[card.locationId])
-            val found = adapter.readExplanation(CardId(id), LearnerLocale("en")) as ExplanationResult.Found
-            assertEquals(id, meaning, found.explanation.meaning)
-            assertEquals(id, context, found.explanation.context)
+        assertEquals("Travel & facilities", labels.categories[CategoryId("places")]?.name)
+        for (index in 0 until rows.length()) {
+            val row = rows.getJSONObject(index)
+            val card = catalog.cards.single { it.id == CardId(row.getString("id")) }
+            assertEquals(card.id.value, row.getString("korean"), card.koreanText)
+            assertEquals(card.id.value, CategoryId(row.getString("category")), card.categoryId)
+            assertEquals("korean-street", card.locationId.value)
+            assertTrue(labels.locations.getValue(card.locationId).contains("fictional"))
+            assertTrue(adapter.readExplanation(card.id, LearnerLocale("en")) is ExplanationResult.Found)
         }
-        Regex("\\{id:'(\\w+)',name:$quoted,hint:$quoted").findAll(content).forEach { match ->
-            val (id, name, hint) = match.destructured
-            assertEquals(name, labels.categories[CategoryId(id)]?.name)
-            assertEquals(hint, labels.categories[CategoryId(id)]?.hint)
-        }
-        val source = JSONObject(File(assetsDir, "catalog/cards.json").readText()).getJSONObject("source")
-        assertEquals("cards.json must be re-extracted when content.js changes", sha256(File(repoRoot, "src/content.js")), source.getString("sha256"))
     }
 
     @Test fun everySceneIsBundledWithTheSourceHash() {
         val scenes = JSONObject(File(assetsDir, "catalog/cards.json").readText()).getJSONObject("scenes")
-        assertEquals(20, scenes.length())
+        assertEquals(30, scenes.length())
         loaded().catalog.cards.forEach { card ->
             val scene = scenes.getJSONObject(card.photoAssetId.value)
             val bundledFile = File(assetsDir, scene.getString("path"))
-            val sourceFile = File(repoRoot, "assets/scenes/${card.photoAssetId.value}.jpg")
-            assertEquals(card.id.value, sha256(sourceFile), sha256(bundledFile))
             assertEquals(card.id.value, scene.getString("sha256"), sha256(bundledFile))
         }
     }
 
-    @Test fun everySceneSaysItIsAFictionalGeneratedScene() { // SC-07 About this scene, from assets/photo-credits.json
-        val credits = JSONObject(File(repoRoot, "assets/photo-credits.json").readText())
+    @Test fun everySceneSaysItIsAFictionalGeneratedScene() { // SC-07 About this scene
         val scenes = loaded().catalog.scenes
-        assertEquals(20, scenes.size)
+        assertEquals(30, scenes.size)
         loaded().catalog.cards.forEach { card ->
-            val credit = credits.getJSONObject(card.photoAssetId.value)
             val source = scenes.getValue(card.photoAssetId)
-            assertEquals(card.id.value, credit.getBoolean("fictional"), source.fictional)
-            assertEquals(card.id.value, credit.getString("modification"), source.modification)
+            assertTrue(card.id.value, source.fictional)
+            assertTrue(card.id.value, source.modification.contains("AI-generated fictional"))
         }
         val cards = JSONObject(File(assetsDir, "catalog/cards.json").readText())
         cards.getJSONObject("scenes").getJSONObject("g05").remove("modification")

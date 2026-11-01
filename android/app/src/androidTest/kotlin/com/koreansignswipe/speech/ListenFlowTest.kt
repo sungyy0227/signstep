@@ -34,12 +34,12 @@ class ListenFlowTest {
 
     private fun openAnswer() {
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         assertEquals("nothing plays by itself", PlaybackState.Idle, speech.state.value)
         compose.onNodeWithContentDescription("Don’t know — show the meaning").performClick()
         compose.waitForText("Got it, next sign")
-        compose.waitForText("부끄 · Typecast")
+        compose.waitForText("Normal · 1×")
         assertEquals("the answer does not autoplay", PlaybackState.Idle, speech.state.value)
     }
 
@@ -49,7 +49,7 @@ class ListenFlowTest {
             compose.onNode(listen).performScrollTo().performClick()
             compose.waitUntil(10_000) { speech.state.value is PlaybackState.Playing }
             compose.waitUntil(15_000) { speech.state.value == PlaybackState.Idle } // the clip reached its end
-            compose.waitForText("부끄 · Typecast")
+            compose.waitForText("Normal · 1×")
         }
     }
 
@@ -64,7 +64,7 @@ class ListenFlowTest {
         compose.onNode(listen).performScrollTo().performClick()
         compose.waitUntil(10_000) { speech.state.value !is PlaybackState.Idle }
         compose.onNodeWithText("Got it, next sign").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         compose.waitUntil(5_000) { speech.state.value == PlaybackState.Idle }
         assertTrue(speech.state.value == PlaybackState.Idle)
     }

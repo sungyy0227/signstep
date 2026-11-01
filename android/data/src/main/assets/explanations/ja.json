@@ -1,46 +1,29 @@
 {
   "schemaVersion": 1,
   "languageTag": "ja",
-  "revision": 1,
-  "origin": "機械生成の編集草案。日本語編集者と韓国語の意味を確認する別の担当者による独立した確認が必要です。",
+  "revision": 2,
+  "origin": "Phase 22 AI-authored learning-content draft; independent language and Korean-meaning review pending.",
   "categories": {
     "food": {
-      "name": "グルメ・カフェ",
-      "hint": "街歩きの途中で、食事やお茶を楽しみましょう。"
+      "name": "食べ物・カフェ",
+      "hint": "料理やカフェの看板を見つけましょう。"
     },
     "shops": {
-      "name": "買い物・暮らし",
-      "hint": "韓国の街で、気になるお店を見つけましょう。"
+      "name": "お店・暮らし",
+      "hint": "買い物や日常のサービスの看板を見つけましょう。"
     },
     "places": {
-      "name": "文化体験・宿泊",
-      "hint": "泊まる場所や、ものづくりの体験を探しましょう。"
+      "name": "旅行・施設",
+      "hint": "宿泊先や交通機関、便利な施設を見つけましょう。"
     }
   },
   "locations": {
-    "ikseon-dong-seoul": "益善洞（イクソンドン）・ソウル",
-    "seongsu-seoul": "聖水（ソンス）・ソウル",
-    "hongdae-seoul": "弘大（ホンデ）・ソウル",
-    "gwangjang-market-seoul": "広蔵市場（クァンジャンシジャン）・ソウル",
-    "myeongdong-seoul": "明洞（ミョンドン）・ソウル",
-    "hanok-village-jeonju": "韓屋村（ハノンマウル）・全州",
-    "haeundae-market-busan": "海雲台市場（ヘウンデシジャン）・釜山",
-    "market-streets-jeju": "市場の通り・済州",
-    "insadong-seoul": "仁寺洞（インサドン）・ソウル",
-    "jagalchi-busan": "チャガルチ・釜山",
-    "hwangnidan-gil-gyeongju": "皇理団通り（ファンニダンギル）・慶州",
-    "gamcheon-busan": "甘川（カムチョン）・釜山",
-    "dongmun-market-jeju": "東門市場（トンムンシジャン）・済州",
-    "seochon-seoul": "西村（ソチョン）・ソウル",
-    "haeundae-busan": "海雲台（ヘウンデ）・釜山",
-    "hanok-streets-seoul": "韓屋のある通り・ソウル",
-    "mangwon-seoul": "望遠（マンウォン）・ソウル",
-    "hanok-streets-jeonju": "韓屋のある通り・全州"
+    "korean-street": "韓国の街並み・AI生成の架空シーン"
   },
   "cards": {
     "g01": {
       "meaning": "コーヒー",
-      "context": "カフェで見かける看板です。コーヒーを飲みたいときの目印になります。",
+      "context": "看板では、コーヒーを提供するカフェを示すことが多い言葉です。他の飲み物はメニューで確認しましょう。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -48,12 +31,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "6967082dece2959fbb65902256e7bc95c430a0e5de6d0880f8fa687cde0b45b5"
+        "contentSha256": "b6013e64e91a4570af7e0850dd38106878665178ce8564cc7c17f053c04cd55d"
       }
     },
     "g02": {
       "meaning": "パン屋",
-      "context": "パンや焼き菓子を売るお店です。朝食や軽いおやつを探すときに利用できます。",
+      "context": "パンや焼き菓子を売るお店です。店内に飲食スペースがある場合もあります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -61,12 +44,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "17268330d13f4ae350123920f2b6fabbfc648434eb5d95ba50632bd78aceae62"
+        "contentSha256": "1cd3b7b8ddb1fe21d3a1afdef61ff975bf87a2f2a89da549540a73e735840ac2"
       }
     },
     "g03": {
-      "meaning": "トッポッキ（もちの辛い煮込み）",
-      "context": "もちを辛いソースで煮た、韓国で親しまれている軽食です。甘いお菓子ではありません。",
+      "meaning": "トッポッキ",
+      "context": "もちもちした韓国の餅をたれで煮た料理です。辛い味が一般的ですが、味付けや辛さは店によって異なります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -74,12 +57,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "ba9b4dd39d8c41648e8981a805adeaab1116b42ed28e7ef010189e332fe4c576"
+        "contentSha256": "00c2d8bf8beb55c12a88ebd4c6765472be42ae5e1b701550b2233ed8a04eccfa"
       }
     },
     "g04": {
       "meaning": "キンパ（韓国ののり巻き）",
-      "context": "ご飯と野菜などの具をのりで巻いた料理です。ひと口サイズに切って出されることが多く、軽い食事にも選ばれます。",
+      "context": "ご飯や具をのりで巻き、一口大に切った料理です。具にはさまざまな種類があります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -87,12 +70,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "1546509c86334895d42b7b2b15c18d28e5760c5521b957ca60a3641fe2809085"
+        "contentSha256": "4bc7eb5165e42947757e2a890c23ad46ff0ad60ac34120bd81497fbfc4fb9c2b"
       }
     },
     "g05": {
-      "meaning": "韓国の麺料理",
-      "context": "麺料理を出すお店の看板です。温かい汁麺などがありますが、麺や味付けはメニューによって異なります。",
+      "meaning": "麺料理",
+      "context": "麺料理を提供する店の看板に使われます。麺やスープ、具の種類はメニューで確認しましょう。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -100,12 +83,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "9566e37d85f0f26f3db56260b698e8e233ddd7b384ddc5d1c4c65d47dd7c7e12"
+        "contentSha256": "04b87a1313b4a5337f981cd72a0e69f9283a042a34b4c1df6da2350666741287"
       }
     },
     "g06": {
-      "meaning": "ビビンバ（具を混ぜて食べるご飯）",
-      "context": "ご飯に野菜などの具をのせ、食べる前に混ぜ合わせる料理です。具や味付けはお店によって異なります。",
+      "meaning": "ビビンバ",
+      "context": "ご飯に野菜などの具をのせ、たれと一緒に混ぜて食べる料理です。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -113,12 +96,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "83406431c5e7a2d8d963fe73833ab532abcaf853642da599e8bd44df321d2471"
+        "contentSha256": "3e8d8b9098f09fbb59c773a606bb9827fc3e58908ef180b27bb056bbffb91b89"
       }
     },
     "g07": {
       "meaning": "マンドゥ（韓国の餃子）",
-      "context": "肉や野菜などの具を皮で包んだ料理です。蒸す、焼く、スープに入れるなど、さまざまな食べ方があります。",
+      "context": "皮で肉や野菜などの具を包んだ料理です。蒸す、ゆでる、焼くなど、調理法はいろいろあります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -126,12 +109,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "6ceef0bc8fadaf410bccb400b23d73ea27f20692bbbea987dc011a557ff4ce12"
+        "contentSha256": "03ae167cb7465284e8772623c57b71466cf03745b91aa9a0f34bc44885557c96"
       }
     },
     "g08": {
       "meaning": "サムギョプサル（豚バラ肉）",
-      "context": "韓国の焼肉でよく食べられる豚バラ肉です。テーブルで焼いて食べるお店も多くあります。",
+      "context": "豚バラ肉を指す言葉です。韓国の焼肉店では、テーブルで焼いて食べることがよくあります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -139,12 +122,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "dad2dc46281d2e825b0eb294006373fbd8e6bb84c09a5a6b11f87cc80af627d1"
+        "contentSha256": "d1e84a12e2e790c82ab9ad554c70c5e14c46091744b1e2cc88e27e597acad04c"
       }
     },
-    "g09": {
-      "meaning": "茶館（お茶を楽しむお店）",
-      "context": "座ってお茶を楽しめるお店です。韓国の伝統茶など、どんなお茶があるかメニューを見てみましょう。",
+    "g21": {
+      "meaning": "焼肉店",
+      "context": "焼いた肉を提供するお店です。テーブルで焼く店が多く、豚肉や牛肉など、メニューは店によって異なります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -152,12 +135,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "fca561de6f6a7a57d851aed7add72fcca75e1c9fdbc532534e14e606b826c541"
+        "contentSha256": "8d8a207c6aafdc71a6a8b65e0601ab9aa51d35e9cc4a974670c6f18c8fb2f302"
       }
     },
-    "g10": {
-      "meaning": "刺身を中心にした海鮮料理店",
-      "context": "魚の刺身や海鮮料理を出す韓国のお店です。盛り合わせや付け合わせはお店によって異なります。",
+    "g22": {
+      "meaning": "韓国式チキン",
+      "context": "韓国の飲食店の看板では、主にフライドチキンを指します。ローストチキンを扱う店もあります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -165,77 +148,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "88ee534d79ecb2f6a00c7854287958abcbc92062fcd1538558135884778a0236"
-      }
-    },
-    "g11": {
-      "meaning": "書店",
-      "context": "本を売るお店です。店主が選んだ本を中心に扱う、小さな独立系書店もあります。",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "0f2ce3841487e5e077b003fcdd1354d79a7139c3b41681ea66b138e11bbe27b9"
-      }
-    },
-    "g12": {
-      "meaning": "雑貨店",
-      "context": "小さなインテリア用品や文房具、贈り物などを扱うお店です。品ぞろえはお店によって異なります。",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "5de55a8c1bfcfcc1945cbb3133275d4d9df33c51337ed7f94f28e464552a9ce9"
-      }
-    },
-    "g13": {
-      "meaning": "お土産・記念品",
-      "context": "旅の思い出に買ったり、人に贈ったりする品物です。お土産を探すときの目印になります。",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "17a38cd6a340841d36143d0479b0e561687c350c27fdc6364452eb27c2851937"
-      }
-    },
-    "g14": {
-      "meaning": "写真館",
-      "context": "人物写真などを撮影してもらえるお店です。証明写真など、撮りたい写真に対応しているか確認しましょう。",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "e2ffb8134a3bd887496ac9da8e0994695ccacad035dfd982b8418c485c8da9f4"
-      }
-    },
-    "g15": {
-      "meaning": "韓服（ハンボク）のレンタル",
-      "context": "韓国の伝統衣装を借りられるお店です。観光や記念撮影などで利用されます。日本の着物とは異なる衣装です。",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "4808907ccfc985eb284100e3688e34d71722ba1e752cdfea5bab9c69bfa1a9a0"
+        "contentSha256": "522ba6f0cbda8d9f3806ab22b928f06698425d5efd032241842bc3ddabcb7d76"
       }
     },
     "g16": {
       "meaning": "コンビニ",
-      "context": "飲み物や軽食、日用品などを買える身近なお店です。営業時間はお店ごとに確認しましょう。",
+      "context": "お菓子や飲み物、日用品などを手軽に買える小さなお店です。営業時間は店によって異なります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -243,12 +161,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "f827c85bf32912216ba71c941b6b0cba294aecfd4f47f66ada64d0ae07165c8c"
+        "contentSha256": "a465e05221f96bffc3198979e1b4544bdf968424e127d8e6d6b9b8d91d31ac6d"
       }
     },
     "g17": {
       "meaning": "薬局",
-      "context": "薬を買ったり、薬剤師に相談したりできる場所です。購入方法や処方箋の要否は薬によって異なります。",
+      "context": "薬剤師に相談したり、薬を買ったりするお店です。薬によっては処方箋が必要です。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -256,12 +174,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "0ce81f7b82d3ff5dfc7e26b558e1d202b6fc246d744565abddf123f0daff9cad"
+        "contentSha256": "2f82bff4731926696c5d22e25c702fbecceb324631a9b640161bde2b06992711"
       }
     },
-    "g18": {
-      "meaning": "ゲストハウス",
-      "context": "旅行者向けの小規模な宿泊施設です。相部屋や個室の有無、設備などは宿によって異なります。",
+    "g23": {
+      "meaning": "スーパー・食料品店",
+      "context": "食料品や日用品を売るお店です。地域の小型店から大型スーパーまで、規模はいろいろあります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -269,12 +187,25 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "fd818e757d8d4198305fc9b6a8c34e8a1278e62d9a97fa19517a199a09a13522"
+        "contentSha256": "b95cbab55e6c24409401dec9d3b69a5b80ea09038a106819c50673ccc31d9358"
+      }
+    },
+    "g11": {
+      "meaning": "本屋",
+      "context": "本を売るお店です。小説や雑誌、旅行ガイドなど、品ぞろえは店によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6452880e183a110507498381b91bf79f9e24d2df382c9e22e4a89ac1cff9bd86"
       }
     },
     "g19": {
       "meaning": "花屋",
-      "context": "花や花束、鉢植えなどを扱うお店です。贈り物の花を探すときにも利用できます。",
+      "context": "切り花や花束、植物などを売るお店です。花束を作ってもらえる店もあります。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -282,12 +213,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "2442db9fe9288212e7fcdf02ddef8bb74277267b2e5832519c0d93d0d77fdcb1"
+        "contentSha256": "cdd8d25fa2c3dec5f23d84b2d2714931f52988d2d08ec28d6756420f856a3361"
       }
     },
-    "g20": {
-      "meaning": "ものづくりの工房",
-      "context": "手作りの作品を制作する場所です。体験教室を開く工房もありますが、参加できるかは事前に確認しましょう。",
+    "g24": {
+      "meaning": "美容室",
+      "context": "髪を切ったり、ヘアスタイルを整えたりするお店です。料金や予約の要否は店で確認しましょう。",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -295,7 +226,189 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "2d384b37b3b2e8752bf946f9b2122c8c82a07f4a1a2f48b08a053f0f417e3cc5"
+        "contentSha256": "acf9a686458db0145419347741f32e68cbada247808579fbfa39b3acdafab349"
+      }
+    },
+    "g25": {
+      "meaning": "クリーニング店",
+      "context": "衣類を預かって洗濯やドライクリーニングをするお店です。コインランドリーとは限らないため、サービスや受取日を確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "14b02d0fdc18233879aac1654d64363b473478f594c6251077c9b5c787a08e87"
+      }
+    },
+    "g26": {
+      "meaning": "眼鏡店",
+      "context": "眼鏡などを扱うお店です。修理などのサービスが利用できるかは店に確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "67985aafd5c98ea2936a6d065694dc2f77e643854d06f84b6b03eeceb470cb7c"
+      }
+    },
+    "g27": {
+      "meaning": "病院・診療所",
+      "context": "医師の診察や治療を受ける施設です。韓国では診療所規模の施設にも使われることがあるため、診療科や時間を確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "828ab31b78db165e74ae65fce05e0891ca6277e9a2a696514a7a2102efcc48fb"
+      }
+    },
+    "g28": {
+      "meaning": "銀行",
+      "context": "預金などの金融サービスを扱う施設です。両替ができるかや窓口の時間は支店によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f6482c663e6cf3d7e75875f9136213cfabb3401dfd5118e4bb56ef6cff5ff143"
+      }
+    },
+    "g29": {
+      "meaning": "ホテル",
+      "context": "客室やホテルのサービスを提供する宿泊施設です。部屋の種類、料金、チェックイン時刻を確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6cfbbf5319d58f84733153bd262ca70ce44de10335bb59fdb4eeccc7f6132ca4"
+      }
+    },
+    "g18": {
+      "meaning": "ゲストハウス",
+      "context": "旅行者向けの小規模な宿泊施設です。相部屋や共用設備があることも多いですが、宿によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "618728ea635e41eae12e703ec7c8ec61ae9c80c6fd69aed941fac0655fb99c39"
+      }
+    },
+    "g30": {
+      "meaning": "トイレ",
+      "context": "トイレの場所を示す看板です。矢印や階数の案内も確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "191422b8546b198b947aba5e98bf520c8450aa58e51412521b801f1604e0127b"
+      }
+    },
+    "g31": {
+      "meaning": "駐車場",
+      "context": "車を止める場所です。料金や利用できる人の条件を確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f07a80fccd098c2a1446bf2ec81da63778a58146ec2330c2ebbcbd21b2236101"
+      }
+    },
+    "g32": {
+      "meaning": "入口",
+      "context": "建物や区域に入る場所を示します。矢印や入場条件も確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "95454ab4e2ff92f2b1683b0776f84a0486b4ecbd9943859c1b9b735abb79666c"
+      }
+    },
+    "g33": {
+      "meaning": "出口",
+      "context": "建物や区域から出る場所を示します。必ずしも非常口を意味するわけではありません。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "97e84e65bb7840eb4f4bef692b412b8a69629b92ad3846b2d4be73ab5ca226dd"
+      }
+    },
+    "g34": {
+      "meaning": "チケット売り場",
+      "context": "入場券や乗車券などを販売する窓口です。扱う券の種類や営業時間は場所によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "34d1d831442ad1a64ebe867495a31e9f152de33334ac7c9ea77468ce25a7132d"
+      }
+    },
+    "g35": {
+      "meaning": "案内所",
+      "context": "観光や周辺の情報を尋ねる場所です。係員のいる時間や対応言語は施設によって異なります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "23763bedf8e09a721b15c1868ac0da45e29d11ad435beae4efbb93208ac41685"
+      }
+    },
+    "g36": {
+      "meaning": "地下鉄",
+      "context": "都市を走る鉄道交通を指します。街の案内では、駅の入口を示すこともあります。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "eba300f4e9dddd05d3b4c6c151f9ed119f7ee68326b7704184e4a7282fc56459"
+      }
+    },
+    "g37": {
+      "meaning": "バス停",
+      "context": "バスに乗り降りするために決められた場所です。路線番号や行き先を確認しましょう。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "79ff9301326b090ee95383605c874983f2520ba1248a81c97892175df750c78e"
       }
     }
   }

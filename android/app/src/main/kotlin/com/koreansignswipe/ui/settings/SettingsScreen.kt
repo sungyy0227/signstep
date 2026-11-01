@@ -118,7 +118,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     if (state.confirmReset) ResetDialog(busy = state.busy, onConfirm = viewModel::confirmReset, onCancel = viewModel::cancelReset)
 }
 
-/** `.settings-section` Korean voice: the two voices, the coverage note when a voice lacks clips, and Listen to the sample. */
+/** Single AI-generated Korean voice, normal/slow playback speed, coverage and a sample. */
 @Composable
 private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val colors = SignSwipeTheme.colors
@@ -126,8 +126,8 @@ private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     SectionTitle(SignIcons.speaker, colors.browseHue, title)
     FlowRow(Modifier.semantics { contentDescription = title }, horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Chip(stringResource(R.string.voice_typecast), state.voice == VoiceId.TYPECAST) { viewModel.chooseVoice(VoiceId.TYPECAST) }
-        Chip(stringResource(R.string.voice_gemini), state.voice == VoiceId.GEMINI) { viewModel.chooseVoice(VoiceId.GEMINI) }
+        Chip(stringResource(R.string.voice_typecast), state.voice == VoiceId.NORMAL) { viewModel.chooseVoice(VoiceId.NORMAL) }
+        Chip(stringResource(R.string.voice_gemini), state.voice == VoiceId.SLOW) { viewModel.chooseVoice(VoiceId.SLOW) }
     }
     val detail = stringResource(R.string.voice_detail) +
         if (state.covered < state.total) " " + stringResource(R.string.voice_partial, state.covered, state.total) else ""
@@ -140,7 +140,7 @@ private fun VoiceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     }
 }
 
-/** Settings › Language (FR-24): System default, English, 日本語. Applied at once; the platform keeps it. */
+/** Settings › Language (FR-24): System default and all four bundled languages. Applied at once; the platform keeps it. */
 @Composable
 private fun LanguageSection(choice: LanguageChoice, onChoose: (LanguageChoice) -> Unit) {
     val colors = SignSwipeTheme.colors
@@ -151,5 +151,7 @@ private fun LanguageSection(choice: LanguageChoice, onChoose: (LanguageChoice) -
         Chip(stringResource(R.string.language_system), choice == LanguageChoice.System) { onChoose(LanguageChoice.System) }
         Chip(stringResource(R.string.language_english), choice == LanguageChoice.Explicit("en")) { onChoose(LanguageChoice.Explicit("en")) }
         Chip(stringResource(R.string.language_japanese), choice == LanguageChoice.Explicit("ja")) { onChoose(LanguageChoice.Explicit("ja")) }
+        Chip(stringResource(R.string.language_chinese_simplified), choice == LanguageChoice.Explicit("zh-CN")) { onChoose(LanguageChoice.Explicit("zh-CN")) }
+        Chip(stringResource(R.string.language_chinese_traditional), choice == LanguageChoice.Explicit("zh-TW")) { onChoose(LanguageChoice.Explicit("zh-TW")) }
     }
 }

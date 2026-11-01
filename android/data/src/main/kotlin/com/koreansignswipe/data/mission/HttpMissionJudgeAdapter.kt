@@ -2,6 +2,7 @@ package com.koreansignswipe.data.mission
 
 import com.koreansignswipe.domain.model.*
 import com.koreansignswipe.domain.port.MissionJudgePort
+import com.koreansignswipe.data.credits.creditBalance
 import java.io.IOException
 import java.net.SocketTimeoutException
 import kotlinx.coroutines.CancellationException
@@ -80,6 +81,8 @@ class HttpMissionJudgeAdapter(private val transport: MissionHttpTransport) : Mis
                         "IN_PROGRESS" -> MissionError.IN_PROGRESS
                         "UPSTREAM_TIMEOUT" -> MissionError.TIMEOUT
                         "BUDGET_EXHAUSTED" -> MissionError.BUDGET_EXHAUSTED
+                        "CREDITS_EXHAUSTED" -> MissionError.CREDITS_EXHAUSTED
+                        "INSTALLATION_REQUIRED" -> MissionError.INSTALLATION_REQUIRED
                         "MISSION_VERSION_MISMATCH",
                         "UNKNOWN_MISSION" -> MissionError.VERSION_MISMATCH
                         "RESULT_UNRECOVERABLE",
@@ -97,6 +100,10 @@ class HttpMissionJudgeAdapter(private val transport: MissionHttpTransport) : Mis
                     code,
                     error.getBoolean("retryable"),
                     response.retryAfter?.toLongOrNull()?.coerceIn(0, 86400)?.toInt() ?: 0,
+                    if (code == MissionError.CREDITS_EXHAUSTED) {
+                        require(response.status == 402)
+                        body.getJSONObject("balance").creditBalance(System.currentTimeMillis())
+                    } else null,
                 )
             }
         } catch (e: CancellationException) {
@@ -108,6 +115,8 @@ class HttpMissionJudgeAdapter(private val transport: MissionHttpTransport) : Mis
         } catch (e: IllegalArgumentException) {
             MissionEvaluationResult.Error(MissionError.INVALID_RESPONSE)
         } catch (e: org.json.JSONException) {
+            MissionEvaluationResult.Error(MissionError.INVALID_RESPONSE)
+        } catch (e: java.time.DateTimeException) {
             MissionEvaluationResult.Error(MissionError.INVALID_RESPONSE)
         }
     }

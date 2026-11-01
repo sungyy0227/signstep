@@ -1,0 +1,101 @@
+{
+  "request": {
+    "model": "gemini-3.8-flash-lite-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "고깃집. 치킨. 편의점. 약국. 마트.",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "ko-kr-concierge-5"
+        }
+      ],
+      "max_output_tokens": 1280
+    }
+  },
+  "cards": [
+    {
+      "id": "g21",
+      "korean": "고깃집",
+      "category": "food",
+      "photo": "g21",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g22",
+      "korean": "치킨",
+      "category": "food",
+      "photo": "g22",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g16",
+      "korean": "편의점",
+      "category": "shops",
+      "photo": "g16",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g17",
+      "korean": "약국",
+      "category": "shops",
+      "photo": "g17",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g23",
+      "korean": "마트",
+      "category": "shops",
+      "photo": "g23",
+      "location": "korean-street",
+      "meaningRevision": 1
+    }
+  ],
+  "sourceFile": "batches/43de8bc9e368c8f79893538ad9283394622399c1d0790ff980c0cfe72405cf7a.wav",
+  "sourceSha256": "43de8bc9e368c8f79893538ad9283394622399c1d0790ff980c0cfe72405cf7a",
+  "generatedAt": "2026-10-29T07:08:42.390Z",
+  "usage": {
+    "total_tokens": 191,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 18
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 173,
+    "output_tokens_by_modality": [
+      {
+        "modality": "audio",
+        "tokens": 173
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 100
+  }
+}

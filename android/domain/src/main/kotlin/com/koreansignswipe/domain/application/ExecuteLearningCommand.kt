@@ -14,6 +14,7 @@ import com.koreansignswipe.domain.model.UndoEffect
 import com.koreansignswipe.domain.model.TransitionResult
 import com.koreansignswipe.domain.model.VersionedLearning
 import com.koreansignswipe.domain.policy.LearningReducer
+import com.koreansignswipe.domain.policy.CatalogSessionPolicy
 import com.koreansignswipe.domain.policy.SelectionPolicy
 import com.koreansignswipe.domain.port.CatalogPort
 import com.koreansignswipe.domain.port.EpochClock
@@ -61,6 +62,21 @@ class ExecuteLearningCommand(
     }
 
     suspend fun retry(envelope: CommandEnvelope): CommandResult = serial.withLock { commit(envelope) }
+
+    /** Only a changed session is committed. Reopening a screen or changing locale otherwise writes nothing. */
+    suspend fun reconcileCatalog(): CommandResult? = serial.withLock {
+        when (val current = readCurrent()) {
+            is Current.Unreadable -> current.result
+            is Current.Readable -> when (val loaded = catalog.readCards()) {
+                is CatalogResult.Unavailable -> CommandResult.CatalogUnavailable(loaded.reason)
+                is CatalogResult.Loaded -> {
+                    val available = loaded.catalog.cards.mapTo(HashSet()) { it.id }
+                    if (CatalogSessionPolicy.reconcile(current.learning.state, available) == current.learning.state) null
+                    else compute(LearningCommand.ReconcileCatalog(available), current.learning, clock.nowMs())
+                }
+            }
+        }
+    }
 
     /**
      * "Reset progress" confirmed by the learner. Readable learning goes through the ResetLearning command

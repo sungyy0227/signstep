@@ -71,7 +71,7 @@ class BundledCatalogAdapter(
             ?: LabelsResult.Unavailable(locale, CatalogFailure.INVALID)
     }
 
-    /** Presence only; Phase 11 adds format/hash checks (Invalid) together with the 40 bundled clips. */
+    /** AudioManifestAdapter validates the 30 shared Korean clips for both playback speeds. */
     override suspend fun availableAudio(voiceId: VoiceId, cardId: CardId): AudioAvailability = withContext(ioDispatcher) {
         val card = (catalog as? CatalogResult.Loaded)?.catalog?.cards?.firstOrNull { it.id == cardId }
         if (card == null) AudioAvailability.Missing else audio.availability(voiceId, card)

@@ -28,6 +28,7 @@ import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.model.StreakSummary
 import com.koreansignswipe.domain.policy.StreakPolicy
+import com.koreansignswipe.domain.policy.CatalogSessionPolicy
 import com.koreansignswipe.ui.components.AppTab
 import com.koreansignswipe.ui.navigation.AppCoordinator
 import com.koreansignswipe.ui.navigation.LearningCoordinator
@@ -114,8 +115,9 @@ class HomeViewModel @Inject constructor(
     /** Bumped when time alone changes the ready counts: at the next due time and on resume. */
     private val ticks = MutableStateFlow(0)
     private val saved = reads.flatMapLatest { store.observe() }
-    private val content = languages.learnerLocales().mapLatest { locale ->
+    private val content = combine(languages.learnerLocales(), reads) { locale, _ -> locale }.mapLatest { locale ->
         val cards = catalog.readCards() as? CatalogResult.Loaded
+        if (cards != null) learning.reconcileCatalog()
         val labels = catalog.readLabels(locale) as? LabelsResult.Found
         cards?.let { Content(it.catalog.categories, it.catalog.cards, labels?.labels) }
     }
@@ -274,6 +276,7 @@ class HomeViewModel @Inject constructor(
         if (content == null) return HomeUiState(loading = true)
         val name = { id: CategoryId -> content.labels?.categories?.get(id)?.name ?: id.value }
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state
+        val needsRepair = state != null && CatalogSessionPolicy.reconcile(state, content.cards.mapTo(HashSet()) { it.id }) != state
         val records = state?.records.orEmpty()
         val now = clock.nowMs()
         val status = { card: Card -> records[card.id]?.status }
@@ -289,12 +292,12 @@ class HomeViewModel @Inject constructor(
         val review = content.cards.count { status(it) == LearningStatus.REVIEW }
         return HomeUiState(
             loading = false,
-            readFailure = state == null || days == null,
+            readFailure = state == null || days == null || needsRepair,
             learned = known,
             toReview = review,
             fresh = content.cards.size - known - review,
             categories = tiles,
-            active = state?.let { active(it, name) { id -> content.cards.firstOrNull { it.id == id }?.photoAssetId } },
+            active = state?.takeUnless { needsRepair }?.let { active(it, name) { id -> content.cards.firstOrNull { it.id == id }?.photoAssetId } },
             replacePrompt = local.prompt != null,
             emptyCategory = local.emptyCategory,
             busy = local.busy,

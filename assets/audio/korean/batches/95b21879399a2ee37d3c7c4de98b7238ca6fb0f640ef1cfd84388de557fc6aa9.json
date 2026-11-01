@@ -1,0 +1,101 @@
+{
+  "request": {
+    "model": "gemini-3.8-flash-lite-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "서점. 꽃집. 미용실. 세탁소. 안경점.",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "ko-kr-concierge-5"
+        }
+      ],
+      "max_output_tokens": 1280
+    }
+  },
+  "cards": [
+    {
+      "id": "g11",
+      "korean": "서점",
+      "category": "shops",
+      "photo": "g11",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g19",
+      "korean": "꽃집",
+      "category": "shops",
+      "photo": "g19",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g24",
+      "korean": "미용실",
+      "category": "shops",
+      "photo": "g24",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g25",
+      "korean": "세탁소",
+      "category": "shops",
+      "photo": "g25",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g26",
+      "korean": "안경점",
+      "category": "shops",
+      "photo": "g26",
+      "location": "korean-street",
+      "meaningRevision": 1
+    }
+  ],
+  "sourceFile": "batches/95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9.wav",
+  "sourceSha256": "95b21879399a2ee37d3c7c4de98b7238ca6fb0f640ef1cfd84388de557fc6aa9",
+  "generatedAt": "2026-10-29T07:09:01.308Z",
+  "usage": {
+    "total_tokens": 206,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 19
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 187,
+    "output_tokens_by_modality": [
+      {
+        "modality": "audio",
+        "tokens": 187
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 101
+  }
+}

@@ -14,8 +14,8 @@ class LocalizationAssetsTest {
         val catalog = BundledCatalogAdapter(assets, Dispatchers.IO)
         val quiz = BundledQuizBankAdapter(assets, catalog, Dispatchers.IO)
         val cards = (catalog.readCards() as CatalogResult.Loaded).catalog.cards
-        assertEquals(20, cards.size)
-        for (tag in listOf("en", "ja")) {
+        assertEquals(30, cards.size)
+        for (tag in listOf("en", "ja", "zh-CN", "zh-TW")) {
             cards.forEach { card ->
                 val result = catalog.readExplanation(card.id, LearnerLocale(tag)) as ExplanationResult.Found
                 assertFalse(result.isFallback)
@@ -23,7 +23,7 @@ class LocalizationAssetsTest {
                 assertTrue(result.explanation.context.isNotBlank())
             }
             assertFalse((catalog.readLabels(LearnerLocale(tag)) as LabelsResult.Found).isFallback)
-            assertEquals(40, ((quiz.readBank(LearnerLocale(tag)) as QuizBankResult.Loaded).bank.items.size))
+            assertEquals(60, ((quiz.readBank(LearnerLocale(tag)) as QuizBankResult.Loaded).bank.items.size))
         }
     }
 }

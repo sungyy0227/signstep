@@ -38,10 +38,10 @@ class StreakFlowTest {
     @Test fun homeShowsWeekAndTodayGoal() {
         compose.passOnboarding()
         compose.waitForText("Start a streak today")
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         assertEquals("the device's local day", mapOf(LocalDateKey.of(LocalDate.now()) to 1), studyDays())
         compose.onNodeWithContentDescription("Close learning").performClick()
         compose.waitForHome()
@@ -51,30 +51,31 @@ class StreakFlowTest {
         compose.onNodeWithContentDescription("Studied 1 of 7 days this week").assertExists()
 
         compose.onNodeWithText("Continue learning").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         compose.onNodeWithText("Undo").performClick()
-        compose.waitForText("1 / 3")
+        compose.waitForText("1 / 10")
         assertEquals("the only choice of the day was undone", emptyMap<LocalDateKey, Int>(), studyDays())
     }
 
     @Test fun summaryShowsStreakAndGoal() {
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        repeat(3) { index ->
-            compose.waitForText("${index + 1} / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        repeat(10) { index ->
+            compose.waitForText("${index + 1} / 10")
             compose.onNodeWithContentDescription("I know it").performClick()
         }
         compose.waitForText("1-day streak!")
-        compose.waitForTextContaining("3 of 10 today · 3 signs")
+        compose.waitForTextContaining("today’s goal met · 10 signs")
+        assertEquals(mapOf(LocalDateKey.of(LocalDate.now()) to 10), studyDays())
         compose.onNodeWithContentDescription("Studied 1 of 7 days this week").assertExists()
     }
 
     @Test fun calendarAndResetAndTabsBack() { // settingsTabKeepsBackBehavior
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         compose.onNodeWithContentDescription("Close learning").performClick()
         compose.waitForHome()
 

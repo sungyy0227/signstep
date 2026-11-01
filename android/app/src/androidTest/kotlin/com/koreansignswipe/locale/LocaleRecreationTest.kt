@@ -45,7 +45,7 @@ import org.junit.Test
 
 /**
  * LOC-05~08 and AUD-13 on the real APK: the app language changes (in the app or from the OS) and recreates the
- * screen; learning, the open answer, the photo viewer, the summary's Undo, filters and the Korean voice stay.
+ * screen; learning, the open answer, the photo viewer, the summary's Undo, filters and the Korean playback speed stay.
  */
 @HiltAndroidTest
 class LocaleRecreationTest {
@@ -116,6 +116,46 @@ class LocaleRecreationTest {
         assertEquals("one confirmation after two recreations", before.revision + 1, saved().revision)
     }
 
+    @Test fun chineseScriptSwitchKeepsTheOpenAnswerAndLearning() { // FR-50 / AC-54
+        compose.passOnboarding()
+        compose.startVisibleCategory("Food & cafés")
+        compose.waitForText("1 / 10")
+        compose.onNodeWithContentDescription("Don’t know — show the meaning").performClick()
+        compose.waitForText("Got it, next sign")
+        val before = saved()
+
+        choose(LanguageChoice.Explicit("zh-CN"))
+        compose.waitForText("明白了，下一个")
+        compose.onNodeWithText("咖啡").assertExists()
+        assertEquals("zh-CN", languages.current().shown)
+        assertEquals(before, saved())
+
+        choose(LanguageChoice.Explicit("zh-TW"))
+        compose.waitForText("懂了，下一個")
+        compose.onNodeWithText("咖啡").assertExists()
+        assertEquals("zh-TW", languages.current().shown)
+        assertEquals(before, saved())
+
+        choose(LanguageChoice.System)
+        compose.waitForText("Got it, next sign")
+        assertEquals(before, saved())
+    }
+
+    @Test fun settingsOffersBothChineseScriptsAndSystemDefault() { // FR-50
+        compose.passOnboarding()
+        compose.onNodeWithText("Settings").performClick()
+        compose.waitForText("Language")
+        compose.onNodeWithText("简体中文").performScrollTo().performClick()
+        compose.waitForText("语言")
+        assertEquals(LanguageChoice.Explicit("zh-CN"), languages.current().choice)
+        compose.onNodeWithText("繁體中文").performScrollTo().performClick()
+        compose.waitForText("語言")
+        assertEquals(LanguageChoice.Explicit("zh-TW"), languages.current().choice)
+        compose.onNodeWithText("依系統設定").performScrollTo().performClick()
+        compose.waitForText("Language")
+        assertEquals(LanguageChoice.System, languages.current().choice)
+    }
+
     @Test fun settingsChoiceSurvivesAndRecordsFilterStays() { // LOC-08, FR-24
         compose.passOnboarding()
         compose.startVisibleCategory("Food & cafés")
@@ -142,8 +182,8 @@ class LocaleRecreationTest {
 
     @Test fun photoViewerAndSummaryUndoSurviveTheChange() { // LOC-07: the zoomed photo and the summary's Undo
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("Expand photo").performClick()
         compose.waitUntil(5_000) { viewerOpen() }
 
@@ -151,11 +191,11 @@ class LocaleRecreationTest {
         compose.waitForDescription("写真を閉じる") // recreated in Japanese with the viewer still open
         pressBack()
         compose.waitUntil(5_000) { !viewerOpen() }
-        compose.onNodeWithText("1 / 3").assertExists()
+        compose.onNodeWithText("1 / 10").assertExists()
 
         choose(LanguageChoice.System)
-        repeat(3) { index ->
-            compose.waitForText("${index + 1} / 3")
+        repeat(10) { index ->
+            compose.waitForText("${index + 1} / 10")
             compose.onNodeWithContentDescription("I know it").performClick()
         }
         compose.waitForText("Undo last swipe")
@@ -165,20 +205,20 @@ class LocaleRecreationTest {
         compose.waitForText("最後のスワイプを取り消す")
         assertEquals("the summary writes nothing on recreation", before, saved())
         compose.onNodeWithText("最後のスワイプを取り消す").performClick()
-        compose.waitForText("3 / 3")
-        assertEquals("Undo still works after the change", 2, saved().state.records.size)
+        compose.waitForText("10 / 10")
+        assertEquals("Undo still works after the change", 9, saved().state.records.size)
     }
 
     @Test fun languageChangeKeepsTheVoiceAndTheKoreanClip() { // AUD-13
         compose.passOnboarding()
         compose.onNodeWithText("Settings").performClick()
-        compose.waitForText("Korean voice")
-        chip("Kore · Gemini").performClick()
+        compose.waitForText("Korean playback speed")
+        chip("Slow · 0.8×").performClick()
         compose.waitUntil(5_000) { savedVoice() == VoiceId.GEMINI }
 
         choose(LanguageChoice.Explicit("ja"))
-        compose.waitForText("韓国語の音声")
-        waitUntilSelected("Kore · Gemini")
+        compose.waitForText("韓国語の再生速度")
+        waitUntilSelected("ゆっくり · 0.8×")
         assertEquals(VoiceId.GEMINI, savedVoice())
         compose.onNodeWithContentDescription("커피を聞く").performScrollTo().performClick()
         compose.waitUntil(10_000) { speech.state.value is PlaybackState.Playing }
@@ -187,8 +227,8 @@ class LocaleRecreationTest {
         compose.waitUntil(15_000) { speech.state.value == PlaybackState.Idle }
 
         choose(LanguageChoice.System)
-        compose.waitForText("Korean voice")
-        waitUntilSelected("Kore · Gemini")
+        compose.waitForText("Korean playback speed")
+        waitUntilSelected("Slow · 0.8×")
         assertEquals(VoiceId.GEMINI, savedVoice())
     }
 

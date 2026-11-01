@@ -3,10 +3,8 @@ package com.koreansignswipe.data.catalog
 import com.koreansignswipe.domain.model.CatalogFailure
 import com.koreansignswipe.domain.model.LearnerLocale
 import com.koreansignswipe.domain.model.QuizBankResult
-import com.koreansignswipe.fixtures.FixtureCatalog
 import com.koreansignswipe.fixtures.FixtureQuizBank
 import java.io.File
-import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
@@ -18,22 +16,23 @@ import org.junit.Test
 /** The bundled clues (AC-31): every clue links to a card, has a known type and is English without the Korean answer. */
 class QuizBankValidatorTest {
     private val androidRoot = File(requireNotNull(System.getProperty("androidProjectRoot")))
-    private val repoRoot = androidRoot.parentFile
     private val assetsDir = File(androidRoot, "data/src/main/assets")
     private val raw = File(assetsDir, "quiz/questions.json").readText()
 
     private fun adapter(text: String? = raw) = BundledQuizBankAdapter(AssetSource { path ->
         if (path == "quiz/questions.json") text?.byteInputStream() else File(assetsDir, path).takeIf { it.isFile }?.inputStream()
-    }, FixtureCatalog(), Dispatchers.Unconfined)
+    }, BundledCatalogAdapter(AssetSource { path -> File(assetsDir, path).takeIf { it.isFile }?.inputStream() }, Dispatchers.Unconfined), Dispatchers.Unconfined)
 
     private fun read(text: String? = raw) = runBlocking { adapter(text).readBank(LearnerLocale("en")) }
 
-    @Test fun bundledBankMatchesThePrototype() {
+    @Test fun bundledBankMatchesTheAndroidCurriculum() {
         val loaded = read() as? QuizBankResult.Loaded ?: error("must load: ${read()}")
-        assertEquals(FixtureQuizBank.BANK, loaded.bank)
+        val cards = JSONObject(File(assetsDir, "catalog/cards.json").readText()).getJSONArray("cards")
+        assertEquals(List(cards.length()) { cards.getJSONObject(it).getString("id") }.toSet(), loaded.bank.items.map { it.cardId.value }.toSet())
         val source = JSONObject(raw).getJSONObject("source")
-        val digest = MessageDigest.getInstance("SHA-256").digest(File(repoRoot, "src/quiz-bank.js").readBytes()).joinToString("") { "%02x".format(it) }
-        assertEquals("questions.json must be re-extracted when quiz-bank.js changes", digest, source.getString("sha256"))
+        assertEquals("android/data/src/main/assets/catalog/cards.json", source.getString("file"))
+        assertEquals("phase-22", source.getString("revision"))
+        assertEquals(60, loaded.bank.items.size)
     }
 
     @Test fun damagedBankIsUnavailableNeverPartial() {

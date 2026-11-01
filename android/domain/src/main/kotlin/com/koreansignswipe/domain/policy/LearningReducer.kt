@@ -37,6 +37,8 @@ object LearningReducer {
             is LearningCommand.CorrectKnownToReview -> correct(state, command, processedAtMs, studyDate)
             is LearningCommand.SkipImage -> skip(state, command)
             is LearningCommand.AnswerQuiz -> answerQuiz(state, command, processedAtMs, studyDate)
+            is LearningCommand.ReconcileCatalog -> TransitionResult.Applied(
+                CatalogSessionPolicy.reconcile(state, command.availableCardIds), UndoEffect.Expire)
             LearningCommand.ResetLearning -> TransitionResult.Applied(LearningState.EMPTY, UndoEffect.Expire)
         }
         // Defensive: a computed state that breaks an invariant is never handed to the store.

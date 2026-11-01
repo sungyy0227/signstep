@@ -28,6 +28,7 @@ async function bearer(sub = crypto.randomUUID()) {
 async function authorized(fields: Record<string, string> = {}, sub?: string) {
   const r = interpretRequest({ requestId: crypto.randomUUID(), ...fields });
   r.headers.set("Authorization", await bearer(sub));
+  r.headers.set("X-Installation-Id","aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
   return r;
 }
 it("rejects unauthenticated before calling OpenAI", async () => {
@@ -99,10 +100,10 @@ it("rejects a client that sends a different taxonomy version before any paid cal
   });
   expect(spy).not.toHaveBeenCalled();
 });
-it("counts interpretations separately from field missions", async () => {
+it("counts safety attempts separately while insufficient interpretations are uncharged", async () => {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
     String(input).includes("openai")
-      ? Response.json(openai())
+      ? Response.json(openai({status:"INSUFFICIENT",category_id:null,description_id:null}))
       : Response.json(upstream()),
   );
   const sub = crypto.randomUUID();
@@ -111,5 +112,6 @@ it("counts interpretations separately from field missions", async () => {
   expect((await call(await authorized({}, sub))).status).toBe(429);
   const mission = submission({ attemptId: crypto.randomUUID() });
   mission.headers.set("Authorization", await bearer(sub));
+  mission.headers.set("X-Installation-Id","aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
   expect((await call(mission)).status).toBe(200);
 });

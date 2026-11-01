@@ -1,0 +1,101 @@
+{
+  "request": {
+    "model": "gemini-3.8-flash-lite-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "주차장. 입구. 출구. 매표소. 안내소.",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "ko-kr-concierge-5"
+        }
+      ],
+      "max_output_tokens": 1280
+    }
+  },
+  "cards": [
+    {
+      "id": "g31",
+      "korean": "주차장",
+      "category": "places",
+      "photo": "g31",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g32",
+      "korean": "입구",
+      "category": "places",
+      "photo": "g32",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g33",
+      "korean": "출구",
+      "category": "places",
+      "photo": "g33",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g34",
+      "korean": "매표소",
+      "category": "places",
+      "photo": "g34",
+      "location": "korean-street",
+      "meaningRevision": 1
+    },
+    {
+      "id": "g35",
+      "korean": "안내소",
+      "category": "places",
+      "photo": "g35",
+      "location": "korean-street",
+      "meaningRevision": 1
+    }
+  ],
+  "sourceFile": "batches/05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e.wav",
+  "sourceSha256": "05d07cda5852a1e0724306464eabfba71dbed81b9c328bad544340966e17607e",
+  "generatedAt": "2026-10-29T07:09:59.095Z",
+  "usage": {
+    "total_tokens": 183,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 18
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 165,
+    "output_tokens_by_modality": [
+      {
+        "modality": "audio",
+        "tokens": 165
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 100
+  }
+}

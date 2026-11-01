@@ -19,6 +19,7 @@ class MissionEntryTest {
     fun homeOpensOfflineMissionCatalogAndAccessSetup() {
         compose.passOnboarding()
         compose.onNodeWithText("Field missions").performScrollTo().performClick()
+        compose.onNodeWithTag("mission-pick").performScrollTo().performClick()
         compose.waitForText("Internet required")
         compose.onNodeWithTag("mission-pharmacy").performScrollTo().performClick()
         compose.waitForText("Take photo")

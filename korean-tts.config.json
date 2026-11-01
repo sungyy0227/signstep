@@ -1,0 +1,13 @@
+{
+  "provider": "Gemini",
+  "voice_name": "ko-kr-concierge-5",
+  "model": "gemini-3.8-flash-lite-tts",
+  "style": "한국에서 태어나고 자란 서울말 원어민의 자연스러운 표준 한국어 발음. 한국어 단어 학습용으로 또렷하게, 평소 말하는 속도로 읽습니다. 영어식 강세나 외국인 억양 없이 받침과 된소리를 정확히 발음합니다. 단어 사이 잠깐 쉽니다. 주어진 단어만 읽고 다른 말은 하지 않습니다.",
+  "output": { "mime_type": "audio/wav", "sample_rate": 24000 },
+  "max_output_tokens": 256,
+  "max_budget_usd": 0.20,
+  "min_request_interval_ms": 20000,
+  "budget_input_rate_per_million": 1,
+  "budget_output_rate_per_million": 18,
+  "selection": "User selected comparison sample C; full 30-word human listening not yet completed."
+}

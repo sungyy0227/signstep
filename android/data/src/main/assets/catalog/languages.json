@@ -17,6 +17,22 @@
       "editorialStatus": "draft",
       "revision": 1,
       "quizPack": "quiz/questions-ja.json"
+    },
+    {
+      "tag": "zh-CN",
+      "autonym": "简体中文",
+      "pack": "explanations/zh-CN.json",
+      "editorialStatus": "draft",
+      "revision": 1,
+      "quizPack": "quiz/zh-CN.json"
+    },
+    {
+      "tag": "zh-TW",
+      "autonym": "繁體中文",
+      "pack": "explanations/zh-TW.json",
+      "editorialStatus": "draft",
+      "revision": 1,
+      "quizPack": "quiz/zh-TW.json"
     }
   ]
 }

@@ -128,7 +128,7 @@ fun LearningContent(state: LearningUiState, actions: LearningActions) {
     }
     when (state) {
         LearningUiState.Loading -> Unit
-        LearningUiState.ReadFailure -> Message(stringResource(R.string.read_error), actions.close)
+        LearningUiState.ReadFailure -> Message(stringResource(R.string.read_error), actions.close, actions.retry)
         LearningUiState.Empty -> Message(stringResource(R.string.empty_session), actions.close)
         is LearningUiState.Question -> Box(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().underPhotoViewer(state.viewer != null)) { Question(state, actions) }
@@ -264,10 +264,11 @@ private fun SessionTrack(done: Int, total: Int) {
 }
 
 @Composable
-private fun Message(text: String, onHome: () -> Unit) {
+private fun Message(text: String, onHome: () -> Unit, onRetry: (() -> Unit)? = null) {
     Column(Modifier.fillMaxSize().padding(horizontal = SignSwipeSizes.screenPadding, vertical = 44.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Text(text, style = MaterialTheme.typography.titleLarge, color = SignSwipeTheme.colors.ink, textAlign = TextAlign.Center)
+        onRetry?.let { PillButton(stringResource(R.string.retry), it) }
         PillButton(stringResource(R.string.back_to_home), onHome)
     }
 }

@@ -47,20 +47,27 @@ class VoiceSettingsTest {
     /** The voice chip; the same name also shows as the Listen status. */
     private fun chip(name: String) = compose.onNode(hasText(name) and hasClickAction())
 
+    // Room can commit before the coverage-backed settings state has reached Compose.
+    private fun waitForSelectedVoice(voice: VoiceId, label: String) {
+        compose.waitUntil(5_000) {
+            savedVoice() == voice && runCatching { chip(label).assertIsSelected() }.isSuccess
+        }
+    }
+
     private fun openSettings() {
         compose.onNodeWithText("Settings").performClick()
-        compose.waitForText("Korean voice")
+        compose.waitForText("Korean playback speed")
     }
 
     @Test fun koreIsChosenSampledAndUsedInTheAnswer() {
         compose.passOnboarding()
         openSettings()
-        chip("부끄 · Typecast").assertIsSelected()
-        chip("Kore · Gemini").assertIsNotSelected()
+        chip("Normal · 1×").assertIsSelected()
+        chip("Slow · 0.8×").assertIsNotSelected()
 
-        chip("Kore · Gemini").performClick()
-        compose.waitUntil(5_000) { savedVoice() == VoiceId.GEMINI }
-        chip("Kore · Gemini").assertIsSelected()
+        chip("Slow · 0.8×").performClick()
+        waitForSelectedVoice(VoiceId.GEMINI, "Slow · 0.8×")
+        chip("Slow · 0.8×").assertIsSelected()
         assertEquals("choosing does not play", PlaybackState.Idle, speech.state.value)
 
         compose.onNodeWithContentDescription("Listen to 커피").performScrollTo().performClick()
@@ -68,18 +75,18 @@ class VoiceSettingsTest {
         val playing = speech.state.value as PlaybackState.Playing
         assertEquals(VoiceId.GEMINI to CardId("g01"), playing.voiceId to playing.cardId)
 
-        chip("부끄 · Typecast").performClick() // switching stops the Kore clip
+        chip("Normal · 1×").performClick() // switching stops the Kore clip
         compose.waitUntil(5_000) { speech.state.value == PlaybackState.Idle }
-        compose.waitUntil(5_000) { savedVoice() == VoiceId.TYPECAST }
-        chip("Kore · Gemini").performClick()
-        compose.waitUntil(5_000) { savedVoice() == VoiceId.GEMINI }
+        waitForSelectedVoice(VoiceId.TYPECAST, "Normal · 1×")
+        chip("Slow · 0.8×").performClick()
+        waitForSelectedVoice(VoiceId.GEMINI, "Slow · 0.8×")
 
         compose.onNodeWithText("Learn").performClick()
         compose.startVisibleCategory("Food & cafés")
         compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("Don’t know — show the meaning").performClick()
         compose.waitForText("Got it, next sign")
-        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Kore · Gemini")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Slow · 0.8×")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Listen to 커피").performScrollTo().performClick()
         compose.waitUntil(10_000) { (speech.state.value as? PlaybackState.Playing)?.voiceId == VoiceId.GEMINI }
     }

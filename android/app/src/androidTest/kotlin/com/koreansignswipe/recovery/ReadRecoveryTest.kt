@@ -46,8 +46,8 @@ class ReadRecoveryTest {
 
     @Test fun damagedLearningIsKeptUntilAConfirmedReset() {
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         damage()
         compose.waitForText("Back to home") // the learning screen cannot read either
         compose.onNodeWithText("Back to home").performClick()

@@ -36,6 +36,7 @@ data class MissionUiState(
     val saved: Boolean = false,
     val retrySeconds: Int = 0,
     val confirmLeave: Boolean = false,
+    val notCharged: Boolean = false,
 )
 
 @dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,7 +53,11 @@ constructor(
     private val ids: IdGenerator,
     private val languages: AppLanguagePort,
     private val savedState: SavedStateHandle,
+    private val deckStore: MissionDeckStore = MemoryMissionDeckStore(),
+    private val credits: CreditsPort,
+    private val ads: AdRewardPort,
 ) : ViewModel() {
+    val scan = com.koreansignswipe.ui.credits.ScanCredits(credits,ads,access,clock,viewModelScope)
     private val state = MutableStateFlow(MissionUiState())
     val uiState = state.asStateFlow()
     private var operation: Job? = null
@@ -61,6 +66,8 @@ constructor(
     private var epoch = 0L
     private var attemptId: String? = savedState["attempt"]
     private var pending: MissionAttempt? = null
+    private var deck: MissionDeck? = null
+    private val deckPolicy = com.koreansignswipe.domain.policy.MissionDeckPolicy()
 
     init {
         viewModelScope.launch {
@@ -72,20 +79,31 @@ constructor(
                 access.clear()
             }
             state.update { it.copy(accessReady = access.read().isNotBlank()) }
+            scan.refresh()
             viewModelScope.launch {
                 store.observeGeneration().collect { current ->
                     if (current != epoch) {
                         epoch = current
                         leave()
+                        deck = null
+                        state.update { it.copy(selected=null) }
+                        scan.clear()
                         access.clear()
                         state.update { it.copy(accessReady = false) }
+            scan.clear()
                     }
                 }
             }
             var restored = false
             languages.learnerLocales().collect { locale ->
                 val missions = catalog.read(locale.tag)
-                val selectedId = state.value.selected?.id ?: savedState.get<String>("mission")
+                val ids = missions.map { it.id }
+                val version = missions.firstOrNull()?.version ?: "missions-v1"
+                deck = deckPolicy.restore(deck ?: deckStore.read(), ids, version, clock.nowMs())
+                val legacy = savedState.get<String>("mission")
+                if (!restored && legacy != null && legacy in ids) deck = deckPolicy.pick(deck, ids, version, legacy, clock.nowMs())
+                deckStore.write(requireNotNull(deck))
+                val selectedId = deck?.currentMissionId
                 state.update {
                     it.copy(
                         missions = missions,
@@ -176,13 +194,26 @@ constructor(
         } else state.update { it.copy(stage = MissionStage.CAPTURE) }
     }
 
-    fun select(id: String) {
+    fun select(id: String) = changeMission(id)
+
+    fun drawMission() = changeMission(null)
+
+    private fun changeMission(id: String?) {
         if (state.value.busy) return
-        val mission = state.value.missions.firstOrNull { it.id == id } ?: return
+        val missions=state.value.missions
+        if(missions.isEmpty() || (id != null && missions.none { it.id == id })) return
         leave()
-        state.update { it.copy(selected = mission, stage = MissionStage.CAPTURE) }
-        savedState["mission"] = id
-        savedState["epoch"] = epoch
+        state.update { it.copy(busy=true) }
+        operation=viewModelScope.launch {
+            try {
+                val ids=missions.map { it.id }; val version=missions.first().version
+                val next=if(id==null) deckPolicy.draw(deck,ids,version,clock.nowMs()) else deckPolicy.pick(deck,ids,version,id,clock.nowMs())
+                deckStore.write(next);deck=next
+                state.update { it.copy(selected=missions.firstOrNull { m->m.id==next.currentMissionId }, stage=MissionStage.CAPTURE,busy=false) }
+                savedState["mission"]=next.currentMissionId
+                savedState["epoch"]=epoch
+            } catch(e:CancellationException){throw e} catch(_:Exception){ showError(MissionError.SAVE_FAILED) }
+        }
     }
 
     fun takePhoto() {
@@ -200,6 +231,7 @@ constructor(
                         photos.delete(key)
                         return@launch
                     }
+                    savedState["submitted"]=false
                     attemptId = ids.next()
                     pending = null
                     savedState.remove<ArrayList<String>>("result")
@@ -298,12 +330,17 @@ constructor(
             viewModelScope.launch {
                 try {
                     val token = access.read()
-                    if (token.isBlank()) {
-                        showError(MissionError.ACCESS_REQUIRED)
+                    if(token.isBlank()) { showError(MissionError.ACCESS_REQUIRED);return@launch }
+                    if(!scan.allow(recovery=savedState.get<Boolean>("submitted")==true)) {
+                        state.update { it.copy(busy=false,stage=MissionStage.PREVIEW) }
+                        if(!scan.state.value.exhausted) state.update { it.copy(error=MissionEvaluationResult.Error(MissionError.OFFLINE,true)) }
                         return@launch
                     }
+                    savedState["submitted"]=true
                     val response = judge.evaluate(mission.id, mission.version, id, photo, token)
                     if (mine != generation) return@launch
+                    if(response is MissionEvaluationResult.Error && response.code==MissionError.CREDITS_EXHAUSTED) {savedState["submitted"]=false;scan.received(response.balance)} else viewModelScope.launch { scan.refresh() }
+                    state.update { it.copy(notCharged=(response is MissionEvaluationResult.Error && response.code !in setOf(MissionError.OFFLINE,MissionError.TIMEOUT,MissionError.SERVICE_UNAVAILABLE,MissionError.UNRECOVERABLE,MissionError.INVALID_RESPONSE,MissionError.SAVE_FAILED)) || (response is MissionEvaluationResult.Success && response.evaluation.verdict==MissionVerdict.INSUFFICIENT)) }
                     when (response) {
                         is MissionEvaluationResult.Success -> {
                             val now = clock.nowMs()
@@ -401,6 +438,7 @@ constructor(
 
     fun newAttempt() {
         if (state.value.busy || state.value.retrySeconds > 0) return
+        savedState["submitted"]=false
         attemptId = ids.next()
         savedState["attempt"] = attemptId
         savedState.remove<ArrayList<String>>("failure")
@@ -425,7 +463,7 @@ constructor(
         pending = null
         attemptId = null
         clearSaved()
-        state.update { MissionUiState(missions = it.missions, accessReady = it.accessReady) }
+        state.update { MissionUiState(missions = it.missions, selected=it.selected, accessReady = it.accessReady) }
     }
 
     private fun startCountdown() {
@@ -441,6 +479,7 @@ constructor(
 
     private fun clearSaved() {
         listOf(
+                "submitted",
                 "mission",
                 "photo",
                 "attempt",
@@ -458,16 +497,23 @@ constructor(
             try {
                 access.write(token.trim())
                 state.update { it.copy(accessReady = token.isNotBlank(), error = null) }
+                scan.clear();scan.refresh()
             } catch (_: Exception) {
                 showError(MissionError.ACCESS_REQUIRED)
             }
         }
     }
 
+    fun resumeAfterReward() {
+        state.update { it.copy(error=null) }
+        submit()
+    }
+
     fun clearAccess() {
         viewModelScope.launch {
             access.clear()
             state.update { it.copy(accessReady = false) }
+            scan.clear()
         }
     }
 

@@ -23,7 +23,7 @@ class ShopTaxonomyAdapterTest {
         val descriptions = server.getJSONArray("descriptions").let { a ->
             (0 until a.length()).associate { a.getJSONObject(it).getString("id") to a.getJSONObject(it).getString("category") }
         }
-        for (tag in listOf("en", "ja")) {
+        for (tag in listOf("en", "ja", "zh-CN", "zh-TW")) {
             val pack = JSONObject(File(assets, "interpret/$tag.json").readText())
             assertEquals("$tag version", server.getString("version"), pack.getString("taxonomyVersion"))
             assertEquals("$tag categories", categories.toSet(), pack.getJSONObject("categories").keys().asSequence().toSet())

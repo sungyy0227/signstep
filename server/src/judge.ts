@@ -15,7 +15,7 @@ export async function judge(
     binary += String.fromCharCode(...photo.subarray(i, i + 8192));
   const body = {
     model: MODEL,
-    state: { photo: "submission", mission: MISSIONS[missionId] },
+    state: { photo: "submission", mission: MISSIONS[missionId].criterion },
     assets: {
       submission: { type: "image", format: "jpg", data_base64: btoa(binary) },
     },

@@ -139,6 +139,7 @@ object LearningStateCodec {
         is LearningCommand.AnswerQuiz -> mapOf("type" to "ANSWER_QUIZ", "cardId" to command.cardId.value,
             "chosenId" to command.chosenId.value, "itemId" to command.itemId)
         is LearningCommand.SkipImage -> mapOf("type" to "SKIP_IMAGE", "sessionId" to command.sessionId.value, "cardId" to command.cardId.value)
+        is LearningCommand.ReconcileCatalog -> mapOf("type" to "RECONCILE_CATALOG", "availableCardIds" to command.availableCardIds.map { it.value }.sorted())
         LearningCommand.ResetLearning -> mapOf("type" to "RESET_LEARNING")
     }
 

@@ -18,6 +18,7 @@ async function call(r: Request, override: Partial<Env> = {}) {
 }
 async function authorized(attemptId = crypto.randomUUID()) {
   const r = submission({ attemptId });
+  r.headers.set("X-Installation-Id","aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
   const now = Math.floor(Date.now() / 1000);
   r.headers.set(
     "Authorization",

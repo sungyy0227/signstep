@@ -2,6 +2,7 @@ package com.koreansignswipe.data.audio
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.media3.common.Player
 import com.koreansignswipe.data.catalog.AndroidAssetSource
 import com.koreansignswipe.data.catalog.BundledCatalogAdapter
 import com.koreansignswipe.domain.model.AudioAssetRef
@@ -21,6 +22,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlinx.coroutines.withContext
 
 /** AUD-08/12/14 with the real MP3/WAV decoders on the device, offline. */
 @RunWith(AndroidJUnit4::class)
@@ -36,9 +38,9 @@ class AudioDecodeTest {
 
     private suspend fun waitFor(timeoutMs: Long, check: (PlaybackState) -> Boolean) = withTimeout(timeoutMs) { speech.state.first(check) }
 
-    @Test fun allFortyClipsDecodeOffline() = runBlocking { // AUD-14
+    @Test fun allThirtyClipsDecodeOfflineAtBothSpeeds() = runBlocking { // AUD-14
         val cards = (catalog.readCards() as CatalogResult.Loaded).catalog.cards
-        assertEquals(20, cards.size)
+        assertEquals(30, cards.size)
         var played = 0
         for (card in cards) for (voice in VoiceId.SUPPORTED) {
             val asset = clip(voice, card.id.value)
@@ -47,7 +49,23 @@ class AudioDecodeTest {
             waitFor(15_000) { it == PlaybackState.Idle } // reached the end on its own
             played++
         }
-        assertEquals(40, played)
+        assertEquals(60, played)
+    }
+
+    /** Inspect the actual player, so a correct domain value alone cannot hide an adapter regression. */
+    @Test fun slowPlaybackKeepsPitchAndNormalResetsTheSpeed() = runBlocking {
+        suspend fun parameters() = withContext(Dispatchers.Main) {
+            val field = Media3SpeechAdapter::class.java.getDeclaredField("player").apply { isAccessible = true }
+            (field.get(speech) as Player).playbackParameters
+        }
+        speech.play(clip(VoiceId.GEMINI, "g06"), "slow")
+        waitFor(10_000) { it is PlaybackState.Playing }
+        assertEquals(0.8f, parameters().speed, 0f)
+        assertEquals(1f, parameters().pitch, 0f)
+        speech.play(clip(VoiceId.TYPECAST, "g06"), "normal")
+        waitFor(10_000) { it is PlaybackState.Playing && it.requestId == "normal" }
+        assertEquals(1f, parameters().speed, 0f)
+        assertEquals(1f, parameters().pitch, 0f)
     }
 
     @Test fun replayStartsAtZero() = runBlocking { // AUD-08

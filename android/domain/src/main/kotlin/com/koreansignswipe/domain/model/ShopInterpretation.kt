@@ -33,6 +33,7 @@ sealed interface InterpretResult {
         val code: MissionError,
         val retryable: Boolean = false,
         val retryAfterSeconds: Int = 0,
+        val balance: CreditBalance? = null,
     ) : InterpretResult
 }
 

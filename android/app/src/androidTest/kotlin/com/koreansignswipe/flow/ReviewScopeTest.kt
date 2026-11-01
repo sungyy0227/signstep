@@ -37,19 +37,20 @@ class ReviewScopeTest {
     private fun knowIt() = compose.onNodeWithContentDescription("I know it").performClick()
     private fun dontKnow() = compose.onNodeWithContentDescription("Don’t know — show the meaning").performClick()
 
-    /** Culture & stays: g15 Review, g18 Known, g20 Review, then the summary. */
+    /** Travel & facilities: g18 and g37 Review, the other eight Known, then the summary. */
     private fun finishPlacesWithTwoReviews() {
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
-        dontKnow()
-        compose.waitForText("Got it, next sign")
-        compose.onNodeWithText("Got it, next sign").performClick()
-        compose.waitForText("2 / 3")
-        knowIt()
-        compose.waitForText("3 / 3")
-        dontKnow()
-        compose.waitForText("See my results")
-        compose.onNodeWithText("See my results").performClick()
+        compose.startVisibleCategory("Travel & facilities")
+        for (index in 1..10) {
+            compose.waitForText("$index / 10")
+            if (index == 1 || index == 10) {
+                dontKnow()
+                val next = if (index == 10) "See my results" else "Got it, next sign"
+                compose.waitForText(next)
+                compose.onNodeWithText(next).performClick()
+            } else {
+                knowIt()
+            }
+        }
         compose.waitForTextContaining("Session complete")
     }
 
@@ -57,32 +58,33 @@ class ReviewScopeTest {
         compose.passOnboarding()
         // An earlier session leaves g11 to review.
         compose.startVisibleCategory("Shops & daily life")
-        compose.waitForText("1 / 7")
+        compose.waitForText("1 / 10")
         dontKnow()
         compose.waitForText("Got it, next sign")
         compose.onNodeWithText("Got it, next sign").performClick()
         compose.onNodeWithContentDescription("Close learning").performClick()
         compose.waitForHome()
-        compose.startFirstSetOf("Culture & stays") // the Shops session is still active
+        compose.startFirstSetOf("Travel & facilities") // the Shops session is still active
         compose.waitForText("Start new session")
         compose.onNodeWithText("Start new session").performClick()
-        compose.waitForText("1 / 3")
-        dontKnow()
-        compose.waitForText("Got it, next sign")
-        compose.onNodeWithText("Got it, next sign").performClick()
-        compose.waitForText("2 / 3")
-        knowIt()
-        compose.waitForText("3 / 3")
-        dontKnow()
-        compose.waitForText("See my results")
-        compose.onNodeWithText("See my results").performClick()
+        for (index in 1..10) {
+            compose.waitForText("$index / 10")
+            if (index == 1 || index == 10) {
+                dontKnow()
+                val next = if (index == 10) "See my results" else "Got it, next sign"
+                compose.waitForText(next)
+                compose.onNodeWithText(next).performClick()
+            } else {
+                knowIt()
+            }
+        }
         compose.waitForTextContaining("Session complete")
 
         compose.onNodeWithText("Review 2 again").performClick() // the summary footer is fixed
         compose.waitForText("1 / 2")
         val sessionReview = state().session!!
         assertTrue(sessionReview.origin is SessionRequest.Review && (sessionReview.origin as SessionRequest.Review).scope is ReviewScope.Session)
-        assertEquals("only this session's cards", listOf("g15", "g20"), sessionReview.cardIds.map { it.value }.sorted())
+        assertEquals("only this session's cards", listOf("g18", "g37"), sessionReview.cardIds.map { it.value }.sorted())
 
         compose.onNodeWithContentDescription("Close learning").performClick()
         compose.waitForHome()
@@ -92,7 +94,7 @@ class ReviewScopeTest {
         compose.waitForText("1 / 3")
         val all = state().session!!
         assertEquals(SessionRequest.Review(ReviewScope.All), all.origin)
-        assertEquals("home Review also takes the older g11", listOf("g11", "g15", "g20"), all.cardIds.map { it.value }.sorted())
+        assertEquals("home Review also takes the older g11", listOf("g11", "g18", "g37"), all.cardIds.map { it.value }.sorted())
     }
 
     @Test fun allSignsStartsAKnownSetAgain() { // SEL-10
@@ -102,14 +104,14 @@ class ReviewScopeTest {
         compose.waitForHome()
         compose.onNodeWithContentDescription("All signs").performScrollTo().performClick()
         compose.waitForText("Set 1")
-        compose.onNodeWithText("Culture & stays").performClick()
+        compose.onNodeWithText("Travel & facilities").performClick()
         compose.waitForText("Set 1")
-        compose.onNodeWithText("3 signs · known ones included").performScrollTo()
-        assertTrue("the list has no meanings", compose.onAllNodesWithText("Hanbok rental", substring = true).fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithText("10 signs · known ones included").performScrollTo()
+        assertTrue("the list has no meanings", compose.onAllNodesWithText("Guesthouse", substring = true).fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("Start this set").performScrollTo().performClick()
-        compose.waitForText("1 / 3")
+        compose.waitForText("1 / 10")
         val browse = state().session!!
         assertEquals(SessionMode.BROWSE, browse.mode)
-        assertEquals("the known g18 is studied again", listOf(CardId("g15"), CardId("g18"), CardId("g20")), browse.cardIds)
+        assertEquals("the known g29 and all ten signs are studied again", listOf("g18", "g29", "g30", "g31", "g32", "g33", "g34", "g35", "g36", "g37").map(::CardId), browse.cardIds)
     }
 }

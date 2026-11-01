@@ -11,6 +11,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WorkerHttpTransportTest {
+    private val id = "12345678-1234-4234-8234-123456789abc"
     private class Connection : HttpURLConnection(URL("https://fixture.invalid")) {
         val writes = AtomicInteger()
 
@@ -28,13 +29,22 @@ class WorkerHttpTransportTest {
     }
 
     @Test
+    fun aiUploadIncludesPersistentInstallationHeader() = runBlocking {
+        val connection = Connection()
+        WorkerHttpTransport(connectionFactory = { connection }, installationId = { id })
+            .post(emptyMap(), byteArrayOf(1), "fixture")
+        assertEquals(id, connection.getRequestProperty("X-Installation-Id"))
+        assertEquals("Bearer fixture", connection.getRequestProperty("Authorization"))
+    }
+
+    @Test
     fun canceledQueuedRequestNeverOpensOutputStream() = runBlocking {
         val executor = Executors.newSingleThreadExecutor()
         val latch = CountDownLatch(1)
         executor.submit { latch.await() }
         try {
             val connection = Connection()
-            val transport = WorkerHttpTransport({ connection }, executor)
+            val transport = WorkerHttpTransport({ connection }, executor, installationId = { id })
             val job =
                 launch(start = CoroutineStart.UNDISPATCHED) {
                     transport.post(emptyMap(), byteArrayOf(), "fixture")
@@ -56,7 +66,7 @@ class WorkerHttpTransportTest {
         executor.submit { latch.await() }
         try {
             val connection = Connection()
-            val transport = WorkerHttpTransport({ connection }, executor, 20)
+            val transport = WorkerHttpTransport({ connection }, executor, 20, installationId = { id })
             assertTrue(
                 runCatching { transport.post(emptyMap(), byteArrayOf(), "fixture") }
                     .exceptionOrNull() is java.net.SocketTimeoutException

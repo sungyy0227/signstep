@@ -91,13 +91,11 @@ class KnownCorrectionTest {
 
     @Test fun lastCardButtonKnownSkipsCheck() {
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
-        knowIt()
-        compose.waitForText("2 / 3")
-        knowIt()
-        compose.waitForText("3 / 3")
-        knowIt()
+        compose.startVisibleCategory("Travel & facilities")
+        repeat(10) { index ->
+            compose.waitForText("${index + 1} / 10")
+            knowIt()
+        }
         compose.waitForTextContaining("Session complete")
         assertTrue("the last photo goes straight to the summary", !checkShown())
     }

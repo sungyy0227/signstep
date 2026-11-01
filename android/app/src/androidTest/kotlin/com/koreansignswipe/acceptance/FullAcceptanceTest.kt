@@ -84,29 +84,32 @@ class FullAcceptanceTest {
 
         choose(LanguageChoice.Explicit("ja"))
         compose.waitForText("復習 5") // the same learning, now in Japanese
-        compose.waitForDescription("文化体験・宿泊を表示")
-        compose.onNodeWithContentDescription("文化体験・宿泊を表示").performScrollTo().performClick()
-        compose.waitForDescription("文化体験・宿泊を始める")
-        compose.onNodeWithContentDescription("文化体験・宿泊を始める").performScrollTo().performClick()
-        compose.waitForText("1 / 3")
-        compose.onNodeWithContentDescription("わからない — 意味を見る").performClick()
-        compose.waitForText("韓服（ハンボク）のレンタル") // the Japanese meaning from the bundled pack
-        compose.onNodeWithText("わかった、次へ").performClick()
-        compose.waitForText("2 / 3")
-        compose.onNodeWithContentDescription("わかる").performClick()
-        compose.waitForText("3 / 3")
-        answerAndContinue("わからない — 意味を見る", "結果を見る")
+        compose.waitForDescription("旅行・施設を表示")
+        compose.onNodeWithContentDescription("旅行・施設を表示").performScrollTo().performClick()
+        compose.waitForDescription("旅行・施設を始める")
+        compose.onNodeWithContentDescription("旅行・施設を始める").performScrollTo().performClick()
+        for (index in 1..10) {
+            compose.waitForText("$index / 10")
+            if (index % 2 == 1) {
+                compose.onNodeWithContentDescription("わからない — 意味を見る").performClick()
+                if (index == 1) compose.waitForText("ゲストハウス") // the Japanese bundled meaning
+                compose.waitForText("わかった、次へ")
+                compose.onNodeWithText("わかった、次へ").performClick()
+            } else {
+                compose.onNodeWithContentDescription("わかる").performClick()
+            }
+        }
         compose.waitForTextContaining("セッション完了")
         compose.onNodeWithText("ホームに戻る").performClick()
         compose.waitForHome()
         compose.onNodeWithText("単語帳").performClick()
-        compose.waitForText("공방")
+        compose.waitForText("버스정류장")
 
         choose(LanguageChoice.System)
         compose.waitForText("My words")
         val state = saved().state
-        assertEquals(13, state.records.size)
-        assertEquals(7, state.records.values.count { it.status == LearningStatus.REVIEW })
+        assertEquals(20, state.records.size)
+        assertEquals(10, state.records.values.count { it.status == LearningStatus.REVIEW })
         assertEquals(SessionLifecycle.COMPLETED, state.session?.lifecycle)
         assertNull(state.pendingAnswer)
         assertEquals("the language lives in the platform only", LanguageChoice.System, languages.current().choice)

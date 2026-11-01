@@ -24,24 +24,34 @@ package com.koreansignswipe.domain.model
     override fun toString(): String = value
 }
 
-/** Korean voice choice, independent of the learner's language. */
+/** Playback choice for the single Korean recording, independent of the learner's language.
+ * Legacy stored keys remain stable: typecast = normal, gemini = slow. No Room migration is needed.
+ */
 @JvmInline value class VoiceId(val value: String) {
     override fun toString(): String = value
+    val playbackMode: KoreanPlaybackMode get() = if (this == SLOW) KoreanPlaybackMode.SLOW else KoreanPlaybackMode.NORMAL
 
     companion object {
         val TYPECAST = VoiceId("typecast")
         val GEMINI = VoiceId("gemini")
-        val SUPPORTED = listOf(TYPECAST, GEMINI)
-        val DEFAULT = TYPECAST
+        val NORMAL = TYPECAST
+        val SLOW = GEMINI
+        val SUPPORTED = listOf(NORMAL, SLOW)
+        val DEFAULT = NORMAL
 
         /** Unknown or unreadable stored ids start with the default voice (AUD-01). */
         fun orDefault(raw: String?): VoiceId = SUPPORTED.firstOrNull { it.value == raw } ?: DEFAULT
     }
 }
 
+/** Speed changes preserve pitch; both modes play exactly the same local WAV. */
+enum class KoreanPlaybackMode(val speed: Float, val pitch: Float = 1f) {
+    NORMAL(1f), SLOW(0.8f),
+}
+
 /** BCP 47 language tag. Supported packs are looked up, not fixed in an enum. */
 @JvmInline value class LearnerLocale(val tag: String) {
-    /** Primary language subtag, e.g. `ja` for `ja-JP`. */
-    val language: String get() = tag.substringBefore('-').substringBefore('_').lowercase()
+    /** Bundled pack tag, preserving the Chinese script distinction. */
+    val language: String get() = ContentLanguage.packTag(tag)
     override fun toString(): String = tag
 }

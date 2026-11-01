@@ -123,6 +123,14 @@ class LearningStateCodecTest {
         }
     }
 
+    @Test fun catalogRepairDigestUsesTheFrozenIdsIndependentOfSetOrder() {
+        val change = LearningChange("repair", 3L, LearningCommand.ReconcileCatalog(linkedSetOf(g01, g02)), 1_000L, state)
+        assertEquals(LearningStateCodec.digest(change), LearningStateCodec.digest(change.copy(
+            command = LearningCommand.ReconcileCatalog(linkedSetOf(g02, g01)))))
+        assertNotEquals(LearningStateCodec.digest(change), LearningStateCodec.digest(change.copy(
+            command = LearningCommand.ReconcileCatalog(setOf(g01)))))
+    }
+
     @Test fun damagedPayloadIsAReadErrorNeverAnEmptyState() { // DB-12 at the codec level
         val version = LearningStateCodec.PAYLOAD_SCHEMA_VERSION
         val valid = LearningStateCodec.encode(state)

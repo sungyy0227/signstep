@@ -53,7 +53,7 @@ data class SettingsUiState(
 data class VoiceSample(val cardId: CardId, val korean: String, val available: Boolean)
 
 /**
- * SC-08: Korean voice (부끄 · Typecast / Kore · Gemini, the coffee sample in the chosen voice and a Retry if
+ * SC-08: Korean playback speed (normal / slow, the coffee sample at the chosen speed and a Retry if
  * the choice could not be saved), Quiz grading, How swiping works, Reset learning progress behind DG-03 and
  * the note that progress stays on this device. Reset clears learning only; the guide flag and the voice stay (UND-10).
  */

@@ -28,6 +28,15 @@ class HttpMissionJudgeAdapterTest {
         }
 
     @Test
+    fun exhaustedCreditsKeepServerBalanceForSameAttemptRetry() {
+        val result = evaluate(402, """{"error":{"code":"CREDITS_EXHAUSTED","retryable":true},"balance":{"dailyFreeRemaining":0,"dailyFreeLimit":3,"rewardCredits":0,"resetsAt":"2026-10-28T15:00:00.000Z","adsMode":"demo"}}""") as MissionEvaluationResult.Error
+        assertEquals(MissionError.CREDITS_EXHAUSTED, result.code)
+        assertTrue(result.retryable)
+        assertEquals(0, result.balance!!.total)
+        assertEquals(1793199600000L, result.balance!!.resetsAt)
+    }
+
+    @Test
     fun successAndInsufficientAreDifferent() {
         assertEquals(
             MissionVerdict.MATCH,

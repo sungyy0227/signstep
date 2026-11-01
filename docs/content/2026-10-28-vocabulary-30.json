@@ -1,0 +1,152 @@
+[
+  {
+    "id": "g01",
+    "korean": "커피",
+    "category": "food"
+  },
+  {
+    "id": "g02",
+    "korean": "빵집",
+    "category": "food"
+  },
+  {
+    "id": "g03",
+    "korean": "떡볶이",
+    "category": "food"
+  },
+  {
+    "id": "g04",
+    "korean": "김밥",
+    "category": "food"
+  },
+  {
+    "id": "g05",
+    "korean": "국수",
+    "category": "food"
+  },
+  {
+    "id": "g06",
+    "korean": "비빔밥",
+    "category": "food"
+  },
+  {
+    "id": "g07",
+    "korean": "만두",
+    "category": "food"
+  },
+  {
+    "id": "g08",
+    "korean": "삼겹살",
+    "category": "food"
+  },
+  {
+    "id": "g21",
+    "korean": "고깃집",
+    "category": "food"
+  },
+  {
+    "id": "g22",
+    "korean": "치킨",
+    "category": "food"
+  },
+  {
+    "id": "g16",
+    "korean": "편의점",
+    "category": "shops"
+  },
+  {
+    "id": "g17",
+    "korean": "약국",
+    "category": "shops"
+  },
+  {
+    "id": "g23",
+    "korean": "마트",
+    "category": "shops"
+  },
+  {
+    "id": "g11",
+    "korean": "서점",
+    "category": "shops"
+  },
+  {
+    "id": "g19",
+    "korean": "꽃집",
+    "category": "shops"
+  },
+  {
+    "id": "g24",
+    "korean": "미용실",
+    "category": "shops"
+  },
+  {
+    "id": "g25",
+    "korean": "세탁소",
+    "category": "shops"
+  },
+  {
+    "id": "g26",
+    "korean": "안경점",
+    "category": "shops"
+  },
+  {
+    "id": "g27",
+    "korean": "병원",
+    "category": "shops"
+  },
+  {
+    "id": "g28",
+    "korean": "은행",
+    "category": "shops"
+  },
+  {
+    "id": "g29",
+    "korean": "호텔",
+    "category": "places"
+  },
+  {
+    "id": "g18",
+    "korean": "게스트하우스",
+    "category": "places"
+  },
+  {
+    "id": "g30",
+    "korean": "화장실",
+    "category": "places"
+  },
+  {
+    "id": "g31",
+    "korean": "주차장",
+    "category": "places"
+  },
+  {
+    "id": "g32",
+    "korean": "입구",
+    "category": "places"
+  },
+  {
+    "id": "g33",
+    "korean": "출구",
+    "category": "places"
+  },
+  {
+    "id": "g34",
+    "korean": "매표소",
+    "category": "places"
+  },
+  {
+    "id": "g35",
+    "korean": "안내소",
+    "category": "places"
+  },
+  {
+    "id": "g36",
+    "korean": "지하철",
+    "category": "places"
+  },
+  {
+    "id": "g37",
+    "korean": "버스정류장",
+    "category": "places"
+  }
+]

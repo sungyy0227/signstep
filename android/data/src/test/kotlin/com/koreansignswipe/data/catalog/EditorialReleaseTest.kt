@@ -13,9 +13,9 @@ class EditorialReleaseTest {
         val assets = File(root, "data/src/main/assets")
         val errors = mutableListOf<String>()
         val cards = JSONObject(File(assets, "catalog/cards.json").readText()).getJSONArray("cards")
-        for (tag in listOf("en", "ja")) {
+        for (tag in listOf("en", "ja", "zh-CN", "zh-TW")) {
             val pack = JSONObject(File(assets, "explanations/$tag.json").readText()).getJSONObject("cards")
-            if (pack.length() != 20) errors += "$tag: expected 20 explanations"
+            if (pack.length() != cards.length()) errors += "$tag: expected ${cards.length()} explanations"
             for (i in 0 until cards.length()) {
                 val card = cards.getJSONObject(i)
                 val id = card.getString("id")
@@ -30,7 +30,10 @@ class EditorialReleaseTest {
             "data/src/main/assets/quiz/questions.json", "data/src/main/assets/quiz/questions-ja.json",
             "app/src/main/res/values/strings.xml", "app/src/main/res/values-ja/strings.xml",
             "data/src/main/assets/missions/en.json", "data/src/main/assets/missions/ja.json",
-            "data/src/main/assets/interpret/en.json", "data/src/main/assets/interpret/ja.json")
+            "data/src/main/assets/interpret/en.json", "data/src/main/assets/interpret/ja.json") + listOf("zh-CN", "zh-TW").flatMap { tag -> listOf(
+            "data/src/main/assets/explanations/$tag.json", "data/src/main/assets/quiz/$tag.json",
+            "data/src/main/assets/missions/$tag.json", "data/src/main/assets/interpret/$tag.json",
+            "app/src/main/res/values-b+zh+${if (tag == "zh-CN") "Hans" else "Hant"}/strings.xml") }
         assertEquals("review inventory must cover all language assets", expected.toSet(), csv.map { it[0] }.toSet())
         assertEquals(expected.size, csv.size)
         csv.forEach { row ->

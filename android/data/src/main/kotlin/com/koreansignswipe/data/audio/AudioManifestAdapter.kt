@@ -11,10 +11,11 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * `assets/audio/manifest.json` and its 40 clips (Typecast 부끄 MP3, Gemini Kore WAV), copied unchanged
- * from the prototype with their generation records. A clip is Available only when its manifest entry
+ * `assets/audio/manifest.json` and its 30 Korean WAV recordings. Normal and slow share the same file;
+ * the legacy preference id is retained in the result so Media3 applies its playback speed.
+ * A clip is Available only when its manifest entry
  * names this card's Korean text and the file has the recorded size, SHA-256 and a matching MP3/WAV
- * header; a missing entry or file is Missing, anything else Invalid. A voice never borrows the other's clip.
+ * header; a missing entry or file is Missing, anything else Invalid.
  */
 class AudioManifestAdapter(private val assets: AssetSource) {
     private val manifest: JSONObject? by lazy {
@@ -32,13 +33,14 @@ class AudioManifestAdapter(private val assets: AssetSource) {
     }
 
     private fun check(voice: VoiceId, card: Card): AudioAvailability {
-        val format = FORMATS[voice] ?: return AudioAvailability.Missing
-        val entry = manifest?.optJSONObject("voices")?.optJSONObject(voice.value)?.optJSONObject("cards")?.optJSONObject(card.id.value)
+        if (voice !in VoiceId.SUPPORTED) return AudioAvailability.Missing
+        val format = "wav"
+        val entry = manifest?.optJSONObject("voices")?.optJSONObject("korean")?.optJSONObject("cards")?.optJSONObject(card.id.value)
             ?: return AudioAvailability.Missing
         val file = entry.optString("file").takeIf { it.isNotBlank() } ?: return AudioAvailability.Invalid
         val bytes = assets.open("audio/$file")?.use { it.readBytes() } ?: return AudioAvailability.Missing
         val valid = entry.optString("text") == card.koreanText &&
-            file == "${voice.value}/${card.id.value}.$format" &&
+            file == "korean/${card.id.value}.$format" &&
             bytes.size.toLong() == entry.optLong("bytes", -1) &&
             sha256(bytes) == entry.optString("sha256") &&
             hasHeader(bytes, format)
@@ -57,6 +59,5 @@ class AudioManifestAdapter(private val assets: AssetSource) {
 
     private companion object {
         const val MANIFEST = "audio/manifest.json"
-        val FORMATS = mapOf(VoiceId.TYPECAST to "mp3", VoiceId.GEMINI to "wav")
     }
 }

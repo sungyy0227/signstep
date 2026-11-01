@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "zh-CN",
+  "source": {
+    "file": "android/data/src/main/assets/catalog/cards.json",
+    "revision": "phase-22",
+    "status": "AI-authored draft; independent language and Korean-meaning review pending."
+  },
+  "items": [
+    {
+      "id": "g01-def",
+      "cardId": "g01",
+      "type": "DEFINITION",
+      "prompt": "用烘焙过的咖啡豆冲泡的饮品。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g01-sit",
+      "cardId": "g01",
+      "type": "SITUATION",
+      "prompt": "你想点一杯冰美式，应该找哪个饮品词？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g02-def",
+      "cardId": "g02",
+      "type": "DEFINITION",
+      "prompt": "主要出售面包和烘焙糕点的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g02-sit",
+      "cardId": "g02",
+      "type": "SITUATION",
+      "prompt": "你想买刚出炉的面包当早餐，应该找哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g03-def",
+      "cardId": "g03",
+      "type": "DEFINITION",
+      "prompt": "把有嚼劲的年糕放在通常呈红色的辣酱中烹煮的韩式料理。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g03-sit",
+      "cardId": "g03",
+      "type": "SITUATION",
+      "prompt": "你想尝尝用辣酱煮的软糯韩式年糕小吃，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g04-def",
+      "cardId": "g04",
+      "type": "DEFINITION",
+      "prompt": "用紫菜包住米饭和配料，再切成小块的料理。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g04-sit",
+      "cardId": "g04",
+      "type": "SITUATION",
+      "prompt": "你想买切成小块、里面有米饭和蔬菜的紫菜卷去野餐，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g05-def",
+      "cardId": "g05",
+      "type": "DEFINITION",
+      "prompt": "把面团制成细长条后烹调的面食。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g05-sit",
+      "cardId": "g05",
+      "type": "SITUATION",
+      "prompt": "你想吃一碗热汤面，应该找哪个食物词？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g06-def",
+      "cardId": "g06",
+      "type": "DEFINITION",
+      "prompt": "把米饭、蔬菜等配料和酱料拌匀后食用的韩式饭料理。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g06-sit",
+      "cardId": "g06",
+      "type": "SITUATION",
+      "prompt": "你想在同一个碗里把米饭、蔬菜和酱料拌着吃，应该选哪道料理？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g07-def",
+      "cardId": "g07",
+      "type": "DEFINITION",
+      "prompt": "用面皮包住肉或蔬菜等咸味馅料的小食。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g07-sit",
+      "cardId": "g07",
+      "type": "SITUATION",
+      "prompt": "你想吃包着肉或蔬菜馅的韩式蒸饺，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g08-def",
+      "cardId": "g08",
+      "type": "DEFINITION",
+      "prompt": "猪腹部肥肉与瘦肉相间的一个肉类部位。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g08-sit",
+      "cardId": "g08",
+      "type": "SITUATION",
+      "prompt": "你正在看烤肉菜单，想点的具体部位是猪五花肉，应该找哪个食物词？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g21-def",
+      "cardId": "g21",
+      "type": "DEFINITION",
+      "prompt": "以烤肉为主、常设有餐桌烤炉的餐厅。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g21-sit",
+      "cardId": "g21",
+      "type": "SITUATION",
+      "prompt": "你还没决定吃猪肉还是牛肉，想先找到一家烤肉餐厅，应该选哪块表示店铺类型的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g22-def",
+      "cardId": "g22",
+      "type": "DEFINITION",
+      "prompt": "韩式鸡肉料理，通常炸制后搭配不同酱料。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g22-sit",
+      "cardId": "g22",
+      "type": "SITUATION",
+      "prompt": "你想买一盒外皮酥脆的炸鸡带回住处分享，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g16-def",
+      "cardId": "g16",
+      "type": "DEFINITION",
+      "prompt": "方便快速购买零食、饮料和日用品的小型便利商店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g16-sit",
+      "cardId": "g16",
+      "type": "SITUATION",
+      "prompt": "你只想在附近的小店快速买份零食，不打算采购几天的食材，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g17-def",
+      "cardId": "g17",
+      "type": "DEFINITION",
+      "prompt": "由药剂师出售药品或调配处方药的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g17-sit",
+      "cardId": "g17",
+      "type": "SITUATION",
+      "prompt": "你想向药剂师咨询头痛药，应该找哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g23-def",
+      "cardId": "g23",
+      "type": "DEFINITION",
+      "prompt": "出售蔬菜等食品以及日用品的超市或食品杂货店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g23-sit",
+      "cardId": "g23",
+      "type": "SITUATION",
+      "prompt": "你想一次采购几天的食材、蔬菜和日用品，应该选哪种商店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-def",
+      "cardId": "g11",
+      "type": "DEFINITION",
+      "prompt": "主要出售书籍的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-sit",
+      "cardId": "g11",
+      "type": "SITUATION",
+      "prompt": "你想逛逛书架并买一本小说，应该选哪家店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g19-def",
+      "cardId": "g19",
+      "type": "DEFINITION",
+      "prompt": "出售鲜花和花束的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g19-sit",
+      "cardId": "g19",
+      "type": "SITUATION",
+      "prompt": "你想请店员做一束生日花束，应该选哪家店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g24-def",
+      "cardId": "g24",
+      "type": "DEFINITION",
+      "prompt": "提供剪发和发型设计的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g24-sit",
+      "cardId": "g24",
+      "type": "SITUATION",
+      "prompt": "你想在旅行期间剪头发，应该找哪家店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-def",
+      "cardId": "g25",
+      "type": "DEFINITION",
+      "prompt": "接收顾客衣物并提供洗涤或干洗服务的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-sit",
+      "cardId": "g25",
+      "type": "SITUATION",
+      "prompt": "你想把外套交给专业人员清洗，过几天再来取，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-def",
+      "cardId": "g26",
+      "type": "DEFINITION",
+      "prompt": "专门销售眼镜和相关光学用品的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-sit",
+      "cardId": "g26",
+      "type": "SITUATION",
+      "prompt": "你的眼镜架坏了，想找眼镜专卖店咨询，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-def",
+      "cardId": "g27",
+      "type": "DEFINITION",
+      "prompt": "由医生为病人诊察和治疗的医疗机构。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-sit",
+      "cardId": "g27",
+      "type": "SITUATION",
+      "prompt": "你身体不舒服，想请医生检查，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-def",
+      "cardId": "g28",
+      "type": "DEFINITION",
+      "prompt": "办理存款等金融业务的机构。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-sit",
+      "cardId": "g28",
+      "type": "SITUATION",
+      "prompt": "你想在银行柜台询问外币兑换，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-def",
+      "cardId": "g29",
+      "type": "DEFINITION",
+      "prompt": "提供客房和酒店服务、类型标为酒店的住宿设施。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-sit",
+      "cardId": "g29",
+      "type": "SITUATION",
+      "prompt": "你的订单写的是有前台的酒店，哪块招牌与预订的住宿类型相符？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-def",
+      "cardId": "g18",
+      "type": "DEFINITION",
+      "prompt": "类型为 guesthouse 的小型旅舍，旅行者可能共用部分设施。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-sit",
+      "cardId": "g18",
+      "type": "SITUATION",
+      "prompt": "你的订单明确写着 guesthouse，并介绍了共用厨房，哪块招牌与预订的住宿类型相符？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-def",
+      "cardId": "g30",
+      "type": "DEFINITION",
+      "prompt": "供人如厕使用的设施。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-sit",
+      "cardId": "g30",
+      "type": "SITUATION",
+      "prompt": "观光途中你需要上厕所，应该找哪个标志？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-def",
+      "cardId": "g31",
+      "type": "DEFINITION",
+      "prompt": "专门供车辆停放的场地或建筑。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-sit",
+      "cardId": "g31",
+      "type": "SITUATION",
+      "prompt": "你正在开车，需要找指定的地方停车，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-def",
+      "cardId": "g32",
+      "type": "DEFINITION",
+      "prompt": "进入建筑或区域内部的通道口。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-sit",
+      "cardId": "g32",
+      "type": "SITUATION",
+      "prompt": "你在建筑外面，想走进去，应该按哪个方向标志走？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-def",
+      "cardId": "g33",
+      "type": "DEFINITION",
+      "prompt": "离开建筑或区域、走到外面的通道口。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-sit",
+      "cardId": "g33",
+      "type": "SITUATION",
+      "prompt": "参观结束后你想离开建筑，应该按哪个方向标志走？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-def",
+      "cardId": "g34",
+      "type": "DEFINITION",
+      "prompt": "出售门票或交通票的柜台、窗口。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-sit",
+      "cardId": "g34",
+      "type": "SITUATION",
+      "prompt": "你需要到有工作人员的窗口买一张门票，应该找哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-def",
+      "cardId": "g35",
+      "type": "DEFINITION",
+      "prompt": "为游客提供信息和问路服务的柜台或中心。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-sit",
+      "cardId": "g35",
+      "type": "SITUATION",
+      "prompt": "你想向工作人员要一张地图，并询问附近景点怎么走，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-def",
+      "cardId": "g36",
+      "type": "DEFINITION",
+      "prompt": "在城市内运行、也称为 metro 的轨道交通。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-sit",
+      "cardId": "g36",
+      "type": "SITUATION",
+      "prompt": "你想搭乘市内的地铁列车，应该找哪个交通词？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-def",
+      "cardId": "g37",
+      "type": "DEFINITION",
+      "prompt": "公交车供乘客上下车的指定停靠站。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-sit",
+      "cardId": "g37",
+      "type": "SITUATION",
+      "prompt": "你已经知道要坐的公交线路号码，现在想找等车的地方，应该选哪块招牌？",
+      "review": {
+        "status": "draft"
+      }
+    }
+  ],
+  "confusable": [
+    [
+      "g08",
+      "g21"
+    ],
+    [
+      "g16",
+      "g23"
+    ],
+    [
+      "g29",
+      "g18"
+    ],
+    [
+      "g34",
+      "g35"
+    ]
+  ]
+}

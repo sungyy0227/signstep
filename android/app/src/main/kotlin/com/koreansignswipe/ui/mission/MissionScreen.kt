@@ -26,6 +26,7 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.koreansignswipe.ui.credits.*
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.*
 import com.koreansignswipe.platform.mission.MissionCameraAccess
@@ -52,6 +53,7 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
             viewModel::cameraResult,
         )
     var accessOpen by rememberSaveable { mutableStateOf(false) }
+    var picking by rememberSaveable { mutableStateOf(false) }
     val back = {
         if (state.stage == MissionStage.LIST) {
             viewModel.leave()
@@ -73,19 +75,28 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
         AppBar(
             stringResource(R.string.mission_title),
             leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) },
-        ) { IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
+        ) { ScanCreditChip(viewModel.scan,enabled=!state.busy); IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 22.dp)
                 .animateContentSize(),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            if (state.stage == MissionStage.LIST) MissionListScreen(state.missions, viewModel::select)
-            else {
-                state.selected?.let { MissionPrompt(it.prompt) }
+            state.selected?.let { MissionPrompt(it.prompt) }
+            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                TextButton(onClick=viewModel::drawMission,enabled=!state.busy,modifier=Modifier.testTag("mission-draw")) { Text(stringResource(R.string.mission_draw)) }
+                TextButton(onClick={picking=!picking},enabled=!state.busy,modifier=Modifier.testTag("mission-pick")) { Text(stringResource(R.string.mission_pick)) }
+            }
+            if (picking) MissionListScreen(state.missions) { viewModel.select(it); picking=false }
+            if (state.stage == MissionStage.LIST) {
+                state.selected?.let { mission ->
+                    TextButton(onClick={viewModel.select(mission.id)},modifier=Modifier.testTag("mission-start")) { Text(stringResource(R.string.mission_start_current)) }
+                }
+            } else {
                 if (state.stage == MissionStage.RESULT)
-                    MissionResultScreen(state, viewModel::retrySave, viewModel::takePhoto, viewModel::leave)
+                    MissionResultScreen(state, viewModel::retrySave, viewModel::takePhoto, viewModel::drawMission)
                 else MissionCaptureScreen(state, viewModel::takePhoto, viewModel::submit)
+                if(state.notCharged) Text(stringResource(R.string.scan_not_charged),style=MaterialTheme.typography.bodySmall)
                 state.error?.let { error ->
                     val canAct = error.code != MissionError.SAVE_FAILED && state.preview != null && !state.busy
                     val newAttempt = canAct && !error.retryable &&
@@ -109,6 +120,7 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
             if (!state.accessReady && state.stage != MissionStage.RESULT) AccessNeeded(onSetUp = { accessOpen = true })
         }
     }
+    ScanCreditDialogs(viewModel.scan,viewModel::resumeAfterReward)
     if (state.askConsent)
         AlertDialog(
             onDismissRequest = { viewModel.consent(false) },
@@ -308,6 +320,8 @@ fun AccessNeeded(onSetUp: () -> Unit) {
 
 private fun errorText(code: MissionError) =
     when (code) {
+        MissionError.CREDITS_EXHAUSTED -> R.string.scan_exhausted
+        MissionError.INSTALLATION_REQUIRED -> R.string.scan_update_required
         MissionError.OFFLINE -> R.string.mission_offline
         MissionError.ACCESS_REQUIRED -> R.string.mission_access_required
         MissionError.ACCESS_EXPIRED -> R.string.mission_expired

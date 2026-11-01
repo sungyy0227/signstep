@@ -83,7 +83,7 @@ fun ListenControl(cardId: CardId, korean: String, available: Boolean, modifier: 
 
 @Composable
 private fun voiceLabel(voice: VoiceId): String = when (voice) {
-    VoiceId.TYPECAST -> stringResource(R.string.voice_typecast)
-    VoiceId.GEMINI -> stringResource(R.string.voice_gemini)
+    VoiceId.NORMAL -> stringResource(R.string.voice_typecast)
+    VoiceId.SLOW -> stringResource(R.string.voice_gemini)
     else -> voice.value
 }

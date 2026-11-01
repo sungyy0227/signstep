@@ -1,5 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  "vars": { "ADS_MODE": "demo" },
   "name": "korean-sign-study",
   "account_id": "3d7bd60e195692a4b26d85bb1ff4c513",
   "main": "src/index.ts",

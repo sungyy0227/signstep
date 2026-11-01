@@ -41,6 +41,15 @@ class HttpSignInterpreterAdapterTest {
     private fun success(text: String) = (interpret(text = text) as InterpretResult.Success).interpretation
 
     @Test
+    fun exhaustedCreditsKeepServerBalanceForSameRequestRetry() {
+        val result = interpret(402, """{"error":{"code":"CREDITS_EXHAUSTED","retryable":true},"balance":{"dailyFreeRemaining":0,"dailyFreeLimit":3,"rewardCredits":0,"resetsAt":"2026-10-28T15:00:00.000Z","adsMode":"off"}}""") as InterpretResult.Error
+        assertEquals(MissionError.CREDITS_EXHAUSTED, result.code)
+        assertTrue(result.retryable)
+        assertEquals(0, result.balance!!.total)
+        assertFalse(result.balance!!.demoAdsEnabled)
+    }
+
+    @Test
     fun specificGeneralUnsupportedAndInsufficientAreDistinct() {
         assertEquals(DescriptionLevel.SPECIFIC, success(body()).level)
         val general = success(body(description = "RESTAURANT_GENERAL", level = "GENERAL"))

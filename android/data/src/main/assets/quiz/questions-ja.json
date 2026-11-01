@@ -2,15 +2,16 @@
   "schemaVersion": 1,
   "languageTag": "ja",
   "source": {
-    "file": "quiz/questions.json",
-    "status": "machine-authored draft; independent editorial and Korean meaning review pending"
+    "file": "android/data/src/main/assets/catalog/cards.json",
+    "revision": "phase-22",
+    "status": "AI-authored draft; independent language and Korean-meaning review pending."
   },
   "items": [
     {
       "id": "g01-def",
       "cardId": "g01",
       "type": "DEFINITION",
-      "prompt": "焙煎した豆からいれる、カフェでよく飲まれる飲み物です。",
+      "prompt": "焙煎したコーヒー豆からいれる飲み物です。",
       "review": {
         "status": "draft"
       }
@@ -19,7 +20,7 @@
       "id": "g01-sit",
       "cardId": "g01",
       "type": "SITUATION",
-      "prompt": "観光に出かける前に、カフェインの入った一杯でひと息つきたいです。",
+      "prompt": "アイスアメリカーノを注文したいとき、どの飲み物の言葉を探しますか。",
       "review": {
         "status": "draft"
       }
@@ -28,7 +29,7 @@
       "id": "g02-def",
       "cardId": "g02",
       "type": "DEFINITION",
-      "prompt": "パンを焼いて売るお店です。",
+      "prompt": "パンや焼き菓子を主に売るお店です。",
       "review": {
         "status": "draft"
       }
@@ -37,7 +38,7 @@
       "id": "g02-sit",
       "cardId": "g02",
       "type": "SITUATION",
-      "prompt": "朝食に焼きたてのクロワッサンを買いたいです。",
+      "prompt": "朝食用の焼きたてのパンを買いたいとき、どの看板を探しますか。",
       "review": {
         "status": "draft"
       }
@@ -46,7 +47,7 @@
       "id": "g03-def",
       "cardId": "g03",
       "type": "DEFINITION",
-      "prompt": "もちを辛いソースで煮た料理です。",
+      "prompt": "もちもちした餅を、主に赤い辛いたれで煮た韓国料理です。",
       "review": {
         "status": "draft"
       }
@@ -55,7 +56,7 @@
       "id": "g03-sit",
       "cardId": "g03",
       "type": "SITUATION",
-      "prompt": "友人が、韓国のもちを使った辛い軽食を食べてみたいと言っています。",
+      "prompt": "屋台で、もちもちした餅の辛い煮込みを食べたいとき、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -64,7 +65,7 @@
       "id": "g04-def",
       "cardId": "g04",
       "type": "DEFINITION",
-      "prompt": "ご飯と具をのりで巻き、ひと口サイズに切った料理です。",
+      "prompt": "ご飯や具をのりで巻いて切り分けた韓国料理です。",
       "review": {
         "status": "draft"
       }
@@ -73,7 +74,7 @@
       "id": "g04-sit",
       "cardId": "g04",
       "type": "SITUATION",
-      "prompt": "持ち帰りやすい、のりで巻いたご飯の軽食を買いたいです。",
+      "prompt": "ピクニック用に、ご飯や野菜が入った一口サイズの韓国ののり巻きを買いたいとき、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -82,7 +83,7 @@
       "id": "g05-def",
       "cardId": "g05",
       "type": "DEFINITION",
-      "prompt": "麺を使った料理で、温かい汁麺などさまざまな種類があります。",
+      "prompt": "小麦粉などで作った細長い麺を使う料理です。",
       "review": {
         "status": "draft"
       }
@@ -91,7 +92,7 @@
       "id": "g05-sit",
       "cardId": "g05",
       "type": "SITUATION",
-      "prompt": "温かいスープに入った麺を食べたいです。",
+      "prompt": "温かいスープに入った麺を食べたいとき、どの食べ物の言葉を探しますか。",
       "review": {
         "status": "draft"
       }
@@ -100,7 +101,7 @@
       "id": "g06-def",
       "cardId": "g06",
       "type": "DEFINITION",
-      "prompt": "ご飯の上に野菜などの具をのせ、混ぜて食べる料理です。",
+      "prompt": "ご飯と野菜などの具を、器の中で混ぜて食べる韓国料理です。",
       "review": {
         "status": "draft"
       }
@@ -109,7 +110,7 @@
       "id": "g06-sit",
       "cardId": "g06",
       "type": "SITUATION",
-      "prompt": "全州で、具とご飯を混ぜて食べる名物料理を試したいです。",
+      "prompt": "ご飯、野菜、たれを一つの器で混ぜて食べたいとき、どの料理を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -118,7 +119,7 @@
       "id": "g07-def",
       "cardId": "g07",
       "type": "DEFINITION",
-      "prompt": "肉や野菜などの具を皮で包んだ料理です。",
+      "prompt": "小麦粉などの皮で肉や野菜の具を包んだ料理です。",
       "review": {
         "status": "draft"
       }
@@ -127,7 +128,7 @@
       "id": "g07-sit",
       "cardId": "g07",
       "type": "SITUATION",
-      "prompt": "小腹がすいたので、蒸した韓国の餃子を食べたいです。",
+      "prompt": "肉や野菜が入った韓国の蒸し餃子を食べたいとき、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -136,7 +137,7 @@
       "id": "g08-def",
       "cardId": "g08",
       "type": "DEFINITION",
-      "prompt": "韓国の焼肉でよく食べる、脂身が層になった豚バラ肉です。",
+      "prompt": "脂身と赤身が層になった、豚のバラ肉です。",
       "review": {
         "status": "draft"
       }
@@ -145,133 +146,43 @@
       "id": "g08-sit",
       "cardId": "g08",
       "type": "SITUATION",
-      "prompt": "友人たちと、豚バラ肉を焼いて食べる韓国の焼肉に行きたいです。",
+      "prompt": "焼肉のメニューで、肉の部位として豚バラを選びたいとき、どの言葉を探しますか。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g09-def",
-      "cardId": "g09",
+      "id": "g21-def",
+      "cardId": "g21",
       "type": "DEFINITION",
-      "prompt": "座ってお茶を楽しめるお店です。",
+      "prompt": "肉料理、特に焼肉を中心に提供する飲食店です。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g09-sit",
-      "cardId": "g09",
+      "id": "g21-sit",
+      "cardId": "g21",
       "type": "SITUATION",
-      "prompt": "仁寺洞で韓国の伝統茶を飲みながら休憩したいです。",
+      "prompt": "豚肉か牛肉かを選ぶ前に、まず焼肉店そのものを探したいとき、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g10-def",
-      "cardId": "g10",
+      "id": "g22-def",
+      "cardId": "g22",
       "type": "DEFINITION",
-      "prompt": "魚の刺身を中心にした海鮮料理を出すお店です。",
+      "prompt": "韓国式の鶏料理で、主に揚げてソースなどと一緒に提供されます。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g10-sit",
-      "cardId": "g10",
+      "id": "g22-sit",
+      "cardId": "g22",
       "type": "SITUATION",
-      "prompt": "海辺の市場で、魚の刺身を食べられるお店を探しています。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g11-def",
-      "cardId": "g11",
-      "type": "DEFINITION",
-      "prompt": "本を売るお店です。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g11-sit",
-      "cardId": "g11",
-      "type": "SITUATION",
-      "prompt": "旅行ガイドや、旅の途中に読む小説を探しています。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g12-def",
-      "cardId": "g12",
-      "type": "DEFINITION",
-      "prompt": "文房具や小さなインテリア用品などを扱うお店です。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g12-sit",
-      "cardId": "g12",
-      "type": "SITUATION",
-      "prompt": "かわいい文房具や、部屋に飾る小物を見て回りたいです。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g13-def",
-      "cardId": "g13",
-      "type": "DEFINITION",
-      "prompt": "旅の思い出に買ったり、人に贈ったりする品物です。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g13-sit",
-      "cardId": "g13",
-      "type": "SITUATION",
-      "prompt": "帰国前に、済州のキーホルダーやマグネットを買いたいです。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g14-def",
-      "cardId": "g14",
-      "type": "DEFINITION",
-      "prompt": "人物写真などを撮影してもらえるお店です。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g14-sit",
-      "cardId": "g14",
-      "type": "SITUATION",
-      "prompt": "証明写真を撮ってもらえるお店を探しています。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g15-def",
-      "cardId": "g15",
-      "type": "DEFINITION",
-      "prompt": "韓国の伝統衣装を借りられるお店です。",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g15-sit",
-      "cardId": "g15",
-      "type": "SITUATION",
-      "prompt": "宮殿を訪れるときに、韓国の伝統衣装を借りて着てみたいです。",
+      "prompt": "宿で分けて食べるため、カリッと揚げたチキンを一箱買いたいとき、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -280,7 +191,7 @@
       "id": "g16-def",
       "cardId": "g16",
       "type": "DEFINITION",
-      "prompt": "飲み物や軽食、日用品などを売る身近なお店です。",
+      "prompt": "お菓子や飲み物、日用品を手軽に買えるコンビニエンスストアです。",
       "review": {
         "status": "draft"
       }
@@ -289,7 +200,7 @@
       "id": "g16-sit",
       "cardId": "g16",
       "type": "SITUATION",
-      "prompt": "夜に水と軽い食べ物を買える、近くのお店を探しています。",
+      "prompt": "まとめ買いではなく、近くの小さなお店で軽食をさっと買いたいとき、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -298,7 +209,7 @@
       "id": "g17-def",
       "cardId": "g17",
       "type": "DEFINITION",
-      "prompt": "薬を買ったり、薬剤師に相談したりできる場所です。",
+      "prompt": "薬剤師が薬を販売したり、調剤したりするお店です。",
       "review": {
         "status": "draft"
       }
@@ -307,25 +218,43 @@
       "id": "g17-sit",
       "cardId": "g17",
       "type": "SITUATION",
-      "prompt": "頭が痛いので、薬について薬剤師に相談したいです。",
+      "prompt": "頭痛薬について薬剤師に相談したいとき、どの看板を探しますか。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g18-def",
-      "cardId": "g18",
+      "id": "g23-def",
+      "cardId": "g23",
       "type": "DEFINITION",
-      "prompt": "旅行者向けの小規模な宿泊施設です。",
+      "prompt": "野菜などの食料品や日用品を売るスーパー、食料品店です。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g18-sit",
-      "cardId": "g18",
+      "id": "g23-sit",
+      "cardId": "g23",
       "type": "SITUATION",
-      "prompt": "旅行者向けの小さな宿に泊まりたいです。",
+      "prompt": "数日分の食材や日用品をまとめて買いたいとき、どの店の看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-def",
+      "cardId": "g11",
+      "type": "DEFINITION",
+      "prompt": "本を主に販売するお店です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-sit",
+      "cardId": "g11",
+      "type": "SITUATION",
+      "prompt": "本棚を見て小説を一冊買いたいとき、どの店の看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -334,7 +263,7 @@
       "id": "g19-def",
       "cardId": "g19",
       "type": "DEFINITION",
-      "prompt": "花や花束などを売るお店です。",
+      "prompt": "花や花束を販売するお店です。",
       "review": {
         "status": "draft"
       }
@@ -343,25 +272,277 @@
       "id": "g19-sit",
       "cardId": "g19",
       "type": "SITUATION",
-      "prompt": "友人の誕生日に贈る花束を買いたいです。",
+      "prompt": "誕生日の贈り物に花束を作ってもらいたいとき、どの店の看板を選びますか。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g20-def",
-      "cardId": "g20",
+      "id": "g24-def",
+      "cardId": "g24",
       "type": "DEFINITION",
-      "prompt": "手作りの作品を制作する場所です。",
+      "prompt": "髪のカットやヘアスタイリングをするお店です。",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g20-sit",
-      "cardId": "g20",
+      "id": "g24-sit",
+      "cardId": "g24",
       "type": "SITUATION",
-      "prompt": "陶芸などのものづくり体験ができる場所を探しています。",
+      "prompt": "旅行中に髪を切りたいとき、どの店の看板を探しますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-def",
+      "cardId": "g25",
+      "type": "DEFINITION",
+      "prompt": "衣類を預かり、洗濯やドライクリーニングをするお店です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-sit",
+      "cardId": "g25",
+      "type": "SITUATION",
+      "prompt": "ジャケットを専門のお店に預けて洗ってもらい、後日受け取りたいとき、どの看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-def",
+      "cardId": "g26",
+      "type": "DEFINITION",
+      "prompt": "眼鏡や関連用品を専門に扱うお店です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-sit",
+      "cardId": "g26",
+      "type": "SITUATION",
+      "prompt": "眼鏡のフレームが壊れたので、眼鏡の専門店に相談したいとき、どの看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-def",
+      "cardId": "g27",
+      "type": "DEFINITION",
+      "prompt": "医師が患者を診察し、治療する医療施設です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-sit",
+      "cardId": "g27",
+      "type": "SITUATION",
+      "prompt": "体調が悪く、医師の診察を受けたいとき、どの看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-def",
+      "cardId": "g28",
+      "type": "DEFINITION",
+      "prompt": "預金などの金融サービスを提供する施設です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-sit",
+      "cardId": "g28",
+      "type": "SITUATION",
+      "prompt": "通貨の両替について銀行の窓口で聞きたいとき、どの看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-def",
+      "cardId": "g29",
+      "type": "DEFINITION",
+      "prompt": "客室とホテルのサービスを提供する、ホテルという種類の宿泊施設です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-sit",
+      "cardId": "g29",
+      "type": "SITUATION",
+      "prompt": "予約先はフロントのあるホテルです。予約の宿泊施設の種類に合う看板はどれですか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-def",
+      "cardId": "g18",
+      "type": "DEFINITION",
+      "prompt": "ゲストハウスという種類の宿泊施設で、旅行者が設備を共用することもあります。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-sit",
+      "cardId": "g18",
+      "type": "SITUATION",
+      "prompt": "予約にゲストハウスと書かれ、共用キッチンの案内があります。予約先の種類に合う看板はどれですか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-def",
+      "cardId": "g30",
+      "type": "DEFINITION",
+      "prompt": "用を足すためのトイレ、またはその設備です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-sit",
+      "cardId": "g30",
+      "type": "SITUATION",
+      "prompt": "観光中にトイレを使いたくなったとき、どの案内を探しますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-def",
+      "cardId": "g31",
+      "type": "DEFINITION",
+      "prompt": "車を駐車するための場所や建物です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-sit",
+      "cardId": "g31",
+      "type": "SITUATION",
+      "prompt": "車で移動中に、車を止めるための指定された場所を探すなら、どの看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-def",
+      "cardId": "g32",
+      "type": "DEFINITION",
+      "prompt": "建物や区域の中へ入るための通り口です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-sit",
+      "cardId": "g32",
+      "type": "SITUATION",
+      "prompt": "建物の外にいて、中へ入りたいとき、どの案内に従いますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-def",
+      "cardId": "g33",
+      "type": "DEFINITION",
+      "prompt": "建物や区域の外へ出るための通り口です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-sit",
+      "cardId": "g33",
+      "type": "SITUATION",
+      "prompt": "見学を終えて建物の外へ出たいとき、どの案内に従いますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-def",
+      "cardId": "g34",
+      "type": "DEFINITION",
+      "prompt": "入場券や乗車券などを売る窓口や売り場です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-sit",
+      "cardId": "g34",
+      "type": "SITUATION",
+      "prompt": "係員のいる窓口で入場券を買いたいとき、どの看板を探しますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-def",
+      "cardId": "g35",
+      "type": "DEFINITION",
+      "prompt": "観光客に情報や道順を案内する窓口、施設です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-sit",
+      "cardId": "g35",
+      "type": "SITUATION",
+      "prompt": "地図をもらい、近くの観光地への道を係員に尋ねたいとき、どの看板を選びますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-def",
+      "cardId": "g36",
+      "type": "DEFINITION",
+      "prompt": "都市内を走る鉄道交通で、メトロとも呼ばれます。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-sit",
+      "cardId": "g36",
+      "type": "SITUATION",
+      "prompt": "市内の地下鉄に乗りたいとき、どの交通機関の言葉を探しますか。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-def",
+      "cardId": "g37",
+      "type": "DEFINITION",
+      "prompt": "バスが乗客を乗せたり、降ろしたりする停留所です。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-sit",
+      "cardId": "g37",
+      "type": "SITUATION",
+      "prompt": "乗るバスの路線番号は分かっています。そのバスを待つ場所を探すなら、どの看板を選びますか。",
       "review": {
         "status": "draft"
       }
@@ -369,16 +550,20 @@
   ],
   "confusable": [
     [
-      "g01",
-      "g09"
+      "g08",
+      "g21"
     ],
     [
-      "g12",
-      "g13"
+      "g16",
+      "g23"
     ],
     [
-      "g12",
-      "g20"
+      "g29",
+      "g18"
+    ],
+    [
+      "g34",
+      "g35"
     ]
   ]
 }

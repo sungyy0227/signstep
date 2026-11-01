@@ -1,46 +1,29 @@
 {
   "schemaVersion": 1,
   "languageTag": "en",
-  "revision": 1,
-  "origin": "Prototype copy from src/content.js (embedded in index.html). Not yet independently reviewed.",
+  "revision": 2,
+  "origin": "Phase 22 AI-authored learning-content draft; independent language and Korean-meaning review pending.",
   "categories": {
     "food": {
       "name": "Food & cafés",
-      "hint": "Order something delicious, wherever you wander."
+      "hint": "Find familiar dishes and cafés."
     },
     "shops": {
       "name": "Shops & daily life",
-      "hint": "Little discoveries along Korean streets."
+      "hint": "Find shops and everyday services."
     },
     "places": {
-      "name": "Culture & stays",
-      "hint": "Stay a little longer. Try something new."
+      "name": "Travel & facilities",
+      "hint": "Find your way, a place to stay, and useful facilities."
     }
   },
   "locations": {
-    "ikseon-dong-seoul": "Ikseon-dong · Seoul",
-    "seongsu-seoul": "Seongsu · Seoul",
-    "hongdae-seoul": "Hongdae · Seoul",
-    "gwangjang-market-seoul": "Gwangjang Market · Seoul",
-    "myeongdong-seoul": "Myeongdong · Seoul",
-    "hanok-village-jeonju": "Hanok Village · Jeonju",
-    "haeundae-market-busan": "Haeundae Market · Busan",
-    "market-streets-jeju": "Market streets · Jeju",
-    "insadong-seoul": "Insadong · Seoul",
-    "jagalchi-busan": "Jagalchi · Busan",
-    "hwangnidan-gil-gyeongju": "Hwangnidan-gil · Gyeongju",
-    "gamcheon-busan": "Gamcheon · Busan",
-    "dongmun-market-jeju": "Dongmun Market · Jeju",
-    "seochon-seoul": "Seochon · Seoul",
-    "haeundae-busan": "Haeundae · Busan",
-    "hanok-streets-seoul": "Hanok streets · Seoul",
-    "mangwon-seoul": "Mangwon · Seoul",
-    "hanok-streets-jeonju": "Hanok streets · Jeonju"
+    "korean-street": "Korean street · fictional AI scene"
   },
   "cards": {
     "g01": {
       "meaning": "Coffee",
-      "context": "A café sign. Step inside for a coffee.",
+      "context": "On a sign, this usually means a café serves coffee. Check the menu for other drinks.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -48,12 +31,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "f8cf2c19be700fe128a7be7737f97fec6cca55ebae0b711dfcd05fc0918ab165"
+        "contentSha256": "299b25a19f8e0be4db9457afdfe121c48422623deec2b781b5d00fc22c594fbe"
       }
     },
     "g02": {
       "meaning": "Bakery",
-      "context": "A shop that sells bread and baked treats.",
+      "context": "A shop that sells bread and baked treats. Some bakeries also have seating.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -61,12 +44,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "d169861d65b7941d4e76b73dfc9a901c168fb09908c1697a74c28430b87bf6bf"
+        "contentSha256": "43b6e679c91a245ac0acff2b7aeed8fb5bed8b9ff9bcbd73c1a7fceed4549d48"
       }
     },
     "g03": {
       "meaning": "Spicy rice cakes",
-      "context": "A popular Korean snack made with chewy rice cakes in a spicy sauce.",
+      "context": "Chewy rice cakes served in a sauce that is often spicy. Recipes and spice levels vary.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -74,7 +57,7 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "7c06d181711b2109267234ac011a079928a227ffa5877769cf354219afe96722"
+        "contentSha256": "93ec12b41987689f3984bbdd2fe782fac16a0173868de4dea7e2c86fba67ff3f"
       }
     },
     "g04": {
@@ -92,7 +75,7 @@
     },
     "g05": {
       "meaning": "Noodles",
-      "context": "A noodle shop. The exact noodle dish depends on its menu.",
+      "context": "A sign for noodle dishes. The exact noodles, broth, and toppings depend on the menu.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -100,12 +83,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "232eaa9bc2c0683a76e96cbfee22a31a954d931d0bf0eee9d83453006dcd7142"
+        "contentSha256": "129177be6c3b74dd285cdfe4a3ae09435d73d9d76b0111b79b6279a18a5aee39"
       }
     },
     "g06": {
       "meaning": "Mixed rice with vegetables",
-      "context": "A rice dish with vegetables and other toppings, mixed together before eating.",
+      "context": "Rice topped with vegetables and other ingredients, mixed together before eating.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -113,12 +96,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "36e1017fbcc2da58b948f00d62738bf79e47b2868513e81d6e8c81eab3c91d4b"
+        "contentSha256": "81cb08c39c1d74258d6ebc2cffb9538444bea7f0ff3fc301cbe5690bdfc40f3c"
       }
     },
     "g07": {
       "meaning": "Dumplings",
-      "context": "Filled dumplings that may be steamed, boiled, or fried.",
+      "context": "Dough wrappers with savory fillings, served steamed, boiled, or fried.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -126,12 +109,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "e65eba461798bc0b18382dcb5e34047587ffed15b17b9514a76185f73f40a1b1"
+        "contentSha256": "08d91810ac939ff89c1972c40a8c961c12425d88d5271ec9615b7b2da234c73c"
       }
     },
     "g08": {
       "meaning": "Pork belly",
-      "context": "A familiar Korean barbecue cut, often grilled at the table.",
+      "context": "This is a cut of pork, often grilled at the table in Korean barbecue restaurants.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -139,12 +122,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "45b67553ee016a999a1d9555c31998ee0af43a6da758582e33fac6d761b3a1ad"
+        "contentSha256": "6e3b72abf90dcdbf5371af5256b7ce11675332dc9d31c5d39910523ad166fa11"
       }
     },
-    "g09": {
-      "meaning": "Teahouse",
-      "context": "A place to sit down and enjoy tea.",
+    "g21": {
+      "meaning": "Korean barbecue restaurant",
+      "context": "A restaurant specializing in grilled meat, often cooked at the table. The menu may include pork or beef.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -152,12 +135,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "1c97b91b8982fc3c30a9b1bb823f19269ce7acce4ff07b381d923d886962fbe0"
+        "contentSha256": "20e1a82326451edc149c69641e4b573560fe4b3938c54afa9dc41d042aad0bd7"
       }
     },
-    "g10": {
-      "meaning": "Raw fish restaurant",
-      "context": "A restaurant specializing in sliced raw fish and seafood.",
+    "g22": {
+      "meaning": "Korean-style chicken",
+      "context": "On Korean restaurant signs, this usually refers to fried chicken, though some shops also roast it.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -165,77 +148,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "a078bb792331ed1a932f689f46569b008798647d7b59367f432d2c04ce023332"
-      }
-    },
-    "g11": {
-      "meaning": "Bookstore",
-      "context": "A shop selling books. Independent bookstores often have a small, curated selection.",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "8fe190771fd9361cece3cc03c57b807b6d65dcaaf2ae0d0e7b80e120a736cd30"
-      }
-    },
-    "g12": {
-      "meaning": "Lifestyle & gift shop",
-      "context": "A shop with small decorative items, stationery, and gifts.",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "97d3c8b55b94cabd12fef08d2d53c4f783269e24e4d6a07902e20493e1e8b4b5"
-      }
-    },
-    "g13": {
-      "meaning": "Souvenirs",
-      "context": "Keepsakes and gifts to remember your trip.",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "b0bc3ed79f0f33247f831c2c693956bfeabdfaf08fda81b66e0da74ba4c3f62a"
-      }
-    },
-    "g14": {
-      "meaning": "Photo studio",
-      "context": "A studio where you can have portraits or other photographs taken.",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "e619d5c232b988967c904a7aa47b6017d1864dfd72b24c07bc2b5f0ee68157ec"
-      }
-    },
-    "g15": {
-      "meaning": "Hanbok rental",
-      "context": "A shop where you can rent traditional Korean clothing.",
-      "sourceMeaningRevision": 1,
-      "review": {
-        "status": "draft",
-        "reviewerId": null,
-        "reviewedAt": null,
-        "meaningReviewerId": null,
-        "sourceRevision": "1",
-        "contentSha256": "2c74f77551e7460bcfb3593bf7e833eab35d71351f48206f77fd2159675a70b6"
+        "contentSha256": "ac60caf5e8e720d4f27201c452296c40862d628e0dab9a1e09d0489cc548130f"
       }
     },
     "g16": {
       "meaning": "Convenience store",
-      "context": "A neighborhood shop for snacks, drinks, and everyday essentials.",
+      "context": "A small shop for snacks, drinks, and everyday essentials. Opening hours vary by store.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -243,12 +161,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "cccd2cbc72a49c44b36b46c3661167a6d754107daa7deb77a12976388e93db1f"
+        "contentSha256": "11434323f28a6d57921e4ab91c6b23c60f719e346345e47b073c61ecbf61b342"
       }
     },
     "g17": {
       "meaning": "Pharmacy",
-      "context": "A place to buy medicine or ask a pharmacist for advice.",
+      "context": "A shop where pharmacists provide medicine and advice. Prescription requirements vary by medicine.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -256,12 +174,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "364d35ab1cd7a1a1e4fd8ad4aa8103ed09efa437a2e85ad6ade9f2428a840236"
+        "contentSha256": "905f9bd0d90c45b84d403ed22f4e9e9c874865439426bc1d44bbd86c33bda6ea"
       }
     },
-    "g18": {
-      "meaning": "Guesthouse",
-      "context": "Small-scale accommodation for travelers.",
+    "g23": {
+      "meaning": "Grocery store / supermarket",
+      "context": "A store for groceries and household supplies. Its size can range from a neighborhood market to a large supermarket.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -269,12 +187,25 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "98093afd807d29cba391286bc758888f8c4497b7f5b24663e4054237d6ab01d0"
+        "contentSha256": "8d28d9b55fb5405920bd7245487e9f8ef6c15a1f78f03bbaa1bd05f6ad37acae"
+      }
+    },
+    "g11": {
+      "meaning": "Bookstore",
+      "context": "A shop that sells books. The selection may include novels, magazines, or travel guides.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "a6e9560dab33b35f076e3a97b32d1072f37fac999061f45d43d524bda8ea3e60"
       }
     },
     "g19": {
       "meaning": "Flower shop",
-      "context": "A florist selling flowers, bouquets, and plants.",
+      "context": "A florist selling cut flowers, bouquets, and sometimes plants.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -282,12 +213,12 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "817014a63bac67b6ad803599a789599d654acd287dd2c6f6f54e0a0456aa3601"
+        "contentSha256": "5841a96ecd5136dd447b82a2bf8ad4ecf26c5ae3acd57c5a5f99acea353afd2f"
       }
     },
-    "g20": {
-      "meaning": "Craft workshop",
-      "context": "A studio for making handmade items, sometimes offering classes.",
+    "g24": {
+      "meaning": "Hair salon",
+      "context": "A salon for haircuts, styling, and other hair services. Prices and appointments vary.",
       "sourceMeaningRevision": 1,
       "review": {
         "status": "draft",
@@ -295,7 +226,189 @@
         "reviewedAt": null,
         "meaningReviewerId": null,
         "sourceRevision": "1",
-        "contentSha256": "c7b0e3e483d1ee774438f342eee212caa6626ee0a12bc98698810130b8d541bc"
+        "contentSha256": "a90616d0b885fdc1d60ab864aafcd724796f9141f0f9ef4065ddbb3e0c3d6bec"
+      }
+    },
+    "g25": {
+      "meaning": "Laundry / dry cleaner",
+      "context": "A business that cleans clothes for you. Check its services and collection time; it may not be a self-service laundromat.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e750dcc431f38ae4e187d97a10a889123dbb6000afb345f92ba36840e4f05838"
+      }
+    },
+    "g26": {
+      "meaning": "Optical shop",
+      "context": "A shop for glasses and related optical products. Ask the shop about available services.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2266416296b41c04bd28da3047a3c50c9af5cae1f7a244aef6bb6fbdf170b746"
+      }
+    },
+    "g27": {
+      "meaning": "Hospital / clinic",
+      "context": "A place for medical care. In Korea, this word appears on hospitals and some clinics; check the specialty and opening hours.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "7d6511283e67e4a865b729f9c2e791b030fcfb2ba4a0c24f75ad2b1c1125516a"
+      }
+    },
+    "g28": {
+      "meaning": "Bank",
+      "context": "A financial institution for banking services. Currency exchange depends on the branch and its opening hours.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "7e264c0db86a72189e23c0b5a0ae0e9af6d91019ed6719a81b789e695dbc74b4"
+      }
+    },
+    "g29": {
+      "meaning": "Hotel",
+      "context": "Accommodation with guest rooms and hotel services. Check the room type, price, and check-in time.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "b34d793dfa346d7aaa76b150717a52862bf451c31b926e7c7e531f8503358350"
+      }
+    },
+    "g18": {
+      "meaning": "Guesthouse",
+      "context": "Small-scale traveler accommodation. Shared rooms and facilities are common but not guaranteed.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6845a65e7d73f145d15ffde57b5a248d4fc0697369e70550217b514bb340d9de"
+      }
+    },
+    "g30": {
+      "meaning": "Restroom",
+      "context": "A sign pointing to a toilet or restroom. Follow any arrows or floor information.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "22968eb0f9bf24f40155881185057b60b50839a5522dfa3b22f6ecc9efe7e44a"
+      }
+    },
+    "g31": {
+      "meaning": "Parking lot",
+      "context": "A place to park vehicles. Check whether parking is paid and who may use it.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f6cceed9dc16e84b052589a14a63255b94b9ce34500604a04556d29fa82b3286"
+      }
+    },
+    "g32": {
+      "meaning": "Entrance",
+      "context": "A sign marking the way into a building or area. Check arrows and access restrictions.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "7a281d167fe84e83f8af8208b4d9098e18299a76a811c7e5997e6b4dacd15db6"
+      }
+    },
+    "g33": {
+      "meaning": "Exit",
+      "context": "A sign marking the way out of a building or area. It does not necessarily mark an emergency exit.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2c2cff0b5d921f58d24f6c9bc9c8e43a019635ed7d40f2aac45dab68e30e38c9"
+      }
+    },
+    "g34": {
+      "meaning": "Ticket office",
+      "context": "A counter or booth for buying admission or transport tickets. Available tickets and hours vary.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "42f9da7d972b4f5ddcf46bb1d6ecd62dd446e9586fde3d15cc7f0b7cc1dec778"
+      }
+    },
+    "g35": {
+      "meaning": "Information center",
+      "context": "A place to ask for visitor or travel information. Staffed hours and available languages vary.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "a5bae7e324f5eccfcb0c64031f0689188a8cdb4a08e9b5984cd129d19027231c"
+      }
+    },
+    "g36": {
+      "meaning": "Subway",
+      "context": "An urban rail system, also called a metro. Nearby signs may point to a station entrance.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "8b7dae600583bbb708c130b96bb8e8606b71f039ec3dfd6669c96916bc1fe63c"
+      }
+    },
+    "g37": {
+      "meaning": "Bus stop",
+      "context": "A designated place to board or leave a bus. Check the route number and direction.",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f04f99d86753b0e27a5fe91d1a48b39e68e8ca234a233eac3230e9bff933d27d"
       }
     }
   }

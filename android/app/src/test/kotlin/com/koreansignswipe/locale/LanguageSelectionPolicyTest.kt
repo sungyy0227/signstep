@@ -9,6 +9,17 @@ import org.junit.Test
 class LanguageSelectionPolicyTest {
     private fun shown(app: List<String>, device: List<String>) = LanguageSelectionPolicy.resolve(app, device)
 
+    @Test fun chineseScriptsAndRegionsSelectTheCorrectPack() {
+        for (tag in listOf("zh", "zh-CN", "zh-SG", "zh-Hans", "zh-Hans-SG", "zh_CN")) {
+            assertEquals(tag, "zh-CN", shown(listOf(tag), listOf("en")))
+        }
+        for (tag in listOf("zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-HK", "ZH_hant_TW")) {
+            assertEquals(tag, "zh-TW", shown(emptyList(), listOf(tag)))
+            assertEquals(LanguageChoice.Explicit("zh-TW"), LanguageSelectionPolicy.choiceOf(listOf(tag)))
+        }
+        assertEquals("en", shown(emptyList(), listOf("ko-KR")))
+    }
+
     @Test fun systemLocaleListSelectsSupportedLanguage() { // LOC-01, LOC-02
         assertEquals("en", shown(emptyList(), listOf("en-US")))
         assertEquals("en", shown(emptyList(), listOf("en-GB")))

@@ -32,6 +32,9 @@ sealed interface LearningCommand {
 
     data class SkipImage(val sessionId: SessionId, val cardId: CardId) : LearningCommand
 
+    /** Frozen current catalog ids for an upgrade repair; records and study history remain intact. */
+    data class ReconcileCatalog(val availableCardIds: Set<CardId>) : LearningCommand
+
     data object ResetLearning : LearningCommand
 }
 

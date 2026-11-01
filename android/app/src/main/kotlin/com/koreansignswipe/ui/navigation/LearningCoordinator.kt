@@ -35,6 +35,8 @@ class LearningCoordinator(private val executor: ExecuteLearningCommand) {
     suspend fun startSession(request: SessionRequest, replaceActive: Boolean = false): CommandResult =
         lock.withLock { track(executor.startSession(request, replaceActive)) }
 
+    suspend fun reconcileCatalog(): CommandResult? = lock.withLock { executor.reconcileCatalog()?.let(::track) }
+
     /** Null when there is nothing to undo. */
     suspend fun undoLast(): CommandResult? = lock.withLock {
         token.value?.let { track(executor.execute(LearningCommand.Undo(it))) }

@@ -6,6 +6,8 @@ data class FieldMission(
     val prompt: String,
     val korean: String,
     val meaning: String,
+    val targetCategoryId: String = "",
+    val group: String? = null,
 )
 
 enum class MissionVerdict {
@@ -47,6 +49,10 @@ enum class MissionError {
     INVALID_RESPONSE,
     SERVICE_UNAVAILABLE,
     BUDGET_EXHAUSTED,
+    CREDITS_EXHAUSTED,
+    INSTALLATION_REQUIRED,
+    AD_NOT_FINISHED,
+    ADS_UNAVAILABLE,
     VERSION_MISMATCH,
     UNRECOVERABLE,
     INVALID_PHOTO,
@@ -61,6 +67,7 @@ sealed interface MissionEvaluationResult {
         val code: MissionError,
         val retryable: Boolean = false,
         val retryAfterSeconds: Int = 0,
+        val balance: CreditBalance? = null,
     ) : MissionEvaluationResult
 }
 

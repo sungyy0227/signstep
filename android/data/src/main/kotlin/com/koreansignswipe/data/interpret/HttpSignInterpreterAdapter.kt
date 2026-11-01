@@ -3,6 +3,7 @@ package com.koreansignswipe.data.interpret
 import com.koreansignswipe.data.mission.MissionHttpTransport
 import com.koreansignswipe.domain.model.*
 import com.koreansignswipe.domain.port.SignInterpreterPort
+import com.koreansignswipe.data.credits.creditBalance
 import java.io.IOException
 import java.net.SocketTimeoutException
 import kotlinx.coroutines.CancellationException
@@ -46,6 +47,8 @@ class HttpSignInterpreterAdapter(private val transport: MissionHttpTransport) : 
                         "IN_PROGRESS" -> MissionError.IN_PROGRESS
                         "UPSTREAM_TIMEOUT" -> MissionError.TIMEOUT
                         "BUDGET_EXHAUSTED" -> MissionError.BUDGET_EXHAUSTED
+                        "CREDITS_EXHAUSTED" -> MissionError.CREDITS_EXHAUSTED
+                        "INSTALLATION_REQUIRED" -> MissionError.INSTALLATION_REQUIRED
                         "TAXONOMY_VERSION_MISMATCH" -> MissionError.VERSION_MISMATCH
                         "RESULT_UNRECOVERABLE",
                         "IDEMPOTENCY_CONFLICT" -> MissionError.UNRECOVERABLE
@@ -61,6 +64,10 @@ class HttpSignInterpreterAdapter(private val transport: MissionHttpTransport) : 
                     code,
                     error.getBoolean("retryable"),
                     response.retryAfter?.toLongOrNull()?.coerceIn(0, 86400)?.toInt() ?: 0,
+                    if (code == MissionError.CREDITS_EXHAUSTED) {
+                        require(response.status == 402)
+                        body.getJSONObject("balance").creditBalance(System.currentTimeMillis())
+                    } else null,
                 )
             }
         } catch (e: CancellationException) {
@@ -72,6 +79,8 @@ class HttpSignInterpreterAdapter(private val transport: MissionHttpTransport) : 
         } catch (e: IllegalArgumentException) {
             InterpretResult.Error(MissionError.INVALID_RESPONSE)
         } catch (e: org.json.JSONException) {
+            InterpretResult.Error(MissionError.INVALID_RESPONSE)
+        } catch (e: java.time.DateTimeException) {
             InterpretResult.Error(MissionError.INVALID_RESPONSE)
         }
 }

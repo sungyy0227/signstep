@@ -74,7 +74,7 @@ class MissionViewModelTest {
         }
     }
 
-    private class Harness(saved: SavedStateHandle = SavedStateHandle()) {
+    private class Harness(saved: SavedStateHandle = SavedStateHandle(), deck: MissionDeckStore = MemoryMissionDeckStore(), val credits:com.koreansignswipe.fixtures.FakeCredits = com.koreansignswipe.fixtures.FakeCredits()) {
         val store = Store()
         val photos = Photos()
         val access = Access()
@@ -131,6 +131,9 @@ class MissionViewModelTest {
                 SequenceIds(),
                 FakeAppLanguagePort(),
                 saved,
+                deck,
+                credits,
+                com.koreansignswipe.fixtures.FakeAds(credits),
             )
 
         fun preview() {
@@ -261,5 +264,37 @@ class MissionViewModelTest {
             assertEquals(retryable, other.vm.uiState.value.error?.retryable)
             assertEquals(30, other.vm.uiState.value.retrySeconds)
         }
+    }
+
+    @Test fun drawingAndPickingAreFreeAndANewViewModelRestoresTheMission() {
+        val deck=MemoryMissionDeckStore();val first=Harness(deck=deck)
+        first.vm.drawMission();first.vm.select("pharmacy")
+        assertEquals(0,first.calls)
+        val second=Harness(deck=deck)
+        assertEquals(first.vm.uiState.value.selected?.id,second.vm.uiState.value.selected?.id)
+        assertEquals(0,second.calls)
+    }
+
+    @Test fun exhaustedDoesNotSendMissionAndKeepsPhoto() {
+        val h=Harness(credits=com.koreansignswipe.fixtures.FakeCredits(0));h.preview();h.send()
+        assertEquals(0,h.calls);assertTrue(h.vm.scan.state.value.exhausted);assertNotNull(h.vm.uiState.value.preview)
+    }
+
+    @Test fun lostResponseCanRecoverTheSameRequestAtZeroBalance() {
+        val h=Harness();h.preview();h.response=MissionEvaluationResult.Error(MissionError.TIMEOUT,true)
+        h.credits.remaining=0;h.send();assertEquals(1,h.calls)
+        h.response=null;h.vm.retry();assertEquals(2,h.calls);assertEquals(h.attempts[0],h.attempts[1])
+    }
+
+    @Test fun leavingDuringBalanceRefreshDiscardsLateMissionResult() {
+        val h=Harness();h.preview();val gate=CompletableDeferred<Unit>();h.credits.gate=gate;h.send()
+        assertEquals(1,h.calls);h.vm.leave();gate.complete(Unit)
+        assertNull(h.vm.uiState.value.result);assertEquals(MissionStage.LIST,h.vm.uiState.value.stage)
+    }
+
+    @Test fun aSlowBalanceRefreshDoesNotDelayTheAnalysisResult() {
+        val h=Harness();h.preview();h.credits.gate=CompletableDeferred<Unit>();h.send()
+        assertNotNull(h.vm.uiState.value.result)
+        h.credits.gate!!.complete(Unit)
     }
 }

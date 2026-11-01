@@ -7,7 +7,7 @@ Korean Sign Swipe Android 앱과 현장 미션 Worker를 이어받는 사람을 
 | 영역 | 위치 | 상태 |
 | --- | --- | --- |
 | Android 앱(Kotlin, Compose, Hilt, Room, Media3) | `android/` (`:domain`, `:data`, `:app`) | HTML 프로토타입 전체 기능 + SRS 추가 기능(기억 단계, 연속 학습, 퀴즈, 영어·일본어, 현장 미션) 구현·자동 검증 |
-| 콘텐츠 | `android/data/src/main/assets/` | 사진 20, 음원 40(부끄·Kore 각 20), 해설 en/ja, 퀴즈 en/ja, 미션 en/ja. 일본어는 감수 전 draft |
+| 콘텐츠 | `android/data/src/main/assets/` | Phase22 사진30·물리 음원30(일반/느림 공유), 4언어 해설각30·문제각60·미션. 독립 감수 전 draft |
 | 현장 미션 Worker | `server/` (Cloudflare Worker `korean-sign-study`) | 배포됨(2026-10-28 버전 b3f52fe7). 판정 임계값 0.70 |
 | HTML 프로토타입 | 저장소 루트 `index.html`, `src/` | 시각·행동 기준. 변경하지 않는다 |
 
@@ -40,7 +40,7 @@ Korean Sign Swipe Android 앱과 현장 미션 Worker를 이어받는 사람을 
 
 사람이 해야 해서 자동화로 끝낼 수 없는 일이다. 이 셋이 끝나기 전에는 프로젝트 완료를 선언하지 않는다.
 
-1. **일본어 독립 감수**: [감수 인계](localization-review.md)대로 UI·20해설·퀴즈·미션 문안을 감수하고 `localization-review.csv`에 reviewer·날짜·source revision을 기록한다.
+1. **일본어 독립 감수**: [감수 인계](localization-review.md)대로 4언어 UI·각30해설/60문제·미션 문안을 감수하고 `localization-review.csv`에 reviewer·날짜·source revision을 기록한다.
 2. **실제 휴대폰 통합**: 휴대폰에 QA APK 설치 → 데모 토큰 발급(sub `demo-device`) → 실제 간판 촬영 → 배포 Worker → JEV 결과, 임시 사진 삭제, TalkBack 음성 탐색.
 3. **시험자 5명 관찰**: [관찰 기록](user-observation.md)의 절차와 양식.
 

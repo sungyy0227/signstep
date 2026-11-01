@@ -64,12 +64,12 @@ class StartSessionTest {
         compose.waitForText("Nothing to review yet")
         compose.onNodeWithText("OK").performClick()
         compose.onNodeWithText("Nothing to review yet").assertDoesNotExist()
-        compose.onNodeWithText("3 decks · 20 words").assertExists()
-        listOf("Food & cafés" to "10", "Shops & daily life" to "7", "Culture & stays" to "3").forEach { (name, ready) ->
+        compose.onNodeWithText("3 decks · 30 words").assertExists()
+        listOf("Food & cafés" to "10", "Shops & daily life" to "10", "Travel & facilities" to "10").forEach { (name, ready) ->
             compose.onNode(hasContentDescription("Show $name") and hasAnyDescendant(hasText(ready)), useUnmergedTree = true).assertExists()
         }
-        compose.onNodeWithContentDescription("Show Culture & stays").performScrollTo().performClick()
-        compose.waitForDescription("Start Culture & stays")
+        compose.onNodeWithContentDescription("Show Travel & facilities").performScrollTo().performClick()
+        compose.waitForDescription("Start Travel & facilities")
     }
 
     @Test fun startOpensTheSavedFirstPhoto() {
@@ -120,7 +120,7 @@ class StartSessionTest {
         compose.startFirstSetOf("Shops & daily life")
         compose.waitForText("Start new session")
         compose.onNodeWithText("Start new session").performClick()
-        compose.waitForText("1 / 7")
+        compose.waitForText("1 / 10")
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("scene-g11")).fetchSemanticsNodes().isNotEmpty() }
         val shops = saved()
         assertEquals(SessionRequest.Browse(FixtureCards.SHOPS, 0), shops.state.session?.origin)

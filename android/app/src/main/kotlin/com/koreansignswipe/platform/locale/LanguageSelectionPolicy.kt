@@ -1,5 +1,7 @@
 package com.koreansignswipe.platform.locale
 
+import com.koreansignswipe.domain.model.ContentLanguage
+
 /** Settings › Language: follow the device, or a fixed app language (SRS FR-24, design 8.2). */
 sealed interface LanguageChoice {
     data object System : LanguageChoice
@@ -11,11 +13,11 @@ data class AppLanguageState(val choice: LanguageChoice, val shown: String)
 
 /**
  * Pure language rules. The platform's app language list is the single source of the choice; nothing is
- * stored in the learning database. Tags are reduced to their language (en-GB → en).
+ * stored in the learning database. Chinese tags retain the script used by their content pack.
  */
 object LanguageSelectionPolicy {
     const val FALLBACK = "en"
-    val SUPPORTED = listOf("en", "ja")
+    val SUPPORTED = listOf("en", "ja", "zh-CN", "zh-TW")
 
     /** An app choice wins over the device list; otherwise the device's first supported language, else English. */
     fun resolve(appLocales: List<String>, deviceLocales: List<String>): String =
@@ -31,7 +33,5 @@ object LanguageSelectionPolicy {
     fun choiceOf(appLocales: List<String>): LanguageChoice =
         appLocales.firstOrNull()?.let(::supported)?.let { LanguageChoice.Explicit(it) } ?: LanguageChoice.System
 
-    private fun supported(tag: String): String? = language(tag).takeIf { it in SUPPORTED }
-
-    private fun language(tag: String) = tag.substringBefore('-').substringBefore('_').lowercase()
+    private fun supported(tag: String): String? = ContentLanguage.packTag(tag).takeIf { it in SUPPORTED }
 }

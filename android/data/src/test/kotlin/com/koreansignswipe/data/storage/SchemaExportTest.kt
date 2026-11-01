@@ -15,7 +15,7 @@ class SchemaExportTest {
         "data/schemas/com.koreansignswipe.data.storage.SignSwipeDatabase")
 
     @Test fun versionOneSchemaIsExportedWithFourTables() {
-        assertEquals(listOf("1.json", "2.json", "3.json"), schemas.list()?.sorted())
+        assertEquals(listOf("1.json", "2.json", "3.json", "4.json"), schemas.list()?.sorted())
         val database = JSONObject(File(schemas, "1.json").readText()).getJSONObject("database")
         assertEquals(1, database.getInt("version"))
         val entities = database.getJSONArray("entities")

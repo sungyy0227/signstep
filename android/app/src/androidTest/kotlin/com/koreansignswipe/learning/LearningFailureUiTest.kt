@@ -29,6 +29,20 @@ class LearningFailureUiTest {
     private val header = SessionHeader("Food & cafés", index = 1, total = 10, done = 0)
     private val card = DeckCard(CardId("g01"), AssetId("g01"), "Ikseon-dong · Seoul")
 
+    @Test fun readFailureOffersRetryWithoutLeavingTheLearningScreen() {
+        var retried = false
+        var closed = false
+        compose.setContent {
+            SignSwipeTheme { LearningContent(LearningUiState.ReadFailure,
+                LearningActions(retry = { retried = true }, close = { closed = true })) }
+        }
+        compose.onNodeWithText("Retry").performClick()
+        assertTrue(retried)
+        org.junit.Assert.assertFalse(closed)
+        compose.onNodeWithText("Back to home").performClick()
+        assertTrue(closed)
+    }
+
     @Test fun missingExplanationDisablesConfirmationAndOffersRetryAndUndo() {
         var retried = false
         var undone = false

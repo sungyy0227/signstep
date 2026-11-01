@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "zh-TW",
+  "revision": 2,
+  "origin": "Phase 22 AI-authored learning-content draft; independent language and Korean-meaning review pending.",
+  "categories": {
+    "food": {
+      "name": "美食與咖啡館",
+      "hint": "認識常見料理和咖啡館的招牌。"
+    },
+    "shops": {
+      "name": "商店與日常服務",
+      "hint": "尋找購物和日常服務的招牌。"
+    },
+    "places": {
+      "name": "旅行與設施",
+      "hint": "尋找住宿、交通和實用設施。"
+    }
+  },
+  "locations": {
+    "korean-street": "韓國街景 · AI生成的虛構場景"
+  },
+  "cards": {
+    "g01": {
+      "meaning": "咖啡",
+      "context": "招牌上出現這個詞，通常表示店裡供應咖啡。其他飲品請查看菜單。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "97f266971f464f704c02b87c7f1cd15e93a82b0510918d15aea6ddf5be85a24a"
+      }
+    },
+    "g02": {
+      "meaning": "麵包店",
+      "context": "販售麵包和烘焙點心的店，有些也提供座位。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f5c0ace61a9d0a0ae60024ec2f7903dd4351521f5c6eac71626279e28ebf223a"
+      }
+    },
+    "g03": {
+      "meaning": "辣炒年糕",
+      "context": "把有嚼勁的韓式年糕放在醬汁中烹煮的料理，通常偏辣，口味和辣度因店而異。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "cc13234f28bbff91bfd1be0d3412ed0b8181f398c16632d82ccfa0244420d1e3"
+      }
+    },
+    "g04": {
+      "meaning": "紫菜飯捲",
+      "context": "用紫菜包住米飯和配料，通常切成方便入口的小塊。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6e3e12ace31cbd972f2b355bfb6f583124936e06dc88d712887c6d1c1fc69629"
+      }
+    },
+    "g05": {
+      "meaning": "麵類料理",
+      "context": "招牌表示店裡有麵食，實際的麵條、湯底和配料要看菜單。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2756aec86779942e36660a7a2790e7c53c648e3c1530c257c7a54bb1534d0922"
+      }
+    },
+    "g06": {
+      "meaning": "韓式拌飯",
+      "context": "在米飯上放蔬菜等配料，吃之前把米飯、配料和醬料拌在一起。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "4e5a597fef88a35b0e9d14c041de6310e50e7c12fa328c9522ea42132d9e99cd"
+      }
+    },
+    "g07": {
+      "meaning": "韓式餃子",
+      "context": "用麵皮包肉或蔬菜等餡料，可以蒸、煮或煎。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "325edfb1b4ddfde9605155dd3752a3466000ccb88cf923ab76b7d96d595a8c29"
+      }
+    },
+    "g08": {
+      "meaning": "五花肉",
+      "context": "指豬腹部肥瘦相間的肉，韓國烤肉店常在餐桌上烤著吃。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "c321bc741fdb78877328ba81a62642f2896bee468074f39ac891bda0bdbe62a6"
+      }
+    },
+    "g21": {
+      "meaning": "烤肉店",
+      "context": "以烤肉為主的餐廳，很多店可以在餐桌上烤肉。菜單可能有豬肉、牛肉等。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "aaaafbb45fc834687217af8c835bc97bd94e3b3e22a54d123615e2ebbc7165f2"
+      }
+    },
+    "g22": {
+      "meaning": "韓式炸雞",
+      "context": "在韓國餐廳招牌上，這個詞通常指炸雞，但有些店也賣烤雞。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "9cba9203d908f4f0b2a3893034444081faffa9bb0d1aec150323bb1f6bb972ff"
+      }
+    },
+    "g16": {
+      "meaning": "便利商店",
+      "context": "方便購買零食、飲料和日用品的小店，營業時間因店而異。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f99cef4c4ccded1bcc1ae85c256aa36f9392d23bc17832585b7809799fa599ba"
+      }
+    },
+    "g17": {
+      "meaning": "藥局",
+      "context": "可以向藥師諮詢或購買藥品的店，有些藥需要處方箋。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "9197788ead3d2244aed331ffa1515f4e82160e7ad0538f70d5ec9c2adad0df7b"
+      }
+    },
+    "g23": {
+      "meaning": "超市／食品雜貨店",
+      "context": "販售食材和日用品的店，規模可能是社區小店，也可能是大型超市。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "bb03ac45fd30a2811359bd42bce6bb686223392f166da1e5f2d9d468ce48e754"
+      }
+    },
+    "g11": {
+      "meaning": "書店",
+      "context": "販售書籍的店，可能有小說、雜誌或旅遊指南，實際書目因店而異。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "38b6a1cd32ae6ef1e077d0c671986dced0ce46a0dc50d7d610e7c4fecb6392fc"
+      }
+    },
+    "g19": {
+      "meaning": "花店",
+      "context": "販售鮮花、花束，有些也賣盆栽的店。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "9d1ea5c8e63a9e157ccf7fa742944973542ab26c4456f8cadec65840b69a52a9"
+      }
+    },
+    "g24": {
+      "meaning": "美髮沙龍",
+      "context": "提供剪髮、造型等服務的店，價格和是否需要預約要向店家確認。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "40b9cfc844acd651a71952011bf0d62c38c41b3bcd90208fd28d89b6eef2118b"
+      }
+    },
+    "g25": {
+      "meaning": "洗衣店／乾洗店",
+      "context": "代客清洗衣物的店。它不一定是自助洗衣店，請確認服務項目和取衣時間。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e3b66ef2ed0426ee9b5eef6efd52afb98e2f569b6b4150431854fcbac91bab85"
+      }
+    },
+    "g26": {
+      "meaning": "眼鏡行",
+      "context": "販售眼鏡和相關用品的店，是否提供維修等服務請向店家詢問。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f852d881fa636854790315bce0281bfb5803c3766c994b2f4ed0616aa20dd580"
+      }
+    },
+    "g27": {
+      "meaning": "醫院／診所",
+      "context": "由醫師提供診察和治療的醫療機構。韓國有些診所也使用這個詞，請確認科別和看診時間。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "22a96d884f6190df32bc841e255d1703422a574fc8c10901e3413c76c24fa7a3"
+      }
+    },
+    "g28": {
+      "meaning": "銀行",
+      "context": "辦理存款等金融業務的機構。能否兌換外幣和櫃檯營業時間因分行而異。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "df229a5bde6e96a875f0df0267f0664e3590fb289d434e630154785ad74559de"
+      }
+    },
+    "g29": {
+      "meaning": "飯店",
+      "context": "提供客房和飯店服務的住宿設施，請確認房型、價格和入住時間。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "d521a7e322783dfde7b77eaf36a3b5e005ce8c9b3952e1dcbeca7069324938db"
+      }
+    },
+    "g18": {
+      "meaning": "小型旅宿（Guesthouse）",
+      "context": "提供旅客住宿的小型旅宿，可能有共用房間或設施，但並非每家都有。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "113296177aa9fcd342c0704e27e9bd0b144aa75f97ecc401e9200f602449fefa"
+      }
+    },
+    "g30": {
+      "meaning": "洗手間",
+      "context": "指示廁所位置的標誌，請同時留意箭頭和樓層資訊。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f544e388ee2ef9e54452c1ae578087102ea9b28e7cf7b25d7f29cdce51aef80c"
+      }
+    },
+    "g31": {
+      "meaning": "停車場",
+      "context": "供車輛停放的地方，請確認收費方式和使用條件。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "982584f8667a09e2a3924a40d2d74ef43bcc772e0183ec9baaf0f4fd4071c5a6"
+      }
+    },
+    "g32": {
+      "meaning": "入口",
+      "context": "指示進入建築或區域的位置，請留意箭頭和進入條件。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "83421e16413a91f79ad7147dfef2bf20eb7d2cc5029508fb44a58942442f664d"
+      }
+    },
+    "g33": {
+      "meaning": "出口",
+      "context": "指示離開建築或區域的位置，不一定表示緊急出口。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "2686b32bfafb9f5b8fae4c08e13307015cafaf49a598d9c50aa841ef380a9e81"
+      }
+    },
+    "g34": {
+      "meaning": "售票處",
+      "context": "販售門票或交通票券的窗口，票種和營業時間因地點而異。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "74b0231858b1fb92eb886d9d3ce79ad8cba312d7dd0ae5783ebd8bd6c330ebd2"
+      }
+    },
+    "g35": {
+      "meaning": "旅客服務中心",
+      "context": "提供觀光或周邊資訊的地方，服務時間和可用語言因設施而異。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "310017c3a6518b88def07f156cdb801193d9aca59e2b98891d590b899d7abf12"
+      }
+    },
+    "g36": {
+      "meaning": "地鐵",
+      "context": "都市軌道交通的一種，街上的標誌也可能指向地鐵站入口。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "02efade281a601bbbb14aeeeaf1c56fede0cade0ae83c8683f90d5f8f7a6b959"
+      }
+    },
+    "g37": {
+      "meaning": "公車站",
+      "context": "公車上下客的指定地點，請確認路線號碼和行駛方向。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "d6dca786256277544e03dbac992fa2bbeb8290a99126b3f6660be379d440dfb7"
+      }
+    }
+  }
+}

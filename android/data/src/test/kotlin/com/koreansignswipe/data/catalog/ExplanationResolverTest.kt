@@ -28,7 +28,7 @@ class ExplanationResolverTest {
         assertFalse(labels.isFallback)
         val quiz = BundledQuizBankAdapter(AssetSource { File(assets, it).takeIf { it.isFile }?.inputStream() }, catalog, Dispatchers.Unconfined)
         val bank = (quiz.readBank(LearnerLocale("ja")) as QuizBankResult.Loaded).bank
-        assertEquals(40, bank.items.size)
+        assertEquals(60, bank.items.size)
         assertTrue(bank.items.all { Regex("[ぁ-んァ-ヶ一-龯]").containsMatchIn(it.prompt) })
     }
 

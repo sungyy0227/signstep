@@ -44,6 +44,6 @@ class StorageWiringTest {
         assertTrue("${learning.read()}", learning.read() is ReadLearningResult.Loaded)
         assertTrue(preferences.observe().first() is PreferencesResult.Loaded)
         val cards = (catalog.readCards() as CatalogResult.Loaded).catalog.cards
-        assertEquals(20, cards.size)
+        assertEquals(30, cards.size)
     }
 }

@@ -2,8 +2,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { signToken } from "../src/access";
 // Never print the bearer token. The output extension is ignored by server/.gitignore.
-const [sub = "demo-device", output = "demo-token.secret", hoursText = "24"] =
+const [sub, output = "demo-token.secret", hoursText = "24"] =
   process.argv.slice(2);
+if (!sub || !/^[a-zA-Z0-9_-]{1,64}$/.test(sub))
+  throw new Error("시험자별 sub가 필요합니다.");
 const hours = Number(hoursText);
 if (!Number.isFinite(hours) || hours <= 0 || hours > 24)
   throw new Error("유효시간은 0 초과 24시간 이하입니다.");

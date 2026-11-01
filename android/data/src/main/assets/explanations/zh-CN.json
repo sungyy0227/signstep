@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "zh-CN",
+  "revision": 2,
+  "origin": "Phase 22 AI-authored learning-content draft; independent language and Korean-meaning review pending.",
+  "categories": {
+    "food": {
+      "name": "美食与咖啡馆",
+      "hint": "认识常见料理和咖啡馆的招牌。"
+    },
+    "shops": {
+      "name": "商店与日常服务",
+      "hint": "寻找购物和日常服务的招牌。"
+    },
+    "places": {
+      "name": "旅行与设施",
+      "hint": "寻找住宿、交通和实用设施。"
+    }
+  },
+  "locations": {
+    "korean-street": "韩国街景 · AI生成的虚构场景"
+  },
+  "cards": {
+    "g01": {
+      "meaning": "咖啡",
+      "context": "招牌上出现这个词，通常表示店里供应咖啡。其他饮品请查看菜单。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "69ba685ca722db4ec575a00788a06fb2da18e9ef229bac97829f65f4e343b59c"
+      }
+    },
+    "g02": {
+      "meaning": "面包店",
+      "context": "出售面包和烘焙点心的店，有些也提供座位。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "c36fb0f88ed2fcf905b05cf12b4e0e6fd15b610b73b4311b9c503c8b9783b113"
+      }
+    },
+    "g03": {
+      "meaning": "辣炒年糕",
+      "context": "把有嚼劲的韩式年糕放在酱汁中烹煮的料理，通常偏辣，口味和辣度因店而异。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "718a553dc52ab12d7b18cbd1a7f4556902c122b13a7c474ebd2b77975aa3791d"
+      }
+    },
+    "g04": {
+      "meaning": "紫菜包饭",
+      "context": "用紫菜包住米饭和配料，通常切成方便入口的小块。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "26c8d3b14b91436b1192a1aff9df6c1057d610de604d8a68db642891cbb4e1e1"
+      }
+    },
+    "g05": {
+      "meaning": "面条",
+      "context": "招牌表示店里有面食，具体的面条、汤底和配料要看菜单。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "302c2ccb1b3b28a0209830321e46911ec37ce4954afd0e653ef0e108728bdafb"
+      }
+    },
+    "g06": {
+      "meaning": "韩式拌饭",
+      "context": "在米饭上放蔬菜等配料，吃之前把米饭、配料和酱料拌在一起。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "59e03e390fd3caf311a7a2fe7c8feeb9091670f1cc15000dd91919553fecb749"
+      }
+    },
+    "g07": {
+      "meaning": "韩式饺子",
+      "context": "用面皮包肉或蔬菜等馅料，可以蒸、煮或煎。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "0177e329f18c96d7ba0de9033082369e954d1c460e8507d0c05c385b462b4027"
+      }
+    },
+    "g08": {
+      "meaning": "五花肉",
+      "context": "指猪腹部肥瘦相间的肉，韩国烤肉店常在餐桌上烤着吃。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "fb0fea2c8e5a85d9e036ed2b2da606dc87382f5298385cfe160b90ffe44f5d07"
+      }
+    },
+    "g21": {
+      "meaning": "烤肉店",
+      "context": "以烤肉为主的餐厅，很多店可以在餐桌上烤肉。菜单可能有猪肉、牛肉等。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "77c9e139aae2a19bc6f90a8036f63fbfcb7439c3f6ce834ebabc18515134b35f"
+      }
+    },
+    "g22": {
+      "meaning": "韩式炸鸡",
+      "context": "在韩国餐厅招牌上，这个词通常指炸鸡，但有些店也卖烤鸡。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "89613f7136b9a757a4d79d9aae89b7aef6e7d1ed1d103e6cccaa2ca08334b8f2"
+      }
+    },
+    "g16": {
+      "meaning": "便利店",
+      "context": "方便购买零食、饮料和日用品的小店，营业时间因店而异。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "28cffc7f37ff2d0eed5f597b09c368fa298c0f1767a6509a4b11b16a67440196"
+      }
+    },
+    "g17": {
+      "meaning": "药店",
+      "context": "可以向药剂师咨询或购买药品的店，有些药需要处方。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "c00714bbbf410813b28728a2344d24819eb46dc055f532d40477086c64cc1bb1"
+      }
+    },
+    "g23": {
+      "meaning": "超市／食品杂货店",
+      "context": "出售食材和日用品的店，规模可能是社区小店，也可能是大型超市。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "26a57fcec1895b7f754108599ea12837f6d4e7e3b88f1cc6fbddf73bec0c7253"
+      }
+    },
+    "g11": {
+      "meaning": "书店",
+      "context": "出售书籍的店，可能有小说、杂志或旅行指南，具体书目因店而异。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "8033e32f160a6a016269c785d40e66232ad6eddde44e14fdb349a2cb0df58e31"
+      }
+    },
+    "g19": {
+      "meaning": "花店",
+      "context": "出售鲜花、花束，有些也卖盆栽的店。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "473184f24be12b97d154d7a456b3f19b16b7a9a0daa4cb92a48654de4278d27c"
+      }
+    },
+    "g24": {
+      "meaning": "美发店",
+      "context": "提供剪发、造型等服务的店，价格和是否需要预约要向店家确认。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "018d722fed4672968b504a9fe7e811233e1eb12048019924471a4d8fbbae8d7b"
+      }
+    },
+    "g25": {
+      "meaning": "洗衣店／干洗店",
+      "context": "代客清洗衣物的店。它不一定是自助洗衣房，请确认服务项目和取衣时间。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "21f68d788789583af37938a8e043d4ae47e1877dbc74eac23e0421bcb437d146"
+      }
+    },
+    "g26": {
+      "meaning": "眼镜店",
+      "context": "出售眼镜和相关用品的店，是否提供维修等服务请向店家询问。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "005797d4a183e1d59340f1a7ee08670962cef71e69d8d1a89e29eded1b4a484c"
+      }
+    },
+    "g27": {
+      "meaning": "医院／诊所",
+      "context": "由医生提供诊察和治疗的医疗机构。韩国有些诊所也使用这个词，请确认科室和接诊时间。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "61d371c3755c7a02798abd3900f1047864a6d2e913b1086c9581ea1e5d99d93e"
+      }
+    },
+    "g28": {
+      "meaning": "银行",
+      "context": "办理存款等金融业务的机构。能否兑换外币和柜台营业时间因分行而异。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f0f2dca6fe231e79ed20ead914866df631e715a991915928cb6ff4f03db0cb04"
+      }
+    },
+    "g29": {
+      "meaning": "酒店",
+      "context": "提供客房和酒店服务的住宿设施，请确认房型、价格和入住时间。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "222d3225b5b868296d17e54de53f59fbdcb50744acf1e4d9008764080b47e5fc"
+      }
+    },
+    "g18": {
+      "meaning": "小型旅舍（Guesthouse）",
+      "context": "面向旅行者的小型住宿，可能有共用房间或设施，但并非每家都有。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "a49a5e7040847bde6a9195a127cdb7337c6359b9bf9a790a57c9b72eced34572"
+      }
+    },
+    "g30": {
+      "meaning": "洗手间",
+      "context": "指示厕所位置的标志，请同时留意箭头和楼层信息。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "0fd8df2d6bfb365b4d155fa0dbb27692ae1357f4001e6d5795c688cb7ccf9078"
+      }
+    },
+    "g31": {
+      "meaning": "停车场",
+      "context": "供车辆停放的地方，请确认收费方式和使用条件。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "6fa3165c7a6bf4c707bed19d5ca064a6f7ba2314c1baa86366bc1f62563f4d39"
+      }
+    },
+    "g32": {
+      "meaning": "入口",
+      "context": "指示进入建筑或区域的位置，请留意箭头和进入条件。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "f945e03b270f54eebba7f82d14ae9e10a86920d517653a8a18f89daa459b91d7"
+      }
+    },
+    "g33": {
+      "meaning": "出口",
+      "context": "指示离开建筑或区域的位置，不一定表示紧急出口。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e10a04c0147a9f14f317df6c0027f752bb9e7920d527828a7d7b886bcf52e006"
+      }
+    },
+    "g34": {
+      "meaning": "售票处",
+      "context": "出售门票或交通票的窗口，票种和营业时间因地点而异。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "4f1b76c0bd100dfec19594aca84d604e1eb170d3b97463f88238fc83afd3152f"
+      }
+    },
+    "g35": {
+      "meaning": "咨询处",
+      "context": "提供旅游或周边信息的地方，服务时间和可用语言因设施而异。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "c38a295769668db77dc76acf72968ba7c41f175687a7c2fdb6835df9e42fa73a"
+      }
+    },
+    "g36": {
+      "meaning": "地铁",
+      "context": "城市轨道交通的一种，街上的标志也可能指向地铁站入口。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "e9811914010970e0a5178e2982a6f2e6e9da29dd0f7d5326b8b5d9fca26d8bed"
+      }
+    },
+    "g37": {
+      "meaning": "公交车站",
+      "context": "公交车上下客的指定地点，请确认线路号码和行驶方向。",
+      "sourceMeaningRevision": 1,
+      "review": {
+        "status": "draft",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "meaningReviewerId": null,
+        "sourceRevision": "1",
+        "contentSha256": "7a9561b1242aa964f23d7babbb766818a6bd3f3189a62a48911572ae785ce188"
+      }
+    }
+  }
+}

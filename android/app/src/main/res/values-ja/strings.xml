@@ -8,7 +8,7 @@
 
     <!-- SC-01 -->
     <string name="intro_title">看板を読んで、\nスワイプで答えよう。</string>
-    <string name="intro_subtitle">AIで作った韓国の街並み20景</string>
+    <string name="intro_subtitle">AIで作った韓国の街並み30景</string>
     <string name="intro_example">例</string>
     <string name="intro_photo_description">韓国語の看板がある街並みの例</string>
     <string name="guide_review_title">左にスワイプ</string>
@@ -84,8 +84,8 @@
     <string name="listen_stop">停止</string>
     <string name="listen_retry">もう一度再生</string>
     <string name="listen_stop_description">韓国語の音声を停止</string>
-    <string name="voice_typecast">부끄 · Typecast</string>
-    <string name="voice_gemini">Kore · Gemini</string>
+    <string name="voice_typecast">標準 · 1×</string>
+    <string name="voice_gemini">ゆっくり · 0.8×</string>
     <string name="undo_this_swipe">スワイプを取り消す</string>
     <string name="undo_last_swipe">最後のスワイプを取り消す</string>
 
@@ -213,10 +213,10 @@
     <string name="quiz_review_wrong">間違えた単語を復習</string>
     <string name="quiz_play_again">もう一度</string>
     <string name="quiz_option_description">%1$s、選択肢%2$d</string>
-    <string name="settings_voice">韓国語の音声</string>
-    <string name="voice_detail">韓国語の単語を読み上げる声を選びます。</string>
-    <string name="voice_partial">この声で音声がある看板は%2$d件中%1$d件です。</string>
-    <string name="error_voice_save">声の選択を保存できませんでした。アプリを閉じるまではこの声を使います。</string>
+    <string name="settings_voice">韓国語の再生速度</string>
+    <string name="voice_detail">AIによる韓国語音声です。ゆっくり再生しても声の高さは変わりません。</string>
+    <string name="voice_partial">音声がある看板は%2$d件中%1$d件です。</string>
+    <string name="error_voice_save">再生速度を保存できませんでした。アプリを閉じるまではこの速度を使います。</string>
     <string name="settings_quiz_grading">クイズの採点</string>
     <string name="grading_instant">すぐに採点</string>
     <string name="grading_check">確認してから</string>
@@ -391,4 +391,24 @@
     <string name="review_empty_body">「わからない」とスワイプした看板がここに戻ってきます。クイズはどの単語でもできます。</string>
     <string name="review_empty_quiz">クイズをする</string>
     <string name="review_empty_close">OK</string>
+    <string name="mission_draw">別のミッションを引く</string>
+    <string name="mission_pick">ミッションを選ぶ</string>
+    <string name="mission_start_current">このミッションを始める</string>
+    <string name="scan_count">AIスキャン %1$s</string>
+    <string name="scan_details">AIスキャン</string>
+    <string name="scan_exhausted">スキャン回数がなくなりました</string>
+    <string name="scan_free">本日の無料分：%1$d / %2$d</string>
+    <string name="scan_rewards">広告の報酬：%1$d</string>
+    <string name="scan_reset">無料分の更新：%1$s（韓国時間）</string>
+    <string name="scan_offline">オフライン：最後に確認した残り回数です。</string>
+    <string name="scan_load_failed">回数を更新できませんでした。接続を確認してください。</string>
+    <string name="scan_demo_notice">デモ：実際の広告や決済ではありません。</string>
+    <string name="scan_watch">デモを見てスキャンを1回追加</string>
+    <string name="scan_close">閉じる</string>
+    <string name="scan_demo_title">デモ広告</string>
+    <string name="scan_wait">残り%1$d秒</string>
+    <string name="scan_cancel_ad">報酬を受け取らず閉じる</string>
+    <string name="scan_reward_received">スキャンを1回獲得しました</string>
+    <string name="scan_not_charged">今回の解析では回数を消費していません。</string>
+    <string name="scan_update_required">AIスキャンを使うにはアプリを更新してください。</string>
 </resources>

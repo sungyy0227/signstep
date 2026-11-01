@@ -50,7 +50,7 @@ it("uncertain calls never reinvoke and free expired lease", async () => {
     kind: "reserved",
   });
 });
-it("limits subject day and resets UTC day", async () => {
+it("limits subject day and resets KST day", async () => {
   const s = stub();
   for (let i = 0; i < 100; i++) {
     const r = req(i, "a", 1000000 + i * 60000);
@@ -72,4 +72,21 @@ it("limits global day to 500", async () => {
     await s.complete(r, { status: 200, body: {} });
   }
   expect(await s.reserve(req(501, "other"))).toMatchObject({ kind: "limited" });
+}, 15000);
+
+it("daily safety limit crosses KST midnight, retryAfter ends there", async () => {
+  const s = stub();
+  const midnight = Date.parse("2026-10-28T15:00:00Z");
+  for (let i = 0; i < 100; i++) {
+    const r = req(i, "kst", midnight - 7200000 + i * 60000);
+    await s.reserve(r);
+    await s.complete(r, { status: 200, body: {} });
+  }
+  expect(await s.reserve(req(101, "kst", midnight - 10000))).toMatchObject({
+    kind: "limited",
+    retryAfter: 10,
+  });
+  expect(await s.reserve(req(102, "kst", midnight))).toMatchObject({
+    kind: "reserved",
+  });
 });

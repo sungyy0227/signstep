@@ -46,8 +46,8 @@ class UndoFlowTest {
 
     private fun startPlaces() {
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
     }
 
     @Test fun undoRestoresPreviousDates() { // UND-01, UND-02
@@ -55,13 +55,13 @@ class UndoFlowTest {
         compose.onNodeWithText("Undo").assertIsNotEnabled()
         val before = saved()
         knowIt()
-        compose.waitForText("2 / 3")
-        val known: LearningRecord? = state().records[CardId("g15")]
+        compose.waitForText("2 / 10")
+        val known: LearningRecord? = state().records[CardId("g18")]
         assertEquals(LearningStatus.KNOWN, known?.status)
         compose.onNodeWithText("Undo").performClick()
-        compose.waitForText("1 / 3")
+        compose.waitForText("1 / 10")
         val after = saved()
-        assertNull("the record made by the undone choice is gone", after.state.records[CardId("g15")])
+        assertNull("the record made by the undone choice is gone", after.state.records[CardId("g18")])
         assertEquals(before.state, after.state)
         assertTrue("an Undo is a new commit", after.revision > before.revision + 1)
     }
@@ -71,30 +71,30 @@ class UndoFlowTest {
         dontKnow()
         compose.waitForText("Undo this swipe")
         compose.onNodeWithText("Undo this swipe").performClick()
-        compose.waitForText("1 / 3")
+        compose.waitForText("1 / 10")
         assertNull(state().pendingAnswer)
         assertTrue(state().records.isEmpty())
 
-        repeat(3) { index ->
-            compose.waitForText("${index + 1} / 3")
+        repeat(10) { index ->
+            compose.waitForText("${index + 1} / 10")
             knowIt()
         }
         compose.waitForText("Undo last swipe")
         assertEquals(SessionLifecycle.COMPLETED, state().session?.lifecycle)
         compose.onNodeWithText("Undo last swipe").performClick() // the summary footer is fixed
-        compose.waitForText("3 / 3")
+        compose.waitForText("10 / 10")
         assertEquals(SessionLifecycle.ACTIVE, state().session?.lifecycle)
-        assertEquals(2, state().records.size)
+        assertEquals(9, state().records.size)
     }
 
     @Test fun secondUndoRejected() { // UND-05
         startPlaces()
         knowIt()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         knowIt()
-        compose.waitForText("3 / 3")
+        compose.waitForText("3 / 10")
         compose.onNodeWithText("Undo").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         waitUntilSaved { it.session?.cursor == 1 }
         val revision = saved().revision
         compose.onNodeWithText("Undo").assertIsNotEnabled()

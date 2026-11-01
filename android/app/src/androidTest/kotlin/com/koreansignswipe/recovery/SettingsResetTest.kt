@@ -46,10 +46,10 @@ class SettingsResetTest {
         compose.onNodeWithText("Reset learning progress").assertIsNotEnabled()
 
         compose.onNodeWithText("Learn").performClick()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         compose.onNodeWithContentDescription("Close learning").performClick()
         compose.waitForHome()
 

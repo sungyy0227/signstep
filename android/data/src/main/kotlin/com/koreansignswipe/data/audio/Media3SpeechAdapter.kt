@@ -5,6 +5,7 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.koreansignswipe.domain.model.AudioAssetRef
@@ -69,6 +70,8 @@ class Media3SpeechAdapter(private val context: Context) : KoreanSpeechPort {
         machine.start(asset, requestId)
         publish()
         player.stop()
+        val mode = asset.voiceId.playbackMode
+        player.playbackParameters = PlaybackParameters(mode.speed, mode.pitch)
         player.setMediaItem(MediaItem.Builder().setUri("asset:///audio/${asset.assetId.value}").setMediaId(requestId).build())
         player.seekTo(0)
         player.playWhenReady = true

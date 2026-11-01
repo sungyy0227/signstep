@@ -97,18 +97,18 @@ class QuizFlowTest {
         compose.passOnboarding()
         openQuiz()
         compose.onNodeWithText("Category").performClick()
-        compose.onNodeWithText("Culture & stays 3").performClick()
-        compose.waitForText("Only 3 words available, so this quiz has 3 questions.")
+        compose.onNodeWithText("Travel & facilities 10").performClick()
+        compose.waitForText("10 questions · one per word")
         compose.onNodeWithText("Start quiz").performClick()
-        repeat(3) { index ->
-            compose.waitForText("${index + 1} / 3")
+        repeat(10) { index ->
+            compose.waitForText("${index + 1} / 10")
             compose.onNodeWithTag("quiz-option-0").performClick()
             compose.waitUntil(10_000) { feedbackShown() }
-            compose.onNodeWithText(if (index == 2) "See results" else "Next question").performClick()
+            compose.onNodeWithText(if (index == 9) "See results" else "Next question").performClick()
         }
         compose.waitForText("Quiz complete")
         compose.onNodeWithText("Accuracy").assertExists()
-        assertEquals(3, saved().state.history.size)
+        assertEquals(10, saved().state.history.size)
         compose.onNodeWithText("Play again").performClick()
         compose.waitForText("Start quiz")
     }

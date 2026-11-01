@@ -52,8 +52,8 @@ class RecreationTest {
 
     @Test fun pendingBackDoesNotAcknowledge() { // UI-03
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("Don’t know — show the meaning").performClick()
         compose.waitForText("Got it, next sign")
         val waiting = pending()
@@ -69,17 +69,17 @@ class RecreationTest {
 
     @Test fun recreateKeepsUndoAndFilter() { // UND-06, UI-04
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         recreate()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         compose.onNodeWithText("Undo").assertIsEnabled().performClick()
-        compose.waitForText("1 / 3")
+        compose.waitForText("1 / 10")
 
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         pressBack() // SC-04 → home, the session stays
         compose.waitForHome()
         compose.waitForText("Continue learning")
@@ -96,23 +96,23 @@ class RecreationTest {
 
     @Test fun photoDetailSettingsAndReplayBack() { // UI-02
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("Expand photo").performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("photo-viewer")).fetchSemanticsNodes().isNotEmpty() }
         pressBack() // only the viewer closes
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("photo-viewer")).fetchSemanticsNodes().isEmpty() }
-        compose.onNodeWithText("1 / 3").assertExists()
+        compose.onNodeWithText("1 / 10").assertExists()
         compose.onNodeWithContentDescription("I know it").performClick()
-        compose.waitForText("2 / 3")
+        compose.waitForText("2 / 10")
         pressBack()
         compose.waitForHome()
 
         compose.onNodeWithText("My words").performClick()
         compose.waitForText("Known 1")
         compose.onNodeWithText("Known 1").performClick()
-        compose.waitForText("한복대여")
-        compose.onNodeWithText("한복대여").performClick()
+        compose.waitForText("게스트하우스")
+        compose.onNodeWithText("게스트하우스").performClick()
         compose.waitForText("Memory level")
         pressBack() // SC-07 → the same filter of SC-06
         compose.waitForText("Known 1")
@@ -123,7 +123,7 @@ class RecreationTest {
         compose.onNodeWithText("How swiping works").performScrollTo().performClick()
         compose.waitForText("Read the sign.\nSwipe your answer.")
         pressBack() // the replay → Settings
-        compose.waitForText("Korean voice")
+        compose.waitForText("Korean playback speed")
         pressBack() // Settings → home
         compose.waitForHome()
     }

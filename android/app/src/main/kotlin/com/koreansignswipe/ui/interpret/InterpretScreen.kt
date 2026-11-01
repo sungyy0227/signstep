@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.koreansignswipe.ui.credits.*
 import com.koreansignswipe.R
 import com.koreansignswipe.domain.model.*
 import com.koreansignswipe.platform.mission.MissionCameraAccess
@@ -75,7 +76,7 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
         AppBar(
             stringResource(R.string.interpret_title),
             leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) },
-        ) { IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
+        ) { ScanCreditChip(viewModel.scan,enabled=!state.busy); IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 12.dp)
@@ -90,6 +91,7 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
                 InterpretStage.RESULT -> Result(state)
                 else -> Unit
             }
+            if(state.notCharged) Text(stringResource(R.string.scan_not_charged),style=MaterialTheme.typography.bodySmall)
             state.error?.let { error ->
                 ErrorNotice(
                     stringResource(errorText(error.code)),
@@ -107,6 +109,7 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
         }
         BottomBar(state, viewModel)
     }
+    ScanCreditDialogs(viewModel.scan,viewModel::resumeAfterReward)
     if (state.askConsent)
         AlertDialog(
             onDismissRequest = { viewModel.consent(false) },
@@ -338,6 +341,8 @@ internal fun Note(icon: ImageVector?, text: String, modifier: Modifier = Modifie
 
 private fun errorText(code: MissionError) =
     when (code) {
+        MissionError.CREDITS_EXHAUSTED -> R.string.scan_exhausted
+        MissionError.INSTALLATION_REQUIRED -> R.string.scan_update_required
         MissionError.OFFLINE -> R.string.mission_offline
         MissionError.ACCESS_REQUIRED -> R.string.mission_access_required
         MissionError.ACCESS_EXPIRED -> R.string.mission_expired

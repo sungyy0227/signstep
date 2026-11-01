@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "zh-TW",
+  "source": {
+    "file": "android/data/src/main/assets/catalog/cards.json",
+    "revision": "phase-22",
+    "status": "AI-authored draft; independent language and Korean-meaning review pending."
+  },
+  "items": [
+    {
+      "id": "g01-def",
+      "cardId": "g01",
+      "type": "DEFINITION",
+      "prompt": "用烘焙過的咖啡豆沖泡的飲品。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g01-sit",
+      "cardId": "g01",
+      "type": "SITUATION",
+      "prompt": "你想點一杯冰美式，應該找哪個飲品詞？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g02-def",
+      "cardId": "g02",
+      "type": "DEFINITION",
+      "prompt": "主要販售麵包和烘焙糕點的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g02-sit",
+      "cardId": "g02",
+      "type": "SITUATION",
+      "prompt": "你想買剛出爐的麵包當早餐，應該找哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g03-def",
+      "cardId": "g03",
+      "type": "DEFINITION",
+      "prompt": "把有嚼勁的年糕放在通常呈紅色的辣醬中烹煮的韓式料理。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g03-sit",
+      "cardId": "g03",
+      "type": "SITUATION",
+      "prompt": "你想嚐嚐用辣醬煮的軟糯韓式年糕小吃，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g04-def",
+      "cardId": "g04",
+      "type": "DEFINITION",
+      "prompt": "用紫菜包住米飯和配料，再切成小塊的料理。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g04-sit",
+      "cardId": "g04",
+      "type": "SITUATION",
+      "prompt": "你想買切成小塊、裡面有米飯和蔬菜的紫菜飯捲去野餐，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g05-def",
+      "cardId": "g05",
+      "type": "DEFINITION",
+      "prompt": "把麵糰製成細長條後烹調的麵食。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g05-sit",
+      "cardId": "g05",
+      "type": "SITUATION",
+      "prompt": "你想吃一碗熱湯麵，應該找哪個食物詞？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g06-def",
+      "cardId": "g06",
+      "type": "DEFINITION",
+      "prompt": "把米飯、蔬菜等配料和醬料拌勻後食用的韓式飯料理。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g06-sit",
+      "cardId": "g06",
+      "type": "SITUATION",
+      "prompt": "你想在同一個碗裡把米飯、蔬菜和醬料拌著吃，應該選哪道料理？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g07-def",
+      "cardId": "g07",
+      "type": "DEFINITION",
+      "prompt": "用麵皮包住肉或蔬菜等鹹味餡料的小食。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g07-sit",
+      "cardId": "g07",
+      "type": "SITUATION",
+      "prompt": "你想吃包著肉或蔬菜餡的韓式蒸餃，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g08-def",
+      "cardId": "g08",
+      "type": "DEFINITION",
+      "prompt": "豬腹部肥肉與瘦肉相間的一個肉類部位。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g08-sit",
+      "cardId": "g08",
+      "type": "SITUATION",
+      "prompt": "你正在看烤肉菜單，想點的特定部位是豬五花肉，應該找哪個食物詞？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g21-def",
+      "cardId": "g21",
+      "type": "DEFINITION",
+      "prompt": "以烤肉為主、常設有餐桌烤爐的餐廳。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g21-sit",
+      "cardId": "g21",
+      "type": "SITUATION",
+      "prompt": "你還沒決定吃豬肉還是牛肉，想先找到一家烤肉餐廳，應該選哪塊表示店家類型的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g22-def",
+      "cardId": "g22",
+      "type": "DEFINITION",
+      "prompt": "韓式雞肉料理，通常油炸後搭配不同醬料。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g22-sit",
+      "cardId": "g22",
+      "type": "SITUATION",
+      "prompt": "你想買一盒外皮酥脆的炸雞帶回住處分享，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g16-def",
+      "cardId": "g16",
+      "type": "DEFINITION",
+      "prompt": "方便快速購買零食、飲料和日用品的小型便利商店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g16-sit",
+      "cardId": "g16",
+      "type": "SITUATION",
+      "prompt": "你只想在附近的小店快速買份零食，不打算採買幾天的食材，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g17-def",
+      "cardId": "g17",
+      "type": "DEFINITION",
+      "prompt": "由藥師販售藥品或調劑處方藥的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g17-sit",
+      "cardId": "g17",
+      "type": "SITUATION",
+      "prompt": "你想向藥師諮詢頭痛藥，應該找哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g23-def",
+      "cardId": "g23",
+      "type": "DEFINITION",
+      "prompt": "販售蔬菜等食品以及日用品的超市或食品雜貨店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g23-sit",
+      "cardId": "g23",
+      "type": "SITUATION",
+      "prompt": "你想一次採買幾天的食材、蔬菜和日用品，應該選哪種商店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-def",
+      "cardId": "g11",
+      "type": "DEFINITION",
+      "prompt": "主要販售書籍的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-sit",
+      "cardId": "g11",
+      "type": "SITUATION",
+      "prompt": "你想逛逛書架並買一本小說，應該選哪家店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g19-def",
+      "cardId": "g19",
+      "type": "DEFINITION",
+      "prompt": "販售鮮花和花束的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g19-sit",
+      "cardId": "g19",
+      "type": "SITUATION",
+      "prompt": "你想請店員做一束生日花束，應該選哪家店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g24-def",
+      "cardId": "g24",
+      "type": "DEFINITION",
+      "prompt": "提供剪髮和髮型設計的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g24-sit",
+      "cardId": "g24",
+      "type": "SITUATION",
+      "prompt": "你想在旅行期間剪頭髮，應該找哪家店的招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-def",
+      "cardId": "g25",
+      "type": "DEFINITION",
+      "prompt": "收取顧客衣物並提供水洗或乾洗服務的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-sit",
+      "cardId": "g25",
+      "type": "SITUATION",
+      "prompt": "你想把外套交給專業人員清洗，過幾天再來取，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-def",
+      "cardId": "g26",
+      "type": "DEFINITION",
+      "prompt": "專門販售眼鏡和相關光學用品的店。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-sit",
+      "cardId": "g26",
+      "type": "SITUATION",
+      "prompt": "你的眼鏡框壞了，想找眼鏡專賣店諮詢，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-def",
+      "cardId": "g27",
+      "type": "DEFINITION",
+      "prompt": "由醫師為病人診察和治療的醫療機構。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-sit",
+      "cardId": "g27",
+      "type": "SITUATION",
+      "prompt": "你身體不舒服，想請醫師檢查，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-def",
+      "cardId": "g28",
+      "type": "DEFINITION",
+      "prompt": "辦理存款等金融業務的機構。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-sit",
+      "cardId": "g28",
+      "type": "SITUATION",
+      "prompt": "你想在銀行櫃檯詢問外幣兌換，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-def",
+      "cardId": "g29",
+      "type": "DEFINITION",
+      "prompt": "提供客房和飯店服務、類型標為飯店的住宿設施。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-sit",
+      "cardId": "g29",
+      "type": "SITUATION",
+      "prompt": "你的訂房資訊寫的是有接待櫃檯的飯店，哪塊招牌與預訂的住宿類型相符？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-def",
+      "cardId": "g18",
+      "type": "DEFINITION",
+      "prompt": "類型為 guesthouse 的小型旅宿，旅客可能共用部分設施。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-sit",
+      "cardId": "g18",
+      "type": "SITUATION",
+      "prompt": "你的訂房資訊明確寫著 guesthouse，並介紹了共用廚房，哪塊招牌與預訂的住宿類型相符？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-def",
+      "cardId": "g30",
+      "type": "DEFINITION",
+      "prompt": "供人如廁使用的設施。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-sit",
+      "cardId": "g30",
+      "type": "SITUATION",
+      "prompt": "觀光途中你需要上廁所，應該找哪個標誌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-def",
+      "cardId": "g31",
+      "type": "DEFINITION",
+      "prompt": "專門供車輛停放的場地或建築。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-sit",
+      "cardId": "g31",
+      "type": "SITUATION",
+      "prompt": "你正在開車，需要找指定的地方停車，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-def",
+      "cardId": "g32",
+      "type": "DEFINITION",
+      "prompt": "進入建築或區域內部的通道口。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-sit",
+      "cardId": "g32",
+      "type": "SITUATION",
+      "prompt": "你在建築外面，想走進去，應該按哪個方向標誌走？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-def",
+      "cardId": "g33",
+      "type": "DEFINITION",
+      "prompt": "離開建築或區域、走到外面的通道口。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-sit",
+      "cardId": "g33",
+      "type": "SITUATION",
+      "prompt": "參觀結束後你想離開建築，應該按哪個方向標誌走？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-def",
+      "cardId": "g34",
+      "type": "DEFINITION",
+      "prompt": "販售門票或交通票券的櫃檯、窗口。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-sit",
+      "cardId": "g34",
+      "type": "SITUATION",
+      "prompt": "你需要到有工作人員的窗口買一張門票，應該找哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-def",
+      "cardId": "g35",
+      "type": "DEFINITION",
+      "prompt": "為遊客提供資訊和問路服務的櫃檯或中心。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-sit",
+      "cardId": "g35",
+      "type": "SITUATION",
+      "prompt": "你想向工作人員拿一張地圖，並詢問附近景點怎麼走，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-def",
+      "cardId": "g36",
+      "type": "DEFINITION",
+      "prompt": "在都市內行駛、也稱為 metro 的軌道交通。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-sit",
+      "cardId": "g36",
+      "type": "SITUATION",
+      "prompt": "你想搭乘市內的地鐵列車，應該找哪個交通詞？",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-def",
+      "cardId": "g37",
+      "type": "DEFINITION",
+      "prompt": "公車供乘客上下車的指定停靠站。",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-sit",
+      "cardId": "g37",
+      "type": "SITUATION",
+      "prompt": "你已經知道要搭的公車路線號碼，現在想找等車的地方，應該選哪塊招牌？",
+      "review": {
+        "status": "draft"
+      }
+    }
+  ],
+  "confusable": [
+    [
+      "g08",
+      "g21"
+    ],
+    [
+      "g16",
+      "g23"
+    ],
+    [
+      "g29",
+      "g18"
+    ],
+    [
+      "g34",
+      "g35"
+    ]
+  ]
+}

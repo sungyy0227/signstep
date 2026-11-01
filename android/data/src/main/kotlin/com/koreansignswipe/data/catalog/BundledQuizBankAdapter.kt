@@ -19,7 +19,7 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * Registry-selected bundled English/Japanese quiz packs. A bank that fails [QuizBankValidator] is unavailable as a whole, never partly used.
+ * Registry-selected bundled language quiz packs. A bank that fails [QuizBankValidator] is unavailable as a whole, never partly used.
  */
 class BundledQuizBankAdapter(
     private val assets: AssetSource,

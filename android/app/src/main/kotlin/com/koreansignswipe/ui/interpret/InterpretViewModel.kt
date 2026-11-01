@@ -36,6 +36,7 @@ data class InterpretUiState(
     val categories: List<String> = emptyList(),
     val retrySeconds: Int = 0,
     val confirmLeave: Boolean = false,
+    val notCharged: Boolean = false,
     /** FR-42: the shown result and its photo are in My words › Shops. */
     val savedToHistory: Boolean = false,
 )
@@ -58,7 +59,10 @@ constructor(
     private val savedState: SavedStateHandle,
     private val history: ShopHistoryPort,
     private val clock: EpochClock,
+    private val credits: CreditsPort,
+    private val ads: AdRewardPort,
 ) : ViewModel() {
+    val scan = com.koreansignswipe.ui.credits.ScanCredits(credits,ads,access,clock,viewModelScope)
     private val state = MutableStateFlow(InterpretUiState())
     val uiState = state.asStateFlow()
     private var operation: Job? = null
@@ -71,6 +75,7 @@ constructor(
         viewModelScope.launch {
             photos.prune()
             state.update { it.copy(accessReady = access.read().isNotBlank()) }
+            scan.refresh()
             restore()
             languages.learnerLocales().collect { current ->
                 locale = current.tag
@@ -163,6 +168,7 @@ constructor(
                         photos.delete(key)
                         return@launch
                     }
+                    savedState["submitted"]=false
                     requestId = ids.next()
                     savedState.remove<ArrayList<String>>("result")
                     savedState["normalized"] = false
@@ -237,11 +243,17 @@ constructor(
             viewModelScope.launch {
                 try {
                     val token = access.read()
+                    if(token.isBlank()) { showError(MissionError.ACCESS_REQUIRED);return@launch }
+                    if(!scan.allow(recovery=savedState.get<Boolean>("submitted")==true)) {
+                        state.update { it.copy(busy=false,stage=InterpretStage.PREVIEW) }
+                        if(!scan.state.value.exhausted) showError(MissionError.OFFLINE,true)
+                        return@launch
+                    }
                     val version = taxonomy.version()
                     when {
                         token.isBlank() -> showError(MissionError.ACCESS_REQUIRED)
                         version == null -> showError(MissionError.VERSION_MISMATCH)
-                        else -> handle(interpreter.interpret(id, version, photo, token), mine)
+                        else -> { savedState["submitted"]=true;handle(interpreter.interpret(id, version, photo, token), mine) }
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -253,6 +265,8 @@ constructor(
 
     private suspend fun handle(response: InterpretResult, mine: Int) {
         if (mine != generation) return
+        if(response is InterpretResult.Error && response.code==MissionError.CREDITS_EXHAUSTED) {savedState["submitted"]=false;scan.received(response.balance)} else viewModelScope.launch { scan.refresh() }
+        state.update { it.copy(notCharged=(response is InterpretResult.Error && response.code !in setOf(MissionError.OFFLINE,MissionError.TIMEOUT,MissionError.SERVICE_UNAVAILABLE,MissionError.UNRECOVERABLE,MissionError.INVALID_RESPONSE,MissionError.SAVE_FAILED)) || (response is InterpretResult.Success && response.interpretation.status!=InterpretStatus.IDENTIFIED)) }
         when (response) {
             is InterpretResult.Success -> {
                 val r = response.interpretation
@@ -323,7 +337,7 @@ constructor(
     }
 
     private fun clearSaved() {
-        listOf("photo", "request", "result", "normalized").forEach { savedState.remove<Any>(it) }
+        listOf("photo", "request", "result", "normalized", "submitted").forEach { savedState.remove<Any>(it) }
     }
 
     fun saveAccess(token: String) {
@@ -331,16 +345,23 @@ constructor(
             try {
                 access.write(token.trim())
                 state.update { it.copy(accessReady = token.isNotBlank(), error = null) }
+                scan.clear();scan.refresh()
             } catch (_: Exception) {
                 showError(MissionError.ACCESS_REQUIRED)
             }
         }
     }
 
+    fun resumeAfterReward() {
+        state.update { it.copy(error=null) }
+        submit()
+    }
+
     fun clearAccess() {
         viewModelScope.launch {
             access.clear()
             state.update { it.copy(accessReady = false) }
+            scan.clear()
         }
     }
 

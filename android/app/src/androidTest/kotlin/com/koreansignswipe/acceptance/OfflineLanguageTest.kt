@@ -75,21 +75,21 @@ class OfflineLanguageTest {
         assertTrue("one installed APK, no language split to fetch: ${info.splitSourceDirs?.toList()}", info.splitSourceDirs.isNullOrEmpty())
         val japanese = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.JAPANESE) })
         assertEquals("わかった、次へ", japanese.getString(R.string.answer_next))
-        assertEquals(listOf("en.json", "ja.json"), context.assets.list("explanations")?.sorted())
-        val clips = listOf("gemini", "typecast").sumOf { voice -> context.assets.list("audio/$voice").orEmpty().count { !it.endsWith(".json") } }
-        assertEquals("40 Korean clips in the APK", 40, clips)
-        assertEquals("20 photos in the APK", 20, context.assets.list("scenes").orEmpty().size)
+        assertEquals(listOf("en.json", "ja.json", "zh-CN.json", "zh-TW.json"), context.assets.list("explanations")?.sorted())
+        val clips = listOf("korean").sumOf { voice -> context.assets.list("audio/$voice").orEmpty().count { !it.endsWith(".json") } }
+        assertEquals("30 Korean clips in the APK", 30, clips)
+        assertEquals("30 photos in the APK", 30, context.assets.list("scenes").orEmpty().size)
 
         compose.passOnboarding()
         instrumentation.runOnMainSync { languages.choose(LanguageChoice.Explicit("ja")) }
-        compose.waitForDescription("グルメ・カフェを表示")
-        compose.onNodeWithContentDescription("グルメ・カフェを表示").performScrollTo().performClick()
-        compose.waitForDescription("グルメ・カフェを始める")
-        compose.onNodeWithContentDescription("グルメ・カフェを始める").performScrollTo().performClick()
+        compose.waitForDescription("食べ物・カフェを表示")
+        compose.onNodeWithContentDescription("食べ物・カフェを表示").performScrollTo().performClick()
+        compose.waitForDescription("食べ物・カフェを始める")
+        compose.onNodeWithContentDescription("食べ物・カフェを始める").performScrollTo().performClick()
         compose.waitForText("1 / 10")
         compose.onNodeWithContentDescription("わからない — 意味を見る").performClick()
         compose.waitForText("コーヒー")
-        compose.onNodeWithText("カフェで見かける看板です。コーヒーを飲みたいときの目印になります。").assertExists()
+        compose.onNodeWithText("看板では、コーヒーを提供するカフェを示すことが多い言葉です。他の飲み物はメニューで確認しましょう。").assertExists()
         compose.onNodeWithContentDescription("커피を聞く").performScrollTo().performClick()
         compose.waitUntil(10_000) { speech.state.value is PlaybackState.Playing }
         assertEquals(CardId("g01"), (speech.state.value as PlaybackState.Playing).cardId)

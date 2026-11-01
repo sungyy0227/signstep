@@ -56,7 +56,7 @@ class RecallFlowTest {
     @Test fun leftRevealsOnlyAfterSave() { // QUIZ-01, QUIZ-03
         startFood()
         assertTrue("no meaning, context or answer title before the choice",
-            !visible("Coffee") && !visible("A café sign") && !visible("커피") && !visible("Learning · review tomorrow"))
+            !visible("Coffee") && !visible("On a sign, this usually means a café serves coffee") && !visible("커피") && !visible("Learning · review tomorrow"))
         dontKnow()
         compose.waitForText("Coffee")
         compose.onNodeWithText("커피").assertIsDisplayed()
@@ -84,36 +84,42 @@ class RecallFlowTest {
 
     @Test fun lastLeftWaitsBeforeSummary() { // QUIZ-06
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
-        knowIt()
-        compose.waitForText("2 / 3")
-        knowIt()
-        compose.waitForText("3 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        repeat(9) { index ->
+            compose.waitForText("${index + 1} / 10")
+            knowIt()
+        }
+        compose.waitForText("10 / 10")
         dontKnow()
         compose.waitForText("See my results")
         val pending = saved().state
         assertEquals(SessionLifecycle.COMPLETED, pending.session?.lifecycle)
-        assertEquals(CardId("g20"), pending.pendingAnswer)
+        assertEquals(CardId("g37"), pending.pendingAnswer)
         assertTrue("the answer comes before the summary", !visible("Session complete"))
         compose.onNodeWithText("See my results").performClick()
         compose.waitForTextContaining("Session complete")
-        compose.waitForTextContaining("· 3 signs")
-        compose.onNodeWithText("공방").assertIsDisplayed()
-        compose.onNodeWithText("Craft workshop").assertIsDisplayed()
+        compose.waitForTextContaining("· 10 signs")
+        compose.onNodeWithText("버스정류장").assertIsDisplayed()
+        compose.onNodeWithText("Bus stop").assertIsDisplayed()
         assertNull(saved().state.pendingAnswer)
     }
 
     @Test fun deckUsesNextRealCards() { // QUIZ-07: back cards 2 → 1 → 0
         compose.passOnboarding()
-        compose.startVisibleCategory("Culture & stays")
-        compose.waitForText("1 / 3")
+        compose.startVisibleCategory("Travel & facilities")
+        compose.waitForText("1 / 10")
+        assertEquals(2, previews())
+        repeat(7) { index ->
+            compose.waitForText("${index + 1} / 10")
+            knowIt()
+        }
+        compose.waitForText("8 / 10")
         assertEquals(2, previews())
         knowIt()
-        compose.waitForText("2 / 3")
+        compose.waitForText("9 / 10")
         assertEquals(1, previews())
         knowIt()
-        compose.waitForText("3 / 3")
+        compose.waitForText("10 / 10")
         assertEquals("no fake back card behind the last photo", 0, previews())
     }
 

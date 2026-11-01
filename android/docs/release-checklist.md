@@ -22,20 +22,20 @@
 
 - [ ] 새로 설치: `adb uninstall com.koreansignswipe` 후 `adb install app\build\outputs\apk\debug\app-debug.apk`
 - [ ] `.\tools\verify-package.ps1 -Serial emulator-5554 -Bundle app\build\outputs\bundle\debug\app-debug.aab`
-  - `installedApkContainsBothLocalesAndFortyAudioClips`: 기기에 설치된 APK에 split이 없고, en·ja 리소스(모든 문자열의 일본어), 해설·미션·퀴즈 두 언어, 사진 20장, 매니페스트 SHA-256과 일치하는 음원 40개가 있다.
+  - `installedApkContainsFourLocalesAndThirtyWordBundles`: 기기에 설치된 APK에 split이 없고, en·ja·zh-CN·zh-TW 리소스(모든 번역 키), 해설·미션·퀴즈 네 언어, 30단어·사진 30장, 매니페스트 SHA-256과 일치하는 물리 음원 30개(일반/느림 공유)가 있다.
   - `releaseWiringContainsNoFakeOrSecret`: dex에 테스트 대역 클래스·런타임 TTS가 없고, 로컬 비밀 값(`.env`, `server/.dev.vars`, `server/demo-token.secret`)과 JWT 형태 토큰이 어느 파일에도 없으며, 권한은 INTERNET과 AndroidX 내부 권한뿐이다.
-  - `appBundleLanguageSplitIsDisabled`: bundletool이 bundle을 Play처럼 나눈 `bundle.apks`에 언어 split APK가 없고 base-master에 en·ja가 모두 있다. `app/build.gradle.kts`의 `bundle { language { enableSplit = false } }`가 이것을 만든다.
+  - `appBundleLanguageSplitIsDisabled`: bundletool이 bundle을 Play처럼 나눈 `bundle.apks`에 언어 split APK가 없고 base-master에 en·ja·zh-CN·zh-TW가 모두 있다. `app/build.gradle.kts`의 `bundle { language { enableSplit = false } }`가 이것을 만든다.
 - [ ] 보고서 `artifacts/phase-19/package-report.md`에 APK·AAB SHA-256과 결과가 남는다. 하나라도 FAIL이면 배포 후보가 아니다.
 
 ## 4. 설치 상황별 흐름
 
 - [ ] API 26과 target(API 33 이상)에 **새 설치** → 첫 안내 → 10개 세션 → 결과.
 - [ ] **같은 schema 재설치**: 학습 기록이 있는 상태에서 같은 버전을 `adb install -r`로 덮어 설치 → 기록·연속 학습·음성 선택·앱 언어 유지.
-- [ ] **비행기 모드**: 네트워크를 끈 채 앱 언어를 日本語로 처음 바꾼다 → 일본어 UI·해설, 사진, 두 목소리 재생, 복습, 초기화가 모두 된다. 현장 미션은 제출 대신 안내만 나온다.
+- [ ] **비행기 모드**: 네트워크를 끈 채 앱 언어를 日本語로 처음 바꾼다 → 일본어 UI·해설, 사진, 일반/느림 두 속도 재생, 복습, 초기화가 모두 된다. 현장 미션은 제출 대신 안내만 나온다.
 - [ ] 큰 글자 200%·좁은 화면(320dp)에서 답 확인·다음·설정 언어가 닿는다.
 
 ## 5. 사람이 해야 하는 항목 (자동으로 대신하지 않음)
 
-- [ ] 일본어 UI·20해설·퀴즈·미션 문안 독립 감수 → `localization-review.csv` 승인 기록(reviewer·날짜·source revision). 그 전에는 release 빌드가 막힌다.
+- [ ] 4언어 UI·각 30해설·60문제·미션 문안 독립 감수 → `localization-review.csv` 승인 기록(reviewer·날짜·source revision). 그 전에는 release 빌드가 막힌다.
 - [ ] 실제 휴대폰: 촬영 → 배포 Worker → JEV 판정, 임시 사진 삭제, TalkBack 음성 탐색.
 - [ ] 시험자 5명 관찰([관찰 기록](user-observation.md)).

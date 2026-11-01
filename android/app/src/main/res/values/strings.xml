@@ -4,7 +4,7 @@
     <!-- SC-01 first run / How swiping works -->
     <string name="brand_mark" translatable="false">간</string>
     <string name="intro_title">Read the sign.\nSwipe your answer.</string>
-    <string name="intro_subtitle">20 AI-created Korean street scenes</string>
+    <string name="intro_subtitle">30 AI-created Korean street scenes</string>
     <string name="intro_example">Example</string>
     <string name="intro_photo_description">Example street scene with a Korean sign</string>
     <string name="guide_review_title">Swipe left</string>
@@ -81,8 +81,8 @@
     <string name="listen_stop">Stop audio</string>
     <string name="listen_retry">Retry audio</string>
     <string name="listen_stop_description">Stop Korean audio</string>
-    <string name="voice_typecast">부끄 · Typecast</string>
-    <string name="voice_gemini">Kore · Gemini</string>
+    <string name="voice_typecast">Normal · 1×</string>
+    <string name="voice_gemini">Slow · 0.8×</string>
     <string name="undo_this_swipe">Undo this swipe</string>
     <string name="undo_last_swipe">Undo last swipe</string>
 
@@ -219,10 +219,10 @@
     <string name="quiz_review_wrong">Review wrong words</string>
     <string name="quiz_play_again">Play again</string>
     <string name="quiz_option_description">%1$s, option %2$d</string>
-    <string name="settings_voice">Korean voice</string>
-    <string name="voice_detail">Choose who reads the Korean words aloud.</string>
-    <string name="voice_partial">%1$d of %2$d signs have audio in this voice.</string>
-    <string name="error_voice_save">Couldn’t save your voice choice. It is used until the app closes.</string>
+    <string name="settings_voice">Korean playback speed</string>
+    <string name="voice_detail">One AI-generated Korean voice. Slow playback keeps the same pitch.</string>
+    <string name="voice_partial">Audio is available for %1$d of %2$d signs.</string>
+    <string name="error_voice_save">Couldn’t save your playback speed. It is used until the app closes.</string>
     <string name="settings_quiz_grading">Quiz grading</string>
     <string name="grading_instant">Instant</string>
     <string name="grading_check">Check first</string>
@@ -232,6 +232,8 @@
     <!-- Language names stay in their own language (autonyms). -->
     <string name="language_english" translatable="false">English</string>
     <string name="language_japanese" translatable="false">日本語</string>
+    <string name="language_chinese_simplified" translatable="false">简体中文</string>
+    <string name="language_chinese_traditional" translatable="false">繁體中文</string>
     <string name="grading_check_detail">Tap a choice, then press Check answer. You can change your choice before checking.</string>
 
     <!-- SC-03 all signs -->
@@ -403,4 +405,24 @@
     <string name="review_empty_body">Signs you swipe as “Don’t know” come back here so you can go over them. You can still take a quiz with any word.</string>
     <string name="review_empty_quiz">Take a quiz</string>
     <string name="review_empty_close">OK</string>
+    <string name="mission_draw">Draw another mission</string>
+    <string name="mission_pick">Choose a mission</string>
+    <string name="mission_start_current">Start this mission</string>
+    <string name="scan_count">AI scans %1$s</string>
+    <string name="scan_details">AI scans</string>
+    <string name="scan_exhausted">No scans remaining</string>
+    <string name="scan_free">Daily free: %1$d / %2$d</string>
+    <string name="scan_rewards">Ad rewards: %1$d</string>
+    <string name="scan_reset">Free scans reset at %1$s (Korea time)</string>
+    <string name="scan_offline">Offline — showing the last known balance.</string>
+    <string name="scan_load_failed">Could not refresh scans. Check your connection and try again.</string>
+    <string name="scan_demo_notice">Demo — this is not a real advertisement or payment.</string>
+    <string name="scan_watch">Watch demo for +1 scan</string>
+    <string name="scan_close">Close</string>
+    <string name="scan_demo_title">Demo advertisement</string>
+    <string name="scan_wait">%1$d seconds remaining</string>
+    <string name="scan_cancel_ad">Close without reward</string>
+    <string name="scan_reward_received">+1 scan received</string>
+    <string name="scan_not_charged">This analysis did not use a scan.</string>
+    <string name="scan_update_required">Please update the app to use AI scans.</string>
 </resources>

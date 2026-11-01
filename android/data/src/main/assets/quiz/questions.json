@@ -2,15 +2,16 @@
   "schemaVersion": 1,
   "languageTag": "en",
   "source": {
-    "file": "src/quiz-bank.js",
-    "sha256": "6e1d5637dac3fb629d2f6e43b2f1e9f481d0270f2d85d402945217217bc5bf71"
+    "file": "android/data/src/main/assets/catalog/cards.json",
+    "revision": "phase-22",
+    "status": "AI-authored draft; independent language and Korean-meaning review pending."
   },
   "items": [
     {
       "id": "g01-def",
       "cardId": "g01",
       "type": "DEFINITION",
-      "prompt": "A drink made from roasted beans, served at cafés.",
+      "prompt": "A drink brewed from roasted coffee beans.",
       "review": {
         "status": "draft"
       }
@@ -19,7 +20,7 @@
       "id": "g01-sit",
       "cardId": "g01",
       "type": "SITUATION",
-      "prompt": "You need a caffeine boost before a long day of sightseeing.",
+      "prompt": "You want to order an iced americano. Which drink word should you look for?",
       "review": {
         "status": "draft"
       }
@@ -28,7 +29,7 @@
       "id": "g02-def",
       "cardId": "g02",
       "type": "DEFINITION",
-      "prompt": "A shop that bakes and sells bread.",
+      "prompt": "A shop whose main products are bread and baked pastries.",
       "review": {
         "status": "draft"
       }
@@ -37,7 +38,7 @@
       "id": "g02-sit",
       "cardId": "g02",
       "type": "SITUATION",
-      "prompt": "You want a fresh croissant for breakfast.",
+      "prompt": "You want freshly baked bread for breakfast. Which shop sign should you look for?",
       "review": {
         "status": "draft"
       }
@@ -46,7 +47,7 @@
       "id": "g03-def",
       "cardId": "g03",
       "type": "DEFINITION",
-      "prompt": "Chewy rice cakes cooked in a spicy red sauce.",
+      "prompt": "Chewy rice cakes cooked in a sauce, often spicy and red.",
       "review": {
         "status": "draft"
       }
@@ -55,7 +56,7 @@
       "id": "g03-sit",
       "cardId": "g03",
       "type": "SITUATION",
-      "prompt": "A friend wants to try a spicy street snack made with rice cakes.",
+      "prompt": "You want a Korean street snack of chewy rice cakes in spicy sauce. Which sign fits?",
       "review": {
         "status": "draft"
       }
@@ -73,7 +74,7 @@
       "id": "g04-sit",
       "cardId": "g04",
       "type": "SITUATION",
-      "prompt": "You want a cheap rolled lunch you can eat on the train.",
+      "prompt": "You want sliced seaweed rolls filled with rice and vegetables for a picnic. Which sign fits?",
       "review": {
         "status": "draft"
       }
@@ -82,7 +83,7 @@
       "id": "g05-def",
       "cardId": "g05",
       "type": "DEFINITION",
-      "prompt": "Long strands made from flour, served in soup or cold.",
+      "prompt": "Long strands of dough served as a noodle dish.",
       "review": {
         "status": "draft"
       }
@@ -91,7 +92,7 @@
       "id": "g05-sit",
       "cardId": "g05",
       "type": "SITUATION",
-      "prompt": "You are craving a warm bowl of noodle soup.",
+      "prompt": "You want a bowl of noodles in broth. Which food word should you look for?",
       "review": {
         "status": "draft"
       }
@@ -100,7 +101,7 @@
       "id": "g06-def",
       "cardId": "g06",
       "type": "DEFINITION",
-      "prompt": "A bowl of rice topped with vegetables that you stir together before eating.",
+      "prompt": "A rice bowl with vegetables and other toppings that are mixed before eating.",
       "review": {
         "status": "draft"
       }
@@ -109,7 +110,7 @@
       "id": "g06-sit",
       "cardId": "g06",
       "type": "SITUATION",
-      "prompt": "In Jeonju you want to try the city’s famous mixed rice bowl.",
+      "prompt": "You want to stir rice, vegetables, and sauce together in one bowl. Which dish fits?",
       "review": {
         "status": "draft"
       }
@@ -118,7 +119,7 @@
       "id": "g07-def",
       "cardId": "g07",
       "type": "DEFINITION",
-      "prompt": "Small parcels of dough filled with meat or vegetables.",
+      "prompt": "Small dough parcels with a savory filling.",
       "review": {
         "status": "draft"
       }
@@ -127,7 +128,7 @@
       "id": "g07-sit",
       "cardId": "g07",
       "type": "SITUATION",
-      "prompt": "You want some steamed dumplings as a quick snack.",
+      "prompt": "You want steamed dumplings with vegetable or meat fillings. Which sign fits?",
       "review": {
         "status": "draft"
       }
@@ -136,7 +137,7 @@
       "id": "g08-def",
       "cardId": "g08",
       "type": "DEFINITION",
-      "prompt": "A thick cut of pork you grill at the table.",
+      "prompt": "The belly cut of pork, with alternating layers of fat and meat.",
       "review": {
         "status": "draft"
       }
@@ -145,133 +146,43 @@
       "id": "g08-sit",
       "cardId": "g08",
       "type": "SITUATION",
-      "prompt": "Your group wants Korean barbecue with grilled pork belly.",
+      "prompt": "You are reading a barbecue menu and want the specific pork belly cut. Which food word fits?",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g09-def",
-      "cardId": "g09",
+      "id": "g21-def",
+      "cardId": "g21",
       "type": "DEFINITION",
-      "prompt": "A quiet place to sit and drink tea.",
+      "prompt": "A restaurant specializing in grilled meat, often with tabletop grills.",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g09-sit",
-      "cardId": "g09",
+      "id": "g21-sit",
+      "cardId": "g21",
       "type": "SITUATION",
-      "prompt": "You want to try traditional Korean tea in Insadong.",
+      "prompt": "You want the general sign for a grilled-meat restaurant before choosing a pork or beef dish. Which sign fits?",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g10-def",
-      "cardId": "g10",
+      "id": "g22-def",
+      "cardId": "g22",
       "type": "DEFINITION",
-      "prompt": "A restaurant serving sliced raw fish.",
+      "prompt": "Korean-style chicken, commonly served fried with a choice of sauces.",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g10-sit",
-      "cardId": "g10",
+      "id": "g22-sit",
+      "cardId": "g22",
       "type": "SITUATION",
-      "prompt": "At a seaside market you want to eat fresh raw fish.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g11-def",
-      "cardId": "g11",
-      "type": "DEFINITION",
-      "prompt": "A shop that sells books.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g11-sit",
-      "cardId": "g11",
-      "type": "SITUATION",
-      "prompt": "You are looking for a travel guide or a novel to read.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g12-def",
-      "cardId": "g12",
-      "type": "DEFINITION",
-      "prompt": "A small shop with decorative items, stationery and cute goods.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g12-sit",
-      "cardId": "g12",
-      "type": "SITUATION",
-      "prompt": "You want to browse cute stationery and small home decor.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g13-def",
-      "cardId": "g13",
-      "type": "DEFINITION",
-      "prompt": "Keepsakes you buy to remember a trip.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g13-sit",
-      "cardId": "g13",
-      "type": "SITUATION",
-      "prompt": "Before flying home, you want keychains and magnets from Jeju.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g14-def",
-      "cardId": "g14",
-      "type": "DEFINITION",
-      "prompt": "A studio where your portrait is taken.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g14-sit",
-      "cardId": "g14",
-      "type": "SITUATION",
-      "prompt": "You need a passport photo taken.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g15-def",
-      "cardId": "g15",
-      "type": "DEFINITION",
-      "prompt": "A shop that lends traditional Korean clothing for the day.",
-      "review": {
-        "status": "draft"
-      }
-    },
-    {
-      "id": "g15-sit",
-      "cardId": "g15",
-      "type": "SITUATION",
-      "prompt": "You want to wear traditional clothing while visiting a palace.",
+      "prompt": "You want a box of crispy fried chicken to share at your accommodation. Which sign fits?",
       "review": {
         "status": "draft"
       }
@@ -280,7 +191,7 @@
       "id": "g16-def",
       "cardId": "g16",
       "type": "DEFINITION",
-      "prompt": "A small 24-hour shop for snacks, drinks and essentials.",
+      "prompt": "A small convenience shop for quick purchases of snacks, drinks, and essentials.",
       "review": {
         "status": "draft"
       }
@@ -289,7 +200,7 @@
       "id": "g16-sit",
       "cardId": "g16",
       "type": "SITUATION",
-      "prompt": "It is midnight and you need a bottle of water and a snack.",
+      "prompt": "You want a small neighborhood shop for a quick snack, rather than a full grocery trip. Which sign fits?",
       "review": {
         "status": "draft"
       }
@@ -298,7 +209,7 @@
       "id": "g17-def",
       "cardId": "g17",
       "type": "DEFINITION",
-      "prompt": "A place where a pharmacist sells medicine.",
+      "prompt": "A shop where a pharmacist dispenses or sells medicine.",
       "review": {
         "status": "draft"
       }
@@ -307,25 +218,43 @@
       "id": "g17-sit",
       "cardId": "g17",
       "type": "SITUATION",
-      "prompt": "You have a headache and want to ask a pharmacist for advice.",
+      "prompt": "You want to ask a pharmacist about medicine for a headache. Which sign should you look for?",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g18-def",
-      "cardId": "g18",
+      "id": "g23-def",
+      "cardId": "g23",
       "type": "DEFINITION",
-      "prompt": "Small, budget-friendly lodging for travelers.",
+      "prompt": "A grocery store or supermarket selling food and household supplies.",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g18-sit",
-      "cardId": "g18",
+      "id": "g23-sit",
+      "cardId": "g23",
       "type": "SITUATION",
-      "prompt": "You need a cheap place to sleep and meet other travelers.",
+      "prompt": "You want to shop for several days of groceries, including vegetables and household supplies. Which store sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-def",
+      "cardId": "g11",
+      "type": "DEFINITION",
+      "prompt": "A shop whose main products are books.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g11-sit",
+      "cardId": "g11",
+      "type": "SITUATION",
+      "prompt": "You want to browse shelves of books and buy a novel. Which shop sign fits?",
       "review": {
         "status": "draft"
       }
@@ -343,25 +272,277 @@
       "id": "g19-sit",
       "cardId": "g19",
       "type": "SITUATION",
-      "prompt": "You want to buy a bouquet for a friend’s birthday.",
+      "prompt": "You want a florist to make a birthday bouquet. Which shop sign fits?",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g20-def",
-      "cardId": "g20",
+      "id": "g24-def",
+      "cardId": "g24",
       "type": "DEFINITION",
-      "prompt": "A studio where people make handmade items.",
+      "prompt": "A salon providing haircuts and hair styling.",
       "review": {
         "status": "draft"
       }
     },
     {
-      "id": "g20-sit",
-      "cardId": "g20",
+      "id": "g24-sit",
+      "cardId": "g24",
       "type": "SITUATION",
-      "prompt": "You want to join a class and make your own pottery.",
+      "prompt": "You want to get your hair cut during your trip. Which shop sign should you look for?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-def",
+      "cardId": "g25",
+      "type": "DEFINITION",
+      "prompt": "A business that takes in clothes for laundry or dry cleaning.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g25-sit",
+      "cardId": "g25",
+      "type": "SITUATION",
+      "prompt": "You need to leave a jacket with a professional cleaner and collect it later. Which sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-def",
+      "cardId": "g26",
+      "type": "DEFINITION",
+      "prompt": "A shop specializing in glasses and related optical products.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g26-sit",
+      "cardId": "g26",
+      "type": "SITUATION",
+      "prompt": "Your glasses frame is damaged and you want to ask an optical shop for help. Which sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-def",
+      "cardId": "g27",
+      "type": "DEFINITION",
+      "prompt": "A medical facility where doctors examine and treat patients.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g27-sit",
+      "cardId": "g27",
+      "type": "SITUATION",
+      "prompt": "You feel ill and want to be examined by a doctor. Which sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-def",
+      "cardId": "g28",
+      "type": "DEFINITION",
+      "prompt": "A financial institution providing banking services.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g28-sit",
+      "cardId": "g28",
+      "type": "SITUATION",
+      "prompt": "You want to ask a bank teller about exchanging currency. Which sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-def",
+      "cardId": "g29",
+      "type": "DEFINITION",
+      "prompt": "Accommodation identified as a hotel, with guest rooms and hotel services.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g29-sit",
+      "cardId": "g29",
+      "type": "SITUATION",
+      "prompt": "Your booking is for a hotel with a reception desk. Which accommodation sign should match it?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-def",
+      "cardId": "g18",
+      "type": "DEFINITION",
+      "prompt": "A guesthouse, often a small lodging with shared facilities for travelers.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g18-sit",
+      "cardId": "g18",
+      "type": "SITUATION",
+      "prompt": "Your booking specifically says guesthouse and lists a shared kitchen. Which accommodation sign should match it?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-def",
+      "cardId": "g30",
+      "type": "DEFINITION",
+      "prompt": "A toilet or restroom facility.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g30-sit",
+      "cardId": "g30",
+      "type": "SITUATION",
+      "prompt": "You need to use a toilet while sightseeing. Which sign should you follow?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-def",
+      "cardId": "g31",
+      "type": "DEFINITION",
+      "prompt": "An area or building designated for parking vehicles.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g31-sit",
+      "cardId": "g31",
+      "type": "SITUATION",
+      "prompt": "You are driving and need to leave your car in a designated parking area. Which sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-def",
+      "cardId": "g32",
+      "type": "DEFINITION",
+      "prompt": "The way into a building or area.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g32-sit",
+      "cardId": "g32",
+      "type": "SITUATION",
+      "prompt": "You are outside and want to go into the building. Which directional sign should you follow?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-def",
+      "cardId": "g33",
+      "type": "DEFINITION",
+      "prompt": "The way out of a building or area.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g33-sit",
+      "cardId": "g33",
+      "type": "SITUATION",
+      "prompt": "You have finished your visit and want to leave the building. Which directional sign should you follow?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-def",
+      "cardId": "g34",
+      "type": "DEFINITION",
+      "prompt": "A counter or booth that sells admission or transport tickets.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g34-sit",
+      "cardId": "g34",
+      "type": "SITUATION",
+      "prompt": "You need to buy an admission ticket at a staffed counter. Which sign should you look for?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-def",
+      "cardId": "g35",
+      "type": "DEFINITION",
+      "prompt": "A desk or center providing visitor information and directions.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g35-sit",
+      "cardId": "g35",
+      "type": "SITUATION",
+      "prompt": "You want to ask staff for a map and directions to nearby sights. Which sign fits?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-def",
+      "cardId": "g36",
+      "type": "DEFINITION",
+      "prompt": "An urban rail system also known as the metro or underground.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g36-sit",
+      "cardId": "g36",
+      "type": "SITUATION",
+      "prompt": "You want to ride the city's metro trains. Which transport word should you look for?",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-def",
+      "cardId": "g37",
+      "type": "DEFINITION",
+      "prompt": "A designated stop where buses pick up and drop off passengers.",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "g37-sit",
+      "cardId": "g37",
+      "type": "SITUATION",
+      "prompt": "You know your bus route number and need to find where to wait for it. Which sign fits?",
       "review": {
         "status": "draft"
       }
@@ -369,16 +550,20 @@
   ],
   "confusable": [
     [
-      "g01",
-      "g09"
+      "g08",
+      "g21"
     ],
     [
-      "g12",
-      "g13"
+      "g16",
+      "g23"
     ],
     [
-      "g12",
-      "g20"
+      "g29",
+      "g18"
+    ],
+    [
+      "g34",
+      "g35"
     ]
   ]
 }

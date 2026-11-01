@@ -131,7 +131,7 @@ class RepeatedUsageTest {
 
         // Play / Stop / Play: the Settings sample, 100 times on the one player.
         compose.onNodeWithText("Settings").performClick()
-        compose.waitForText("Korean voice")
+        compose.waitForText("Korean playback speed")
         fun voiceCycle() {
             compose.onNodeWithContentDescription("Listen to 커피").performScrollTo().performClick()
             compose.waitForDescription("Stop Korean audio")

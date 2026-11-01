@@ -28,6 +28,7 @@ import com.koreansignswipe.domain.port.EpochClock
 import com.koreansignswipe.domain.port.LearningStore
 import com.koreansignswipe.domain.port.LocalDateProvider
 import com.koreansignswipe.domain.policy.StreakPolicy
+import com.koreansignswipe.domain.policy.CatalogSessionPolicy
 import com.koreansignswipe.domain.port.PreferencesStore
 import com.koreansignswipe.platform.locale.AppLanguagePort
 import com.koreansignswipe.ui.navigation.AppCoordinator
@@ -96,6 +97,7 @@ class LearningViewModel @Inject constructor(
     private val contentAttempt = MutableStateFlow(0)
     private val content = combine(languages.learnerLocales(), contentAttempt) { locale, _ -> locale }.mapLatest { locale ->
         val cards = (catalog.readCards() as? CatalogResult.Loaded)?.catalog?.cards.orEmpty().associateBy { it.id }
+        learning.reconcileCatalog()
         val explanations = cards.keys.mapNotNull { id ->
             (catalog.readExplanation(id, locale) as? ExplanationResult.Found)?.explanation?.let { id to it }
         }.toMap()
@@ -121,6 +123,7 @@ class LearningViewModel @Inject constructor(
         if (question.saving || question.failure != null || question.viewer != null || question.photoUnavailable) return
         val session = currentSession() ?: return
         val card = session.currentCardId ?: return
+        if (question.deck.firstOrNull()?.cardId != card) return
         submit(LearningFailure.CLASSIFY, settled = { result ->
             val stillActive = (result as? CommandResult.Applied)?.current?.state?.session?.lifecycle == SessionLifecycle.ACTIVE
             if (viaButton && status == LearningStatus.KNOWN && stillActive) showKnownCheck(card)
@@ -200,6 +203,10 @@ class LearningViewModel @Inject constructor(
 
     /** Re-sends the failed command's envelope unchanged. */
     fun retry() {
+        if (uiState.value is LearningUiState.ReadFailure) {
+            contentAttempt.update { it + 1 }
+            return
+        }
         val pending = uiState.value as? LearningUiState.AnswerPending
         if (pending != null && !pending.saving && pending.failure == null && pending.answer.meaning == null) {
             contentAttempt.update { it + 1 }
@@ -265,6 +272,8 @@ class LearningViewModel @Inject constructor(
 
     private fun build(read: ReadLearningResult, content: Content, voice: VoiceId, local: Local, photos: Photos, token: UndoToken?): LearningUiState {
         val state = (read as? ReadLearningResult.Loaded)?.learning?.state ?: return LearningUiState.ReadFailure
+        // A failed repair must never display a later photo while commands still target an obsolete id.
+        if (CatalogSessionPolicy.reconcile(state, content.cards.keys) != state) return LearningUiState.ReadFailure
         val session = state.session ?: return LearningUiState.Empty.also { latestSession = null }
         latestSession = session
         val canUndo = token?.sessionId == session.id && !local.saving
