@@ -21,7 +21,7 @@
 
 ## 최신 작업 — Phase 23 간판 의미 해석기·Saved Signs (2026-11-01)
 
-사용자 지시로 업종 분류 해석기를 한국어 간판 의미 해석기(`sign-meaning-v1`: 원문·4언어 의미·표현·문맥, READ/UNREADABLE/NO_KOREAN, READ만 차감)로 바꾸고, READ 결과를 사진과 함께 Room v5 `saved_signs`·`files/signs`에 자동 저장한다. My words는 Learning Words / Saved Signs이며 저장 기록 열람·삭제는 AI·크레딧 없이 오프라인으로 된다. 사용자 결정: 옛 Shops 기록 v5에서 삭제, 학습 초기화는 Saved Signs 유지, 실제 API 10장 스모크 후 배포, Phase 21·22 기준 커밋 `ed94bcb`(푸시 없음). Worker 배포 `316950e0-eff6-4158-aead-8d60b922cb7f`. 서버 181·0, JVM 386·0+lint/APK, API26 data 51·0·app 97(시험 문구 1건 보정 후 해석 6·0), 패키지 3·0. QA APK/AAB는 `artifacts/phase-23/`. 기기 결과·남은 일은 [Phase 23 보고서](android/docs/phase-reports/phase-23.md). Phase 23 변경은 미커밋. 아래 Phase 20의 업종·Shops 서술은 이력이다.
+사용자 지시로 업종 분류 해석기를 한국어 간판 의미 해석기(`sign-meaning-v1`: 원문·4언어 의미·표현·문맥, READ/UNREADABLE/NO_KOREAN, READ만 차감)로 바꾸고, READ 결과를 사진과 함께 Room v5 `saved_signs`·`files/signs`에 자동 저장한다. My words는 Learning Words / Saved Signs이며 저장 기록 열람·삭제는 AI·크레딧 없이 오프라인으로 된다. 사용자 결정: 옛 Shops 기록 v5에서 삭제, 학습 초기화는 Saved Signs 유지, 실제 API 10장 스모크 후 배포, Phase 21·22 기준 커밋 `ed94bcb`(푸시 없음). Worker 배포 `316950e0-eff6-4158-aead-8d60b922cb7f`. 서버 181·0, JVM 386·0+lint/APK, API26 data 51·0·app 97(시험 문구 1건 보정 후 해석 6·0), 패키지 3·0. QA APK/AAB는 `artifacts/phase-23/`. 기기 결과·남은 일은 [Phase 23 보고서](android/docs/phase-reports/phase-23.md). Phase 23 커밋 `f5a2eda`(푸시 없음). 아래 Phase 20의 업종·Shops 서술은 이력이다.
 
 ## 최신 작업 — Phase 22 완료 (2026-10-29)
 
