@@ -7,7 +7,7 @@ import {
 import { it, expect, vi, afterEach } from "vitest";
 import worker, { type Env } from "../src/index";
 import { signToken } from "../src/access";
-import { interpretRequest, openai, submission, upstream } from "./helpers";
+import { interpretRequest, openai, submission, upstream, NOT_READ } from "./helpers";
 const bindings = env as unknown as Env;
 afterEach(() => vi.restoreAllMocks());
 async function session() {
@@ -94,13 +94,11 @@ it("shares credits across routes, cache works at zero, exhausted leaves no attem
     rewardCredits: 0,
   });
 });
-it.each(["UNSUPPORTED", "INSUFFICIENT"])(
+it.each(["UNREADABLE", "NO_KOREAN"])(
   "interpret %s does not consume credits",
   async (status) => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
-      Response.json(
-        openai({ status, category_id: null, description_id: null }),
-      ),
+      Response.json(openai(NOT_READ(status))),
     );
     const s = await session();
     expect((await s.interpret()).status).toBe(200);

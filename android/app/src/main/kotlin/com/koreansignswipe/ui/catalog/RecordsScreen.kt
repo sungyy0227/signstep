@@ -51,7 +51,7 @@ import com.koreansignswipe.ui.components.ErrorNotice
 import com.koreansignswipe.ui.components.LevelDots
 import com.koreansignswipe.ui.components.PillButton
 import com.koreansignswipe.ui.components.StageChip
-import com.koreansignswipe.ui.interpret.SavedShopsList
+import com.koreansignswipe.ui.interpret.SavedSignsList
 import androidx.compose.ui.platform.testTag
 import com.koreansignswipe.ui.theme.SignIcons
 import com.koreansignswipe.ui.theme.SignSwipeSizes
@@ -67,8 +67,8 @@ fun RecordsScreen(onTab: (AppTab) -> Unit, viewModel: RecordsViewModel = hiltVie
         Text(stringResource(R.string.records_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
             color = colors.ink, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp))
         SectionSwitch(state.section, viewModel::setSection)
-        if (state.section == RecordsSection.SHOPS) {
-            Box(Modifier.weight(1f).fillMaxWidth()) { SavedShopsList() }
+        if (state.section == RecordsSection.SIGNS) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { SavedSignsList() }
             BottomTabs(AppTab.RECORDS, onTab)
             return@Column
         }
@@ -107,7 +107,7 @@ private fun WordList(state: RecordsUiState, viewModel: RecordsViewModel) {
     }
 }
 
-/** FR-42: Words or Shops, as a two-part pill switch above the word filters. */
+/** FR-56: Learning Words or Saved Signs, as a two-part pill switch above the word filters. */
 @Composable
 private fun SectionSwitch(section: RecordsSection, onSection: (RecordsSection) -> Unit) {
     val colors = SignSwipeTheme.colors
@@ -116,7 +116,7 @@ private fun SectionSwitch(section: RecordsSection, onSection: (RecordsSection) -
         Modifier.padding(horizontal = SignSwipeSizes.screenPadding, vertical = 6.dp).fillMaxWidth().clip(SignSwipeTheme.shapes.pill)
             .background(colors.surface).padding(4.dp).semantics { contentDescription = description },
     ) {
-        listOf(Triple(RecordsSection.WORDS, R.string.records_words, SignIcons.book), Triple(RecordsSection.SHOPS, R.string.records_shops, SignIcons.store))
+        listOf(Triple(RecordsSection.WORDS, R.string.records_words, SignIcons.book), Triple(RecordsSection.SIGNS, R.string.records_signs, SignIcons.store))
             .forEach { (value, text, icon) ->
             val active = value == section
             Box(

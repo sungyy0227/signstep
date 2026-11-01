@@ -1,6 +1,5 @@
 package com.koreansignswipe.data.catalog
 
-import com.koreansignswipe.data.interpret.ShopTaxonomyAdapter
 import com.koreansignswipe.data.mission.MissionCatalogAdapter
 import com.koreansignswipe.domain.model.*
 import java.io.File
@@ -37,10 +36,7 @@ class ChineseContentTest {
             val mission = MissionCatalogAdapter(::read).read(tag)
             assertEquals(5, mission.size)
             assertTrue(mission.all { Regex("[一-鿿]").containsMatchIn(it.prompt) })
-            assertEquals(7, ShopTaxonomyAdapter(::read).categoryNames(tag).size)
         }
-        assertEquals("便利店", (ShopTaxonomyAdapter(::read).label("zh-CN", "CONVENIENCE_STORE", "CONVENIENCE_STORE_GENERAL") as ShopLabelResult.Found).label.title)
-        assertEquals("便利商店", (ShopTaxonomyAdapter(::read).label("zh-TW", "CONVENIENCE_STORE", "CONVENIENCE_STORE_GENERAL") as ShopLabelResult.Found).label.title)
     }
 
     @Test fun damagedChineseItemsFallBackWholeWhileOtherItemsStayChinese() = runBlocking {
@@ -52,13 +48,6 @@ class ChineseContentTest {
             assertTrue(item.isFallback)
             assertEquals("Seaweed rice rolls", item.explanation.meaning)
             assertFalse((catalog.readExplanation(CardId("g05"), LearnerLocale(tag)) as ExplanationResult.Found).isFallback)
-            val taxonomy = JSONObject(read("interpret/$tag.json"))
-            taxonomy.getJSONObject("descriptions").getJSONObject("CAFE_GENERAL").put("text", "")
-            val adapter = ShopTaxonomyAdapter { path -> if (path == "interpret/$tag.json") taxonomy.toString() else read(path) }
-            val label = (adapter.label(tag, "CAFE", "CAFE_GENERAL") as ShopLabelResult.Found).label
-            assertTrue(label.fallback)
-            assertEquals("Café", label.title)
-            assertFalse((adapter.label(tag, "BAKERY", "BAKERY_GENERAL") as ShopLabelResult.Found).label.fallback)
             val missions = JSONObject(read("missions/$tag.json"))
             missions.getJSONObject("missions").getJSONObject("cafe").put("meaning", "")
             val missionAdapter = MissionCatalogAdapter { path -> if (path == "missions/$tag.json") missions.toString() else read(path) }

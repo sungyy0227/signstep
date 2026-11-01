@@ -123,7 +123,7 @@ foreach ($language in @(
 if (-not $localesLine.Contains("'--_--'")) { $problems.Add('default English resource locale missing') }
 $assets = @('catalog/cards.json', 'catalog/languages.json', 'quiz/questions.json', 'quiz/questions-ja.json')
 foreach ($tag in @('en', 'ja', 'zh-CN', 'zh-TW')) {
-    foreach ($folder in @('explanations', 'missions', 'interpret')) { $assets += "$folder/$tag.json" }
+    foreach ($folder in @('explanations', 'missions')) { $assets += "$folder/$tag.json" }
 }
 $assets += @('quiz/zh-CN.json', 'quiz/zh-TW.json')
 foreach ($asset in $assets) {

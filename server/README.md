@@ -51,13 +51,13 @@ SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 �
 
 `tools/evaluate.ts`는 운영 `judge()`/정책을 그대로 써서 PC에서 JEV를 직접 호출하는 평가 도구다. `--cap`으로 과금 호출 상한을 두고, `--confirm-paid` 없이는 계획 수만 표시한다. 결과 파일에 기록된 사례는 재실행 시 건너뛰며 결과 파일을 지우거나 새 폴더에서 돌리면 새 과금이다. holdout은 운영 임계값으로만 평가한다. 사용법과 판정 규칙은 [현장 미션 판정 검증](../android/docs/field-mission-validation.md)에 있다. 사진·결과는 Git 제외 `artifacts/phase-17d/`에만 둔다. 세트 정규화·중복 검사·라벨 검토표는 `tools/prepare_eval_set.py`(Python, `pip install -r tools/requirements-eval.txt`)로 만든다. holdout에는 라벨 검토 기록(`labelReview.method`: 사람 `human` 또는 사용자 요청 AI 비전 검토 `ai-vision-by-user-request`)이 필요하며 AI 검토는 사람 승인으로 보고하지 않는다.
 
-## 간판 해석 API (Phase 20)
+## 간판 의미 해석 API (Phase 23, `sign-meaning-v1`)
 
-`POST /v1/signs/interpret`(multipart `taxonomyVersion`·`requestId`·`photo`). 인증·사진 규칙·receipt 캐시는 현장 미션과 같고, 쿼터는 별도 Durable Object 인스턴스 `interpret-v1`이다. 모델은 OpenAI `gpt-6.1-terra` 한 번 호출, 출력은 업종·설명 ID만(strict JSON schema), 서버가 `src/taxonomy.json` 기준으로 허용 ID·조합을 검증한다. 분류 체계를 바꾸면 버전을 올리고 Android `data/src/main/assets/interpret/{en,ja}.json`을 함께 바꾼다(JVM 계약 테스트가 불일치를 막는다).
+`POST /v1/signs/interpret`(multipart `interpretVersion=sign-meaning-v1`·`language`(en/ja/zh-CN/zh-TW)·`requestId`·`photo`). 인증·사진 규칙·receipt 캐시는 현장 미션과 같고, 쿼터는 별도 Durable Object 인스턴스 `interpret-v1`이다. 해시에 언어가 들어가므로 같은 ID를 다른 언어로 보내면 `409 IDEMPOTENCY_CONFLICT`다. 모델은 OpenAI `gpt-6.1-terra` 한 번 호출(출력 상한 900토큰), strict JSON schema(`status`·`korean_text`·`meaning`·`terms`·`context`)이고 서버가 상태별 형식·길이·한글 포함을 검증한다. 상태는 `READ`·`UNREADABLE`·`NO_KOREAN`이며 `READ`만 차감한다. Phase 20의 업종 분류(`taxonomy.json`)와 평가 도구는 삭제했다. 이전 APK의 `taxonomyVersion` 요청은 400이다.
 
 - 키 등록: 루트 `.env`의 `OPENAI_API_KEY`를 `npm.cmd run deploy:dry` 뒤 `npx.cmd tsx tools/set-openai-secret.ts`로 stdin 등록한다. 다른 Secret은 건드리지 않는다. 키가 없으면 이 경로만 503이다.
-- 비용: 2026-10-28 평가에서 호출당 약 $0.003(입력 약 2.9천·출력 약 30토큰, 입력 $1·출력 $5 / 백만 토큰). 전체 하루 500회 상한이면 약 $1.5.
-- 평가: `python server/tools/build_interpret_set.py ...`로 세트를 만들고, `server/`에서 `npx.cmd tsx tools/interpret-evaluate.ts <manifest> --cap N [--repeats id,...] [--confirm-paid]`. `--confirm-paid` 없이는 계획만 출력한다. 결과는 manifest 옆 `results.jsonl`·`summary.json`.
+- 비용: Phase 23 스모크 결과는 `android/docs/phase-reports/phase-23.md`에 적는다(입력 $1·출력 $5 / 백만 토큰 기준, 출력이 길어 Phase 20의 약 $0.003보다 늘었다).
+- 스모크: `server/`에서 `npx.cmd tsx tools/sign-smoke.ts <Phase 20 manifest> --out <dir> --ids 사진ID:언어,... --cap N [--confirm-paid]`. `--confirm-paid` 없이는 계획만 출력하고, 이미 기록된 사진·언어는 다시 호출하지 않는다.
 
 ## 배포·장애 대응
 
@@ -80,7 +80,7 @@ SQLite Durable Object `global-v1` 하나가 선점과 quota를 원자적으로 �
 - `credits-v1` DO 장부는 해석·미션 공유: 무료 하루 3회(KST 자정), ad·demo 보상은 이월. 무료→ad→demo 순서이며 demo는 `ADS_MODE=demo`에서만 사용한다. 공개 운영 잔액에는 demo가 포함되지 않는다.
 - `GET /v1/credits`: `dailyFreeRemaining`, `dailyFreeLimit`, `rewardCredits`, `resetsAt`(다음 KST 자정 ISO), `adsMode`.
 - 저장된 요청 결과를 먼저 조회한다. 신규 요청은 크레딧 예약→안전 한도→API→확정/복구→결과 저장이다. 잔액 부족은 402 `CREDITS_EXHAUSTED`와 balance를 반환하며 attempt를 만들지 않아 보상 뒤 같은 ID로 재시도할 수 있다.
-- 해석 IDENTIFIED와 미션 MATCH/NO_MATCH만 차감한다. 미지원·근거 부족·신뢰도 미달·오류는 복구한다. 실패 receipt는 기존대로 terminal이다.
+- 해석 READ와 미션 MATCH/NO_MATCH만 차감한다. 해석의 UNREADABLE·NO_KOREAN, 미션의 근거 부족·신뢰도 미달, 오류는 복구한다. 실패 receipt는 기존대로 terminal이다.
 - `POST /v1/credits/ads/start`는 grantId·minWatchSeconds=5·demo=true를 반환한다. `/ads/complete`는 JSON `{ "grantId": "..." }`를 받고 5초 뒤 완료 시 demo +1을 한 번 지급한다. 이 경로는 demo 모드 외에는 404다. 5초 대기는 실제 광고 시청 증명이 아니며 발표용이다. 최근 미완료 grant 5개만 보관하고 보상을 이미 지급한 멱등 기록은 유지한다.
 - 정산 RPC 실패 때도 이미 받은 모델 결과 receipt를 보존한다. 첫 응답은 503일 수 있으나 같은 ID로 모델 재호출 없이 결과를 회수한다. 정산 응답 유실은 적용 여부를 단정할 수 없어 로그 `creditSettlementFailed`만 남기며, 미확정 예약은 2분 뒤 복구된다.
 - ADS_MODE=demo로 배포했다(버전50e578c0-f672-4cbb-bb1a-522c9b1c58ec). Phase21 APK는 설치 ID·잔액/소진/데모 광고 UI를 연결했다. 실제 HTTP24요청(AI6호출)으로 정상차감·미차감·소진·보상·동일ID재시도·캐시반환을 검증했다. 실제 광고SDK·결제와 실기기 확인은 별도다.

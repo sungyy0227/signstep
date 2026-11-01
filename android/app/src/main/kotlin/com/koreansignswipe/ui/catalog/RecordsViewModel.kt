@@ -30,8 +30,8 @@ import kotlinx.coroutines.flow.update
 /** SC-06 filter tabs: All, To review (levels 1–2), Known (3–5). */
 enum class RecordFilter { ALL, REVIEW, KNOWN }
 
-/** FR-42: My words holds the studied words and the saved shops. */
-enum class RecordsSection { WORDS, SHOPS }
+/** FR-56: My words holds the official Learning Words and the learner's own Saved Signs, kept apart. */
+enum class RecordsSection { WORDS, SIGNS }
 
 /** Why the list is empty: nothing studied yet (Start learning) or only this filter (Show all). */
 enum class RecordsEmpty { NOTHING_YET, FILTER }
@@ -142,7 +142,7 @@ class RecordsViewModel @Inject constructor(
 
     fun setFilter(filter: RecordFilter) = local.update { if (it.filter == filter) it else Local(filter = filter, section = it.section) }
 
-    /** The section stays while a saved shop or a word is open, so Back returns to it. */
+    /** The section stays while a saved sign or a word is open, so Back returns to it. */
     fun setSection(section: RecordsSection) = local.update { it.copy(section = section) }
 
     fun showAll() = setFilter(RecordFilter.ALL)

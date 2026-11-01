@@ -12,7 +12,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-/** AC-41 on the real APK: home opens the interpreter with its capture guidance, and Back returns home. */
+/** FR-53 on the real APK: home opens the sign interpreter with its capture guidance, and Back returns home. */
 @HiltAndroidTest
 class InterpretScreenTest {
     @get:Rule(order = 0) val hilt = HiltAndroidRule(this)
@@ -24,7 +24,7 @@ class InterpretScreenTest {
     fun homeOpensTheInterpreterWithCaptureGuidance() {
         compose.passOnboarding()
         compose.onNodeWithTag("interpret-entry").performScrollTo().performClick()
-        compose.waitForText("Take a photo of one shop’s sign and storefront.")
+        compose.waitForText("Make the sign’s letters sharp, and include a bit of the shop around it.")
         compose.onNodeWithText("Take photo").assertIsDisplayed()
         compose.onNodeWithTag("interpret-submit").assertDoesNotExist()
         compose.onNodeWithText("Good example").assertExists()

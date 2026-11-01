@@ -59,7 +59,7 @@ class AppCoordinator(
     fun openQuiz() { current.value = Route.Quiz }
     fun openDetail(cardId: CardId) { current.value = Route.Detail(cardId) }
     fun backFromDetail() { current.value = Route.Records }
-    fun openShop(requestId: String) { current.value = Route.ShopDetail(requestId) }
+    fun openSign(requestId: String) { current.value = Route.SignDetail(requestId) }
 
     /** The bottom tabs of Home, My words and Settings. */
     fun openTab(tab: AppTab) = when (tab) {

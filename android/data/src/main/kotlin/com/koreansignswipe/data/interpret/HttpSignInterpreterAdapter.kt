@@ -9,34 +9,28 @@ import java.net.SocketTimeoutException
 import kotlinx.coroutines.CancellationException
 import org.json.JSONObject
 
-/** Sends one photo to the Worker's interpreter. A malformed or inconsistent answer is an error, never a result. */
+/**
+ * Sends one photo to the Worker's sign interpreter in one language. A malformed or inconsistent answer (another
+ * request, language or version, text that breaks the server's own limits) is an error, never a result.
+ */
 class HttpSignInterpreterAdapter(private val transport: MissionHttpTransport) : SignInterpreterPort {
     override suspend fun interpret(
         requestId: String,
-        taxonomyVersion: String,
+        language: String,
         photo: ByteArray,
         token: String,
     ): InterpretResult =
         try {
+            val version = SignInterpreterContract.VERSION
             val response =
-                transport.post(mapOf("taxonomyVersion" to taxonomyVersion, "requestId" to requestId), photo, token)
+                transport.post(mapOf("interpretVersion" to version, "language" to language, "requestId" to requestId), photo, token)
             val body = JSONObject(response.body)
             if (response.status == 200) {
-                val status = InterpretStatus.valueOf(body.getString("status"))
-                fun id(name: String) = if (body.isNull(name)) null else body.getString(name)
-                val category = id("categoryId")
-                val description = id("descriptionId")
-                val level = id("descriptionLevel")?.let(DescriptionLevel::valueOf)
                 require(body.getString("requestId") == requestId)
-                require(body.getString("taxonomyVersion") == taxonomyVersion)
+                require(body.getString("language") == language)
+                require(body.getString("interpretVersion") == version)
                 require(body.getString("modelVersion").isNotBlank())
-                require(
-                    if (status == InterpretStatus.IDENTIFIED) category != null && description != null && level != null
-                    else category == null && description == null && level == null
-                )
-                InterpretResult.Success(
-                    ShopInterpretation(requestId, status, category, description, level, taxonomyVersion, body.getString("modelVersion"))
-                )
+                InterpretResult.Success(signInterpretation(body))
             } else {
                 val error = body.getJSONObject("error")
                 val code =
@@ -49,7 +43,7 @@ class HttpSignInterpreterAdapter(private val transport: MissionHttpTransport) : 
                         "BUDGET_EXHAUSTED" -> MissionError.BUDGET_EXHAUSTED
                         "CREDITS_EXHAUSTED" -> MissionError.CREDITS_EXHAUSTED
                         "INSTALLATION_REQUIRED" -> MissionError.INSTALLATION_REQUIRED
-                        "TAXONOMY_VERSION_MISMATCH" -> MissionError.VERSION_MISMATCH
+                        "INTERPRET_VERSION_MISMATCH" -> MissionError.VERSION_MISMATCH
                         "RESULT_UNRECOVERABLE",
                         "IDEMPOTENCY_CONFLICT" -> MissionError.UNRECOVERABLE
                         "IMAGE_TOO_LARGE",
@@ -84,3 +78,27 @@ class HttpSignInterpreterAdapter(private val transport: MissionHttpTransport) : 
             InterpretResult.Error(MissionError.INVALID_RESPONSE)
         }
 }
+
+/** Reads a Worker or stored answer with the server's own limits; anything outside them throws. */
+fun signInterpretation(body: JSONObject): SignInterpretation {
+    val status = SignReadStatus.valueOf(body.getString("status"))
+    fun text(name: String, max: Int, from: JSONObject = body) =
+        from.getString(name).also { require(it.codePointCount(0, it.length) <= max && it == it.trim()) }
+    val terms = body.getJSONArray("terms").let { array ->
+        (0 until array.length()).map { i ->
+            val t = array.getJSONObject(i)
+            SignTerm(text("korean", 40, t).also { require(it.isNotEmpty()) }, text("explanation", 240, t).also { require(it.isNotEmpty()) }, t.getBoolean("isName"))
+        }
+    }
+    val result = SignInterpretation(
+        body.getString("requestId"), status, text("koreanText", 80), text("meaning", 300), terms, text("context", 300),
+        body.getString("language"), body.getString("interpretVersion"), body.getString("modelVersion"),
+    )
+    require(result.language in SignInterpreterContract.LANGUAGES)
+    if (status == SignReadStatus.READ)
+        require(result.koreanText.isNotEmpty() && HANGUL.containsMatchIn(result.koreanText) && result.meaning.isNotEmpty() && terms.size in 1..6)
+    else require(result.koreanText.isEmpty() && result.meaning.isEmpty() && terms.isEmpty() && result.context.isEmpty())
+    return result
+}
+
+private val HANGUL = Regex("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")

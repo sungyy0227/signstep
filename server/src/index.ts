@@ -9,7 +9,7 @@ import {
 import { judge } from "./judge";
 import { evaluatePolicy } from "./policy";
 import { MODEL, POLICY_VERSION } from "./missions";
-import { INTERPRET_MODEL, TAXONOMY_VERSION, interpret } from "./interpret";
+import { INTERPRET_MODEL, INTERPRET_VERSION, interpret } from "./interpret";
 import { ApiError, failure, respond, type Receipt } from "./errors";
 export { MissionQuota };
 export interface Env {
@@ -72,12 +72,13 @@ const ROUTES: Record<
         id: s.requestId,
         payloadHash: s.payloadHash,
         async run() {
-          const result = await interpret(s.photo, env.OPENAI_API_KEY);
+          const result = await interpret(s.photo, s.language, env.OPENAI_API_KEY);
           return {
             body: {
               requestId: s.requestId,
               ...result.interpretation,
-              taxonomyVersion: TAXONOMY_VERSION,
+              language: s.language,
+              interpretVersion: INTERPRET_VERSION,
               modelVersion: INTERPRET_MODEL,
             },
             inputTokens: result.inputTokens,
@@ -251,7 +252,7 @@ export default {
         const billable =
           receipt.status === 200 &&
           (path === "/v1/signs/interpret"
-            ? body.status === "IDENTIFIED"
+            ? body.status === "READ"
             : body.verdict === "MATCH" || body.verdict === "NO_MATCH");
         let final;
         try {
@@ -276,7 +277,7 @@ export default {
             route: route.quota,
             model: route.model,
             policy:
-              route.quota === "global-v1" ? POLICY_VERSION : TAXONOMY_VERSION,
+              route.quota === "global-v1" ? POLICY_VERSION : INTERPRET_VERSION,
             status: receipt.status,
             elapsedMs: Date.now() - start,
             lateAfterExpiry: final.state === "expired",

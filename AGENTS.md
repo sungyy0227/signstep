@@ -19,6 +19,10 @@
 4. [Android README](android/README.md) — 실행법·구조·시험 장치.
 5. [Phase 보고서](android/docs/phase-reports/) — Phase마다 한 개. 가장 최근 것은 [Phase 18](android/docs/phase-reports/phase-18.md)(자동 부분, 사람 gate Blocked)이며 [Phase 17D](android/docs/phase-reports/phase-17d.md)는 실기기 검증이 남았고 [Phase 17](android/docs/phase-reports/phase-17.md)은 감수 대기다.
 
+## 최신 작업 — Phase 23 간판 의미 해석기·Saved Signs (2026-11-01)
+
+사용자 지시로 업종 분류 해석기를 한국어 간판 의미 해석기(`sign-meaning-v1`: 원문·4언어 의미·표현·문맥, READ/UNREADABLE/NO_KOREAN, READ만 차감)로 바꾸고, READ 결과를 사진과 함께 Room v5 `saved_signs`·`files/signs`에 자동 저장한다. My words는 Learning Words / Saved Signs이며 저장 기록 열람·삭제는 AI·크레딧 없이 오프라인으로 된다. 사용자 결정: 옛 Shops 기록 v5에서 삭제, 학습 초기화는 Saved Signs 유지, 실제 API 10장 스모크 후 배포, Phase 21·22 기준 커밋 `ed94bcb`(푸시 없음). Worker 배포 `316950e0-eff6-4158-aead-8d60b922cb7f`. 서버 181·0, JVM 386·0+lint/APK, API26 data 51·0·app 97(시험 문구 1건 보정 후 해석 6·0), 패키지 3·0. QA APK/AAB는 `artifacts/phase-23/`. 기기 결과·남은 일은 [Phase 23 보고서](android/docs/phase-reports/phase-23.md). Phase 23 변경은 미커밋. 아래 Phase 20의 업종·Shops 서술은 이력이다.
+
 ## 최신 작업 — Phase 22 완료 (2026-10-29)
 
 선택 C(`gemini-3.8-flash-lite-tts`, `ko-kr-concierge-5`) 음원30개를 전부 생성·Android에 적용했다. 기존8개 재사용, 새22개는5묶음+경계불확실5단어 개별복구(총10 HTTP). 음원/사진/단어 각30, 3분류각10, 4언어해설각30·문제각60. 무손실 분리 출처·SHA·파형·정답미주입 전체30단어 전사 일치. Node107·0, JVM386·0+lint/APK/AAB, API26 data49·0(선택C30으로60재생), 설정/Listen/오프라인 일본어4·0. 설정 시험의DB커밋/화면갱신 경쟁은UI선택도 기다리도록시험만보정했다. 설치본/번들패키지3검사통과. APK/AAB·해시는 `artifacts/phase-22/packages-final-20261029.json`, 사진·음성갤러리는 `artifacts/phase-22/review.html`. C22재개자동화 c-22는완료로삭제. 사용자요청으로추가작업을멈추고에뮬레이터/ADB/Gradle/Kotlin을종료한다. 커밋/푸시/서버배포/production서명없음. 발표용수동검수생략정책과draft는유지한다. 앱이름/아이콘은별도미확정이다. 아래20개/두화자·과거사람gate문장은이력이다.

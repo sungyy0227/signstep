@@ -71,7 +71,8 @@ export function interpretRequest(
 ): Request {
   const form = new FormData();
   for (const [k, v] of Object.entries({
-    taxonomyVersion: "shop-taxonomy-v1",
+    interpretVersion: "sign-meaning-v1",
+    language: "en",
     requestId: id,
     ...fields,
   }))
@@ -82,12 +83,23 @@ export function interpretRequest(
     body: form,
   });
 }
+/** A READ answer as the model returns it (snake_case). */
+export function signAnswer(overrides: Record<string, unknown> = {}) {
+  return {
+    status: "READ",
+    korean_text: "본죽",
+    meaning: "Bonjuk, a chain restaurant that serves Korean rice porridge.",
+    terms: [
+      { korean: "본", explanation: "Part of the brand name Bonjuk.", is_name: true },
+      { korean: "죽", explanation: "Rice porridge (juk).", is_name: false },
+    ],
+    context: "The storefront looks like a small sit-down restaurant.",
+    ...overrides,
+  };
+}
+export const NOT_READ = (status: string) => ({ status, korean_text: "", meaning: "", terms: [], context: "" });
 export function openai(
-  answer: unknown = {
-    status: "IDENTIFIED",
-    category_id: "RESTAURANT",
-    description_id: "KOREAN_PORRIDGE",
-  },
+  answer: unknown = signAnswer(),
 ) {
   return {
     model: "gpt-6.1-terra",

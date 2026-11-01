@@ -19,6 +19,13 @@ enum class InterpretStage {
     RESULT,
 }
 
+/** FR-54: whether a READ result is on this device. FAILED offers another try that never calls the interpreter. */
+enum class SaveState {
+    NONE,
+    SAVED,
+    FAILED,
+}
+
 data class InterpretUiState(
     val stage: InterpretStage = InterpretStage.CAPTURE,
     val photoKey: String? = null,
@@ -29,35 +36,32 @@ data class InterpretUiState(
     val askConsent: Boolean = false,
     val accessReady: Boolean = false,
     val error: InterpretResult.Error? = null,
-    val result: ShopInterpretation? = null,
-    /** Bundled words for an IDENTIFIED result in the current app language. */
-    val label: ShopLabel? = null,
-    /** Shown with UNSUPPORTED: what the interpreter does cover. */
-    val categories: List<String> = emptyList(),
+    val result: SignInterpretation? = null,
+    /** The app language's interpreter tag, to say when a result was written in another language (FR-57). */
+    val appLanguage: String = "en",
     val retrySeconds: Int = 0,
     val confirmLeave: Boolean = false,
     val notCharged: Boolean = false,
-    /** FR-42: the shown result and its photo are in My words › Shops. */
-    val savedToHistory: Boolean = false,
+    val saved: SaveState = SaveState.NONE,
 )
 
 /**
- * SC-18 sign interpreter (FR-37..41). One request ID per photo: retries and recreation reuse it, so the
- * server's receipt answers instead of a second paid call. Nothing calls the server by itself. A result that is
- * shown is kept in [history] with its photo (FR-42), once per request ID.
+ * SC-18 sign meaning interpreter (FR-52~57). One request ID per photo, sent in one language: retries and recreation
+ * reuse both, so the server's receipt answers instead of a second paid call. Nothing calls the server by itself.
+ * A READ result is kept in [signs] with its photo once per request ID; when that fails, [retrySave] tries again
+ * from the result in memory, never from the interpreter. The words are shown as written, whatever the app language.
  */
 @dagger.hilt.android.lifecycle.HiltViewModel
 class InterpretViewModel
 @javax.inject.Inject
 constructor(
     private val interpreter: SignInterpreterPort,
-    private val taxonomy: ShopTaxonomyPort,
     private val photos: MissionPhotoPort,
     private val access: MissionAccessPort,
     private val ids: IdGenerator,
     private val languages: AppLanguagePort,
     private val savedState: SavedStateHandle,
-    private val history: ShopHistoryPort,
+    private val signs: SavedSignsPort,
     private val clock: EpochClock,
     private val credits: CreditsPort,
     private val ads: AdRewardPort,
@@ -69,7 +73,7 @@ constructor(
     private var countdown: Job? = null
     private var generation = 0
     private var requestId: String? = savedState["request"]
-    private var locale = languages.current().shown
+    private var locale = LearnerLocale(languages.current().shown)
 
     init {
         viewModelScope.launch {
@@ -78,8 +82,8 @@ constructor(
             scan.refresh()
             restore()
             languages.learnerLocales().collect { current ->
-                locale = current.tag
-                relabel()
+                locale = current
+                state.update { it.copy(appLanguage = SignInterpreterContract.languageFor(current)) }
             }
         }
     }
@@ -100,6 +104,8 @@ constructor(
                     result = result,
                 )
             }
+            // A result restored after the process died is saved now; the store keeps one copy per request ID.
+            result?.let { keep(it) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -108,57 +114,43 @@ constructor(
         }
     }
 
-    private fun restoredResult(fields: ArrayList<String>): ShopInterpretation? =
+    /** The result as SavedState strings: eight fields, then three per term. */
+    private fun fields(r: SignInterpretation): ArrayList<String> =
+        arrayListOf(r.requestId, r.status.name, r.koreanText, r.meaning, r.context, r.language, r.interpretVersion, r.modelVersion)
+            .apply { r.terms.forEach { addAll(listOf(it.korean, it.explanation, it.isName.toString())) } }
+
+    private fun restoredResult(fields: ArrayList<String>): SignInterpretation? =
         runCatching {
-                ShopInterpretation(
-                    fields[0],
-                    InterpretStatus.valueOf(fields[1]),
-                    fields[2].ifEmpty { null },
-                    fields[3].ifEmpty { null },
-                    fields[4].ifEmpty { null }?.let(DescriptionLevel::valueOf),
-                    fields[5],
-                    fields[6],
+                require(fields.size >= 8 && (fields.size - 8) % 3 == 0)
+                SignInterpretation(
+                    fields[0], SignReadStatus.valueOf(fields[1]), fields[2], fields[3],
+                    fields.drop(8).chunked(3).map { SignTerm(it[0], it[1], it[2].toBooleanStrict()) },
+                    fields[4], fields[5], fields[6], fields[7],
                 )
             }
             .getOrNull()
 
-    /** Looks up the words for the current result in the app language; an unknown ID is an error, never shown. */
-    private suspend fun relabel() {
-        val result = state.value.result ?: return
-        state.update { it.copy(categories = taxonomy.categoryNames(locale)) }
-        if (result.status != InterpretStatus.IDENTIFIED) return
-        when (val found = taxonomy.label(locale, result.categoryId!!, result.descriptionId!!)) {
-            is ShopLabelResult.Found -> {
-                state.update { it.copy(label = found.label) }
-                keep(result)
-            }
-            ShopLabelResult.Unknown -> {
-                savedState.remove<ArrayList<String>>("result")
-                state.update {
-                    it.copy(
-                        stage = InterpretStage.PREVIEW,
-                        result = null,
-                        label = null,
-                        error = InterpretResult.Error(MissionError.INVALID_RESPONSE),
-                    )
-                }
-            }
-        }
+    /** Saves a READ result once; saving again for the same request ID is answered by the store without a copy. */
+    private suspend fun keep(result: SignInterpretation) {
+        if (result.status != SignReadStatus.READ || state.value.saved == SaveState.SAVED) return
+        val photo = state.value.preview ?: return
+        val kept = signs.save(result, photo, clock.nowMs())
+        if (state.value.result?.requestId == result.requestId)
+            state.update { it.copy(saved = if (kept) SaveState.SAVED else SaveState.FAILED) }
     }
 
-    /** Saves a shown result once; a restored result asks again, which the store answers without a second copy. */
-    private suspend fun keep(result: ShopInterpretation) {
-        if (state.value.savedToHistory) return
-        val photo = state.value.preview ?: return
-        val kept = history.save(result, photo, clock.nowMs())
-        if (kept && state.value.result?.requestId == result.requestId) state.update { it.copy(savedToHistory = true) }
+    /** FR-54: after a failed save, the same result is saved again. No interpreter call, no scan. */
+    fun retrySave() {
+        val result = state.value.result ?: return
+        if (state.value.saved != SaveState.FAILED || state.value.busy) return
+        viewModelScope.launch { keep(result) }
     }
 
     fun takePhoto() {
         if (state.value.busy) return
         val mine = ++generation
         countdown?.cancel()
-        state.update { it.copy(busy = true, error = null, result = null, label = null, preview = null, retrySeconds = 0, savedToHistory = false) }
+        state.update { it.copy(busy = true, error = null, result = null, preview = null, retrySeconds = 0, saved = SaveState.NONE) }
         operation =
             viewModelScope.launch {
                 state.value.photoKey?.let { photos.delete(it) }
@@ -171,6 +163,7 @@ constructor(
                     savedState["submitted"]=false
                     requestId = ids.next()
                     savedState.remove<ArrayList<String>>("result")
+                    savedState.remove<String>("language")
                     savedState["normalized"] = false
                     savedState["photo"] = key
                     savedState["request"] = requestId
@@ -249,12 +242,11 @@ constructor(
                         if(!scan.state.value.exhausted) showError(MissionError.OFFLINE,true)
                         return@launch
                     }
-                    val version = taxonomy.version()
-                    when {
-                        token.isBlank() -> showError(MissionError.ACCESS_REQUIRED)
-                        version == null -> showError(MissionError.VERSION_MISMATCH)
-                        else -> { savedState["submitted"]=true;handle(interpreter.interpret(id, version, photo, token), mine) }
-                    }
+                    // The first send fixes the language for this request ID, so a retry is the same request (FR-57).
+                    val language = savedState.get<String>("language") ?: SignInterpreterContract.languageFor(locale)
+                    savedState["language"] = language
+                    savedState["submitted"] = true
+                    handle(interpreter.interpret(id, language, photo, token), mine)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -266,22 +258,13 @@ constructor(
     private suspend fun handle(response: InterpretResult, mine: Int) {
         if (mine != generation) return
         if(response is InterpretResult.Error && response.code==MissionError.CREDITS_EXHAUSTED) {savedState["submitted"]=false;scan.received(response.balance)} else viewModelScope.launch { scan.refresh() }
-        state.update { it.copy(notCharged=(response is InterpretResult.Error && response.code !in setOf(MissionError.OFFLINE,MissionError.TIMEOUT,MissionError.SERVICE_UNAVAILABLE,MissionError.UNRECOVERABLE,MissionError.INVALID_RESPONSE,MissionError.SAVE_FAILED)) || (response is InterpretResult.Success && response.interpretation.status!=InterpretStatus.IDENTIFIED)) }
+        state.update { it.copy(notCharged=(response is InterpretResult.Error && response.code !in setOf(MissionError.OFFLINE,MissionError.TIMEOUT,MissionError.SERVICE_UNAVAILABLE,MissionError.UNRECOVERABLE,MissionError.INVALID_RESPONSE,MissionError.SAVE_FAILED)) || (response is InterpretResult.Success && response.interpretation.status!=SignReadStatus.READ)) }
         when (response) {
             is InterpretResult.Success -> {
                 val r = response.interpretation
-                savedState["result"] =
-                    arrayListOf(
-                        r.requestId,
-                        r.status.name,
-                        r.categoryId.orEmpty(),
-                        r.descriptionId.orEmpty(),
-                        r.level?.name.orEmpty(),
-                        r.taxonomyVersion,
-                        r.modelVersion,
-                    )
-                state.update { it.copy(stage = InterpretStage.RESULT, result = r, label = null, busy = false, savedToHistory = false) }
-                relabel()
+                savedState["result"] = fields(r)
+                state.update { it.copy(stage = InterpretStage.RESULT, result = r, busy = false, saved = SaveState.NONE) }
+                keep(r)
             }
             is InterpretResult.Error -> {
                 state.update {
@@ -322,7 +305,7 @@ constructor(
         state.value.photoKey?.let { key -> viewModelScope.launch { photos.delete(key) } }
         requestId = null
         clearSaved()
-        state.update { InterpretUiState(accessReady = it.accessReady, consent = it.consent) }
+        state.update { InterpretUiState(accessReady = it.accessReady, consent = it.consent, appLanguage = it.appLanguage) }
     }
 
     private fun startCountdown() {
@@ -337,7 +320,7 @@ constructor(
     }
 
     private fun clearSaved() {
-        listOf("photo", "request", "result", "normalized", "submitted").forEach { savedState.remove<Any>(it) }
+        listOf("photo", "request", "result", "normalized", "submitted", "language").forEach { savedState.remove<Any>(it) }
     }
 
     fun saveAccess(token: String) {

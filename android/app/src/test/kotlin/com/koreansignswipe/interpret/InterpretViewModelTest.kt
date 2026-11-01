@@ -13,7 +13,10 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 
-/** FR-37/38/41, IN-07: one paid call per photo, results only from bundled words, no automatic re-calls. */
+/**
+ * FR-52~57, IN-11/13: one paid call per photo in one language, READ results saved once and shown as written,
+ * no automatic re-calls, and a failed save retried without the interpreter.
+ */
 class InterpretViewModelTest {
     @get:Rule val main = MainDispatcherRule()
 
@@ -34,54 +37,44 @@ class InterpretViewModelTest {
         override suspend fun clear() { token = "" }
     }
 
-    private class Taxonomy : ShopTaxonomyPort {
-        var known = true
-        override suspend fun version() = "shop-taxonomy-v1"
-        override suspend fun label(locale: String, categoryId: String, descriptionId: String) =
-            if (!known) ShopLabelResult.Unknown
-            else ShopLabelResult.Found(ShopLabel("$locale:$categoryId", "$locale:title:$descriptionId", "$locale:$descriptionId", false))
-        override suspend fun categoryNames(locale: String) = listOf("$locale:Restaurant", "$locale:Cafe")
-    }
-
-    private class History : ShopHistoryPort {
-        val saved = linkedMapOf<String, Pair<SavedShop, ByteArray>>()
+    class Signs : SavedSignsPort {
+        val saved = linkedMapOf<String, Pair<SavedSign, ByteArray>>()
+        var failing = false
+        var attempts = 0
         override fun observe() = kotlinx.coroutines.flow.flowOf(saved.values.map { it.first })
-        override suspend fun save(interpretation: ShopInterpretation, photo: ByteArray, savedAtMs: Long): Boolean {
-            if (interpretation.status != InterpretStatus.IDENTIFIED) return false
-            saved.getOrPut(interpretation.requestId) { SavedShop(interpretation, savedAtMs) to photo }
+        override suspend fun save(interpretation: SignInterpretation, photo: ByteArray, savedAtMs: Long): Boolean {
+            attempts++
+            if (failing || interpretation.status != SignReadStatus.READ) return false
+            saved.getOrPut(interpretation.requestId) { SavedSign(interpretation, savedAtMs) to photo }
             return true
         }
         override suspend fun photo(requestId: String) = saved[requestId]?.second
         override suspend fun delete(requestId: String) { saved.remove(requestId) }
-        override suspend fun clear() = saved.clear()
     }
 
-    private class Harness(saved: SavedStateHandle = SavedStateHandle(), val history: History = History()) {
+    private class Harness(saved: SavedStateHandle = SavedStateHandle(), val signs: Signs = Signs()) {
         val photos = Photos()
         val access = Access()
-        val taxonomy = Taxonomy()
         val languages = FakeAppLanguagePort()
-        val requests = mutableListOf<String>()
+        val requests = mutableListOf<Pair<String, String>>()
         var gate: CompletableDeferred<Unit>? = null
         var answer: InterpretResult? = null
-        val credits=com.koreansignswipe.fixtures.FakeCredits()
+        val credits = com.koreansignswipe.fixtures.FakeCredits()
         val vm =
             InterpretViewModel(
                 object : SignInterpreterPort {
-                    override suspend fun interpret(requestId: String, taxonomyVersion: String, photo: ByteArray, token: String): InterpretResult {
-                        requests += requestId
-                        assertEquals("shop-taxonomy-v1", taxonomyVersion)
+                    override suspend fun interpret(requestId: String, language: String, photo: ByteArray, token: String): InterpretResult {
+                        requests += requestId to language
                         gate?.await()
-                        return answer ?: success(requestId)
+                        return answer ?: success(requestId, language = language)
                     }
                 },
-                taxonomy,
                 photos,
                 access,
                 SequenceIds("req"),
                 languages,
                 saved,
-                history,
+                signs,
                 { 42_000L },
                 credits,
                 com.koreansignswipe.fixtures.FakeAds(credits),
@@ -100,17 +93,13 @@ class InterpretViewModelTest {
     }
 
     companion object {
-        fun success(id: String, status: InterpretStatus = InterpretStatus.IDENTIFIED, description: String = "KOREAN_PORRIDGE") =
+        fun success(id: String, status: SignReadStatus = SignReadStatus.READ, language: String = "en") =
             InterpretResult.Success(
-                ShopInterpretation(
-                    id,
-                    status,
-                    "RESTAURANT".takeIf { status == InterpretStatus.IDENTIFIED },
-                    description.takeIf { status == InterpretStatus.IDENTIFIED },
-                    DescriptionLevel.SPECIFIC.takeIf { status == InterpretStatus.IDENTIFIED },
-                    "shop-taxonomy-v1",
-                    "gpt-6.1-terra",
-                )
+                if (status == SignReadStatus.READ)
+                    SignInterpretation(id, status, "본죽", "$language:Bonjuk, a porridge restaurant",
+                        listOf(SignTerm("본죽", "$language:brand", true), SignTerm("죽", "$language:porridge", false)),
+                        "$language:small restaurant", language, "sign-meaning-v1", "gpt-6.1-terra")
+                else SignInterpretation(id, status, "", "", emptyList(), "", language, "sign-meaning-v1", "gpt-6.1-terra")
             )
     }
 
@@ -130,7 +119,25 @@ class InterpretViewModelTest {
         h.gate!!.complete(Unit)
         val state = h.vm.uiState.value
         assertEquals(InterpretStage.RESULT, state.stage)
-        assertEquals(ShopLabel("en:RESTAURANT", "en:title:KOREAN_PORRIDGE", "en:KOREAN_PORRIDGE", false), state.label)
+        assertEquals("본죽", state.result?.koreanText)
+    }
+
+    @Test
+    fun theRequestGoesInTheAppLanguageAndARetryKeepsItsFirstLanguage() {
+        val h = Harness()
+        h.languages.choose(LanguageChoice.Explicit("zh-Hant"))
+        h.preview()
+        h.answer = InterpretResult.Error(MissionError.OFFLINE, true)
+        h.send()
+        assertEquals("zh-TW", h.requests.single().second)
+        h.languages.choose(LanguageChoice.Explicit("ja"))
+        h.answer = null
+        h.vm.retry()
+        assertEquals("same request, same language", h.requests[0], h.requests[1])
+        h.preview()
+        h.send()
+        assertEquals("a new photo asks in the current language", "ja", h.requests[2].second)
+        assertNotEquals(h.requests[1].first, h.requests[2].first)
     }
 
     @Test
@@ -153,59 +160,92 @@ class InterpretViewModelTest {
     }
 
     @Test
-    fun insufficientAsksForANewPhotoAndNeverCallsAgainByItself() {
-        val h = Harness()
-        h.preview()
-        h.answer = success("x", InterpretStatus.INSUFFICIENT)
-        h.send()
-        main.advanceBy(60_000)
-        h.vm.retry()
-        val state = h.vm.uiState.value
-        assertEquals(1, h.requests.size)
-        assertEquals(InterpretStatus.INSUFFICIENT, state.result?.status)
-        assertNull(state.label)
+    fun unreadableAndNoKoreanAskForANewPhotoAreNotSavedAndNeverCallAgainByThemselves() {
+        for (status in listOf(SignReadStatus.UNREADABLE, SignReadStatus.NO_KOREAN)) {
+            val h = Harness()
+            h.preview()
+            h.answer = success("x", status)
+            h.send()
+            main.advanceBy(60_000)
+            h.vm.retry()
+            val state = h.vm.uiState.value
+            assertEquals(1, h.requests.size)
+            assertEquals(status, state.result?.status)
+            assertTrue("not charged is said", state.notCharged)
+            assertTrue(h.signs.saved.isEmpty())
+            assertEquals(SaveState.NONE, state.saved)
+        }
     }
 
     @Test
-    fun anIdTheBundleDoesNotKnowIsAnErrorNotAnotherDescription() {
-        val h = Harness()
-        h.taxonomy.known = false
+    fun aReadSignIsSavedOnceWithItsPhotoAndSaysWhereItWent() {
+        val signs = Signs()
+        val saved = SavedStateHandle()
+        val h = Harness(saved, signs)
         h.preview()
         h.send()
-        val state = h.vm.uiState.value
-        assertNull(state.result)
-        assertNull(state.label)
-        assertEquals(MissionError.INVALID_RESPONSE, state.error?.code)
-        assertFalse("not retryable: the same request would return the same IDs", state.error!!.retryable)
+        assertEquals(SaveState.SAVED, h.vm.uiState.value.saved)
+        val (sign, photo) = signs.saved.values.single()
+        assertEquals(h.requests.single().first, sign.interpretation.requestId)
+        assertEquals(42_000L, sign.savedAtMs)
+        assertArrayEquals(byteArrayOf(1, 2), photo)
+        val restored = Harness(saved, signs)
+        assertEquals("a restored result is not saved twice", 1, signs.saved.size)
+        assertEquals(SaveState.SAVED, restored.vm.uiState.value.saved)
+        assertTrue(restored.requests.isEmpty())
     }
 
     @Test
-    fun languageChangeRelabelsWithoutAnotherCall() {
+    fun aFailedSaveIsNeverShownAsSavedAndIsRetriedWithoutTheInterpreter() {
         val h = Harness()
+        h.signs.failing = true
         h.preview()
         h.send()
-        h.languages.choose(LanguageChoice.Explicit("ja"))
-        assertEquals("ja:KOREAN_PORRIDGE", h.vm.uiState.value.label?.description)
-        assertEquals(1, h.requests.size)
+        assertEquals(SaveState.FAILED, h.vm.uiState.value.saved)
+        assertNotNull("the paid result stays on screen", h.vm.uiState.value.result)
+        h.signs.failing = false
+        h.vm.retrySave()
+        assertEquals(SaveState.SAVED, h.vm.uiState.value.saved)
+        assertEquals(1, h.signs.saved.size)
+        assertEquals("saving again never calls the interpreter", 1, h.requests.size)
     }
 
     @Test
-    fun restoredResultOrPhotoNeverSendsAgain() {
+    fun aResultRestoredAfterTheProcessDiedIsSavedWithoutAnotherCall() {
         val saved = SavedStateHandle()
         val first = Harness(saved)
+        first.signs.failing = true
         first.preview()
         first.send()
         val restored = Harness(saved)
         assertTrue(restored.requests.isEmpty())
         assertEquals(InterpretStage.RESULT, restored.vm.uiState.value.stage)
-        assertEquals("en:KOREAN_PORRIDGE", restored.vm.uiState.value.label?.description)
+        assertEquals(first.vm.uiState.value.result, restored.vm.uiState.value.result)
+        assertEquals(SaveState.SAVED, restored.vm.uiState.value.saved)
+        assertEquals(1, restored.signs.saved.size)
+    }
 
+    @Test
+    fun languageChangeKeepsTheWordsAsWrittenWithoutAnotherCall() {
+        val h = Harness()
+        h.preview()
+        h.send()
+        h.languages.choose(LanguageChoice.Explicit("ja"))
+        val state = h.vm.uiState.value
+        assertEquals("en:Bonjuk, a porridge restaurant", state.result?.meaning)
+        assertEquals("en", state.result?.language)
+        assertEquals("ja", state.appLanguage)
+        assertEquals(1, h.requests.size)
+    }
+
+    @Test
+    fun aPhotoOnlyRestoreNeverSendsByItself() {
         val photoOnly = SavedStateHandle(mapOf("photo" to "photo-9", "request" to "req-9", "normalized" to true))
         val preview = Harness(photoOnly)
         assertTrue(preview.requests.isEmpty())
         assertEquals(InterpretStage.PREVIEW, preview.vm.uiState.value.stage)
         preview.send()
-        assertEquals("the saved request ID is reused", listOf("req-9"), preview.requests)
+        assertEquals("the saved request ID is reused", "req-9", preview.requests.single().first)
     }
 
     @Test
@@ -219,6 +259,7 @@ class InterpretViewModelTest {
         val state = h.vm.uiState.value
         assertEquals(InterpretStage.CAPTURE, state.stage)
         assertNull(state.result)
+        assertTrue("a late answer is not saved", h.signs.saved.isEmpty())
         assertEquals(listOf("photo-1"), h.photos.deleted)
     }
 
@@ -230,41 +271,6 @@ class InterpretViewModelTest {
         h.send()
         assertTrue(h.requests.isEmpty())
         assertEquals(MissionError.ACCESS_REQUIRED, h.vm.uiState.value.error?.code)
-    }
-
-    @Test
-    fun anExplainedShopIsSavedOnceWithItsPhoto() {
-        val history = History()
-        val saved = SavedStateHandle()
-        val h = Harness(saved, history)
-        h.preview()
-        h.send()
-        assertTrue("the result says where it went", h.vm.uiState.value.savedToHistory)
-        val (shop, photo) = history.saved.values.single()
-        assertEquals(h.requests.single(), shop.interpretation.requestId)
-        assertEquals(42_000L, shop.savedAtMs)
-        assertArrayEquals(byteArrayOf(1, 2), photo)
-        val restored = Harness(saved, history)
-        assertEquals("a restored result is not saved twice", 1, history.saved.size)
-        assertTrue(restored.vm.uiState.value.savedToHistory)
-        assertTrue(restored.requests.isEmpty())
-    }
-
-    @Test
-    fun onlyAShownExplanationIsSaved() {
-        for (answer in listOf(success("u", InterpretStatus.UNSUPPORTED), success("i", InterpretStatus.INSUFFICIENT))) {
-            val h = Harness()
-            h.answer = answer
-            h.preview()
-            h.send()
-            assertTrue(h.history.saved.isEmpty())
-            assertFalse(h.vm.uiState.value.savedToHistory)
-        }
-        val unknown = Harness()
-        unknown.taxonomy.known = false
-        unknown.preview()
-        unknown.send()
-        assertTrue("an ID the bundle cannot show is never kept", unknown.history.saved.isEmpty())
     }
 
     @Test fun exhaustedDoesNotSendInterpretationAndKeepsPhoto() {

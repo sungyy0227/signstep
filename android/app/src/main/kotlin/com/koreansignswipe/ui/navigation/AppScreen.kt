@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.koreansignswipe.ui.catalog.BrowseScreen
 import com.koreansignswipe.ui.catalog.DetailScreen
 import com.koreansignswipe.ui.catalog.RecordsScreen
-import com.koreansignswipe.ui.interpret.ShopDetailScreen
+import com.koreansignswipe.ui.interpret.SignDetailScreen
 import com.koreansignswipe.ui.home.HomeScreen
 import com.koreansignswipe.ui.learning.LearningScreen
 import com.koreansignswipe.ui.onboarding.OnboardingScreen
@@ -76,7 +76,7 @@ private fun Routes(app: AppCoordinator, route: Route) {
                 Route.Missions -> MissionScreen(onHome = app::goHome)
                 Route.Interpret -> InterpretScreen(onHome = app::goHome)
                 is Route.Detail -> DetailScreen(current.cardId)
-                is Route.ShopDetail -> ShopDetailScreen(current.requestId, onBack = app::backFromDetail)
+                is Route.SignDetail -> SignDetailScreen(current.requestId, onBack = app::backFromDetail)
                 is Route.Learning -> LearningScreen()
                 Route.Settings -> SettingsScreen()
             }

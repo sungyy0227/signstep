@@ -6,7 +6,7 @@ import {
 import { afterEach, it, expect, vi } from "vitest";
 import worker, { type Env } from "../src/index";
 import { signToken } from "../src/access";
-import { interpretRequest, openai, submission, upstream } from "./helpers";
+import { NOT_READ, interpretRequest, openai, signAnswer, submission, upstream } from "./helpers";
 const bindings = env as unknown as Env;
 afterEach(() => vi.restoreAllMocks());
 async function call(r: Request, override: Partial<Env> = {}) {
@@ -41,7 +41,7 @@ it("is unavailable without the OpenAI key", async () => {
     (await call(await authorized(), { OPENAI_API_KEY: "" })).status,
   ).toBe(503);
 });
-it("returns category and description IDs, then serves the same request from cache", async () => {
+it("returns the sign meaning in the request language, then serves the same request from cache", async () => {
   const spy = vi
     .spyOn(globalThis, "fetch")
     .mockResolvedValue(Response.json(openai()));
@@ -53,11 +53,16 @@ it("returns category and description IDs, then serves the same request from cach
   const body = await r.json();
   expect(body).toEqual({
     requestId: expect.any(String),
-    status: "IDENTIFIED",
-    categoryId: "RESTAURANT",
-    descriptionId: "KOREAN_PORRIDGE",
-    descriptionLevel: "SPECIFIC",
-    taxonomyVersion: "shop-taxonomy-v1",
+    status: "READ",
+    koreanText: "본죽",
+    meaning: "Bonjuk, a chain restaurant that serves Korean rice porridge.",
+    terms: [
+      { korean: "본", explanation: "Part of the brand name Bonjuk.", isName: true },
+      { korean: "죽", explanation: "Rice porridge (juk).", isName: false },
+    ],
+    context: "The storefront looks like a small sit-down restaurant.",
+    language: "en",
+    interpretVersion: "sign-meaning-v1",
     modelVersion: "gpt-6.1-terra",
   });
   const cached = await call(duplicate);
@@ -78,7 +83,7 @@ it("stores an invalid model answer as an error receipt; the same ID is not bille
     .spyOn(globalThis, "fetch")
     .mockResolvedValue(
       Response.json(
-        openai({ status: "IDENTIFIED", category_id: "CAFE", description_id: "KOREAN_BBQ" }),
+        openai(signAnswer({ korean_text: "CU" })),
       ),
     );
   const request = await authorized();
@@ -91,19 +96,41 @@ it("stores an invalid model answer as an error receipt; the same ID is not bille
   expect((await call(duplicate)).headers.get("X-Result-Source")).toBe("cache");
   expect(spy).toHaveBeenCalledTimes(1);
 });
-it("rejects a client that sends a different taxonomy version before any paid call", async () => {
+it("rejects a client that sends a different interpreter version before any paid call", async () => {
   const spy = vi.spyOn(globalThis, "fetch");
-  const r = await call(await authorized({ taxonomyVersion: "shop-taxonomy-v0" }));
+  const r = await call(await authorized({ interpretVersion: "sign-meaning-v0" }));
   expect(r.status).toBe(409);
   expect(await r.json()).toEqual({
-    error: { code: "TAXONOMY_VERSION_MISMATCH", retryable: false },
+    error: { code: "INTERPRET_VERSION_MISMATCH", retryable: false },
   });
   expect(spy).not.toHaveBeenCalled();
 });
-it("counts safety attempts separately while insufficient interpretations are uncharged", async () => {
+it("rejects the previous shop-category request before any paid call", async () => {
+  const spy = vi.spyOn(globalThis, "fetch");
+  const form = new FormData();
+  form.set("taxonomyVersion", "shop-taxonomy-v1");
+  form.set("requestId", crypto.randomUUID());
+  form.set("photo", (await interpretRequest().formData()).get("photo")!);
+  const r = new Request("https://test/v1/signs/interpret", { method: "POST", body: form });
+  r.headers.set("Authorization", await bearer());
+  r.headers.set("X-Installation-Id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
+  expect((await call(r)).status).toBe(400);
+  expect(spy).not.toHaveBeenCalled();
+});
+it("the same request ID in another language is a conflict, never a second paid call", async () => {
+  const spy = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json(openai()));
+  const sub = crypto.randomUUID();
+  const id = crypto.randomUUID();
+  expect((await call(await authorized({ requestId: id }, sub))).status).toBe(200);
+  const other = await call(await authorized({ requestId: id, language: "ja" }, sub));
+  expect(other.status).toBe(409);
+  expect(await other.json()).toEqual({ error: { code: "IDEMPOTENCY_CONFLICT", retryable: false } });
+  expect(spy).toHaveBeenCalledTimes(1);
+});
+it("counts safety attempts separately while unreadable signs are uncharged", async () => {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
     String(input).includes("openai")
-      ? Response.json(openai({status:"INSUFFICIENT",category_id:null,description_id:null}))
+      ? Response.json(openai(NOT_READ("UNREADABLE")))
       : Response.json(upstream()),
   );
   const sub = crypto.randomUUID();

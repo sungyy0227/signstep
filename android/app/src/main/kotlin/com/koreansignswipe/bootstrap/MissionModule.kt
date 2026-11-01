@@ -45,11 +45,6 @@ object MissionModule {
 
     @Provides
     @Singleton
-    fun taxonomy(@ApplicationContext context: Context): ShopTaxonomyPort =
-        ShopTaxonomyAdapter { path -> context.assets.open(path).bufferedReader().use { it.readText() } }
-
-    @Provides
-    @Singleton
     fun attempts(db: SignSwipeDatabase): MissionAttemptStore = RoomMissionAttemptStore(db)
 
     @Provides
@@ -71,21 +66,26 @@ object MissionModule {
         store: MissionAttemptStore,
     ): MissionAccessPort = EncryptedMissionAccess(context, store)
 
-    /** FR-42 saved shops: app-private files (not the cache), so the system does not clear them. */
+    /**
+     * FR-54 Saved Signs: app-private files (not the cache), so the system does not clear them. The old saved-shops
+     * folder is removed on first use (user decision 2026-11-01).
+     */
     @Provides
     @Singleton
-    fun shops(@ApplicationContext context: Context, db: SignSwipeDatabase): ShopHistoryPort =
-        RoomShopHistory(db, java.io.File(context.filesDir, "shops"))
+    fun signs(@ApplicationContext context: Context, db: SignSwipeDatabase): SavedSignsPort =
+        RoomSavedSigns(db, java.io.File(context.filesDir, "signs"), legacy = java.io.File(context.filesDir, "shops"))
 
-    /** Reset removes everything the camera features keep: the access token, temporary photos and saved shops. */
+    /**
+     * Reset removes what the camera features keep for learning: the access token, temporary photos and the mission
+     * deck. Saved Signs stay (FR-58, user decision 2026-11-01); they are deleted one at a time.
+     */
     @Provides
     @Singleton
-    fun privacy(access: MissionAccessPort, photos: MissionPhotoPort, shops: ShopHistoryPort, deck: MissionDeckStore): MissionPrivacyPort =
+    fun privacy(access: MissionAccessPort, photos: MissionPhotoPort, deck: MissionDeckStore): MissionPrivacyPort =
         object : MissionPrivacyPort {
             override suspend fun clear() {
                 access.clear()
                 photos.clearAll()
-                shops.clear()
                 deck.clear()
             }
         }

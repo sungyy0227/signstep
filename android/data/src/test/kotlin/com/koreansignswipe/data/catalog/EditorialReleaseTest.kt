@@ -29,10 +29,9 @@ class EditorialReleaseTest {
         val expected = listOf("data/src/main/assets/explanations/en.json", "data/src/main/assets/explanations/ja.json",
             "data/src/main/assets/quiz/questions.json", "data/src/main/assets/quiz/questions-ja.json",
             "app/src/main/res/values/strings.xml", "app/src/main/res/values-ja/strings.xml",
-            "data/src/main/assets/missions/en.json", "data/src/main/assets/missions/ja.json",
-            "data/src/main/assets/interpret/en.json", "data/src/main/assets/interpret/ja.json") + listOf("zh-CN", "zh-TW").flatMap { tag -> listOf(
+            "data/src/main/assets/missions/en.json", "data/src/main/assets/missions/ja.json") + listOf("zh-CN", "zh-TW").flatMap { tag -> listOf(
             "data/src/main/assets/explanations/$tag.json", "data/src/main/assets/quiz/$tag.json",
-            "data/src/main/assets/missions/$tag.json", "data/src/main/assets/interpret/$tag.json",
+            "data/src/main/assets/missions/$tag.json",
             "app/src/main/res/values-b+zh+${if (tag == "zh-CN") "Hans" else "Hant"}/strings.xml") }
         assertEquals("review inventory must cover all language assets", expected.toSet(), csv.map { it[0] }.toSet())
         assertEquals(expected.size, csv.size)

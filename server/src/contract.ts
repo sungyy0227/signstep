@@ -1,7 +1,6 @@
 import { ApiError } from "./errors";
 import { MISSIONS, MISSION_VERSION } from "./missions";
-import taxonomy from "./taxonomy.json";
-const TAXONOMY = taxonomy as { version: string };
+import { INTERPRET_VERSION, LANGUAGES, type Language } from "./interpret";
 export interface Submission {
   missionId: string;
   missionVersion: string;
@@ -172,7 +171,8 @@ export async function parseSubmission(request: Request): Promise<Submission> {
   };
 }
 export interface InterpretSubmission {
-  taxonomyVersion: string;
+  interpretVersion: string;
+  language: Language;
   requestId: string;
   photo: Uint8Array;
   payloadHash: string;
@@ -181,28 +181,34 @@ export async function parseInterpretRequest(
   request: Request,
 ): Promise<InterpretSubmission> {
   const form = await readForm(request, [
-    "taxonomyVersion",
+    "interpretVersion",
+    "language",
     "requestId",
     "photo",
   ]);
-  const taxonomyVersion = form.get("taxonomyVersion"),
+  const interpretVersion = form.get("interpretVersion"),
+    language = form.get("language"),
     requestId = form.get("requestId"),
     file = form.get("photo");
   if (
-    typeof taxonomyVersion !== "string" ||
+    typeof interpretVersion !== "string" ||
+    typeof language !== "string" ||
+    !LANGUAGES.includes(language as Language) ||
     typeof requestId !== "string" ||
     !(file instanceof File) ||
     !UUID.test(requestId)
   )
     throw new ApiError(400, "INVALID_REQUEST");
-  if (taxonomyVersion !== TAXONOMY.version)
-    throw new ApiError(409, "TAXONOMY_VERSION_MISMATCH");
+  if (interpretVersion !== INTERPRET_VERSION)
+    throw new ApiError(409, "INTERPRET_VERSION_MISMATCH");
   const photo = await readPhoto(file);
   return {
-    taxonomyVersion,
+    interpretVersion,
+    language: language as Language,
     requestId: requestId.toLowerCase(),
     photo,
-    payloadHash: await hashWith(["interpret", taxonomyVersion], photo),
+    // The language is part of the request: the same ID in another language is a conflict, not a cached answer.
+    payloadHash: await hashWith(["interpret", interpretVersion, language], photo),
   };
 }
 

@@ -28,8 +28,6 @@ android {
                 .withPropertyName("prototypeScenes").withPathSensitivity(PathSensitivity.RELATIVE)
             it.inputs.dir("src/main/assets").withPropertyName("languageAssets").withPathSensitivity(PathSensitivity.RELATIVE)
             it.inputs.file(rootProject.file("docs/localization-review.csv"))
-            // ShopTaxonomyAdapterTest checks the bundled interpreter text against the server taxonomy.
-            it.inputs.file(rootProject.file("../server/src/taxonomy.json")).withPropertyName("serverTaxonomy").withPathSensitivity(PathSensitivity.RELATIVE)
             it.inputs.dir(rootProject.file("app/src/main/res"))
             it.inputs.dir("schemas").withPropertyName("roomSchemas").withPathSensitivity(PathSensitivity.RELATIVE)
         }

@@ -42,9 +42,9 @@ import com.koreansignswipe.ui.theme.SignSwipeSizes
 import com.koreansignswipe.ui.theme.SignSwipeTheme
 
 /**
- * SC-18: photograph a storefront, then read what kind of shop it is (FR-37). The photo stays at the top through
- * preview, analysis and result; the result reads as a title (the described kind of shop), its broad category as a
- * small chip, and the bundled description. Only the main action sits in the fixed bottom bar.
+ * SC-18: photograph a Korean sign with a bit of its surroundings, then read what it means (FR-52/53). The photo stays
+ * at the top through preview, analysis and result; the result reads as the sign's Korean text, its meaning in the
+ * language it was asked in, the key words and the context. Only the main action sits in the fixed bottom bar.
  */
 @Composable
 fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltViewModel()) {
@@ -88,7 +88,7 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
             else ShopPhoto(preview, if (state.stage == InterpretStage.RESULT) 220.dp else 300.dp)
             when (state.stage) {
                 InterpretStage.UPLOADING -> Analyzing()
-                InterpretStage.RESULT -> Result(state)
+                InterpretStage.RESULT -> Result(state, viewModel::retrySave)
                 else -> Unit
             }
             if(state.notCharged) Text(stringResource(R.string.scan_not_charged),style=MaterialTheme.typography.bodySmall)
@@ -155,7 +155,7 @@ private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel) {
             InterpretStage.RESULT ->
                 PillButton(
                     stringResource(
-                        if (state.result?.status == InterpretStatus.IDENTIFIED) R.string.interpret_take_another else R.string.mission_retake
+                        if (state.result?.status == SignReadStatus.READ) R.string.interpret_take_another else R.string.mission_retake
                     ),
                     viewModel::takePhoto, enabled = !state.busy, icon = SignIcons.camera,
                 )
@@ -240,42 +240,37 @@ private fun StatusIcon(icon: ImageVector, fill: Color, tint: Color) =
         Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
     }
 
-/** FR-38: specific, general, unsupported and not enough evidence each read differently. */
+/** FR-52/53: a read sign, an unreadable photo and a photo without Korean each read differently. */
 @Composable
-fun Result(state: InterpretUiState) {
+fun Result(state: InterpretUiState, onRetrySave: () -> Unit) {
     val result = state.result ?: return
     val colors = SignSwipeTheme.colors
-    val shapes = SignSwipeTheme.shapes
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (result.status) {
-            InterpretStatus.IDENTIFIED -> {
-                val label = state.label ?: return@Column
-                ShopMeaning(label, result.level, result.categoryId, live = true)
-                if (state.savedToHistory) Note(SignIcons.check, stringResource(R.string.interpret_saved), Modifier.testTag("interpret-saved"))
-            }
-            InterpretStatus.UNSUPPORTED -> {
-                StatusIcon(SignIcons.close, colors.reviewSoft, colors.review)
-                Text(
-                    stringResource(R.string.interpret_unsupported_title),
-                    Modifier.testTag("interpret-unsupported").semantics { heading(); liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.headlineSmall, color = colors.ink,
-                )
-                Text(stringResource(R.string.interpret_supported_label), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    state.categories.forEach { name ->
-                        Text(name, style = MaterialTheme.typography.labelMedium, color = colors.ink,
-                            modifier = Modifier.clip(shapes.pill).background(colors.surface).padding(horizontal = 12.dp, vertical = 6.dp))
-                    }
+            SignReadStatus.READ -> {
+                SignMeaning(result, state.appLanguage, live = true)
+                when (state.saved) {
+                    SaveState.SAVED -> Note(SignIcons.check, stringResource(R.string.interpret_saved), Modifier.testTag("interpret-saved"))
+                    SaveState.FAILED ->
+                        ErrorNotice(stringResource(R.string.interpret_save_failed), Modifier.testTag("interpret-save-failed")) {
+                            TextAction(stringResource(R.string.interpret_save_retry), onRetrySave, color = colors.errorInk)
+                        }
+                    SaveState.NONE -> Unit
                 }
             }
-            InterpretStatus.INSUFFICIENT -> {
+            SignReadStatus.UNREADABLE, SignReadStatus.NO_KOREAN -> {
+                val unreadable = result.status == SignReadStatus.UNREADABLE
                 StatusIcon(SignIcons.eye, colors.streakBg, colors.streak)
                 Text(
-                    stringResource(R.string.interpret_insufficient_title),
-                    Modifier.testTag("interpret-insufficient").semantics { heading(); liveRegion = LiveRegionMode.Polite },
+                    stringResource(if (unreadable) R.string.interpret_insufficient_title else R.string.interpret_no_korean_title),
+                    Modifier.testTag(if (unreadable) "interpret-unreadable" else "interpret-no-korean")
+                        .semantics { heading(); liveRegion = LiveRegionMode.Polite },
                     style = MaterialTheme.typography.headlineSmall, color = colors.ink,
                 )
-                Text(stringResource(R.string.interpret_insufficient_body), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+                Text(
+                    stringResource(if (unreadable) R.string.interpret_insufficient_body else R.string.interpret_no_korean_body),
+                    style = MaterialTheme.typography.bodyMedium, color = colors.text2,
+                )
                 Spacer(Modifier.height(2.dp))
                 CaptureTips()
             }
@@ -284,49 +279,64 @@ fun Result(state: InterpretUiState) {
 }
 
 /**
- * An explained shop, shared by the result and a saved shop (FR-42): the broad category as a small chip (context),
- * the title saying what kind of shop it is, the bundled description, then the notes. [live] announces the title.
+ * A read sign, shared by the result and a saved sign (FR-56): the Korean text as the title, its meaning, the key
+ * words (names marked, not translated), the context, then the notes. The words are shown as written; when they were
+ * written in another language than the app's, that is said (FR-57). [live] announces the title.
  */
 @Composable
-internal fun ShopMeaning(label: ShopLabel, level: DescriptionLevel?, categoryId: String?, live: Boolean) {
+internal fun SignMeaning(sign: SignInterpretation, appLanguage: String, live: Boolean) {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
-    val specific = level == DescriptionLevel.SPECIFIC
     val hue = colors.interpretHue
     Row(
         Modifier.clip(shapes.tag).background(hue.soft).padding(start = 8.dp, end = 10.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Icon(shopIcon(categoryId), null, tint = hue.ink, modifier = Modifier.size(16.dp))
-        Text(if (specific) label.category else stringResource(R.string.interpret_shop_type), style = MaterialTheme.typography.labelMedium, color = hue.ink)
+        Icon(SignIcons.store, null, tint = hue.ink, modifier = Modifier.size(16.dp))
+        Text(stringResource(R.string.interpret_korean_label), style = MaterialTheme.typography.labelMedium, color = hue.ink)
     }
     Text(
-        label.title,
-        Modifier.testTag("interpret-category").semantics { heading(); if (live) liveRegion = LiveRegionMode.Polite },
+        sign.koreanText,
+        Modifier.testTag("interpret-korean").semantics { heading(); if (live) liveRegion = LiveRegionMode.Polite },
         style = MaterialTheme.typography.headlineMedium, color = colors.ink,
     )
     Text(
-        label.description, Modifier.testTag("interpret-description"),
+        sign.meaning, Modifier.testTag("interpret-meaning"),
         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 25.sp), color = colors.ink,
     )
-    if (!specific) Note(SignIcons.eye, stringResource(R.string.interpret_general_note))
+    Text(stringResource(R.string.interpret_terms), Modifier.padding(top = 6.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = colors.ink)
+    sign.terms.forEach { term ->
+        Column(Modifier.fillMaxWidth().testTag("interpret-term").semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(term.korean, style = MaterialTheme.typography.titleMedium, color = colors.ink)
+                if (term.isName)
+                    Text(stringResource(R.string.interpret_name), style = MaterialTheme.typography.labelSmall, color = hue.ink,
+                        modifier = Modifier.clip(shapes.pill).background(hue.soft).padding(horizontal = 8.dp, vertical = 2.dp))
+            }
+            Text(term.explanation, style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+        }
+    }
+    if (sign.context.isNotBlank()) {
+        Text(stringResource(R.string.interpret_context), Modifier.padding(top = 6.dp).semantics { heading() },
+            style = MaterialTheme.typography.titleSmall, color = colors.ink)
+        Text(sign.context, Modifier.testTag("interpret-context"), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+    }
     HorizontalDivider(Modifier.padding(top = 6.dp), color = colors.lineSoft)
-    Note(SignIcons.spark, stringResource(R.string.interpret_typical_note))
-    if (label.fallback) Note(null, stringResource(R.string.interpret_fallback))
+    Note(SignIcons.spark, stringResource(R.string.interpret_ai_note))
+    if (sign.language != appLanguage)
+        Note(null, stringResource(R.string.sign_interpreted_in, languageName(sign.language)), Modifier.testTag("interpret-language"))
 }
 
-/** The broad category as an icon; the words come from the bundle. */
-internal fun shopIcon(categoryId: String?): ImageVector =
-    when (categoryId) {
-        "RESTAURANT" -> SignIcons.utensils
-        "CAFE" -> SignIcons.cup
-        "BAKERY" -> SignIcons.bread
-        "PHARMACY" -> SignIcons.pill
-        "CONVENIENCE_STORE" -> SignIcons.basket
-        "BUTCHER" -> SignIcons.meat
-        "HANBOK_RENTAL" -> SignIcons.hanbok
-        else -> SignIcons.store
+/** Each language in its own name, so it reads the same in every app language. */
+internal fun languageName(tag: String): String =
+    when (tag) {
+        "ja" -> "日本語"
+        "zh-CN" -> "简体中文"
+        "zh-TW" -> "繁體中文"
+        else -> "English"
     }
 
 /** Secondary information: small, muted, with an optional leading glyph. */
