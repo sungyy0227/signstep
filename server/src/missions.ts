@@ -10,7 +10,7 @@ export const MISSIONS: Readonly<Record<string, MissionDefinition>> =
   Object.freeze({
     cafe: {
       criterion:
-        "Find a cafe where you can buy a cup of coffee. A cafe selling prepared coffee qualifies; a vending machine or a shop selling only coffee beans does not.",
+        "Find a café in the Korean sense of 카페: a shop where you can order freshly made drinks such as coffee, tea, bubble tea, juice or smoothies to drink there or take away. Coffee chains, tea and bubble-tea shops, and dessert cafés serving drinks qualify, even when the sign shows only a brand name. Places that use the word 카페 for a different main business do not qualify, such as study cafés, kids cafés, comic-book cafés or PC rooms. Vending machines, shops selling only coffee beans, convenience stores, bars and ordinary restaurants do not qualify.",
       targetCategoryId: "CAFE",
     },
     bakery: {
