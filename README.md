@@ -1,12 +1,42 @@
-# Korean Sign Swipe — 인터랙티브 HTML 프로토타입
+# SignStep
 
-한글을 대략 읽는 한국 방문자·방문 예정자를 위한 간판 암기 앱이다. 영어 안내를 사용한다. **Android 앱은 현재 index.html의 모바일 화면과 동작을 기준으로 개발한다.** 최종 설계·개발 기준은 [Android PRD·SRS 1.1](PRD_SRS.md)이며 [디자이너용 기능 명세](FUNCTIONAL_SPEC_FOR_DESIGN.md)는 보조 자료다.
+<img src="assets/branding/signstep-icon.png" alt="SignStep 아이콘" width="96">
 
-Android 구현은 [Kotlin 구현 설계서](docs/superpowers/specs/2026-10-20-android-implementation-design.md)의 경량 헥사고날·생성자 DI·TDD를 필수로 따른다. 영어·일본어 현지화와 118개 테스트 케이스를 명세했다. 현재 HTML은 영어 프로토타입이며 일본어 UI·언어 설정·현지 해설은 Android에서 추가한다.
+한글을 대략 읽을 수 있는 한국 방문자가 거리 간판의 뜻을 익히는 Android 앱입니다. 간판 사진을 보고 뜻을 떠올리며 넘기고, 실제 거리에서 간판을 찾거나 찍어서 뜻을 확인합니다.
 
-개발 순서는 [1인 Android 구현 계획서](docs/superpowers/plans/2026-10-20-android-implementation-plan.md)를 따른다. Phase별 최대 약 3 man-day, 기본 54 man-day와 보정·인계 최대 3 man-day를 포함한 19개 Phase다. HTML 전체 동등 구현을 먼저 완성하고 일본어 확장·전체 인수를 마친다. Phase별 구현과 검증 결과는 [Phase 보고서](android/docs/phase-reports/)에 정리했다.
+## 주요 기능
 
-## 실행
+- **간판 카드 학습:** 간판 단어 30개(음식, 가게, 여행·시설 각 10개)를 사진으로 보고 좌우로 넘겨 분류합니다. 모르는 단어는 뜻과 상황 설명, 한국어 음성으로 바로 확인합니다.
+- **복습과 퀴즈:** 기억 단계에 따라 복습하고 4지선다 퀴즈를 풉니다. 하루 목표와 연속 학습은 달력에 표시됩니다.
+- **현장 미션:** "몸이 안 좋아 약을 사고 싶다" 같은 상황에 맞는 가게를 찾아 찍으면 AI가 맞는 장소인지 판정합니다.
+- **간판 해석:** 간판을 찍으면 AI가 뜻과 단어, 상황을 설명합니다. 결과는 기기에 저장되어 오프라인에서도 다시 볼 수 있습니다.
+- **4개 언어:** 영어, 일본어, 중국어 간체·번체를 지원합니다. 번역은 초안이며 사람 감수는 받지 않았습니다.
+
+## 구성
+
+| 위치 | 내용 |
+| --- | --- |
+| [`android/`](android/README.md) | Android 앱 (Kotlin, Jetpack Compose, Room, Hilt) |
+| [`server/`](server/README.md) | 현장 미션·간판 해석용 중계 서버 (TypeScript, Cloudflare Worker). AI API 키는 앱이 아니라 서버에만 둡니다. |
+| `index.html`, `src/` | 앱을 만들기 전에 화면과 동작을 정한 HTML 프로토타입 |
+| [`PRD_SRS.md`](PRD_SRS.md), `docs/` | 요구사항, 설계, 구현 계획 |
+| [`android/docs/phase-reports/`](android/docs/phase-reports/) | 단계별 구현과 검증 결과 |
+
+## 앱 실행
+
+JDK 17과 Android SDK 37이 필요하고, Android 8.0(API 26) 이상에서 동작합니다. Android Studio에서 `android/` 폴더를 열거나 그 폴더에서 아래 명령을 실행합니다.
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+설치 파일은 `android/app/build/outputs/apk/debug/app-debug.apk`에 생깁니다. 카드 학습과 퀴즈는 바로 쓸 수 있지만, 현장 미션과 간판 해석은 서버 접근 토큰을 넣어야 동작합니다.
+
+## HTML 프로토타입
+
+아래는 앱보다 먼저 만든 HTML 버전의 설명입니다. 단어 20개와 영어 안내만 들어 있어 지금의 앱과 내용이 다릅니다. 당시 기능 명세는 [디자이너용 기능 명세](FUNCTIONAL_SPEC_FOR_DESIGN.md)에 있습니다.
+
+### 실행
 
 `index.html`을 브라우저로 연다. 사진 20장, Typecast 음원 20개와 Gemini 음원 20개, 코드가 약 16.8MiB의 단일 HTML에 들어 있어 실행 중 콘텐츠 다운로드나 API 키가 필요 없다.
 
@@ -18,7 +48,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 [로컬 프로토타입](http://127.0.0.1:4173)을 연다. 기록은 브라우저와 주소별로 유지되며 기기 간 동기화하지 않는다. 로컬 HTTP로 브라우저 검증했다. `file://` 직접 실행은 검증 도구 정책으로 확인하지 못했으며 코드·사진·음원의 HTML 내장은 빌드에서 확인했다.
 
-## 학습 흐름
+### 학습 흐름
 
 - 간판 사진을 보고 뜻을 떠올린다. 처음에는 영어 뜻·해설·듣기 버튼을 표시하지 않는다.
 - 실제 다음 카드 최대 2장이 뒤에 쌓인다. 마지막 카드에는 가짜 뒷카드를 만들지 않는다.
@@ -34,7 +64,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 새 컬렉션은 `korean-sign-swipe-street-quiz-v2` 저장 키를 사용한다. 예전 컬렉션의 기록은 덮어쓰지 않는다.
 
-## 사진과 콘텐츠
+### 사진과 콘텐츠
 
 서로 다른 간판 표현 20개에 각기 다른 AI 거리 사진 20장과 양쪽 목소리 음원 각 20개(총 40개)를 연결했다.
 
@@ -53,7 +83,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 영문 해설과 발음의 출시용 독립 감수, 실제 휴대전화 터치 하드웨어·화면 읽기 도구·성능 검증은 별도다.
 
-## 수정과 검증
+### 수정과 검증
 
 ```powershell
 npm.cmd ci
@@ -71,9 +101,9 @@ node --test tests/*.test.cjs
 | `scripts/build.cjs` | 활성 코드·사진·음원 단일 HTML 빌드 |
 | `tests/*.test.cjs` | 학습·퀴즈·저장 실패·음성·제스처 회귀 테스트 |
 
-현재 자동 테스트 43개 통과. 이번 문서 갱신에서는 HTML의 사진 20장·양쪽 음원 각 20개와 src 코드 일치도 확인했다. 이전 프로토타입 검증에서는 브라우저에서 실제 좌우 드래그, 미확인 답 새로고침 복원, 팝업 확인·Undo, 기존/신규 MP3 디코딩과 재생 시간 진행을 확인했다. 데스크톱과 390×844·320×740 화면에서 카드·팝업을 확인했다.
+현재 자동 테스트 107개 통과. 이번 문서 갱신에서는 HTML의 사진 20장·양쪽 음원 각 20개와 src 코드 일치도 확인했다. 이전 프로토타입 검증에서는 브라우저에서 실제 좌우 드래그, 미확인 답 새로고침 복원, 팝업 확인·Undo, 기존/신규 MP3 디코딩과 재생 시간 진행을 확인했다. 데스크톱과 390×844·320×740 화면에서 카드·팝업을 확인했다.
 
-## Typecast 음원
+### Typecast 음원
 
 [공식 문서](https://typecast.ai/docs/llms.txt)에 따라 공식 SDK `@neosapience/typecast-js`를 사용한다. **부끄(Booqoo)** `tc_699d27d2f197c861791ac91b`, `ssfm-v30`, 한국어 `kor`, MP3, 속도 0.9배로 주 표현만 읽는다. 기존 동일 요청 음원 4개를 재사용하고 16개를 새로 내려받았다.
 
@@ -86,7 +116,7 @@ npm.cmd run build
 
 `--dry-run`은 API를 호출하지 않는다. 요청 fingerprint와 파일 hash가 일치하면 캐시를 재사용한다. 실제 생성은 API 크레딧을 사용한다. 키는 환경 변수나 Git 제외 `.env`로만 읽으며 이번 제공 키는 파일로 저장하지 않았다.
 
-## Gemini 음원과 앱의 음성 선택
+### Gemini 음원과 앱의 음성 선택
 
 [gemini.config.json](gemini.config.json)의 `gemini-3.8-flash-tts`, 목소리 `Kore`, 스타일 지시로 같은 표현을 미리 생성해 `assets/audio/gemini/*.wav`에 저장한다. 앱은 스트리밍하지 않고 빌드 시 내장된 파일만 재생한다. Gemini 음원이 하나라도 있으면 Settings에 **Korean voice** 선택(부끄 · Typecast / Kore · Gemini)이 나타나며 선택은 기기에 저장된다. 선택한 목소리에 없는 카드는 다른 목소리로 대체하지 않고 "Audio unavailable"로 표시한다. 현재 HTML에는 Kore 20개가 모두 들어 있다. 기본 음성은 부끄이며, 설정에서 현재 음성의 커피를 미리 들을 수 있다. 학습 기록 초기화는 음성 선택을 유지한다. 선택 저장에 실패하면 현재 실행에는 적용되지만 재실행 유지가 보장되지 않는 웹 구현 한계가 있다.
 
