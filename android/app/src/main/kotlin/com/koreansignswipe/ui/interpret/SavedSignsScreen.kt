@@ -128,7 +128,7 @@ fun SignDetailScreen(requestId: String, onBack: () -> Unit, viewModel: SavedSign
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            photo.bytes?.let { ShopPhoto(it, 260.dp) }
+            photo.bytes?.let { ShopPhoto(it, 200.dp) }
             if (photo.missing) Note(SignIcons.camera, stringResource(R.string.sign_photo_missing), Modifier.testTag("sign-photo-missing"))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SignMeaning(sign.interpretation, state.appLanguage, live = false)

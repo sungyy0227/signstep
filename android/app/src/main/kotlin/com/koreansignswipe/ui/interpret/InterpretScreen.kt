@@ -292,41 +292,54 @@ internal fun SignMeaning(sign: SignInterpretation, appLanguage: String, live: Bo
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
     val hue = colors.interpretHue
-    Row(
-        Modifier.clip(shapes.tag).background(hue.soft).padding(start = 8.dp, end = 10.dp, top = 5.dp, bottom = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    // A clear summary first; the Korean text leads instead of a generic category badge.
+    Column(
+        Modifier.fillMaxWidth().clip(shapes.card).background(hue.soft).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(SignIcons.store, null, tint = hue.ink, modifier = Modifier.size(16.dp))
-        Text(stringResource(R.string.interpret_korean_label), style = MaterialTheme.typography.labelMedium, color = hue.ink)
+        Text(
+            sign.koreanText,
+            Modifier.testTag("interpret-korean").semantics { heading(); if (live) liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.headlineMedium, color = colors.ink,
+        )
+        Text(
+            sign.meaning, Modifier.testTag("interpret-meaning"),
+            style = MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, lineHeight = 27.sp), color = hue.ink,
+        )
     }
-    Text(
-        sign.koreanText,
-        Modifier.testTag("interpret-korean").semantics { heading(); if (live) liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.headlineMedium, color = colors.ink,
-    )
-    Text(
-        sign.meaning, Modifier.testTag("interpret-meaning"),
-        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 25.sp), color = colors.ink,
-    )
-    Text(stringResource(R.string.interpret_terms), Modifier.padding(top = 6.dp).semantics { heading() },
+    Text(stringResource(R.string.interpret_terms), Modifier.padding(top = 12.dp, bottom = 2.dp).semantics { heading() },
         style = MaterialTheme.typography.titleSmall, color = colors.ink)
     sign.terms.forEach { term ->
-        Column(Modifier.fillMaxWidth().testTag("interpret-term").semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.fillMaxWidth().clip(shapes.notice).background(colors.surface).padding(16.dp)
+                .testTag("interpret-term").semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 Text(term.korean, style = MaterialTheme.typography.titleMedium, color = colors.ink)
                 if (term.isName)
                     Text(stringResource(R.string.interpret_name), style = MaterialTheme.typography.labelSmall, color = hue.ink,
-                        modifier = Modifier.clip(shapes.pill).background(hue.soft).padding(horizontal = 8.dp, vertical = 2.dp))
+                        modifier = Modifier.padding(top = 3.dp).clip(shapes.pill).background(colors.raised)
+                            .padding(horizontal = 8.dp, vertical = 3.dp))
             }
             Text(term.explanation, style = MaterialTheme.typography.bodyMedium, color = colors.text2)
         }
     }
     if (sign.context.isNotBlank()) {
-        Text(stringResource(R.string.interpret_context), Modifier.padding(top = 6.dp).semantics { heading() },
-            style = MaterialTheme.typography.titleSmall, color = colors.ink)
-        Text(sign.context, Modifier.testTag("interpret-context"), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+        Column(
+            Modifier.fillMaxWidth().padding(top = 8.dp).clip(shapes.notice).background(colors.surface).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(SignIcons.eye, null, tint = colors.muted, modifier = Modifier.size(17.dp))
+                Text(stringResource(R.string.interpret_context), Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.labelLarge, color = colors.text2)
+            }
+            Text(sign.context, Modifier.testTag("interpret-context"), style = MaterialTheme.typography.bodyMedium, color = colors.text2)
+        }
     }
     HorizontalDivider(Modifier.padding(top = 6.dp), color = colors.lineSoft)
     Note(SignIcons.spark, stringResource(R.string.interpret_ai_note))
