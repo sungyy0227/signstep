@@ -5,6 +5,8 @@ export interface Principal {
   iat: number;
   exp: number;
 }
+// 72h covers a presentation token baked into the operator's own APK; revoke via REVOKED_JTIS.
+export const MAX_TOKEN_SECONDS = 72 * 3600;
 const encode = (b: Uint8Array) =>
   btoa(String.fromCharCode(...b))
     .replace(/=/g, "")
@@ -27,7 +29,7 @@ function valid(c: Principal): boolean {
     Number.isSafeInteger(c.exp) &&
     c.iat >= 0 &&
     c.exp > c.iat &&
-    c.exp - c.iat <= 86400
+    c.exp - c.iat <= MAX_TOKEN_SECONDS
   );
 }
 async function key(secret: string) {

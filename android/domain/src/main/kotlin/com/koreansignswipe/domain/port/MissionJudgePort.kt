@@ -17,6 +17,10 @@ interface MissionCatalogPort {
 }
 
 interface MissionAccessPort {
+    /** True when this build carries its own token: the screens then offer no way to enter or delete one. */
+    val bundled: Boolean
+        get() = false
+
     suspend fun read(): String
 
     suspend fun write(token: String)

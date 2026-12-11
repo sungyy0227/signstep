@@ -31,8 +31,15 @@ it("rejects expired and revoked", async () => {
     "ACCESS_EXPIRED",
   );
 });
-it("rejects more than 24h lifetime", async () => {
-  await expect(signToken({ ...claims, exp: 90000 }, key)).rejects.toThrow(
-    "INVALID_TOKEN_CLAIMS",
+it("accepts a 72h presentation token", async () => {
+  const long = { ...claims, exp: claims.iat + 72 * 3600 };
+  const token = await signToken(long, key);
+  expect(await verifyDemoToken(token, key, "", claims.iat + 71 * 3600)).toEqual(
+    long,
   );
+});
+it("rejects more than 72h lifetime", async () => {
+  await expect(
+    signToken({ ...claims, exp: claims.iat + 72 * 3600 + 1 }, key),
+  ).rejects.toThrow("INVALID_TOKEN_CLAIMS");
 });

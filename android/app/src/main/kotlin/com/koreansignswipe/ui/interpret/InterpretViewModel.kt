@@ -35,6 +35,8 @@ data class InterpretUiState(
     val consent: Boolean = false,
     val askConsent: Boolean = false,
     val accessReady: Boolean = false,
+    /** The build carries its token: no access setup is shown. */
+    val accessBundled: Boolean = false,
     val error: InterpretResult.Error? = null,
     val result: SignInterpretation? = null,
     /** The app language's interpreter tag, to say when a result was written in another language (FR-57). */
@@ -78,7 +80,7 @@ constructor(
     init {
         viewModelScope.launch {
             photos.prune()
-            state.update { it.copy(accessReady = access.read().isNotBlank()) }
+            state.update { it.copy(accessReady = access.read().isNotBlank(), accessBundled = access.bundled) }
             scan.refresh()
             restore()
             languages.learnerLocales().collect { current ->
@@ -305,7 +307,7 @@ constructor(
         state.value.photoKey?.let { key -> viewModelScope.launch { photos.delete(key) } }
         requestId = null
         clearSaved()
-        state.update { InterpretUiState(accessReady = it.accessReady, consent = it.consent, appLanguage = it.appLanguage) }
+        state.update { InterpretUiState(accessReady = it.accessReady, accessBundled = it.accessBundled, consent = it.consent, appLanguage = it.appLanguage) }
     }
 
     private fun startCountdown() {

@@ -93,7 +93,7 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
         AppBar(
             stringResource(R.string.mission_title),
             leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) },
-        ) { ScanCreditChip(viewModel.scan,enabled=!state.busy); IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
+        ) { ScanCreditChip(viewModel.scan,enabled=!state.busy); if (!state.accessBundled) IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 12.dp)
@@ -157,7 +157,7 @@ fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewMode
             stringResource(R.string.mission_leave), viewModel::leave,
             stringResource(R.string.mission_cancel), viewModel::cancelLeave, danger = true,
         )
-    if (accessOpen)
+    if (accessOpen && !state.accessBundled)
         AccessDialog(
             onSave = viewModel::saveAccess,
             onClear = viewModel::clearAccess,
@@ -438,7 +438,7 @@ fun MissionActions(
         if (showTip) Box(Modifier.fillMaxWidth().padding(bottom = 2.dp)) {
             MissionNote(stringResource(R.string.mission_capture_hint), SignIcons.eye, colors.missionHue.ink)
         }
-        if (!state.accessReady && state.stage != MissionStage.RESULT) AccessNeeded(onSetUp)
+        if (!state.accessReady && !state.accessBundled && state.stage != MissionStage.RESULT) AccessNeeded(onSetUp)
         when (state.stage) {
             MissionStage.LIST ->
                 if (state.selected != null)

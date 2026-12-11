@@ -31,6 +31,8 @@ data class MissionUiState(
     val consent: Boolean = false,
     val askConsent: Boolean = false,
     val accessReady: Boolean = false,
+    /** The build carries its token: no access setup is shown. */
+    val accessBundled: Boolean = false,
     val error: MissionEvaluationResult.Error? = null,
     val result: MissionEvaluation? = null,
     val saved: Boolean = false,
@@ -78,7 +80,7 @@ constructor(
                 clearSaved()
                 access.clear()
             }
-            state.update { it.copy(accessReady = access.read().isNotBlank()) }
+            state.update { it.copy(accessReady = access.read().isNotBlank(), accessBundled = access.bundled) }
             scan.refresh()
             viewModelScope.launch {
                 store.observeGeneration().collect { current ->
@@ -89,7 +91,7 @@ constructor(
                         state.update { it.copy(selected=null) }
                         scan.clear()
                         access.clear()
-                        state.update { it.copy(accessReady = false) }
+                        state.update { it.copy(accessReady = access.read().isNotBlank()) }
             scan.clear()
                     }
                 }
@@ -463,7 +465,7 @@ constructor(
         pending = null
         attemptId = null
         clearSaved()
-        state.update { MissionUiState(missions = it.missions, selected=it.selected, accessReady = it.accessReady) }
+        state.update { MissionUiState(missions = it.missions, selected=it.selected, accessReady = it.accessReady, accessBundled = it.accessBundled) }
     }
 
     private fun startCountdown() {

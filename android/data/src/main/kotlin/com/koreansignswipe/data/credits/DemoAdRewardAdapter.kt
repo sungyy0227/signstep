@@ -16,7 +16,7 @@ class DemoAdRewardAdapter(private val transport: CreditsHttpTransport) : AdRewar
         require(UUID.fromString(grantId).version() == 4)
         require(json.getBoolean("demo"))
         val seconds = json.exactInt("minWatchSeconds")
-        require(seconds > 0)
+        require(seconds >= 0) // 0 since 2026-11-09: the presentation demo grants at once
         AdRewardResult.Started(DemoAdGrant(grantId, seconds))
     }
 

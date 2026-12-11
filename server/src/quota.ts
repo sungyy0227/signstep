@@ -1,4 +1,4 @@
-import { demoComplete } from "./ads";
+import { DEMO_WATCH_MS, demoComplete } from "./ads";
 import { DurableObject } from "cloudflare:workers";
 import { kstDay, nextKstMidnight } from "./kst";
 import type { Receipt } from "./errors";
@@ -379,7 +379,7 @@ export class MissionQuota extends DurableObject<unknown> {
         owner,
       );
     });
-    return { grantId, minWatchSeconds: 5, demo: true };
+    return { grantId, minWatchSeconds: DEMO_WATCH_MS / 1000, demo: true };
   }
   async completeDemoAd(owner: string, grantId: string) {
     const grant = this.ctx.storage.sql

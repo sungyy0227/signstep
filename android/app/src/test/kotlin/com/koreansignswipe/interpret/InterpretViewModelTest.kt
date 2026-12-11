@@ -30,9 +30,10 @@ class InterpretViewModelTest {
         override suspend fun prune() {}
     }
 
-    private class Access : MissionAccessPort {
+    private class Access(private val fixed: Boolean = false) : MissionAccessPort {
         var token = "fixture"
-        override suspend fun read() = token
+        override val bundled get() = fixed
+        override suspend fun read() = if (fixed) "bundled" else token
         override suspend fun write(token: String) { this.token = token }
         override suspend fun clear() { token = "" }
     }
@@ -52,9 +53,9 @@ class InterpretViewModelTest {
         override suspend fun delete(requestId: String) { saved.remove(requestId) }
     }
 
-    private class Harness(saved: SavedStateHandle = SavedStateHandle(), val signs: Signs = Signs()) {
+    private class Harness(saved: SavedStateHandle = SavedStateHandle(), val signs: Signs = Signs(), bundled: Boolean = false) {
         val photos = Photos()
-        val access = Access()
+        val access = Access(bundled)
         val languages = FakeAppLanguagePort()
         val requests = mutableListOf<Pair<String, String>>()
         var gate: CompletableDeferred<Unit>? = null
@@ -271,6 +272,13 @@ class InterpretViewModelTest {
         h.send()
         assertTrue(h.requests.isEmpty())
         assertEquals(MissionError.ACCESS_REQUIRED, h.vm.uiState.value.error?.code)
+    }
+
+    @Test fun bundledAccessIsReadyAndHidesSetup() {
+        val h = Harness(bundled = true)
+        assertTrue(h.vm.uiState.value.accessBundled)
+        assertTrue(h.vm.uiState.value.accessReady)
+        assertFalse(Harness().vm.uiState.value.accessBundled)
     }
 
     @Test fun exhaustedDoesNotSendInterpretationAndKeepsPhoto() {

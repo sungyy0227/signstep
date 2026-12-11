@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
 }
+// The presenter's demo build carries its own short-lived access token (server tools/issue-demo-token.ts).
+// It lives only in git-ignored local.properties, never in source; debug and release builds stay without one.
+val demoAccessToken: String =
+    Properties()
+        .apply { rootProject.file("local.properties").takeIf { it.isFile }?.reader()?.use { load(it) } }
+        .getProperty("signstep.demoAccessToken", "")
+        .trim()
 android {
     namespace = "com.koreansignswipe"
     compileSdk = 37
@@ -22,8 +31,19 @@ android {
     buildTypes {
         // QA only: en-XA (long accented text) and ar-XB (right to left) for the LOC-19 screen checks.
         debug { isPseudoLocalesEnabled = true }
+        // Presentation APK: a debug build whose access token is built in, so no access setup is shown.
+        create("demo") {
+            initWith(getByName("debug"))
+            isPseudoLocalesEnabled = false
+            matchingFallbacks += "debug"
+            buildConfigField("String", "DEMO_ACCESS_TOKEN", "\"$demoAccessToken\"")
+        }
     }
-    buildFeatures { compose = true }
+    defaultConfig { buildConfigField("String", "DEMO_ACCESS_TOKEN", "\"\"") }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     // Switching to Japanese offline needs its resources already installed (Review Focus 5, LOC-17).
     bundle { language { enableSplit = false } }
     testOptions {
@@ -89,4 +109,12 @@ dependencies {
 // Unreviewed language drafts are available for debug QA, never a release artifact.
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     dependsOn(":data:verifyEditorialRelease")
+}
+// A demo APK without a valid token would show the setup step on stage; stop the build instead.
+tasks.matching { it.name == "preDemoBuild" }.configureEach {
+    doFirst {
+        require(Regex("""[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+""").matches(demoAccessToken)) {
+            "local.properties에 signstep.demoAccessToken(server/tools/issue-demo-token.ts로 발급)이 필요합니다."
+        }
+    }
 }

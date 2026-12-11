@@ -64,7 +64,8 @@ object MissionModule {
     fun access(
         @ApplicationContext context: Context,
         store: MissionAttemptStore,
-    ): MissionAccessPort = EncryptedMissionAccess(context, store)
+    ): MissionAccessPort =
+        BundledMissionAccess(com.koreansignswipe.BuildConfig.DEMO_ACCESS_TOKEN, EncryptedMissionAccess(context, store))
 
     /**
      * FR-54 Saved Signs: app-private files (not the cache), so the system does not clear them. The old saved-shops

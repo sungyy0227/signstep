@@ -191,10 +191,12 @@ it("concurrent reservations never overspend; route and owner namespaces stay sep
 
 it("alarm expires abandoned holds and prunes only daily rows older than eight days", async () => {
   const s = stub();
-  await s.hold(request());
+  // The alarm prunes against the real clock, so this hold must be recent too (a fixed date expired after 8 days).
+  const current = Date.now();
+  await s.hold(request(0, current));
   await runInDurableObject(s, async (_instance, ctx) => {
     const sql = ctx.storage.sql;
-    const day = kstDay(Date.now());
+    const day = kstDay(current);
     sql.exec(
       "UPDATE credit_holds SET created=? WHERE owner=?",
       Date.now() - 120000,
@@ -220,7 +222,7 @@ it("alarm expires abandoned holds and prunes only daily rows older than eight da
         .exec(
           "SELECT used FROM credit_daily WHERE owner=? AND day=?",
           owner,
-          kstDay(now),
+          day,
         )
         .one().used,
     ).toBe(0);

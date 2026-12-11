@@ -1,6 +1,7 @@
 import { ApiError } from "./errors";
 import { boundedBody } from "./contract";
-export const DEMO_WATCH_MS = 5000;
+// Presentation decision 2026-11-09: the demo reward is granted at once (was 5 s).
+export const DEMO_WATCH_MS = 0;
 export function demoComplete(started: number, now: number) {
   return now - started >= DEMO_WATCH_MS;
 }

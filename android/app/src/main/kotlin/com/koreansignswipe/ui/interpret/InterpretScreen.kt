@@ -82,7 +82,7 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
         AppBar(
             stringResource(R.string.interpret_title),
             leading = { IconAction(SignIcons.back, stringResource(R.string.go_back), back) },
-        ) { ScanCreditChip(viewModel.scan,enabled=!state.busy); IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
+        ) { ScanCreditChip(viewModel.scan,enabled=!state.busy); if (!state.accessBundled) IconAction(SignIcons.settings, stringResource(R.string.mission_access), { accessOpen = true }, enabled = !state.busy) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 12.dp)
@@ -132,7 +132,7 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
             },
             stringResource(R.string.mission_cancel), viewModel::cancelLeave, danger = true,
         )
-    if (accessOpen) AccessDialog(onSave = viewModel::saveAccess, onClear = viewModel::clearAccess, onDismiss = { accessOpen = false })
+    if (accessOpen && !state.accessBundled) AccessDialog(onSave = viewModel::saveAccess, onClear = viewModel::clearAccess, onDismiss = { accessOpen = false })
 }
 
 /** One fixed action area: the next step for the current stage, under the demo access line while none is saved. */
@@ -144,7 +144,7 @@ private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel, on
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        if (!state.accessReady && state.stage != InterpretStage.RESULT) AccessNeeded(onSetUp)
+        if (!state.accessReady && !state.accessBundled && state.stage != InterpretStage.RESULT) AccessNeeded(onSetUp)
         when (state.stage) {
             InterpretStage.PREVIEW ->
                 if (state.error == null || state.error.retryable) {

@@ -41,26 +41,15 @@ it("demo endpoints are absent in off/sdk modes", async () => {
     for (const path of ["start", "complete"])
       expect((await c("/v1/credits/ads/" + path, {}, mode)).status).toBe(404);
 });
-it("five seconds required, exactly one demo reward, duplicate completion same response", async () => {
+it("demo reward is immediate, granted once, duplicate completion same response", async () => {
   const c = await client();
   const start = await c("/v1/credits/ads/start");
   expect(start.status).toBe(200);
   const b = (await start.json()) as any;
   expect(b).toMatchObject({
     grantId: expect.any(String),
-    minWatchSeconds: 5,
+    minWatchSeconds: 0,
     demo: true,
-  });
-  expect(
-    (await c("/v1/credits/ads/complete", { grantId: b.grantId })).status,
-  ).toBe(409);
-  const credits = bindings.QUOTA.get(bindings.QUOTA.idFromName("credits-v1"));
-  await runInDurableObject(credits, async (_i, ctx) => {
-    ctx.storage.sql.exec(
-      "UPDATE ad_grants SET started=? WHERE grant=?",
-      Date.now() - 5000,
-      b.grantId,
-    );
   });
   const done = await c("/v1/credits/ads/complete", { grantId: b.grantId });
   expect(done.status).toBe(200);

@@ -60,10 +60,11 @@ class MissionViewModelTest {
         override suspend fun prune() {}
     }
 
-    private class Access : MissionAccessPort {
+    private class Access(private val fixed: Boolean = false) : MissionAccessPort {
         var token = "fixture"
+        override val bundled get() = fixed
 
-        override suspend fun read() = token
+        override suspend fun read() = if (fixed) "bundled" else token
 
         override suspend fun write(token: String) {
             this.token = token
@@ -74,10 +75,10 @@ class MissionViewModelTest {
         }
     }
 
-    private class Harness(saved: SavedStateHandle = SavedStateHandle(), deck: MissionDeckStore = MemoryMissionDeckStore(), val credits:com.koreansignswipe.fixtures.FakeCredits = com.koreansignswipe.fixtures.FakeCredits()) {
+    private class Harness(saved: SavedStateHandle = SavedStateHandle(), deck: MissionDeckStore = MemoryMissionDeckStore(), val credits:com.koreansignswipe.fixtures.FakeCredits = com.koreansignswipe.fixtures.FakeCredits(), bundled: Boolean = false) {
         val store = Store()
         val photos = Photos()
-        val access = Access()
+        val access = Access(bundled)
         var calls = 0
         var gate: CompletableDeferred<Unit>? = null
         var verdict = MissionVerdict.MATCH
@@ -147,6 +148,16 @@ class MissionViewModelTest {
             vm.submit()
             vm.consent(true)
         }
+    }
+
+    @Test
+    fun bundledAccessHidesSetupAndStaysReadyAfterReset() {
+        val h = Harness(bundled = true)
+        assertTrue(h.vm.uiState.value.accessBundled)
+        assertTrue(h.vm.uiState.value.accessReady)
+        h.store.epoch.value++
+        assertTrue(h.vm.uiState.value.accessReady)
+        assertFalse(Harness().vm.uiState.value.accessBundled)
     }
 
     @Test
