@@ -26,3 +26,11 @@ artifacts/
 __pycache__/
 assets/audio/*.tmp
 assets/audio/gemini/*.tmp
+
+# 시연 영상 (공개하지 않음)
+시연영상/
+
+# AI 작업 도구가 남긴 파일 (공개하지 않음)
+.claude/
+.codex-attachments/
+CLAUDE_RESUME.md
