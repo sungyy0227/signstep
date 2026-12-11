@@ -59,7 +59,7 @@ class BundledCatalogAdapterTest {
             assertEquals(card.id.value, row.getString("korean"), card.koreanText)
             assertEquals(card.id.value, CategoryId(row.getString("category")), card.categoryId)
             assertEquals("korean-street", card.locationId.value)
-            assertTrue(labels.locations.getValue(card.locationId).contains("fictional"))
+            assertEquals("Korean street", labels.locations.getValue(card.locationId))
             assertTrue(adapter.readExplanation(card.id, LearnerLocale("en")) is ExplanationResult.Found)
         }
     }

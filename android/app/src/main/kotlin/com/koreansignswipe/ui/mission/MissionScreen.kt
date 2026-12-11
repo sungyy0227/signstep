@@ -1,5 +1,8 @@
 package com.koreansignswipe.ui.mission
 
+import com.koreansignswipe.domain.model.FeatureGuide
+import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -43,6 +46,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
  */
 @Composable
 fun MissionScreen(onHome: () -> Unit, viewModel: MissionViewModel = hiltViewModel()) {
+    FeatureGuideTrigger(FeatureGuide.MISSIONS)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
     val context = LocalContext.current

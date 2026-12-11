@@ -8,7 +8,7 @@
 
     <!-- SC-01 -->
     <string name="intro_title">看板を読んで、\nスワイプで答えよう。</string>
-    <string name="intro_subtitle">AIで作った韓国の街並み30景</string>
+    <string name="intro_subtitle">街の看板で、暮らしに役立つ韓国語を。</string>
     <string name="intro_example">例</string>
     <string name="intro_photo_description">韓国語の看板がある街並みの例</string>
     <string name="guide_review_title">左にスワイプ</string>
@@ -214,7 +214,7 @@
     <string name="quiz_play_again">もう一度</string>
     <string name="quiz_option_description">%1$s、選択肢%2$d</string>
     <string name="settings_voice">韓国語の再生速度</string>
-    <string name="voice_detail">AIによる韓国語音声です。ゆっくり再生しても声の高さは変わりません。</string>
+    <string name="voice_detail">同じ韓国語の声を、通常・ゆっくりの2つの速さで聞けます。声の高さは変わりません。</string>
     <string name="voice_partial">音声がある看板は%2$d件中%1$d件です。</string>
     <string name="error_voice_save">再生速度を保存できませんでした。アプリを閉じるまではこの速度を使います。</string>
     <string name="settings_quiz_grading">クイズの採点</string>
@@ -271,9 +271,8 @@
     <string name="next_review">次の復習</string>
     <string name="ready_to_revisit">復習できます</string>
     <string name="about_scene">この場面について</string>
-    <string name="scene_fictional">AIで作った架空の店先です。</string>
+    <string name="scene_learning_note">この場面の看板で、韓国語を読む練習ができます。</string>
     <string name="scene_inspired">%1$sをもとにしています。</string>
-    <string name="scene_not_listing">学習用の場面で、実在の店の情報ではありません。</string>
     <string name="open_photo">写真を開く</string>
 
     <!-- SC-08 -->
@@ -416,4 +415,19 @@
     <string name="scan_reward_received">スキャンを1回獲得しました</string>
     <string name="scan_not_charged">今回の解析では回数を消費していません。</string>
     <string name="scan_update_required">AIスキャンを使うにはアプリを更新してください。</string>
+
+    <!-- Feature first-use guides; translations remain draft. -->
+    <string name="feature_guides">機能ガイド</string>
+    <string name="guide_done">わかりました</string>
+    <string name="guide_skip">スキップ</string>
+    <string name="guide_close">閉じる</string>
+    <string name="guide_browse_body">カテゴリーを選びます。\nまだ学習していない単語も含め、30語すべてを見ることができます。\n練習するセットを選んで始めましょう。</string>
+    <string name="guide_words_body">学習した単語は、ここに自動でまとまります。\n学習状況で絞り込み、復習したい単語を探せます。\n単語をタップして、意味や発音を確かめましょう。</string>
+    <string name="guide_saved_signs_body">読み取れた看板は、解釈と写真が保存されます。\nオフラインでも、スキャン回数を使わずに見返せます。\n削除は1件ずつ行います。学習をリセットしても、保存した看板は残ります。</string>
+    <string name="guide_calendar_body">学習した日と、1日の目標を確認できます。\n連続学習日数と、これまでの最長記録がわかります。\n月を切り替えて、これまでの学習を振り返れます。</string>
+    <string name="guide_quiz_body">出題モードを選びます。\n意味に合う韓国語を選びましょう。\n終わったら、間違えた問題を見直せます。</string>
+    <string name="guide_missions_body">お題の状況に合う場所を探します。\n看板全体か店先が写るように撮ります。\n残りのスキャン回数を確認して送信します。はっきり写っていないと、撮り直しが必要なこともあります。</string>
+    <string name="guide_interpret_body">韓国語の看板をはっきり撮ります。\n選んだ言語で、看板の意味を確認できます。\n読み取れた結果は自動で保存され、その場合だけスキャン回数を使います。</string>
+    <string name="guide_intro_label">使い方</string>
+    <string name="guide_index_subtitle">必要なときに、使い方を見返せます。</string>
 </resources>

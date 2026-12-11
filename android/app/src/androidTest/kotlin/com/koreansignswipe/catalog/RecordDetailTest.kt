@@ -67,8 +67,9 @@ class RecordDetailTest {
         compose.waitForText("Guesthouse")
         compose.onNodeWithText("Memory level").assertExists()
         compose.onNodeWithText("About this scene").performScrollTo().performClick()
-        compose.waitForText("AI-generated fictional storefront.")
-        compose.onNodeWithText("AI-generated fictional Korean street scene for learning; not a photograph of a real business or location.").assertExists()
+        compose.waitForText("Practice reading the Korean sign in this scene.")
+        compose.onNodeWithText("AI-generated fictional storefront.").assertDoesNotExist()
+        compose.onNodeWithText("AI-generated fictional Korean street scene for learning; not a photograph of a real business or location.").assertDoesNotExist()
 
         compose.onNodeWithContentDescription("Expand photo").performScrollTo().performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("photo-viewer")).fetchSemanticsNodes().isNotEmpty() }

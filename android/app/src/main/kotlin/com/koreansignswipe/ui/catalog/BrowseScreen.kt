@@ -1,5 +1,8 @@
 package com.koreansignswipe.ui.catalog
 
+import com.koreansignswipe.domain.model.FeatureGuide
+import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
+
 import com.koreansignswipe.ui.navigation.AppNavigationState
 import com.koreansignswipe.ui.navigation.BackDecision
 import com.koreansignswipe.ui.navigation.PolicyBackHandler
@@ -61,6 +64,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 /** SC-03 All signs: category chips, then each set of 10 with its Korean words, status dots and Start this set. */
 @Composable
 fun BrowseScreen(categoryId: CategoryId?, viewModel: BrowseViewModel = hiltViewModel()) {
+    FeatureGuideTrigger(FeatureGuide.BROWSE)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(categoryId) { viewModel.open(categoryId) }
     PolicyBackHandler(AppNavigationState(Route.Browse(categoryId), saving = state.busy)) { if (it == BackDecision.Home) viewModel.back() }

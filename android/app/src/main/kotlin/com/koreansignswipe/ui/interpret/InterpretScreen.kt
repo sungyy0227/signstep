@@ -1,5 +1,8 @@
 package com.koreansignswipe.ui.interpret
 
+import com.koreansignswipe.domain.model.FeatureGuide
+import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
+
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,6 +51,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
  */
 @Composable
 fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltViewModel()) {
+    FeatureGuideTrigger(FeatureGuide.INTERPRET)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
     val context = LocalContext.current

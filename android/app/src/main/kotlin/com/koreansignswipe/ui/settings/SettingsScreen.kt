@@ -1,5 +1,7 @@
 package com.koreansignswipe.ui.settings
 
+import com.koreansignswipe.ui.guidance.FeatureGuidesViewModel
+
 import com.koreansignswipe.ui.components.SectionTitle
 import com.koreansignswipe.ui.components.IconBadge
 import androidx.compose.foundation.background
@@ -61,6 +63,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
  */
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
+    val guides: FeatureGuidesViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val language by viewModel.language.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
@@ -81,6 +84,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             Text(stringResource(if (state.grading == QuizGrading.CHECK) R.string.grading_check_detail else R.string.grading_instant_detail),
                 style = MaterialTheme.typography.bodySmall, color = colors.muted)
             LanguageSection(language.choice, viewModel::chooseLanguage)
+            TextAction(stringResource(R.string.feature_guides), guides::openIndex)
             Column(Modifier.fillMaxWidth().clip(SignSwipeTheme.shapes.card).background(colors.surface).padding(horizontal = 18.dp)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable(role = Role.Button, onClick = viewModel::howSwipingWorks),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

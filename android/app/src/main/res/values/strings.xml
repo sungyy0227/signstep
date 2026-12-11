@@ -4,7 +4,7 @@
     <!-- SC-01 first run / How swiping works -->
     <string name="brand_mark" translatable="false">가</string>
     <string name="intro_title">Read the sign.\nSwipe your answer.</string>
-    <string name="intro_subtitle">30 AI-created Korean street scenes</string>
+    <string name="intro_subtitle">Learn Korean through everyday signs.</string>
     <string name="intro_example">Example</string>
     <string name="intro_photo_description">Example street scene with a Korean sign</string>
     <string name="guide_review_title">Swipe left</string>
@@ -220,7 +220,7 @@
     <string name="quiz_play_again">Play again</string>
     <string name="quiz_option_description">%1$s, option %2$d</string>
     <string name="settings_voice">Korean playback speed</string>
-    <string name="voice_detail">One AI-generated Korean voice. Slow playback keeps the same pitch.</string>
+    <string name="voice_detail">One Korean voice, at normal or slow speed. The pitch stays the same.</string>
     <string name="voice_partial">Audio is available for %1$d of %2$d signs.</string>
     <string name="error_voice_save">Couldn’t save your playback speed. It is used until the app closes.</string>
     <string name="settings_quiz_grading">Quiz grading</string>
@@ -285,9 +285,8 @@
     <string name="next_review">Next review</string>
     <string name="ready_to_revisit">Ready to revisit</string>
     <string name="about_scene">About this scene</string>
-    <string name="scene_fictional">AI-generated fictional storefront.</string>
+    <string name="scene_learning_note">Practice reading the Korean sign in this scene.</string>
     <string name="scene_inspired">Inspired by %1$s.</string>
-    <string name="scene_not_listing">This is a learning scene, not a real business listing.</string>
     <string name="open_photo">Open photo</string>
 
     <!-- SC-08 entry (voice, language and reset arrive in Phases 10, 12 and 16) -->
@@ -430,4 +429,19 @@
     <string name="scan_reward_received">+1 scan received</string>
     <string name="scan_not_charged">This analysis did not use a scan.</string>
     <string name="scan_update_required">Please update the app to use AI scans.</string>
+
+    <!-- Feature first-use guides; translations remain draft. -->
+    <string name="feature_guides">Feature guides</string>
+    <string name="guide_done">Got it</string>
+    <string name="guide_skip">Skip</string>
+    <string name="guide_close">Close</string>
+    <string name="guide_browse_body">Choose a category.\nBrowse all 30 words, including ones you have not studied.\nChoose a set to start practising.</string>
+    <string name="guide_words_body">Words you study are added here automatically.\nUse the filters to find words to review.\nTap a word to revisit its meaning and pronunciation.</string>
+    <string name="guide_saved_signs_body">Readable sign interpretations are saved with their photos.\nOpen them offline without using a scan.\nDelete records individually. Learning reset keeps them.</string>
+    <string name="guide_calendar_body">Check your study days and daily goal.\nFollow your current and best streaks.\nSwitch months to look back at your activity.</string>
+    <string name="guide_quiz_body">Choose a quiz mode.\nPick the Korean word that fits the meaning.\nReview incorrect answers after the quiz.</string>
+    <string name="guide_missions_body">Read the situation and find a matching place.\nPhotograph the full sign or storefront.\nCheck your scan counter, then send the photo. Unclear photos may need another try.</string>
+    <string name="guide_interpret_body">Photograph the Korean sign clearly.\nRead its meaning in your selected language.\nReadable results are saved automatically. Only these use a scan.</string>
+    <string name="guide_intro_label">Quick guide</string>
+    <string name="guide_index_subtitle">Choose a feature to see how it works.</string>
 </resources>

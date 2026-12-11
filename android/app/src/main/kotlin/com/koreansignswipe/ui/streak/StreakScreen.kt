@@ -1,5 +1,8 @@
 package com.koreansignswipe.ui.streak
 
+import com.koreansignswipe.domain.model.FeatureGuide
+import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
+
 import com.koreansignswipe.ui.navigation.AppNavigationState
 import com.koreansignswipe.ui.navigation.BackDecision
 import com.koreansignswipe.ui.navigation.PolicyBackHandler
@@ -43,6 +46,7 @@ import java.time.format.TextStyle
 /** SC-10: hero, best streak and this month's days/choices, the month calendar with month steps, and how a day counts. */
 @Composable
 fun StreakScreen(viewModel: StreakViewModel = hiltViewModel()) {
+    FeatureGuideTrigger(FeatureGuide.CALENDAR)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     PolicyBackHandler(AppNavigationState(Route.Streak)) { if (it == BackDecision.Home) viewModel.back() }
     Column(Modifier.fillMaxSize()) {

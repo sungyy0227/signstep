@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">SignStep</string>
     <string name="intro_title">讀懂招牌。\n滑動選擇答案。</string>
-    <string name="intro_subtitle">30 幅 AI 創作的韓國街景</string>
+    <string name="intro_subtitle">看懂街頭招牌，學會實用韓語。</string>
     <string name="intro_example">範例</string>
     <string name="intro_photo_description">帶有韓語招牌的街景範例</string>
     <string name="guide_review_title">向左滑</string>
@@ -190,7 +190,7 @@
     <string name="quiz_play_again">再測一次</string>
     <string name="quiz_option_description">%1$s，選項 %2$d</string>
     <string name="settings_voice">韓語播放速度</string>
-    <string name="voice_detail">使用同一個AI產生的韓語聲音，慢速播放時音調不變。</string>
+    <string name="voice_detail">同一韓語聲音可用正常或慢速播放，音調保持不變。</string>
     <string name="voice_partial">%2$d個招牌中有%1$d個提供音訊。</string>
     <string name="error_voice_save">無法儲存播放速度，目前速度僅保留到應用程式關閉。</string>
     <string name="settings_quiz_grading">測驗評分</string>
@@ -241,9 +241,8 @@
     <string name="next_review">下次複習</string>
     <string name="ready_to_revisit">可以再複習了</string>
     <string name="about_scene">關於此街景</string>
-    <string name="scene_fictional">AI 產生的虛構店家。</string>
+    <string name="scene_learning_note">用這個場景中的招牌練習閱讀韓語。</string>
     <string name="scene_inspired">靈感來自%1$s。</string>
-    <string name="scene_not_listing">這是學習用街景，並非真實店家資訊。</string>
     <string name="open_photo">開啟照片</string>
     <string name="settings_title">設定</string>
     <string name="go_back">返回</string>
@@ -378,4 +377,19 @@
     <string name="scan_reward_received">已獲得 1 次掃描</string>
     <string name="scan_not_charged">本次分析未扣除掃描次數。</string>
     <string name="scan_update_required">請更新應用程式後使用 AI 掃描。</string>
+
+    <!-- Feature first-use guides; translations remain draft. -->
+    <string name="feature_guides">功能指南</string>
+    <string name="guide_done">明白了</string>
+    <string name="guide_skip">略過</string>
+    <string name="guide_close">關閉</string>
+    <string name="guide_browse_body">選擇一個類別。\n瀏覽全部30個單字，包括還沒學過的。\n選好一組，就可以開始練習。</string>
+    <string name="guide_words_body">學過的單字會自動收集到這裡。\n依學習狀態篩選，找到需要複習的單字。\n點開單字，回顧釋義和發音。</string>
+    <string name="guide_saved_signs_body">成功讀出的招牌會連同照片和解讀一起儲存。\n離線也能查看，不消耗掃描次數。\n記錄可逐筆刪除。重設學習進度不會清除它們。</string>
+    <string name="guide_calendar_body">查看學習日期和每日目標。\n了解目前連續學習天數和最長紀錄。\n切換月份，回顧以往的學習情況。</string>
+    <string name="guide_quiz_body">選擇出題模式。\n選出符合釋義的韓語詞。\n答完後，回顧並複習答錯的題目。</string>
+    <string name="guide_missions_body">閱讀任務情境，找到對應的場所。\n拍下完整招牌或店面。\n查看剩餘掃描次數後送出照片。照片不清楚時可能需要重拍。</string>
+    <string name="guide_interpret_body">清楚拍下韓語招牌。\n用目前選擇的語言查看含義。\n成功讀出的結果會自動儲存，只有這種情況才消耗掃描次數。</string>
+    <string name="guide_intro_label">使用方式</string>
+    <string name="guide_index_subtitle">隨時查看各項功能的用法。</string>
 </resources>

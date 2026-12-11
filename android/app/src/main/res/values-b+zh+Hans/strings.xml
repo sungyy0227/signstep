@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">SignStep</string>
     <string name="intro_title">读懂招牌。\n滑动选择答案。</string>
-    <string name="intro_subtitle">30幅AI创作的韩国街景</string>
+    <string name="intro_subtitle">看懂街头招牌，学会实用韩语。</string>
     <string name="intro_example">示例</string>
     <string name="intro_photo_description">带有韩语招牌的街景示例</string>
     <string name="guide_review_title">向左滑</string>
@@ -190,7 +190,7 @@
     <string name="quiz_play_again">再测一次</string>
     <string name="quiz_option_description">%1$s，选项%2$d</string>
     <string name="settings_voice">韩语播放速度</string>
-    <string name="voice_detail">使用同一个AI生成的韩语声音，慢速播放时音调不变。</string>
+    <string name="voice_detail">同一韩语声音可按正常或慢速播放，音调保持不变。</string>
     <string name="voice_partial">%2$d个招牌中有%1$d个提供音频。</string>
     <string name="error_voice_save">无法保存播放速度，当前速度仅保留到应用关闭。</string>
     <string name="settings_quiz_grading">测验评分</string>
@@ -241,9 +241,8 @@
     <string name="next_review">下次复习</string>
     <string name="ready_to_revisit">可以再复习了</string>
     <string name="about_scene">关于此街景</string>
-    <string name="scene_fictional">AI生成的虚构店铺。</string>
+    <string name="scene_learning_note">用这个场景中的招牌练习阅读韩语。</string>
     <string name="scene_inspired">灵感来自%1$s。</string>
-    <string name="scene_not_listing">这是学习用街景，并非真实商家信息。</string>
     <string name="open_photo">打开照片</string>
     <string name="settings_title">设置</string>
     <string name="go_back">返回</string>
@@ -378,4 +377,19 @@
     <string name="scan_reward_received">已获得1次扫描</string>
     <string name="scan_not_charged">本次分析未扣除扫描次数。</string>
     <string name="scan_update_required">请更新应用后使用AI扫描。</string>
+
+    <!-- Feature first-use guides; translations remain draft. -->
+    <string name="feature_guides">功能指南</string>
+    <string name="guide_done">明白了</string>
+    <string name="guide_skip">跳过</string>
+    <string name="guide_close">关闭</string>
+    <string name="guide_browse_body">选择一个类别。\n浏览全部30个单词，包括还没学过的。\n选好一组，就可以开始练习。</string>
+    <string name="guide_words_body">学过的单词会自动收集到这里。\n按学习状态筛选，找到需要复习的单词。\n点开单词，回顾释义和发音。</string>
+    <string name="guide_saved_signs_body">成功读出的招牌会连同照片和解读一起保存。\n离线也能查看，不消耗扫描次数。\n记录可逐条删除。重置学习进度不会清除它们。</string>
+    <string name="guide_calendar_body">查看学习日期和每日目标。\n了解当前连续学习天数和最长记录。\n切换月份，回顾以往的学习情况。</string>
+    <string name="guide_quiz_body">选择出题模式。\n选出符合释义的韩语词。\n答完后，回顾并复习错题。</string>
+    <string name="guide_missions_body">阅读任务情境，找到对应的场所。\n拍下完整招牌或店面。\n查看剩余扫描次数后提交照片。照片不清楚时可能需要重拍。</string>
+    <string name="guide_interpret_body">清晰拍下韩语招牌。\n用当前选择的语言查看含义。\n成功读出的结果会自动保存，只有这种情况才消耗扫描次数。</string>
+    <string name="guide_intro_label">使用方法</string>
+    <string name="guide_index_subtitle">随时查看各项功能的用法。</string>
 </resources>

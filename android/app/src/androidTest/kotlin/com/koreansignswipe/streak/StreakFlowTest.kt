@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.koreansignswipe.bootstrap.MainActivity
 import com.koreansignswipe.domain.model.LocalDateKey
 import com.koreansignswipe.domain.model.ReadLearningResult
@@ -93,7 +94,7 @@ class StreakFlowTest {
         compose.waitForHome()
 
         compose.onNodeWithText("Settings").performClick()
-        compose.onNodeWithText("Reset learning progress").performClick()
+        compose.onNodeWithText("Reset learning progress").performScrollTo().performClick()
         compose.onNodeWithTag("confirm-reset").performClick()
         compose.waitForText("Learning progress reset.")
         assertEquals(emptyMap<LocalDateKey, Int>(), studyDays())

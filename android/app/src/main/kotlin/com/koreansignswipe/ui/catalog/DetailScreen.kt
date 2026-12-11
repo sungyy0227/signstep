@@ -174,10 +174,8 @@ private fun Source(source: SceneInfo) {
         }
         if (open) {
             Column(Modifier.padding(start = 18.dp, end = 18.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (source.fictional) Text(stringResource(R.string.scene_fictional), style = MaterialTheme.typography.bodySmall, color = colors.text2)
+                Text(stringResource(R.string.scene_learning_note), style = MaterialTheme.typography.bodySmall, color = colors.text2)
                 source.location?.let { Text(stringResource(R.string.scene_inspired, it), style = MaterialTheme.typography.bodySmall, color = colors.text2) }
-                Text(source.modification, style = MaterialTheme.typography.bodySmall, color = colors.text2)
-                if (source.fictional) Text(stringResource(R.string.scene_not_listing), style = MaterialTheme.typography.bodySmall, color = colors.text2)
             }
         }
     }

@@ -1,5 +1,7 @@
 package com.koreansignswipe.ui.navigation
 
+import com.koreansignswipe.ui.guidance.FeatureGuidesHost
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -54,7 +56,10 @@ fun AppScreen(app: AppCoordinator, listen: ListenViewModel = hiltViewModel()) {
     LaunchedEffect(route) {
         if (route != Route.Loading) cameraScreen = when (route) { Route.Missions -> "missions"; Route.Interpret -> "interpret"; else -> "" }
     }
-    CompositionLocalProvider(LocalListen provides listen) { Routes(app, route) }
+    CompositionLocalProvider(LocalListen provides listen) {
+        Routes(app, route)
+        FeatureGuidesHost()
+    }
 }
 
 @Composable

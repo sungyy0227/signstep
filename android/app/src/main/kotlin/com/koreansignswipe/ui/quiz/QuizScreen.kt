@@ -1,5 +1,8 @@
 package com.koreansignswipe.ui.quiz
 
+import com.koreansignswipe.domain.model.FeatureGuide
+import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
+
 import com.koreansignswipe.ui.components.IconBadge
 import com.koreansignswipe.ui.navigation.AppNavigationState
 import com.koreansignswipe.ui.navigation.BackDecision
@@ -71,6 +74,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 /** SC-11 setup → SC-12 questions → SC-13 result, all from the one Activity-scoped [QuizViewModel]. */
 @Composable
 fun QuizScreen(viewModel: QuizViewModel = hiltViewModel()) {
+    FeatureGuideTrigger(FeatureGuide.QUIZ)
     LaunchedEffect(viewModel) { viewModel.open() }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     PolicyBackHandler(AppNavigationState(Route.Quiz, saving = state.question?.saving == true)) {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageTag": "zh-CN",
-  "revision": 2,
+  "revision": 3,
   "origin": "Phase 22 AI-authored learning-content draft; independent language and Korean-meaning review pending.",
   "categories": {
     "food": {
@@ -18,7 +18,7 @@
     }
   },
   "locations": {
-    "korean-street": "韩国街景 · AI生成的虚构场景"
+    "korean-street": "韩国街景"
   },
   "cards": {
     "g01": {

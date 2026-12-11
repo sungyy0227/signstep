@@ -1,5 +1,8 @@
 package com.koreansignswipe.ui.catalog
 
+import com.koreansignswipe.domain.model.FeatureGuide
+import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
+
 import com.koreansignswipe.ui.navigation.AppNavigationState
 import com.koreansignswipe.ui.navigation.BackDecision
 import com.koreansignswipe.ui.navigation.PolicyBackHandler
@@ -62,6 +65,7 @@ import com.koreansignswipe.ui.theme.SignSwipeTheme
 fun RecordsScreen(onTab: (AppTab) -> Unit, viewModel: RecordsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = SignSwipeTheme.colors
+    if (!state.loading) FeatureGuideTrigger(if (state.section == RecordsSection.SIGNS) FeatureGuide.SAVED_SIGNS else FeatureGuide.WORDS)
     PolicyBackHandler(AppNavigationState(Route.Records)) { if (it == BackDecision.Home) onTab(AppTab.LEARN) }
     Column(Modifier.fillMaxSize()) {
         Text(stringResource(R.string.records_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
