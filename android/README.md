@@ -1,5 +1,6 @@
 # SignStep Android
 
+2026-11-02: 현장 미션 화면을 아이콘 카드·3단계·하단 고정 동작·결과 사진 카드로, 남은 횟수를 알약으로 정리하고 해석 결과·저장 상세 사진의 회색 여백을 없앴다. 최신 QA APK/AAB는 `../artifacts/phase-27/signstep-debug.{apk,aab}`, [Phase27 보고서](docs/phase-reports/phase-27.md).
 2026-11-02: 간판 해석·저장 상세 화면을 사진/원문·의미 요약/단어 카드/문맥으로 정리했다. 최신 QA APK/AAB는 `../artifacts/phase-26/signstep-debug.{apk,aab}`, [Phase26 보고서](docs/phase-reports/phase-26.md). 저장·해석 동작은 유지한다.
 
 2026-11-02: 첫 실행은 스와이프만, 나머지 7개 기능은 첫 진입 때 기능별 아이콘·3단계 카드가 있는 흰색 하단 시트로 안내한다. 설정의 **Feature guides**에서 다시 열 수 있으며 확인/스킵 상태는 별도 로컬 저장소에 보관한다. 제작 방식 문구는 학습 목적/재생 설명으로 정리했다. 최신 APK/AAB는 `../artifacts/phase-25/refined/signstep-debug.{apk,aab}`, 검증은 [Phase25 보고서](docs/phase-reports/phase-25.md).

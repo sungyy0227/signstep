@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-data class ScanCreditState(val balance:CreditBalance?=null,val details:Boolean=false,val exhausted:Boolean=false,val watching:Boolean=false,val seconds:Int=0,val rewarded:Boolean=false,val busy:Boolean=false,val offline:Boolean=false,val failed:Boolean=false)
+data class ScanCreditState(val balance:CreditBalance?=null,val details:Boolean=false,val exhausted:Boolean=false,val watching:Boolean=false,val seconds:Int=0,val rewarded:Boolean=false,val busy:Boolean=false,val offline:Boolean=false,val failed:Boolean=false,val stale:Boolean=false)
 class ScanCredits(private val credits:CreditsPort,private val ads:AdRewardPort,private val access:MissionAccessPort,private val clock:EpochClock,private val scope:CoroutineScope) {
  private val mutable=MutableStateFlow(ScanCreditState());val state=mutable.asStateFlow()
  private var adJob:Job?=null
@@ -23,6 +23,8 @@ class ScanCredits(private val credits:CreditsPort,private val ads:AdRewardPort,p
    is CreditsResult.Error -> {mutable.update{it.copy(offline=result.code==MissionError.OFFLINE || result.code==MissionError.TIMEOUT,failed=true)};null}
   }
  }
+ /** Both features share one server balance but keep their own view models, so each entry asks again; the chip shows … until then. */
+ suspend fun reenter(){mutable.update{it.copy(stale=true)};try{refresh()}finally{mutable.update{it.copy(stale=false)}}}
  suspend fun allow(recovery:Boolean=false):Boolean {
   if(recovery)return true // Same request ID only: server lookup runs before balance/paid work.
   val old=state.value.balance
@@ -39,17 +41,22 @@ class ScanCredits(private val credits:CreditsPort,private val ads:AdRewardPort,p
  fun cancelAd(){adJob?.cancel();mutable.update{it.copy(watching=false,busy=false)}}
  fun watch(onResume:()->Unit) {
   if(!state.value.balance.let{it?.demoAdsEnabled==true} || state.value.busy || state.value.watching)return
-  mutable.update{it.copy(details=false,exhausted=false,busy=true,failed=false)}
+  // The sheet stays open while busy; with no wait (the server's demo setting) there is no countdown screen at all.
+  mutable.update{it.copy(busy=true,failed=false)}
   adJob=scope.launch {
    try {
     val token=access.read()
     when(val started=ads.start(token)) {
      is AdRewardResult.Started -> {
-      mutable.update{it.copy(watching=true,seconds=started.grant.minWatchSeconds,busy=false)}
-      repeat(started.grant.minWatchSeconds){delay(1000);mutable.update{it.copy(seconds=(it.seconds-1).coerceAtLeast(0))}}
-      mutable.update{it.copy(busy=true)}
+      val wait=started.grant.minWatchSeconds
+      if(wait>0){
+       mutable.update{it.copy(details=false,exhausted=false,watching=true,seconds=wait,busy=false)}
+       repeat(wait){delay(1000);mutable.update{it.copy(seconds=(it.seconds-1).coerceAtLeast(0))}}
+       mutable.update{it.copy(busy=true)}
+      }
       when(ads.complete(started.grant.grantId,token)) {
-       is AdRewardResult.Completed -> {refresh();val shouldResume=resume;resume=false;mutable.update{it.copy(watching=false,busy=false,rewarded=true)};if(shouldResume)onResume()}
+       // When a send was waiting for this scan it simply continues; otherwise a short confirmation is shown.
+       is AdRewardResult.Completed -> {refresh();val shouldResume=resume;resume=false;mutable.update{it.copy(details=false,exhausted=false,watching=false,busy=false,rewarded=!shouldResume)};if(shouldResume)onResume()}
        else -> mutable.update{it.copy(watching=false,busy=false,failed=true,details=true)}
       }
      }

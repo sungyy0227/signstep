@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.interpret
 
+import com.koreansignswipe.ui.components.ConfirmSheet
 import com.koreansignswipe.domain.model.FeatureGuide
 import com.koreansignswipe.ui.guidance.FeatureGuideTrigger
 
@@ -27,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -89,7 +91,8 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
         ) {
             val preview = state.preview
             if (preview == null) Start()
-            else ShopPhoto(preview, if (state.stage == InterpretStage.RESULT) 220.dp else 300.dp)
+            else if (state.stage == InterpretStage.RESULT) ShopPhoto(preview, 240.dp, crop = true)
+            else ShopPhoto(preview, 300.dp)
             when (state.stage) {
                 InterpretStage.UPLOADING -> Analyzing()
                 InterpretStage.RESULT -> Result(state, viewModel::retrySave)
@@ -108,45 +111,40 @@ fun InterpretScreen(onHome: () -> Unit, viewModel: InterpretViewModel = hiltView
                         TextAction(stringResource(R.string.retry), viewModel::retry, color = colors.errorInk)
                 }
             }
-            if (!state.accessReady && state.stage != InterpretStage.RESULT)
-                AccessNeeded(onSetUp = { accessOpen = true })
         }
-        BottomBar(state, viewModel)
+        BottomBar(state, viewModel, onSetUp = { accessOpen = true })
     }
     ScanCreditDialogs(viewModel.scan,viewModel::resumeAfterReward)
     if (state.askConsent)
-        AlertDialog(
-            onDismissRequest = { viewModel.consent(false) },
-            title = { Text(stringResource(R.string.interpret_consent_title)) },
-            text = { Text(stringResource(R.string.interpret_consent_body)) },
-            confirmButton = { TextButton(onClick = { viewModel.consent(true) }) { Text(stringResource(R.string.mission_continue)) } },
-            dismissButton = { TextButton(onClick = { viewModel.consent(false) }) { Text(stringResource(R.string.mission_cancel)) } },
+        ConfirmSheet(
+            SignIcons.camera, SignSwipeTheme.colors.interpretHue, stringResource(R.string.interpret_title),
+            stringResource(R.string.interpret_consent_title), stringResource(R.string.interpret_consent_body),
+            stringResource(R.string.mission_continue), { viewModel.consent(true) },
+            stringResource(R.string.mission_cancel), { viewModel.consent(false) },
         )
     if (state.confirmLeave)
-        AlertDialog(
-            onDismissRequest = viewModel::cancelLeave,
-            title = { Text(stringResource(R.string.interpret_leave_title)) },
-            text = { Text(stringResource(R.string.interpret_leave_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    viewModel.leave()
-                    onHome()
-                }) { Text(stringResource(R.string.interpret_leave)) }
+        ConfirmSheet(
+            SignIcons.back, SignSwipeTheme.colors.interpretHue, stringResource(R.string.interpret_title),
+            stringResource(R.string.interpret_leave_title), stringResource(R.string.interpret_leave_body),
+            stringResource(R.string.interpret_leave), {
+                viewModel.leave()
+                onHome()
             },
-            dismissButton = { TextButton(onClick = viewModel::cancelLeave) { Text(stringResource(R.string.mission_cancel)) } },
+            stringResource(R.string.mission_cancel), viewModel::cancelLeave, danger = true,
         )
     if (accessOpen) AccessDialog(onSave = viewModel::saveAccess, onClear = viewModel::clearAccess, onDismiss = { accessOpen = false })
 }
 
-/** One fixed action area: the next step for the current stage, nothing else. */
+/** One fixed action area: the next step for the current stage, under the demo access line while none is saved. */
 @Composable
-private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel) {
+private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel, onSetUp: () -> Unit) {
     val colors = SignSwipeTheme.colors
     Column(
         Modifier.fillMaxWidth().padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 10.dp, bottom = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if (!state.accessReady && state.stage != InterpretStage.RESULT) AccessNeeded(onSetUp)
         when (state.stage) {
             InterpretStage.PREVIEW ->
                 if (state.error == null || state.error.retryable) {
@@ -171,28 +169,93 @@ private fun BottomBar(state: InterpretUiState, viewModel: InterpretViewModel) {
     }
 }
 
-/** Before the first photo: what this does, one good example, and three short capture rules. */
+/**
+ * Before the first photo: what this gives, one good example photo with a small result under it (the sign, its
+ * meaning, two words and the context, in the interpreter's mint), and the three capture rules as tiles.
+ */
 @Composable
 private fun Start() {
     val colors = SignSwipeTheme.colors
     val shapes = SignSwipeTheme.shapes
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.interpret_start_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.interpret_start_title),
+            style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp),
+            color = colors.ink)
         Text(stringResource(R.string.interpret_start_body), Modifier.testTag("interpret-start-body"),
             style = MaterialTheme.typography.bodyLarge, color = colors.text2)
     }
-    Box(Modifier.fillMaxWidth().height(260.dp).clip(shapes.card).background(colors.surface)) {
-        SceneImage(AssetId("g02"), stringResource(R.string.interpret_example_description), Modifier.matchParentSize())
-        Row(
-            Modifier.padding(12.dp).clip(shapes.tag).background(colors.raised).padding(horizontal = 9.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Icon(SignIcons.check, null, tint = colors.knownInk, modifier = Modifier.size(12.dp))
-            Text(stringResource(R.string.interpret_example), style = MaterialTheme.typography.labelSmall, color = colors.ink)
+    Column(Modifier.fillMaxWidth().clip(shapes.card)) {
+        Box(Modifier.fillMaxWidth().height(168.dp).background(colors.surface)) {
+            // The sign sits at the top of this photo, so the shorter frame keeps the top and trims the street.
+            SceneImage(AssetId("g02"), stringResource(R.string.interpret_example_description), Modifier.matchParentSize(),
+                alignment = Alignment.TopCenter)
+            Row(
+                Modifier.padding(12.dp).clip(shapes.tag).background(colors.raised).padding(horizontal = 9.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Icon(SignIcons.check, null, tint = colors.knownInk, modifier = Modifier.size(12.dp))
+                Text(stringResource(R.string.interpret_example), style = MaterialTheme.typography.labelSmall, color = colors.ink)
+            }
+        }
+        ExampleResult()
+    }
+    CaptureTipTiles()
+}
+
+/** The example photo's result, fixed text in the app's languages: what a read sign shows, in brief. */
+@Composable
+private fun ExampleResult() {
+    val colors = SignSwipeTheme.colors
+    val hue = colors.interpretHue
+    Column(
+        Modifier.fillMaxWidth().background(hue.soft).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("빵집", style = MaterialTheme.typography.headlineSmall.copy(localeList = LocaleList("ko")), color = colors.ink)
+            Text(stringResource(R.string.interpret_example_meaning), style = MaterialTheme.typography.bodyMedium, color = hue.ink)
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("빵" to R.string.interpret_example_bread, "집" to R.string.interpret_example_shop).forEach { (korean, meaning) ->
+                Row(
+                    Modifier.clip(SignSwipeTheme.shapes.tag).background(colors.raised.copy(alpha = 0.8f)).padding(horizontal = 9.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(korean, style = MaterialTheme.typography.labelMedium.copy(localeList = LocaleList("ko")), color = colors.ink)
+                    Text(stringResource(meaning), style = MaterialTheme.typography.bodySmall, color = colors.text2)
+                }
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(SignIcons.eye, null, tint = colors.text2, modifier = Modifier.size(15.dp))
+            Text(stringResource(R.string.interpret_example_context), style = MaterialTheme.typography.bodySmall, color = colors.text2)
         }
     }
-    CaptureTips()
+}
+
+/** The three capture rules as equal tiles, the same shape as a mission's steps. */
+@Composable
+private fun CaptureTipTiles() {
+    val colors = SignSwipeTheme.colors
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(
+            SignIcons.flag to R.string.interpret_tip_one_shop,
+            SignIcons.eye to R.string.interpret_tip_sign,
+            SignIcons.store to R.string.interpret_tip_storefront,
+        ).forEach { (icon, tip) ->
+            Column(
+                Modifier.weight(1f).fillMaxHeight().clip(SignSwipeTheme.shapes.notice).background(colors.surface)
+                    .padding(horizontal = 6.dp, vertical = 12.dp).semantics(mergeDescendants = true) {},
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Icon(icon, null, tint = colors.ink, modifier = Modifier.size(22.dp))
+                Text(stringResource(tip), style = MaterialTheme.typography.labelMedium, color = colors.text2, textAlign = TextAlign.Center)
+            }
+        }
+    }
 }
 
 /** The three capture rules, also shown when a photo could not be read. They are guidance, not a diagnosis. */
@@ -211,12 +274,19 @@ private fun CaptureTips() {
     }
 }
 
-/** The normalised photo, uncropped on the grey photo backdrop. */
+/**
+ * The normalised photo at its own shape, no taller than [maxHeight], so a landscape shot shows no grey bars. A photo
+ * taller than that is fitted on the grey backdrop while it is being checked, and [crop]ped to fill once read.
+ */
 @Composable
-internal fun ShopPhoto(bytes: ByteArray, height: Dp) {
+internal fun ShopPhoto(bytes: ByteArray, maxHeight: Dp, crop: Boolean = false) {
     val bitmap = remember(bytes) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() } ?: return
-    Box(Modifier.fillMaxWidth().height(height).clip(SignSwipeTheme.shapes.card).background(SignSwipeTheme.colors.back)) {
-        Image(bitmap, stringResource(R.string.mission_preview), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val ratio = maxOf(bitmap.width.toFloat() / bitmap.height, maxWidth / maxHeight)
+        Box(Modifier.fillMaxWidth().aspectRatio(ratio).clip(SignSwipeTheme.shapes.card).background(SignSwipeTheme.colors.back)) {
+            Image(bitmap, stringResource(R.string.mission_preview), Modifier.fillMaxSize(),
+                contentScale = if (crop) ContentScale.Crop else ContentScale.Fit)
+        }
     }
 }
 

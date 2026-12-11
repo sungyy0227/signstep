@@ -24,7 +24,8 @@ class MissionEntryTest {
         compose.onNodeWithTag("mission-pharmacy").performScrollTo().performClick()
         compose.waitForText("Take photo")
         compose.onNodeWithText("약국").assertDoesNotExist()
-        compose.onNodeWithText("Demo access").performScrollTo().performClick()
+        // The access line sits in the fixed action area above Take photo, not in the scrolling content.
+        compose.onNodeWithText("Demo access").assertIsDisplayed().performClick()
         compose.waitForText("Access token")
     }
 

@@ -34,6 +34,10 @@ object SignIcons {
     /** Feature and row icons (2026-10-28), drawn in the same 24px stroke style. */
     val camera = icon("camera", "M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7")
     val flag = icon("flag", "M5 21V4M5 4h12l-2.5 4L17 12H5")
+    /** A viewfinder: the remaining AI scans, read as a usage count rather than points. */
+    val scan = icon("scan", "M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16")
+    val clock = icon("clock", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7.5V12l3 2")
+    val bulb = icon("bulb", "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3")
     val shuffle = icon("shuffle", "M3 7h3c4.5 0 7.5 10 12 10h3m0 0-3-3m3 3-3 3M3 17h3c1.5 0 2.7-1.1 3.7-2.7M21 7h-3c-1.5 0-2.7 1.1-3.7 2.7M21 7l-3-3m3 3-3 3")
     val target = icon("target", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 11.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6")
     val folder = icon("folder", "M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z")

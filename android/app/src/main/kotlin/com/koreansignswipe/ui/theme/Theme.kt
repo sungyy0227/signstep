@@ -97,6 +97,8 @@ data class SignSwipeColors(
      */
     val interpretHue: Hue = Hue(Color(0xFFDDF5EF), Color(0xFF0F7A66)),
     val missionHue: Hue = Hue(Color(0xFFFFF0D6), Color(0xFFA3620A)),
+    /** The mission card's closing request, darker than [missionHue] ink so body-size text keeps 4.5:1 on its soft fill. */
+    val missionDeep: Color = Color(0xFF7A4A08),
     val quizHue: Hue = Hue(Color(0xFFEFEBFD), Color(0xFF6145CC)),
     val reviewHue: Hue = Hue(Color(0xFFF7E7E9), Color(0xFFA9505B)),
     val browseHue: Hue = Hue(Color(0xFFEAF1FE), Color(0xFF2563D9)),

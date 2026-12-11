@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.home
 
+import com.koreansignswipe.ui.components.ConfirmSheet
 import androidx.compose.ui.text.style.TextAlign
 import com.koreansignswipe.ui.components.IconBadge
 import androidx.compose.material3.TextButton
@@ -172,13 +173,11 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     }
     if (state.confirmReset) ResetDialog(busy = state.busy, onConfirm = viewModel::confirmReset, onCancel = viewModel::cancelReset)
     if (state.reviewEmpty)
-        AlertDialog(
-            onDismissRequest = viewModel::dismissReviewEmpty,
-            icon = { IconBadge(SignIcons.checkCircle, SignSwipeTheme.colors.reviewHue, 44.dp) },
-            title = { Text(stringResource(R.string.review_empty_title), textAlign = TextAlign.Center) },
-            text = { Text(stringResource(R.string.review_empty_body), textAlign = TextAlign.Center) },
-            confirmButton = { TextButton(onClick = viewModel::quizFromReviewEmpty) { Text(stringResource(R.string.review_empty_quiz)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismissReviewEmpty) { Text(stringResource(R.string.review_empty_close)) } },
+        ConfirmSheet(
+            SignIcons.checkCircle, SignSwipeTheme.colors.reviewHue, null,
+            stringResource(R.string.review_empty_title), stringResource(R.string.review_empty_body),
+            stringResource(R.string.review_empty_quiz), viewModel::quizFromReviewEmpty,
+            stringResource(R.string.review_empty_close), viewModel::dismissReviewEmpty,
         )
     if (state.replacePrompt) {
         ReplaceSessionDialog(

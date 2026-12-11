@@ -24,10 +24,14 @@ class InterpretScreenTest {
     fun homeOpensTheInterpreterWithCaptureGuidance() {
         compose.passOnboarding()
         compose.onNodeWithTag("interpret-entry").performScrollTo().performClick()
-        compose.waitForText("Make the sign’s letters sharp, and include a bit of the shop around it.")
+        compose.waitForText("Snap one sign to get its words, meaning, and context.")
         compose.onNodeWithText("Take photo").assertIsDisplayed()
         compose.onNodeWithTag("interpret-submit").assertDoesNotExist()
         compose.onNodeWithText("Good example").assertExists()
+        // The example shows every part of a result: the sign, its meaning, the words and the context.
+        listOf("빵집", "Bakery, a shop that sells bread and baked treats.", "Bread", "Shop, house",
+            "Bread is on display in the front window.", "One main sign", "Sharp letters", "Shop around it")
+            .forEach { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
         compose.onNodeWithContentDescription("Go back").performClick()
         compose.waitForHome()
     }

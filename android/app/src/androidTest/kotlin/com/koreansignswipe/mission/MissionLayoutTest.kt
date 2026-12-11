@@ -35,15 +35,9 @@ class MissionLayoutTest {
                     Column(
                         Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())
                     ) {
-                        MissionCaptureScreen(
-                            MissionUiState(
-                                preview = bytes,
-                                busy = true,
-                                stage = MissionStage.UPLOADING,
-                            ),
-                            {},
-                            {},
-                        )
+                        val state = MissionUiState(preview = bytes, busy = true, stage = MissionStage.UPLOADING)
+                        MissionCaptureScreen(state)
+                        MissionActions(state, {}, {}, {}, {}, {}, {})
                     }
                 }
             }
@@ -71,12 +65,7 @@ class MissionLayoutTest {
         compose.setContent {
             SignSwipeTheme {
                 Column {
-                    MissionResultScreen(
-                        MissionUiState(selected = mission, result = result),
-                        {},
-                        {},
-                        {},
-                    )
+                    MissionResultScreen(MissionUiState(selected = mission, result = result))
                 }
             }
         }
@@ -100,7 +89,9 @@ class MissionLayoutTest {
             ) {
                 SignSwipeTheme {
                     Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        MissionResultScreen(MissionUiState(result = result), {}, {}, {})
+                        val state = MissionUiState(result = result, stage = MissionStage.RESULT)
+                        MissionResultScreen(state)
+                        MissionActions(state, {}, {}, {}, {}, {}, {})
                     }
                 }
             }
@@ -110,6 +101,59 @@ class MissionLayoutTest {
         compose.onNodeWithTag("mission-result").assert(
             SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.LiveRegion,
                 androidx.compose.ui.semantics.LiveRegionMode.Polite))
+    }
+
+    @Test
+    fun beforeThePhotoTheHintButtonAnswerSlotTipAndTakePhotoShow() {
+        val mission = FieldMission("pharmacy", "missions-v1", "Buy medicine", "약국", "Pharmacy")
+        compose.setContent {
+            SignSwipeTheme {
+                Column {
+                    val state = MissionUiState(selected = mission, stage = MissionStage.CAPTURE)
+                    MissionCaptureScreen(state)
+                    MissionActions(state, {}, {}, {}, {}, {}, {})
+                }
+            }
+        }
+        listOf("Need a hint?", "Your answer photo", "Make the sign’s letters sharp, and include a bit of the shop around it.",
+            "Take photo", "Demo access")
+            .forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        compose.onNodeWithTag("mission-hint").assertHasClickAction()
+    }
+
+    @Test
+    fun theHintRevealsOnlyTheSignsFirstLetter() {
+        val mission = FieldMission("pharmacy", "missions-v1", "Buy medicine", "약국", "Pharmacy")
+        compose.setContent {
+            SignSwipeTheme { Column { MissionCaptureScreen(MissionUiState(selected = mission, stage = MissionStage.CAPTURE)) } }
+        }
+        compose.onNodeWithText("The sign starts with “약”").assertDoesNotExist()
+        compose.onNodeWithTag("mission-hint").performClick()
+        compose.onNodeWithText("The sign starts with “약”").assertIsDisplayed()
+        compose.onNodeWithText("약국", substring = true).assertDoesNotExist()
+        compose.onNodeWithTag("mission-hint").assertDoesNotExist()
+    }
+
+    @Test
+    fun aMatchShowsThePhotoTheWordAndItsMeaning() {
+        val bitmap = Bitmap.createBitmap(400, 300, Bitmap.Config.ARGB_8888)
+        val bytes = ByteArrayOutputStream().apply { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, this) }.toByteArray()
+        bitmap.recycle()
+        val mission = FieldMission("pharmacy", "missions-v1", "Buy medicine", "약국", "Pharmacy")
+        val result = MissionEvaluation("id", "pharmacy", MissionVerdict.MATCH, MissionReason.LOW_CONFIDENCE,
+            "field-v1-draft", "jev-1.14.0")
+        compose.setContent {
+            SignSwipeTheme {
+                Column(Modifier.width(360.dp)) {
+                    MissionResultScreen(MissionUiState(selected = mission, result = result, preview = bytes, saved = true))
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("Your photo").assertIsDisplayed()
+        compose.onNodeWithText("Correct").assertIsDisplayed()
+        compose.onNodeWithText("약국").assertIsDisplayed()
+        compose.onNodeWithText("Pharmacy").assertIsDisplayed()
+        compose.onNodeWithText("Saved to your study calendar").assertIsDisplayed()
     }
 
 }

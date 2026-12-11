@@ -103,11 +103,12 @@ fun RoundIcon(icon: ImageVector, tint: Color) =
 /** Full-width 56dp button (`.primary` blue / `.secondary` grey card / `.secondary.review` soft red). */
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: Boolean = false,
-               review: Boolean = false, icon: ImageVector? = null) {
+               review: Boolean = false, icon: ImageVector? = null, tonal: Boolean = false) {
     val colors = SignSwipeTheme.colors
     val shape = SignSwipeTheme.shapes.notice
     val (fill, ink) = when {
         review -> colors.reviewSoft to colors.reviewDeep
+        tonal -> colors.accentSoft to colors.accentInk
         secondary -> colors.surface to colors.ink
         else -> colors.accent to colors.raised
     }

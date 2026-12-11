@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.interpret
 
+import com.koreansignswipe.ui.components.ConfirmSheet
 import android.graphics.BitmapFactory
 import android.text.format.DateUtils
 import androidx.compose.foundation.Image
@@ -128,7 +129,7 @@ fun SignDetailScreen(requestId: String, onBack: () -> Unit, viewModel: SavedSign
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 4.dp, bottom = 22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            photo.bytes?.let { ShopPhoto(it, 200.dp) }
+            photo.bytes?.let { ShopPhoto(it, 200.dp, crop = true) }
             if (photo.missing) Note(SignIcons.camera, stringResource(R.string.sign_photo_missing), Modifier.testTag("sign-photo-missing"))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SignMeaning(sign.interpretation, state.appLanguage, live = false)
@@ -138,18 +139,15 @@ fun SignDetailScreen(requestId: String, onBack: () -> Unit, viewModel: SavedSign
         }
     }
     if (confirmDelete)
-        AlertDialog(
-            onDismissRequest = { confirmDelete = false },
-            title = { Text(stringResource(R.string.sign_delete_title)) },
-            text = { Text(stringResource(R.string.sign_delete_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmDelete = false
-                    viewModel.delete(requestId)
-                    onBack()
-                }) { Text(stringResource(R.string.sign_delete), color = colors.errorInk) }
+        ConfirmSheet(
+            SignIcons.trash, colors.reviewHue, null,
+            stringResource(R.string.sign_delete_title), stringResource(R.string.sign_delete_body),
+            stringResource(R.string.sign_delete), {
+                confirmDelete = false
+                viewModel.delete(requestId)
+                onBack()
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.mission_cancel)) } },
+            stringResource(R.string.mission_cancel), { confirmDelete = false }, danger = true,
         )
 }
 
