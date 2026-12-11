@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- AI translation draft. Independent human review pending. -->
 <resources>
-    <string name="app_name">韓語招牌輕鬆記</string>
+    <string name="app_name">SignStep</string>
     <string name="intro_title">讀懂招牌。\n滑動選擇答案。</string>
     <string name="intro_subtitle">30 幅 AI 創作的韓國街景</string>
     <string name="intro_example">範例</string>
@@ -89,7 +89,7 @@
     <string name="summary_review_list">待複習招牌</string>
     <string name="summary_no_review">本輪沒有標記為待複習的招牌。</string>
     <string name="review_n_again">再複習 %1$d 個</string>
-    <string name="brand_name">Sign Swipe</string>
+    <string name="brand_name">SignStep</string>
     <string name="greeting_morning"><annotation type="accent">早安！</annotation></string>
     <string name="greeting_afternoon"><annotation type="accent">午安！</annotation></string>
     <string name="greeting_evening"><annotation type="accent">晚安！</annotation></string>

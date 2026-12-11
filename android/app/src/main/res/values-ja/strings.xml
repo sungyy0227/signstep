@@ -4,7 +4,7 @@
   review and approval belong to Phase 17. Korean words, voice names and the photo signs stay in Korean.
 -->
 <resources>
-    <string name="app_name">Korean Sign Swipe</string>
+    <string name="app_name">SignStep</string>
 
     <!-- SC-01 -->
     <string name="intro_title">看板を読んで、\nスワイプで答えよう。</string>
@@ -108,7 +108,7 @@
     <string name="review_n_again">%1$d件をもう一度</string>
 
     <!-- SC-02 home -->
-    <string name="brand_name">Sign Swipe</string>
+    <string name="brand_name">SignStep</string>
     <string name="greeting_morning"><annotation type="accent">おはようございます！</annotation></string>
     <string name="greeting_afternoon"><annotation type="accent">こんにちは！</annotation></string>
     <string name="greeting_evening"><annotation type="accent">こんばんは！</annotation></string>

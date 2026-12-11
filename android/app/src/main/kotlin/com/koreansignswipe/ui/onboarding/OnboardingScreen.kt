@@ -1,5 +1,6 @@
 package com.koreansignswipe.ui.onboarding
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -25,10 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
@@ -78,10 +78,10 @@ private fun OnboardingContent(replay: Boolean, state: OnboardingUiState, viewMod
             Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(start = SignSwipeSizes.screenPadding, end = SignSwipeSizes.screenPadding, top = 24.dp),
         ) {
-            Box(Modifier.sizeIn(minWidth = 30.dp, minHeight = 30.dp).clip(shapes.round).background(colors.knownSoft).padding(3.dp).clearAndSetSemantics {},
-                contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.brand_mark), style = MaterialTheme.typography.labelLarge.copy(localeList = LocaleList("ko")),
-                    color = colors.knownInk)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Image(painterResource(R.drawable.signstep_mark), contentDescription = null,
+                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)))
+                Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
             }
             Text(stringResource(R.string.intro_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink,
                 modifier = Modifier.padding(top = 16.dp, bottom = 10.dp))

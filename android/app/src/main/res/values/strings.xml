@@ -1,8 +1,8 @@
 <resources>
-    <string name="app_name">Korean Sign Swipe</string>
+    <string name="app_name">SignStep</string>
 
     <!-- SC-01 first run / How swiping works -->
-    <string name="brand_mark" translatable="false">간</string>
+    <string name="brand_mark" translatable="false">가</string>
     <string name="intro_title">Read the sign.\nSwipe your answer.</string>
     <string name="intro_subtitle">30 AI-created Korean street scenes</string>
     <string name="intro_example">Example</string>
@@ -105,7 +105,7 @@
     <string name="review_n_again">Review %1$d again</string>
 
     <!-- SC-02 home (confirmed design) -->
-    <string name="brand_name">Sign Swipe</string>
+    <string name="brand_name">SignStep</string>
     <!-- The annotated part of the greeting is drawn in the accent colour. -->
     <string name="greeting_morning">Good <annotation type="accent">morning!</annotation></string>
     <string name="greeting_afternoon">Good <annotation type="accent">afternoon!</annotation></string>

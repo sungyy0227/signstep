@@ -1,0 +1,39 @@
+{
+  "name": "SignStep",
+  "selected": "A+C second concept (card-first)",
+  "source": "assets/branding/signstep-icon.png",
+  "sourceSha256": "3006f414df1962a79309246792f67e4d80c768207fee79b994f135c9806eb051",
+  "method": "deterministic resize only; original built-in image_gen concept preserved",
+  "outputs": [
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "size": 48,
+      "sha256": "6dc1951b90a5beabe6cea1a1c10595462c5e474f4429acc7a3a7a6400ec6edc8"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "size": 72,
+      "sha256": "8b6f7266074a675ada1f6d4e6a32e0432e8c1dbe5d2a5ce57caeb4f404ee13f5"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "size": 96,
+      "sha256": "c040c7c965e7c23a631880d8e67f1452a776c88b18c5f22c39e1998280458065"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "size": 144,
+      "sha256": "caa146b5b9d714c798b97a94b31226d345044262de42ef00eb4b2d9cc6477bc3"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "size": 192,
+      "sha256": "1877754a6c77d78f84dd8452dc6b4f0131d815a3d6c3fb45a33d51388ec9f492"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/signstep_mark.png",
+      "size": 432,
+      "sha256": "fd28981be7b5f013e768a747b859aa3bd736178ca25a4e0cb3d2e1b77f9ab8cc"
+    }
+  ]
+}

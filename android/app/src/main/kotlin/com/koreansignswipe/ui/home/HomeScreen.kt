@@ -6,6 +6,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
 import android.text.Annotation
 import android.text.Spanned
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,7 +23,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -57,7 +58,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -99,11 +99,8 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     Column(Modifier.fillMaxSize().testTag("home")) {
         Row(Modifier.fillMaxWidth().heightIn(min = SignSwipeSizes.appBar).padding(start = 20.dp, end = 20.dp, top = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // The decorative mark (aria-hidden in the prototype) grows with large text instead of spilling out.
-            Box(Modifier.sizeIn(minWidth = 30.dp, minHeight = 30.dp).clip(SignSwipeTheme.shapes.round).background(colors.accentSoft)
-                .padding(3.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.brand_mark), style = MaterialTheme.typography.titleSmall.copy(localeList = LocaleList("ko")), fontWeight = FontWeight.SemiBold, color = colors.accentInk)
-            }
+            Image(painterResource(R.drawable.signstep_mark), contentDescription = null,
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)))
             Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = colors.muted)
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = SignSwipeSizes.screenPadding).padding(top = 8.dp, bottom = 22.dp),
