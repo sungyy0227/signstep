@@ -34,3 +34,8 @@ assets/audio/gemini/*.tmp
 .claude/
 .codex-attachments/
 CLAUDE_RESUME.md
+
+# 개인 작업 인계 문서 (PC에만 보관)
+/AGENTS.md
+/CLAUDE_HANDOFF_PHASE17D.md
+/CODEX_HANDOFF_PHASE21.md
